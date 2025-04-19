@@ -1,8 +1,14 @@
 #ifndef UTILS_HELLO_H_
 #define UTILS_HELLO_H_
 
+/**/
 #include <stdlib.h>
 #include <stdio.h>
+#include <string.h>
+#include <pthread.h>/*Posix thread*/
+#include <stdint.h>
+
+#include <commons/log.h>
 
 /**
 * @brief Imprime un saludo por consola
