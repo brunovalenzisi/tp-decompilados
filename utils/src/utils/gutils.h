@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <semaphore.h>
 #include <commons/log.h>
+#include <commons/config.h>
 
 /**
 * @brief Imprime un saludo por consola
