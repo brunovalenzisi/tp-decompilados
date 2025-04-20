@@ -7,7 +7,7 @@
 #include <string.h>
 #include <pthread.h>/*Posix thread*/
 #include <stdint.h>
-
+#include <semaphore.h>
 #include <commons/log.h>
 
 /**
