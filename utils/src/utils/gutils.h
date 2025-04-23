@@ -10,6 +10,11 @@
 #include <semaphore.h>
 #include <commons/log.h>
 #include <commons/config.h>
+#include <string.h>
+#include <sys/socket.h>  // para socket(), bind(), listen(), SOL_SOCKET, SOCK_STREAM
+#include <netinet/in.h>  // para AF_INET, estructuras como sockaddr_in
+#include <netdb.h> 
+#include <unistd.h> 
 
 /**
 * @brief Imprime un saludo por consola
@@ -17,5 +22,7 @@
 * @return No devuelve nada
 */
 void saludar(char* quien);
+t_log_level cast_log_level(char* nivel); // para "Castear" el string que devuelve el config a t_log_level
+int iniciar_servidor(char* puerto);
 
 #endif
