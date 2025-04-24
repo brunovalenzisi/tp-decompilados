@@ -24,5 +24,6 @@
 void saludar(char* quien);
 t_log_level cast_log_level(char* nivel); // para "Castear" el string que devuelve el config a t_log_level
 int iniciar_servidor(char* puerto);
+int iniciar_cliente(char *ip, char* puerto);
 
 #endif
