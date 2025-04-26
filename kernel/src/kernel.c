@@ -14,7 +14,7 @@ void inicializar_pid_contador () {
 
 void inicializar_estructuras () {
     cola_new = queue_create();
-    lista_ready = list_create();
+    cola_ready = queue_create();
     sem_init (&procesos_en_espera, NULL,0);
 
 }
