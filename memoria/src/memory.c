@@ -2,50 +2,76 @@
 
 
 
-int main(int argc, char* argv[]) {
-    //saludar("memoria");
-        // 1. Cargar configuración
-        Configuracion config = cargar_configuracion("memoria.config");
-    
-        // 2. Inicializar memoria
-        Memoria memoria;
-        inicializar_memoria(&memoria, &config);
-        
-        // 3. Iniciar logger
-        t_log* logger = log_create("memoria.log", "Memoria", true, LOG_LEVEL_INFO);
-        
-        // 4. Iniciar servidor principal
-        iniciar_servicio_memoria(&memoria, logger, config.puerto_escucha);
-        
-        return 0;
+
+int main() {
+    t_log* logger = log_create("memoria.log", "Memoria", true, LOG_LEVEL_INFO);
+    Configuracion config = cargar_configuracion("memoria.config");
+
+    // Iniciar servidor
+    int socket_servidor = iniciar_servidor(config.puerto_escucha, logger);
+    if (socket_servidor == -1) {
+        log_error(logger, "No se pudo iniciar el servidor");
+        exit(EXIT_FAILURE);
+    }
+
+    // Bucle para aceptar conexiones
+    while (1) {
+        struct sockaddr_in cliente_addr;
+        socklen_t addr_len = sizeof(cliente_addr);
+        int cliente_fd = accept(socket_servidor, (struct sockaddr*)&cliente_addr, &addr_len);
+
+        if (cliente_fd == -1) {
+            log_error(logger, "Error en accept: %s", strerror(errno));
+            continue;
+        }
+        manejar_cliente(cliente_fd, logger);
+    }
+
+    close(socket_servidor);
+    return 0;
 }
 
 
 
 // Función que maneja cada conexión en un hilo
-void* manejar_cliente(void* args) {
-    ClienteArgs* cliente_args = (ClienteArgs*)args;
-    
-    // Realizar handshake 
+void manejar_cliente(int cliente_fd, t_log* logger) {
     char tipo_cliente[10];
-    recv(cliente_args->cliente_fd, tipo_cliente, sizeof(tipo_cliente), 0);
-    
-    if(strcmp(tipo_cliente, "KERNEL") == 0) {
-        log_info(cliente_args->logger, "Conexión de Kernel aceptada");
-        manejar_comunicacion_kernel(cliente_args);
-    } 
-    else if(strcmp(tipo_cliente, "CPU") == 0) {
-        log_info(cliente_args->logger, "Conexión de CPU aceptada");
-        manejar_comunicacion_cpu(cliente_args);
+    recv(cliente_fd, tipo_cliente, sizeof(tipo_cliente), 0);
+
+    if (strcmp(tipo_cliente, "KERNEL") == 0) {
+        log_info(logger, "Conexión aceptada del Kernel");
+        // Lógica para el Kernel
+    } else if (strcmp(tipo_cliente, "CPU") == 0) {
+        log_info(logger, "Conexión aceptada de una CPU");
+        // Lógica para la CPU
+    } else {
+        log_warning(logger, "Conexión de tipo desconocido: %s", tipo_cliente);
+        close(cliente_fd);
     }
-    else {
-        log_error(cliente_args->logger, "Tipo de cliente desconocido: %s", tipo_cliente);
-    }
-    
-    close(cliente_args->cliente_fd);
-    free(cliente_args);
-    return NULL;
 }
+
+
+// Función principal del servidor
+void iniciar_servicio_memoria(Memoria* memoria, t_log* logger, char* puerto) {
+    int servidor_fd = iniciar_servidor(puerto);
+    
+    while(1) {
+        int cliente_fd = aceptar_cliente(servidor_fd);
+        
+        // Crear estructura para pasar al hilo
+        ClienteArgs* args = malloc(sizeof(ClienteArgs));
+        args->cliente_fd = cliente_fd;
+        args->logger = logger;
+        args->memoria = memoria;
+        
+        // Crear hilo para manejar la conexión
+        pthread_t hilo;
+        pthread_create(&hilo, NULL, manejar_cliente, args);
+        pthread_detach(hilo); 
+    }
+}
+
+
 
 // Manejo para el Kernel
 void manejar_comunicacion_kernel(ClienteArgs* args) {

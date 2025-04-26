@@ -57,5 +57,10 @@ typedef struct __attribute__((packed)) {
 
 } MensajeRespuesta;
 
+//----------------------FUNCIONES----------------------
 
+void manejar_cliente(int cliente_fd, t_log* logger);
+void iniciar_servicio_memoria(Memoria* memoria, t_log* logger, char* puerto);
+void manejar_comunicacion_kernel(ClienteArgs* args);
+void manejar_comunicacion_cpu(ClienteArgs* args);
 #endif
