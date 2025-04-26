@@ -11,11 +11,11 @@ extern pthread_mutex_t mx_pid_contador;
 
 /* Colas/ listas de estados */
 extern t_queue * cola_new; 
-extern t_list * lista_ready;
+extern t_queue * cola_ready;
 
 extern sem_t procesos_en_espera; 
 extern pthread_mutex_t mx_cola_new;
-extern pthread_mutex_t mx_lista_ready;
+extern pthread_mutex_t mx_cola_ready;
 
 typedef struct {
     uint32_t pid; 
@@ -24,8 +24,12 @@ typedef struct {
     t_list * mt; 
 }t_pcb; 
 
+/*Estados-> 0:new, 1:ready, 2:exec, 3:blocked, 4:susp blocked, 5:susp ready, 6:exit*/
+typedef struct {
+    uint32_t te;
+    uint32_t estado; 
 
-
+}metricas_estado_pcb;
 
 
 /* Funciones */
