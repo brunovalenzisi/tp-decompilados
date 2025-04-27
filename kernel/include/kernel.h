@@ -1,6 +1,7 @@
 #ifndef _KERNEL_H_
 #define _KERNEL_H_
-
+#include "plani_corto_plazo.h"
+#include "plani_largo_plazo.h"
 #include <utils/gutils.h>
 #include <commons/collections/list.h>
 #include <commons/collections/queue.h>
@@ -16,6 +17,9 @@ extern t_queue * cola_ready;
 extern sem_t procesos_en_espera; 
 extern pthread_mutex_t mx_cola_new;
 extern pthread_mutex_t mx_cola_ready;
+
+char *algoritmo_plp;
+char *algoritmo_pcp;
 
 typedef struct {
     uint32_t pid; 
