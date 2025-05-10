@@ -1,10 +1,11 @@
-#ifndef _KERNEL_H_
-#define _KERNEL_H_
-#include "plani_corto_plazo.h"
-#include "plani_largo_plazo.h"
+#ifndef KERNEL_H_
+#define KERNEL_H_
 #include <utils/gutils.h>
 #include <commons/collections/list.h>
 #include <commons/collections/queue.h>
+
+ t_config* config;
+ t_log* logger;
 
 /* Estructuras y variables globales del kernel */
 extern uint32_t pid_contador; 
@@ -33,8 +34,12 @@ typedef struct {
     uint32_t te;
     uint32_t estado; 
 
-}metricas_estado_pcb;
+}t_metricasEstadoCpu;
 
+typedef struct{
+    uint32_t id_cpu;
+    int socket;
+}cpu;
 
 /* Funciones */
 void inicializar_mutex ();
@@ -42,5 +47,9 @@ void inicializar_pid_contador ();
 void inicializar_estructuras ();
 
 
+/*Funciones de conexión*/
+void *escuchar_cnxs_cpu_dispatch(void *arg);
+void *escuchar_cnxs_cpu_interrupt(void *arg);
 
-#endif
+
+#endif /* KERNEL_H_ */

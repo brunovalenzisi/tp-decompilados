@@ -3,64 +3,69 @@
 
 #include <utils/gutils.h>
 
+
+typedef struct {
+    
+}t_memoria;
 typedef struct {
     int cliente_fd;
     t_log* logger;
-    Memoria* memoria;
-} ClienteArgs;          //estructura la cual pasa los contextos a los hilos 
+    t_memoria* memoria;
+} t_clienteArgs;          //estructura la cual pasa los contextos a los hilos 
 
 typedef struct {
     uint8_t operacion;
     uint32_t pid;
     size_t tamanio;
-} __attribute__((packed)) MensajeKernel;
+} t_mensajeKernel;
 
 typedef struct {
     uint8_t operacion;
     uint32_t dir_logica;
     char datos[256];
-} __attribute__((packed)) MensajeCPU;
+} t_mensajeCpu;
 
 
 // Operaciones recibidas desde el KERNEL
 typedef enum {
 
-} OperacionKernel;
+} t_opKernel;
 
 // Operaciones recibidas desde la CPU
 typedef enum {
 
-} OperacionCPU;
+} t_opCpu;
 
 // Resultados posibles para las respuestas
 typedef enum {
 
-} ResultadoOperacion;
+} t_resultado_operacion;
 
 // Mensaje genérico de header (común a todas las operaciones)
 typedef struct __attribute__((packed)) {
 
-} HeaderMensaje;
+} t_headerMensaje;
 
 // Mensaje específico para INIT_PROC (Kernel -> Memoria)
 typedef struct __attribute__((packed)) {
 
-} MensajeInitProc;
+} t_mensajeInitProc;
 
 // Mensaje para READ/WRITE (CPU -> Memoria)
 typedef struct __attribute__((packed)) {
 
-} MensajeAccesoMemoria;
+} t_mensajeAccesoMem;
+
 
 // Mensaje de respuesta genérico (Memoria -> Kernel/CPU)
 typedef struct __attribute__((packed)) {
 
-} MensajeRespuesta;
+} t_mensajeRespuesta
 
 //----------------------FUNCIONES----------------------
-
+t_config * cargar_configuracion(char * path);
 void manejar_cliente(int cliente_fd, t_log* logger);
-void iniciar_servicio_memoria(Memoria* memoria, t_log* logger, char* puerto);
-void manejar_comunicacion_kernel(ClienteArgs* args);
-void manejar_comunicacion_cpu(ClienteArgs* args);
+void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger, char* puerto);
+void manejar_comunicacion_kernel(t_clienteArgs* args);
+void manejar_comunicacion_cpu(t_clienteArgs* args);
 #endif

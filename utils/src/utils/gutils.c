@@ -6,121 +6,230 @@ void saludar(char* quien) {
     printf("Hola desde %s!!\n", quien);
 }
 
-int iniciar_servidor(char* puerto)
-{
-	
+int iniciar_servidor(char* puerto) {
+    int socket_servidor;
+    int err;
 
-	int socket_servidor;
-	int err;
+    struct addrinfo hints, *servinfo, *p;
 
-	struct addrinfo hints, *servinfo, *p;
+    memset(&hints, 0, sizeof(hints));
+    hints.ai_family = AF_INET;
+    hints.ai_socktype = SOCK_STREAM;
+    hints.ai_flags = AI_PASSIVE;
 
-	memset(&hints, 0, sizeof(hints));
-	hints.ai_family = AF_INET;
-	hints.ai_socktype = SOCK_STREAM;
-	hints.ai_flags = AI_PASSIVE;
+    err = getaddrinfo(NULL, puerto, &hints, &servinfo);
 
-	err = getaddrinfo(NULL,puerto, &hints, &servinfo);
+    // Creamos el socket de escucha del servidor
+    socket_servidor = socket(servinfo->ai_family, servinfo->ai_socktype, servinfo->ai_protocol);
 
-	// Creamos el socket de escucha del servidor
-	socket_servidor=socket(servinfo->ai_family,servinfo->ai_socktype,servinfo->ai_protocol);
-	// Asociamos el socket a un puerto
-	err=setsockopt(socket_servidor,SOL_SOCKET,SO_REUSEPORT,&(int){1},sizeof(int));
-	err=bind(socket_servidor,servinfo->ai_addr,servinfo->ai_addrlen);
-	// Escuchamos las conexiones entrantes
-	err=listen(socket_servidor,SOMAXCONN);
+    err = setsockopt(socket_servidor, SOL_SOCKET, SO_REUSEPORT, &(int){1}, sizeof(int));
+    err = bind(socket_servidor, servinfo->ai_addr, servinfo->ai_addrlen);
+    err = listen(socket_servidor, SOMAXCONN);
 
-	freeaddrinfo(servinfo);
-	
-	return socket_servidor;
+    freeaddrinfo(servinfo);
+
+    return socket_servidor;
 }
+
+int iniciar_cliente(char* ip, char* puerto) {
+    struct addrinfo hints;
+    struct addrinfo* server_info;
+    int err;
+
+    memset(&hints, 0, sizeof(hints));
+    hints.ai_family = AF_INET;
+    hints.ai_socktype = SOCK_STREAM;
+    hints.ai_flags = AI_PASSIVE;
+
+    getaddrinfo(ip, puerto, &hints, &server_info);
+
+    int socket_cliente = socket(server_info->ai_family, server_info->ai_socktype, server_info->ai_protocol);
+
+    err = connect(socket_cliente, server_info->ai_addr, server_info->ai_addrlen);
+
+    freeaddrinfo(server_info);
+
+    return socket_cliente;
+}
+
+//----------------------------------------------------------------- funciones para castear enums -------------------------------------------------------------------
 
 t_log_level cast_log_level(char* nivel) {
     if (strcmp(nivel, "TRACE") == 0) return LOG_LEVEL_TRACE;
     if (strcmp(nivel, "DEBUG") == 0) return LOG_LEVEL_DEBUG;
-    if (strcmp(nivel, "INFO")  == 0) return LOG_LEVEL_INFO;
+    if (strcmp(nivel, "INFO") == 0) return LOG_LEVEL_INFO;
     if (strcmp(nivel, "WARNING") == 0) return LOG_LEVEL_WARNING;
     if (strcmp(nivel, "ERROR") == 0) return LOG_LEVEL_ERROR;
 
-    return LOG_LEVEL_INFO; 
+    return LOG_LEVEL_INFO;
 }
 
-int iniciar_cliente(char *ip, char* puerto)
-{
-	struct addrinfo hints;
-	struct addrinfo *server_info;
-	int err;
-	memset(&hints, 0, sizeof(hints));
-	hints.ai_family = AF_INET;
-	hints.ai_socktype = SOCK_STREAM;
-	hints.ai_flags = AI_PASSIVE;
+char* castear_interruption_code(interruption_code ic) {
+    switch (ic) {
+        case 0: return "IO";
+        case 1: return "Quantum";
+        case 2: return "Switch_process";
+        case 3: return "Kill_process";
+        default: return "Interrupcion";
+    }
+}
 
-	getaddrinfo(ip, puerto, &hints, &server_info);
+//----------------------------------------------------------------------------------------------------------------------------------------------
 
-	// Ahora vamos a crear el socket.
-	int socket_cliente = 0;
+void crear_buffer(t_paquete* paquete) {
+    paquete->buffer = malloc(sizeof(t_buffer));
+    paquete->buffer->size = 0;
+    paquete->buffer->stream = NULL;
+}
 
-	socket_cliente=socket(server_info->ai_family,server_info->ai_socktype,server_info->ai_protocol);
+t_paquete* crear_paquete(op_code op_code) {
+    t_paquete* paquete = malloc(sizeof(t_paquete));
+    paquete->codigo_operacion = op_code;
+    crear_buffer(paquete);
+    return paquete;
+}
 
-	// Ahora que tenemos el socket, vamos a 
-	err = connect(socket_cliente,server_info->ai_addr,server_info->ai_addrlen);
+void agregar_a_paquete(t_paquete* paquete, void* valor, uint32_t tamanio) {
+    paquete->buffer->stream = realloc(paquete->buffer->stream, paquete->buffer->size + tamanio + sizeof(uint32_t));
 
+    memcpy(paquete->buffer->stream + paquete->buffer->size, &tamanio, sizeof(uint32_t));
+    memcpy(paquete->buffer->stream + paquete->buffer->size + sizeof(uint32_t), valor, tamanio);
 
-	freeaddrinfo(server_info);
+    paquete->buffer->size += tamanio + sizeof(uint32_t);
+}
 
-	return socket_cliente;
+void* serializar_paquete(t_paquete* paquete, int* tamanio) {
+    uint32_t tamanioTotal = paquete->buffer->size + 2 * sizeof(uint32_t);
+    *tamanio = tamanioTotal;
+
+    void* paqueteSerializado = malloc(tamanioTotal);
+    int desplazamiento = 0;
+
+    memcpy(paqueteSerializado + desplazamiento, &(paquete->codigo_operacion), sizeof(paquete->codigo_operacion));
+    desplazamiento += sizeof(paquete->codigo_operacion);
+
+    memcpy(paqueteSerializado + desplazamiento, &paquete->buffer->size, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+
+    memcpy(paqueteSerializado + desplazamiento, paquete->buffer->stream, paquete->buffer->size);
+
+    return paqueteSerializado;
+}
+
+int recibir_operacion(int socket_cliente) {
+    op_code op_code;
+
+    if (recv(socket_cliente, &op_code, sizeof(op_code), MSG_WAITALL) > 0)
+        return op_code;
+    else {
+        close(socket_cliente);
+        return -1;
+    }
+}
+
+void* recibir_buffer(uint32_t* size, int socket_cliente) {
+    void* buffer;
+
+    recv(socket_cliente, size, sizeof(uint32_t), MSG_WAITALL);
+    buffer = malloc(*size);
+    recv(socket_cliente, buffer, *size, MSG_WAITALL);
+
+    return buffer;
+}
+
+//----------------------------------------------------------------- funciones de serialización -------------------------------------------------------------------
+
+void serializar_response(response* res, t_paquete* paquete) {
+    agregar_a_paquete(paquete, &res->status, sizeof(res->status));
+    agregar_a_paquete(paquete, res->msj, strlen(res->msj) + 1);
+}
+
+void serializar_handshake_cpu_kernel(handshake_cpu_kernel* hsk, t_paquete* paquete) {
+    agregar_a_paquete(paquete, &hsk->id_cpu, sizeof(hsk->id_cpu));
+    agregar_a_paquete(paquete, &hsk->module, sizeof(hsk->module));
+}
+
+void serializar_msg_instruction(msg_instruction* msg, t_paquete* paquete) {
+    agregar_a_paquete(paquete, &msg->PC, sizeof(msg->PC));
+    agregar_a_paquete(paquete, &msg->PID, sizeof(msg->PID));
+}
+
+void serializar_interruption(interruption* interrupcion, t_paquete* paquete) {
+    agregar_a_paquete(paquete, &interrupcion->code, sizeof(interrupcion->code));
 }
 
 
-void crear_buffer(t_paquete* paquete)
-{
-	paquete->buffer = malloc(sizeof(t_buffer));
-	paquete->buffer->size = 0;
-	paquete->buffer->stream = NULL;
+//-------------------------------------------------------------------FUNCIONES DE DESCERIALIZACION----------------------------------------------------------------
+
+
+void deserialize_response(void* buffer, response* res) {
+    uint32_t desplazamiento = 0;
+    uint32_t tamanio;
+
+    // Leer tamaño y status
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&res->status, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
+
+    // Leer tamaño y mensaje
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+
+    res->msj = malloc(tamanio);  
+    memcpy(res->msj, buffer + desplazamiento, tamanio);
 }
 
-t_paquete* crear_paquete(void)
-{
-	t_paquete* paquete = malloc(sizeof(t_paquete));
-	paquete->codigo_operacion = PAQUETE;
-	crear_buffer(paquete);
-	return paquete;
+void deserialize_handshake_cpu_kernel(void* buffer, handshake_cpu_kernel* hsk) {
+    uint32_t desplazamiento = 0;
+    uint32_t tamanio;
+
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&hsk->id_cpu, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
+
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&hsk->module, buffer + desplazamiento, tamanio);
 }
 
-void agregar_a_paquete(t_paquete* paquete, void* valor, int tamanio)
-{
-	paquete->buffer->stream = realloc(paquete->buffer->stream, paquete->buffer->size + tamanio + sizeof(int));
+void deserialize_interruption(void* buffer, interruption* interrupcion) {
+    uint32_t desplazamiento = 0;
+    uint32_t tamanio;
 
-	memcpy(paquete->buffer->stream + paquete->buffer->size, &tamanio, sizeof(int));
-	memcpy(paquete->buffer->stream + paquete->buffer->size + sizeof(int), valor, tamanio);
-
-	paquete->buffer->size += tamanio + sizeof(int);
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&interrupcion->code, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
 }
 
+//----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+int enviar_estructura(void* estructura, op_code code, serializador_t serializador, int socket) {
+    t_paquete* paquete = crear_paquete(code);
+    int enviados;
+    int tamanio_paquete;
 
-void* serializar_paquete(t_paquete* paquete, int bytes)
-{
-	void * paqueteSerializado = malloc(bytes);
-	int desplazamiento = 0;
+    serializador(estructura, paquete);  // puntero a la funcion de serializacion
+    void* buffer = serializar_paquete(paquete, &tamanio_paquete);
+    enviados = send(socket, buffer, tamanio_paquete, 0);
 
-	memcpy(paqueteSerializado + desplazamiento, &(paquete->codigo_operacion), sizeof(int));
-	desplazamiento+= sizeof(int);
-	memcpy(paqueteSerializado + desplazamiento, &(paquete->buffer->size), sizeof(int));
-	desplazamiento+= sizeof(int);
-	memcpy(paqueteSerializado + desplazamiento, paquete->buffer->stream, paquete->buffer->size);
-	desplazamiento+= paquete->buffer->size;
+    free(paquete->buffer->stream);
+    free(paquete->buffer);
+    free(paquete);
+    free(buffer);
 
-	return paqueteSerializado;
+    return enviados;
 }
-   void* serializar_msg_instruction(msg_instruction msg){
-    t_paquete* paquete=crear_paquete();
-    int bytes; 
-    agregar_a_paquete(paquete,msg.PC,sizeof(msg.PC));
-    agregar_a_paquete(paquete,msg.PID,sizeof(msg.PID));
-    bytes = paquete->buffer->size + 2*sizeof(int);
 
-    return serializar_paquete(paquete,bytes);
-       
+op_code recibir_estructura(void* estructura, deserializador_t deserializador, int socket) {
+    op_code code = recibir_operacion(socket);
+    uint32_t size;
+    void* buffer = recibir_buffer(&size, socket);
 
+    deserializador(buffer, estructura);
+    free(buffer);
+
+    return code;
 }

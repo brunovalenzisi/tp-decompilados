@@ -1,90 +1,107 @@
 #ifndef UTILS_HELLO_H_
 #define UTILS_HELLO_H_
 
-/**/
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-#include <pthread.h>/*Posix thread*/
+#include <pthread.h>         // Posix threads
 #include <stdint.h>
 #include <semaphore.h>
 #include <commons/log.h>
 #include <commons/config.h>
-#include <string.h>
-#include <sys/socket.h>  // para socket(), bind(), listen(), SOL_SOCKET, SOCK_STREAM
-#include <netinet/in.h>  // para AF_INET, estructuras como sockaddr_in
-#include <netdb.h> 
-#include <unistd.h> 
-
+#include <sys/socket.h>      // socket(), bind(), listen(), SOL_SOCKET, SOCK_STREAM
+#include <netinet/in.h>      // AF_INET, sockaddr_in
+#include <netdb.h>
+#include <unistd.h>
 /**
-* @brief Imprime un saludo por consola
-* @param quien Módulo desde donde se llama a la función
-* @return No devuelve nada
-*/
-//-------------------------------------------------------------estructuras mensaje------------------------------------------------------------------
+ * @brief Imprime un saludo por consola
+ * @param quien Módulo desde donde se llama a la función
+ * @return No devuelve nada
+ */
 
-typedef struct{
+//------------------------------------------------------------- ENUMS ------------------------------------------------------------------
 
-  uint32_t PID;
-  uint32_t PC;
+typedef enum {
+    HANDSHAKE,
+    INSTRUCTION,
+    INTERRUPTION
+} op_code;
 
-}msg_instruction;
+typedef enum {
+    KERNEL,
+    MEMORIA,
+    IO,
+    CPU_DISPATCH,
+    CPU_INTERRUPT
+} module_code;
 
+typedef enum {
+    OK,
+    ERROR
+} status;
 
+typedef enum {
+    IO_INTERRUPT,
+    QUANTUM_INTERRUPT,
+    SWITCH_PROCESS_INTERRUPT,
+    KILL_PROCESS_INTERRUPT
+} interruption_code;
 
+//------------------------------------------------------------- ESTRUCTURAS DE COMUNICACIÓN ---------------------------------------------
 
+typedef struct {
+    uint32_t PID;
+    uint32_t PC;
+} msg_instruction;
 
+typedef struct {
+    module_code module; // diferencia entre conexión interrupt y dispatch
+    uint32_t id_cpu;    // id de la instancia del cpu
+} handshake_cpu_kernel;
 
+typedef struct {
+    status status;
+    char* msj;
+} response;
 
-//---------------------------------------------------------------------------------------------------------------------------------------------------
+typedef struct {
+    interruption_code code;
+} interruption;
 
+//------------------------------------------------------------- TOOLS DE SERIALIZACIÓN --------------------------------------------------
 
-
-//-------------------------------------------------------------serializar / desserializar------------------------------------------------------------
-
-
-typedef enum
-{
-	MENSAJE,
-	PAQUETE
-}op_code;
-
-typedef struct
-{
-	int size;
-	void* stream;
+typedef struct {
+    int size;
+    void* stream;
 } t_buffer;
 
-typedef struct
-{
-	op_code codigo_operacion;
-	t_buffer* buffer;
+typedef struct {
+    op_code codigo_operacion;
+    t_buffer* buffer;
 } t_paquete;
 
+typedef void (*serializador_t)(void*, t_paquete*);
+typedef void (*deserializador_t)(void*, void*);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-//---------------------------------------------------------------------------------------------------------------------------------------------------
-
-
-
+//------------------------------------------------------------- DECLARACIÓN DE FUNCIONES -------------------------------------------------
 
 void saludar(char* quien);
-t_log_level cast_log_level(char* nivel); // para "Castear" el string que devuelve el config a t_log_level
+t_log_level cast_log_level(char* nivel);
+
 int iniciar_servidor(char* puerto);
-int iniciar_cliente(char *ip, char* puerto);
-void* serializar_msg_instruction(msg_instruction msg);
+int iniciar_cliente(char* ip, char* puerto);
+int recibir_operacion(int socket_cliente);
+int enviar_estructura(void* estructura, op_code code, serializador_t serializador, int socket);
+op_code recibir_estructura(void* estructura, deserializador_t deserializador, int socket);
 
+void serializar_handshake_cpu_kernel(handshake_cpu_kernel* hsk, t_paquete* paquete);
+void serializar_response(response* res, t_paquete* paquete);
+void serializar_interruption(interruption* interrupcion, t_paquete* paquete);
 
-#endif
+void deserialize_response(void* buffer, response* res);
+void deserialize_handshake_cpu_kernel(void* buffer, handshake_cpu_kernel* hsk);
+void deserialize_interruption(void* buffer, interruption* interrupcion);
+
+char* castear_interruption_code(interruption_code ic);
+
+#endif // UTILS_HELLO_H_
