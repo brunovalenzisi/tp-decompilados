@@ -21,6 +21,7 @@ void inicializar_estructuras () {
     sem_init (&procesos_en_espera, 1, 0);
 }
 
+
 t_pcb * crear_pcb () {
     t_pcb *pcb = (t_pcb*) malloc (sizeof(t_pcb));
     pthread_mutex_lock(&mx_pid_contador);

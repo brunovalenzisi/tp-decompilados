@@ -21,16 +21,21 @@ void *hilo_largo_plazo(void *arg){
 }
 
 
-
+/*Productor de cola new*/
 void agregar_pcb_cola_new (void* pcb){
     pthread_mutex_lock(&mx_cola_new);
     queue_push(cola_new, (void*) pcb);
     pthread_mutex_unlock(&mx_cola_new);
+    sem_post(&sem_hay_procesos_new);
 }
 
+/*Consumidor de cola new*/
 t_pcb * sacar_pcb_cola_new (void){
-    t_pcb * pcb = NULL;
+    
+    /*ver si esto puede ir mejor en el hilo de rutina*/
+    sem_wait(&sem_hay_procesos_new);
 
+    t_pcb * pcb = NULL;
     pthread_mutex_lock(&mx_cola_new);
     pcb = (t_pcb *) queue_pop(cola_new);
     pthread_mutex_unlock(&mx_cola_new);
