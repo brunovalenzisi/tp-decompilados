@@ -27,19 +27,32 @@ typedef struct {
 
 
 // Operaciones recibidas desde el KERNEL
-typedef enum {
 
-} t_opKernel;
+
+typedef enum {
+    INIT_PROC, 
+    DUMP_MEMORY,
+    READ_MEM, 
+    WRITE_MEM
+} op_operaciones; /*separar después esto en las demás enum*/
+
+
+// typedef enum {
+//     MENSAJE, 
+//     OP
+// } t_opKernel;
 
 // Operaciones recibidas desde la CPU
-typedef enum {
-
-} t_opCpu;
+// typedef enum {
+//     MENSAJECPU, 
+//     OPCPU
+// } t_opCpu;
 
 // Resultados posibles para las respuestas
-typedef enum {
-
-} t_resultado_operacion;
+// typedef enum {
+//     RESULTADOOPERACION, 
+//     OPERACION
+// } t_resultado_operacion;
 
 // Mensaje genérico de header (común a todas las operaciones)
 typedef struct __attribute__((packed)) {
@@ -60,11 +73,12 @@ typedef struct __attribute__((packed)) {
 // Mensaje de respuesta genérico (Memoria -> Kernel/CPU)
 typedef struct __attribute__((packed)) {
 
-} t_mensajeRespuesta
+} t_mensajeRespuesta;
 
 //----------------------FUNCIONES----------------------
 t_config * cargar_configuracion(char * path);
 void manejar_cliente(int cliente_fd, t_log* logger);
+void manejar_cliente_correcto (void *un_parametro);
 void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger, char* puerto);
 void manejar_comunicacion_kernel(t_clienteArgs* args);
 void manejar_comunicacion_cpu(t_clienteArgs* args);
