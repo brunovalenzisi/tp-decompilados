@@ -3,6 +3,10 @@
 
 #include <utils/gutils.h>
 
+extern bool interrumpido; 
+extern t_config* config;
+extern t_log* logger;
+
 
 
 
