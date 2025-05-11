@@ -139,7 +139,15 @@ void* recibir_buffer(uint32_t* size, int socket_cliente) {
 
 //----------------------------------------------------------------- funciones de serialización -------------------------------------------------------------------
 
-void serializar_response(response* res, t_paquete* paquete) {
+// void serializar_response(void* res, t_paquete* paquete) {
+    
+//     agregar_a_paquete(paquete, &res->status, sizeof(res->status));
+//     agregar_a_paquete(paquete, res->msj, strlen(res->msj) + 1);
+// }
+
+void serializar_response(void *resp, t_paquete * paquete ){
+    response* res = (response *) resp; 
+
     agregar_a_paquete(paquete, &res->status, sizeof(res->status));
     agregar_a_paquete(paquete, res->msj, strlen(res->msj) + 1);
 }
@@ -180,18 +188,27 @@ void deserialize_response(void* buffer, response* res) {
     memcpy(res->msj, buffer + desplazamiento, tamanio);
 }
 
-void deserialize_handshake_cpu_kernel(void* buffer, handshake_cpu_kernel* hsk) {
+// void deserialize_handshake_cpu_kernel(void* buffer, handshake_cpu_kernel* hsk) {
+//     uint32_t desplazamiento = 0;
+//     uint32_t tamanio;
+
+//     memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+//     desplazamiento += sizeof(uint32_t);
+//     memcpy(&hsk->id_cpu, buffer + desplazamiento, tamanio);
+//     desplazamiento += tamanio;
+
+//     memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+//     desplazamiento += sizeof(uint32_t);
+//     memcpy(&hsk->module, buffer + desplazamiento, tamanio);
+// }
+
+void deserialize_handshake_cpu_kernel (void *buffer, void *hsk) {
+    
+    handshake_cpu_kernel* handshake = (handshake_cpu_kernel*) hsk;    
     uint32_t desplazamiento = 0;
-    uint32_t tamanio;
-
-    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    memcpy(&handshake->id_cpu, buffer + desplazamiento, sizeof(uint32_t));
     desplazamiento += sizeof(uint32_t);
-    memcpy(&hsk->id_cpu, buffer + desplazamiento, tamanio);
-    desplazamiento += tamanio;
-
-    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
-    desplazamiento += sizeof(uint32_t);
-    memcpy(&hsk->module, buffer + desplazamiento, tamanio);
+    memcpy(&handshake->module, buffer + desplazamiento, sizeof(uint32_t));
 }
 
 void deserialize_interruption(void* buffer, interruption* interrupcion) {

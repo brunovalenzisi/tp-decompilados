@@ -91,15 +91,22 @@ t_log_level cast_log_level(char* nivel);
 int iniciar_servidor(char* puerto);
 int iniciar_cliente(char* ip, char* puerto);
 int recibir_operacion(int socket_cliente);
+
 int enviar_estructura(void* estructura, op_code code, serializador_t serializador, int socket);
 op_code recibir_estructura(void* estructura, deserializador_t deserializador, int socket);
-
 void serializar_handshake_cpu_kernel(handshake_cpu_kernel* hsk, t_paquete* paquete);
-void serializar_response(response* res, t_paquete* paquete);
-void serializar_interruption(interruption* interrupcion, t_paquete* paquete);
 
+// void serializar_response(response* res, t_paquete* paquete);
+void serializar_response(void *resp, t_paquete * paquete );
+
+
+void serializar_interruption(interruption* interrupcion, t_paquete* paquete);
 void deserialize_response(void* buffer, response* res);
-void deserialize_handshake_cpu_kernel(void* buffer, handshake_cpu_kernel* hsk);
+
+// void deserialize_handshake_cpu_kernel(void* buffer, handshake_cpu_kernel* hsk);
+void deserialize_handshake_cpu_kernel(void* buffer, void* hsk);
+
+
 void deserialize_interruption(void* buffer, interruption* interrupcion);
 
 char* castear_interruption_code(interruption_code ic);
