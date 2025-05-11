@@ -13,6 +13,7 @@
 #include <netinet/in.h>      // AF_INET, sockaddr_in
 #include <netdb.h>
 #include <unistd.h>
+#include <errno.h>
 /**
  * @brief Imprime un saludo por consola
  * @param quien Módulo desde donde se llama a la función
