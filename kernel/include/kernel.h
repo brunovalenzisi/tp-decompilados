@@ -4,10 +4,11 @@
 #include <commons/collections/list.h>
 #include <commons/collections/queue.h>
 
- t_config* config;
- t_log* logger;
-
 /* Estructuras y variables globales del kernel */
+
+extern t_config* config;
+extern t_log* logger;
+
 extern uint32_t pid_contador; 
 extern pthread_mutex_t mx_pid_contador;
 
@@ -15,12 +16,18 @@ extern pthread_mutex_t mx_pid_contador;
 extern t_queue * cola_new; 
 extern t_queue * cola_ready;
 
-extern sem_t procesos_en_espera; 
 extern pthread_mutex_t mx_cola_new;
 extern pthread_mutex_t mx_cola_ready;
+extern sem_t sem_hay_procesos_new; 
 
-char *algoritmo_plp;
-char *algoritmo_pcp;
+
+extern char *algoritmo_plp;
+extern char *algoritmo_pcp;
+
+extern pthread_t hilo_planificar_largo_plazo; 
+
+void * solo_prueba_iniciar_estructuras (void *);
+
 
 typedef struct {
     uint32_t pid; 
@@ -28,6 +35,8 @@ typedef struct {
     t_list * me; 
     t_list * mt; 
 }t_pcb; 
+
+
 
 /*Estados-> 0:new, 1:ready, 2:exec, 3:blocked, 4:susp blocked, 5:susp ready, 6:exit*/
 typedef struct {
@@ -45,6 +54,8 @@ typedef struct{
 void inicializar_mutex ();
 void inicializar_pid_contador ();
 void inicializar_estructuras ();
+void incrementar_pid_contador ();
+
 
 
 /*Funciones de conexión*/

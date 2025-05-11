@@ -2,6 +2,8 @@
 char *ip_memoria, puerto_memoria; // -> temporal
 /*rutina para planificación de largo plazo con hilos*/
 
+
+
 void *planificar_largo_plazo (void *arg){
     /*FIFO o PROCESO MÁS CHICO PRIMERO*/
     char *algoritmo_elegido = (char*) arg; 
@@ -10,13 +12,13 @@ void *planificar_largo_plazo (void *arg){
 }
 
 void *hilo_largo_plazo(void *arg){
-    if (cola_new_vacia) {
-        pthread_t hilo;
-        /*
-        pthread_create(&t, NULL, );
-        iniciar_cliente(ip_memoria,puerto_memoria);
-*/
-    }   
+//     if (cola_new_vacia ) {
+//         // pthread_t hilo;
+//         /*
+//         pthread_create(&t, NULL, );
+//         iniciar_cliente(ip_memoria,puerto_memoria);
+// */
+//     }   
     return NULL; 
 }
 
