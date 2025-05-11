@@ -9,6 +9,7 @@
 #include <semaphore.h>
 #include <commons/log.h>
 #include <commons/config.h>
+#include <commons/string.h>
 #include <sys/socket.h>      // socket(), bind(), listen(), SOL_SOCKET, SOCK_STREAM
 #include <netinet/in.h>      // AF_INET, sockaddr_in
 #include <netdb.h>
