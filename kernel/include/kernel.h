@@ -6,7 +6,6 @@
 
 /* Estructuras y variables globales del kernel */
 
-extern t_config* config;
 extern t_log* logger;
 
 extern uint32_t pid_contador; 
@@ -21,8 +20,8 @@ extern pthread_mutex_t mx_cola_ready;
 extern sem_t sem_hay_procesos_new; 
 
 
-extern char *algoritmo_plp;
-extern char *algoritmo_pcp;
+// extern char *algoritmo_plp;
+extern char *algoritmo_plani_lp; 
 
 extern pthread_t hilo_planificar_largo_plazo; 
 
@@ -37,6 +36,22 @@ typedef struct {
 }t_pcb; 
 
 
+typedef struct {
+    char* ip_memoria; 
+    char* puerto_memoria; 
+    char* puerto_esc_interrupt;
+    char* puerto_esc_dispatch;
+    char* puerto_esc_io; 
+    char* algoritmo_pcp;
+    char* algoritmo_ingreso_ready;
+    char* alfa; 
+    char* est_inicial; 
+    char* tiempo_susp; 
+    char* log_level; 
+} t_kernel_config; 
+
+/*Respetar orden*/
+extern t_kernel_config* k_config; 
 
 /*Estados-> 0:new, 1:ready, 2:exec, 3:blocked, 4:susp blocked, 5:susp ready, 6:exit*/
 typedef struct {
@@ -51,6 +66,9 @@ typedef struct{
 }cpu;
 
 /* Funciones */
+
+void cargar_config (char * path_config); 
+
 void inicializar_mutex ();
 void inicializar_pid_contador ();
 void inicializar_estructuras ();

@@ -3,7 +3,7 @@
 
 /*Defino valores iniciales de variables globales*/
 
-t_config* config = NULL; // delegar en otra estructura
+t_kernel_config * k_config = NULL;
 t_log* logger = NULL; // delegar en otra estructura
 
 uint32_t pid_contador  = 0;  
@@ -16,13 +16,31 @@ pthread_mutex_t mx_cola_new;
 pthread_mutex_t mx_cola_ready;
 sem_t sem_hay_procesos_new; 
 
-char *algoritmo_plp;
-char *algoritmo_pcp;
 
 pthread_t hilo_planificar_largo_plazo; 
 
-/*--------------------*/
+char *algoritmo_plani_lp; 
 
+/*--------------------*/
+void cargar_config(char *path_config) {
+    t_config* config = config_create(path_config);
+    k_config = (t_kernel_config*) malloc(sizeof(t_kernel_config));
+
+    k_config->ip_memoria = strdup(config_get_string_value(config, "IP_MEMORIA"));
+    k_config->puerto_memoria = string_from_format("%d", config_get_int_value(config, "PUERTO_MEMORIA"));
+    k_config->puerto_esc_dispatch = string_from_format("%d", config_get_int_value(config, "PUERTO_ESCUCHA_DISPATCH"));
+    k_config->puerto_esc_interrupt = string_from_format("%d", config_get_int_value(config, "PUERTO_ESCUCHA_INTERRUPT"));
+    k_config->puerto_esc_io = string_from_format("%d", config_get_int_value(config, "PUERTO_ESCUCHA_IO"));
+
+    k_config->algoritmo_pcp = strdup(config_get_string_value(config, "ALGORITMO_CORTO_PLAZO"));
+    k_config->algoritmo_ingreso_ready = strdup(config_get_string_value(config, "ALGORITMO_INGRESO_A_READY"));
+    k_config->alfa = string_from_format("%.2f", config_get_double_value(config, "ALFA"));
+    k_config->est_inicial = string_from_format("%d", config_get_int_value(config, "ESTIMACION_INICIAL"));
+    k_config->tiempo_susp = string_from_format("%d", config_get_int_value(config, "TIEMPO_SUSPENSION"));
+    k_config->log_level = strdup(config_get_string_value(config, "LOG_LEVEL"));
+
+    config_destroy(config);
+}
 
 void * solo_prueba_iniciar_estructuras (void *){
     return NULL; 
@@ -49,7 +67,10 @@ void incrementar_pid_contador () {
 void inicializar_estructuras () {
     cola_new = queue_create();
     cola_ready = queue_create();
-    pthread_create(&hilo_planificar_largo_plazo, NULL, solo_prueba_iniciar_estructuras, (void*) algoritmo_plp);
+
+    algoritmo_plani_lp = k_config->algoritmo_ingreso_ready; 
+
+    pthread_create(&hilo_planificar_largo_plazo, NULL, solo_prueba_iniciar_estructuras, (void*) algoritmo_plani_lp);
 }
 
 
@@ -65,7 +86,8 @@ t_pcb * crear_pcb () {
 void *escuchar_cnxs_cpu_dispatch(void *arg)
 {
     t_list *cpus_dispatch = (t_list *)arg;
-    int socket_nvas_cxns = iniciar_servidor(config_get_string_value(config, "PUERTO_ESCUCHA_DISPATCH"));
+    int  socket_nvas_cxns = iniciar_servidor(k_config->puerto_esc_dispatch);
+
     log_info(logger, "Servidor escuchando");
 
     while (1)
@@ -75,8 +97,6 @@ void *escuchar_cnxs_cpu_dispatch(void *arg)
         log_info(logger, "Se conecto un cliente!");
 
         handshake_cpu_kernel hsk;
-        
-
         op_code code = recibir_estructura(&hsk, deserialize_handshake_cpu_kernel, socket_cliente);
 
         if (code == HANDSHAKE)
@@ -101,7 +121,9 @@ void *escuchar_cnxs_cpu_dispatch(void *arg)
 void *escuchar_cnxs_cpu_interrupt(void *arg)
 {
     t_list *cpus_interrupt = (t_list *)arg;
-    int socket_nvas_cxns = iniciar_servidor(config_get_string_value(config, "PUERTO_ESCUCHA_INTERRUPT"));
+    
+
+    int socket_nvas_cxns = iniciar_servidor (k_config->puerto_esc_interrupt);
     log_info(logger, "Servidor escuchando");
 
     while (1)

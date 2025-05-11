@@ -1,12 +1,10 @@
 #include "../include/plani_largo_plazo.h"
-char *ip_memoria, puerto_memoria; // -> temporal
-/*rutina para planificación de largo plazo con hilos*/
 
 
 
 void *planificar_largo_plazo (void *arg){
     /*FIFO o PROCESO MÁS CHICO PRIMERO*/
-    char *algoritmo_elegido = (char*) arg; 
+    char *algoritmo_elegido = k_config->algoritmo_ingreso_ready; 
 
     return NULL;
 }
