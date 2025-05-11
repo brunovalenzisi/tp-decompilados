@@ -1,6 +1,3 @@
 #include "../include/io.h"
 
-int main(int argc, char* argv[]) {
-    saludar("io");
-    return 0;
-}
+/*Primero se delaran los valores de variables globales*/
