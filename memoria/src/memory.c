@@ -40,8 +40,8 @@ void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger, char* puerto) {
         args->memoria = memoria;
         
         // Crear hilo para manejar la conexión
-        pthread_t hilo;
-        pthread_create(&hilo, NULL, manejar_cliente, args);
+        pthread_t hilo; 
+        pthread_create(&hilo, NULL, manejar_cliente, args); //no compila memory.c por esta línea, por el tipo de función que espera manejar_cliente 
         pthread_detach(hilo); 
     }
 }
