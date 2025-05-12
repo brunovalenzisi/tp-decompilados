@@ -113,4 +113,5 @@ void deserialize_interruption(void* buffer, interruption* interrupcion);
 
 char* castear_interruption_code(interruption_code ic);
 
+int aceptar_cliente(int socket_servidor);
 #endif // UTILS_HELLO_H_

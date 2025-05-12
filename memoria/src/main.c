@@ -1,35 +1,20 @@
 #include "../include/memory.h"
 
-
 int main() {
     t_log* logger = log_create("memoria.log", "Memoria", true, LOG_LEVEL_INFO);
-    //comento lo de abajo porque no sé a que tipo de dato se refiere Configuracion
-    t_config * config = cargar_configuracion("memoria.config");
+    t_config* config = cargar_configuracion("memoria.config");
 
+    // Acá podrías inicializar la estructura t_memoria si la necesitás
+    t_memoria* memoria = malloc(sizeof(t_memoria)); // completar con tus campos
 
-    // Iniciar servidor 
-    
-    /*Hardcodeado para que compile, después vemos como lo implementamos*/
-    int socket_servidor = iniciar_servidor("4044");
-    if (socket_servidor == -1) {
-        log_error(logger, "No se pudo iniciar el servidor");
-        exit(EXIT_FAILURE);
-    }
+    // Podrías usar el puerto del config más adelante
+    char* puerto = "4044";
 
-    // Bucle para aceptar conexiones
-    while (1) {
-        struct sockaddr_in cliente_addr;
-        socklen_t addr_len = sizeof(cliente_addr);
-        int cliente_fd = accept(socket_servidor, (struct sockaddr*)&cliente_addr, &addr_len);
+    iniciar_servicio_memoria(memoria, logger, puerto);
 
-        if (cliente_fd == -1) {
-            log_error(logger, "Error en accept: %s", strerror(errno));
-            continue;
-        }
-        manejar_cliente(cliente_fd, logger);
-    }
+    log_destroy(logger);
+    config_destroy(config);
+    free(memoria);
 
-    close(socket_servidor);
     return 0;
 }
-
