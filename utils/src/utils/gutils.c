@@ -1,4 +1,4 @@
-#include <utils/gutils.h>
+#include "gutils.h"
 
 
 
@@ -249,4 +249,17 @@ op_code recibir_estructura(void* estructura, deserializador_t deserializador, in
     free(buffer);
 
     return code;
+}
+
+
+int aceptar_cliente(int socket_servidor) {
+    struct sockaddr_in cliente_addr;
+    socklen_t addr_len = sizeof(cliente_addr);
+    int cliente_fd = accept(socket_servidor, (struct sockaddr*)&cliente_addr, &addr_len);
+
+    if (cliente_fd == -1) {
+        perror("Error al aceptar cliente");
+    }
+
+    return cliente_fd;
 }
