@@ -23,16 +23,16 @@ void cargar_config(char *path_config) {
     t_config* config = config_create(path_config);
     k_config = (t_kernel_config*) malloc(sizeof(t_kernel_config));
 
-   k_config->ip_memoria = strdup(config_get_string_value(config, "IP_MEMORIA"));
-k_config->puerto_memoria = strdup(config_get_string_value(config, "PUERTO_MEMORIA"));
-k_config->puerto_esc_dispatch = strdup(config_get_string_value(config, "PUERTO_ESCUCHA_DISPATCH"));
-k_config->puerto_esc_interrupt = strdup(config_get_string_value(config, "PUERTO_ESCUCHA_INTERRUPT"));
-k_config->puerto_esc_io = strdup(config_get_string_value(config, "PUERTO_ESCUCHA_IO"));
-k_config->algoritmo_pcp = strdup(config_get_string_value(config, "ALGORITMO_CORTO_PLAZO"));
-k_config->algoritmo_ingreso_ready = strdup(config_get_string_value(config, "ALGORITMO_INGRESO_A_READY"));
-k_config->alfa = strdup(config_get_string_value(config, "ALFA"));
-k_config->est_inicial = strdup(config_get_string_value(config, "ESTIMACION_INICIAL"));
-k_config->tiempo_susp = strdup(config_get_string_value(config, "TIEMPO_SUSPENSION"));
+    k_config->ip_memoria = strdup(config_get_string_value(config, "IP_MEMORIA"));
+    k_config->puerto_memoria = strdup(config_get_string_value(config, "PUERTO_MEMORIA"));
+    k_config->puerto_esc_dispatch = strdup(config_get_string_value(config, "PUERTO_ESCUCHA_DISPATCH"));
+    k_config->puerto_esc_interrupt = strdup(config_get_string_value(config, "PUERTO_ESCUCHA_INTERRUPT"));
+    k_config->puerto_esc_io = strdup(config_get_string_value(config, "PUERTO_ESCUCHA_IO"));
+    k_config->algoritmo_pcp = strdup(config_get_string_value(config, "ALGORITMO_CORTO_PLAZO"));
+    k_config->algoritmo_ingreso_ready = strdup(config_get_string_value(config, "ALGORITMO_INGRESO_A_READY"));
+    k_config->alfa = strdup(config_get_string_value(config, "ALFA"));
+    k_config->est_inicial = strdup(config_get_string_value(config, "ESTIMACION_INICIAL"));
+    k_config->tiempo_susp = strdup(config_get_string_value(config, "TIEMPO_SUSPENSION"));
     
 
     config_destroy(config);
@@ -101,7 +101,7 @@ void *escuchar_cnxs_cpu_dispatch(void *arg)
     
     int  socket_nvas_cxns = iniciar_servidor(k_config->puerto_esc_dispatch);
     
-    log_info(logger, "Servidor escuchando");
+    log_info(logger, "Servidor Dispatch/Kernel escuchando");
 
     while (1)
     {
@@ -137,7 +137,7 @@ void *escuchar_cnxs_cpu_interrupt(void *arg)
     
 
     int socket_nvas_cxns = iniciar_servidor (k_config->puerto_esc_interrupt);
-    log_info(logger, "Servidor escuchando");
+    log_info(logger, "Servidor Interrupt/Kernel escuchando");
 
     while (1)
     {

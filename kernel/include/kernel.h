@@ -3,6 +3,9 @@
 #include <utils/gutils.h>
 #include <commons/collections/list.h>
 #include <commons/collections/queue.h>
+#include <readline/readline.h> 
+#include <readline/history.h>
+
 
 
 /* Estructuras y variables globales del kernel */

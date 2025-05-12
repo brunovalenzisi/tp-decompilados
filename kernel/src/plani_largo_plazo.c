@@ -63,14 +63,29 @@ void transitar_ready (void){
 
 /*Lo empieza ejecutando un hilo en el main... por ahora*/
 void *planificar_largo_plazo (void *arg){
+    log_info(logger, "PLANIFICADOR_LARGO_PLAZO PARADO, ESPERA ENTER POR TECLADO"); 
+
+    char* algoritmo_elegido; 
+    char* leido = readline(">>");
+    if (leido == NULL) {
+        log_warning(logger, "Entrada por teclado interrumpida.");
+        return NULL;
+    }
+
+    // Por ahora ignoramos lo que se lee
+    free(leido); // readline usa malloc, hay que liberar
+
     /*FIFO o PROCESO MÁS CHICO PRIMERO*/
-    char *algoritmo_elegido = k_config->algoritmo_ingreso_ready; 
+    
 
+    
+    algoritmo_elegido = k_config->algoritmo_ingreso_ready; 
     transitar_ready(); 
-
 
     return NULL;
 }
+
+
 
 /*Productor de cola new*/
 void agregar_pcb_cola_new (void* pcb){
