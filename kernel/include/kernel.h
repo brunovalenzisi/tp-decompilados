@@ -4,6 +4,7 @@
 #include <commons/collections/list.h>
 #include <commons/collections/queue.h>
 
+
 /* Estructuras y variables globales del kernel */
 
 extern t_log* logger;
@@ -47,7 +48,7 @@ typedef struct {
     char* alfa; 
     char* est_inicial; 
     char* tiempo_susp; 
-    char* log_level; 
+    t_log_level log_level;
 } t_kernel_config; 
 
 /*Respetar orden*/
