@@ -1,8 +1,5 @@
 #include "../include/kernel.h"
-
-
 /*Defino valores iniciales de variables globales*/
-
 t_kernel_config * k_config = NULL;
 t_log* logger = NULL; // delegar en otra estructura
 
@@ -14,10 +11,10 @@ t_queue * cola_ready = NULL;
 
 pthread_mutex_t mx_cola_new; 
 pthread_mutex_t mx_cola_ready;
+
 sem_t sem_hay_procesos_new; 
+sem_t sem_hay_procesos_ready;
 
-
-pthread_t hilo_planificar_largo_plazo; 
 
 char *algoritmo_plani_lp; 
 
@@ -68,8 +65,10 @@ void inicializar_estructuras () {
     cola_ready = queue_create();
 
     algoritmo_plani_lp = k_config->algoritmo_ingreso_ready; 
+    sem_init(&sem_hay_procesos_new, 0, 0); 
+    sem_init(&sem_hay_procesos_ready, 0, 0); 
 
-    pthread_create(&hilo_planificar_largo_plazo, NULL, solo_prueba_iniciar_estructuras, (void*) algoritmo_plani_lp);
+
 }
 
 
@@ -81,6 +80,20 @@ t_pcb * crear_pcb () {
     pthread_mutex_unlock(&mx_pid_contador);
     return pcb;
 }
+
+/*Funciones relacionadas a planificadores*/
+
+void* _min_pcb_size_cola_new(void* a, void* b) {
+    t_pcb * un_pcb = (t_pcb *) a;
+    t_pcb * otro_pcb = (t_pcb *) b;
+    return un_pcb->size_pcb < otro_pcb->size_pcb? un_pcb : otro_pcb; 
+}
+
+
+
+
+
+/*Funciones de conexión*/
 
 void *escuchar_cnxs_cpu_dispatch(void *arg)
 {

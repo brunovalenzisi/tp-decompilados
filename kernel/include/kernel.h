@@ -19,12 +19,11 @@ extern t_queue * cola_ready;
 extern pthread_mutex_t mx_cola_new;
 extern pthread_mutex_t mx_cola_ready;
 extern sem_t sem_hay_procesos_new; 
+extern sem_t sem_hay_procesos_ready;
 
 
-// extern char *algoritmo_plp;
 extern char *algoritmo_plani_lp; 
 
-extern pthread_t hilo_planificar_largo_plazo; 
 
 void * solo_prueba_iniciar_estructuras (void *);
 
@@ -34,6 +33,7 @@ typedef struct {
     uint32_t pc;
     t_list * me; 
     t_list * mt; 
+    uint32_t size_pcb; //puede ser util para el algoritmo de proceso más chico
 }t_pcb; 
 
 
@@ -69,12 +69,14 @@ typedef struct{
 /* Funciones */
 
 void cargar_config (char * path_config); 
-
 void inicializar_mutex ();
 void inicializar_pid_contador ();
 void inicializar_estructuras ();
 void incrementar_pid_contador ();
 
+
+/*Funciones relacionadas a planificadores*/
+void* _min_pcb_size_cola_new(void* a, void* b); 
 
 
 /*Funciones de conexión*/

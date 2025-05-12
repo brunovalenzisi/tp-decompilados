@@ -1,25 +1,76 @@
 #include "../include/plani_largo_plazo.h"
 
+/*Estructuras a ser utilizadas*/
+pthread_t hilo_planificar_largo_plazo; 
 
 
+
+/*Por algoritmo FIFO*/
+t_pcb * desencolar_cola_new (void){
+    
+    t_pcb * pcb = NULL;
+    pthread_mutex_lock(&mx_cola_new);
+    pcb = (t_pcb *) queue_pop(cola_new);
+    pthread_mutex_unlock(&mx_cola_new);
+    return pcb;
+}
+
+
+
+/*Por algoritmo proceso más chico primero*/
+t_pcb* sacar_pcb_chico_cola_new(void) {
+    pthread_mutex_lock(&mx_cola_new);
+    int size = list_size(cola_new->elements);
+    t_pcb* pcb_min = NULL;
+    int index_min = 0;
+
+    for (int i = 0; i < size; i++) {
+        t_pcb* pcb_actual = list_get(cola_new->elements, i);
+        if (pcb_min == NULL || pcb_actual->size_pcb < pcb_min->size_pcb) {
+            pcb_min = pcb_actual;
+            index_min = i;
+        }
+    }
+    // Remover el más chico por índice
+    list_remove(cola_new->elements, index_min);
+
+    pthread_mutex_unlock(&mx_cola_new);
+    return pcb_min;
+}
+
+
+void encolar_cola_ready (t_pcb* pcb) {
+    pthread_mutex_lock(&mx_cola_ready); 
+    queue_push(cola_ready, (void*)pcb); 
+    pthread_mutex_lock(&mx_cola_ready); 
+}
+
+
+/*Consumidor de cola_new*/
+void transitar_ready (void){
+    while (1) {
+        sem_wait(&sem_hay_procesos_new); 
+        //porque saque un pid de cola_new o espera a que llegue uno 
+        t_pcb * pcb_obtenido = desencolar_cola_new(); 
+        encolar_cola_ready (pcb_obtenido); 
+        sem_post(&sem_hay_procesos_ready);
+    }
+} 
+
+
+
+/*-------------------------------------*/
+
+/*Lo empieza ejecutando un hilo en el main... por ahora*/
 void *planificar_largo_plazo (void *arg){
     /*FIFO o PROCESO MÁS CHICO PRIMERO*/
     char *algoritmo_elegido = k_config->algoritmo_ingreso_ready; 
 
+    transitar_ready(); 
+
+
     return NULL;
 }
-
-void *hilo_largo_plazo(void *arg){
-//     if (cola_new_vacia ) {
-//         // pthread_t hilo;
-//         /*
-//         pthread_create(&t, NULL, );
-//         iniciar_cliente(ip_memoria,puerto_memoria);
-// */
-//     }   
-    return NULL; 
-}
-
 
 /*Productor de cola new*/
 void agregar_pcb_cola_new (void* pcb){
@@ -29,18 +80,6 @@ void agregar_pcb_cola_new (void* pcb){
     sem_post(&sem_hay_procesos_new);
 }
 
-/*Consumidor de cola new*/
-t_pcb * sacar_pcb_cola_new (void){
-    
-    /*ver si esto puede ir mejor en el hilo de rutina*/
-    sem_wait(&sem_hay_procesos_new);
-
-    t_pcb * pcb = NULL;
-    pthread_mutex_lock(&mx_cola_new);
-    pcb = (t_pcb *) queue_pop(cola_new);
-    pthread_mutex_unlock(&mx_cola_new);
-    return pcb;
-}
 
 bool cola_new_vacia () {
     pthread_mutex_lock(&mx_cola_new);

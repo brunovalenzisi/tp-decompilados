@@ -1,5 +1,6 @@
 #include "../include/kernel.h"
-
+#include "../include/plani_largo_plazo.h"
+#include "../include/plani_corto_plazo.h"
 
 int main(int argc, char* argv[]) {
     cargar_config("./kernel.config");
