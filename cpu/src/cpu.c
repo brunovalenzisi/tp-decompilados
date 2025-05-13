@@ -55,3 +55,34 @@ void* escuchar_interrupt(void* arg) {
         }
     }
 }
+
+
+
+fetch_code fetch(msg_process* process,instruction* instruccion,int socketM){
+    fetch_code f_code;
+    
+    //buscar_en_tlb();
+    //buscar_en_memoria();
+
+
+
+}
+
+
+
+void ejecutar(msg_process* process,instruction* instruccion,int socketM){
+    fetch_code f_code;
+    while(1){
+
+    f_code=fetch(process,instruccion,socketM);
+    //decode();
+    //execute();
+    //check_interrupt(); // aca va el break
+
+
+    }
+
+
+
+
+}

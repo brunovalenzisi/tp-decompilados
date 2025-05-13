@@ -7,6 +7,26 @@ extern bool interrumpido;
 extern t_config* config;
 extern t_log* logger;
 
+typedef enum{
+IC_NOOP,
+IC_WRITE,
+IC_READ,
+IC_GOTO,
+IC_IO,
+IC_INIT_PROC,
+IC_DUMP_MEMORY,
+IC_EXIT
+}instruction_code;
+
+typedef struct{
+
+uint32_t fisical_direction;
+instruction_code code;
+t_buffer* data;
+}instruction;
+
+
+
 
 
 

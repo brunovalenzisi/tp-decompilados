@@ -157,7 +157,7 @@ void serializar_handshake_cpu_kernel(handshake_cpu_kernel* hsk, t_paquete* paque
     agregar_a_paquete(paquete, &hsk->module, sizeof(hsk->module));
 }
 
-void serializar_msg_instruction(msg_instruction* msg, t_paquete* paquete) {
+void serializar_msg_process(msg_process* msg, t_paquete* paquete) {
     agregar_a_paquete(paquete, &msg->PC, sizeof(msg->PC));
     agregar_a_paquete(paquete, &msg->PID, sizeof(msg->PID));
 }
@@ -202,14 +202,31 @@ void deserialize_response(void* buffer, response* res) {
 //     memcpy(&hsk->module, buffer + desplazamiento, tamanio);
 // }
 
-void deserialize_handshake_cpu_kernel (void *buffer, void *hsk) {
+/*void deserialize_handshake_cpu_kernel (void *buffer, void *hsk) {
     
     handshake_cpu_kernel* handshake = (handshake_cpu_kernel*) hsk;    
     uint32_t desplazamiento = 0;
     memcpy(&handshake->id_cpu, buffer + desplazamiento, sizeof(uint32_t));
     desplazamiento += sizeof(uint32_t);
     memcpy(&handshake->module, buffer + desplazamiento, sizeof(uint32_t));
-}
+}*/
+
+void deserialize_handshake_cpu_kernel (void *buffer, void *hsk) {
+    
+    handshake_cpu_kernel* handshake = (handshake_cpu_kernel*) hsk;    
+    uint32_t desplazamiento = 0;
+    uint32_t tamanio;
+
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&handshake->id_cpu, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
+
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&handshake->module, buffer + desplazamiento, tamanio);
+    
+    }
 
 void deserialize_interruption(void* buffer, interruption* interrupcion) {
     uint32_t desplazamiento = 0;
@@ -219,6 +236,24 @@ void deserialize_interruption(void* buffer, interruption* interrupcion) {
     desplazamiento += sizeof(uint32_t);
     memcpy(&interrupcion->code, buffer + desplazamiento, tamanio);
     desplazamiento += tamanio;
+}
+
+
+void deserialize_msg_process(void* buffer,msg_process* msg){
+  
+    uint32_t desplazamiento = 0;
+    uint32_t tamanio;
+
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&msg->PC, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
+
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&msg->PID, buffer + desplazamiento, tamanio);
+
+
 }
 
 //----------------------------------------------------------------------------------------------------------------------------------------------------------------

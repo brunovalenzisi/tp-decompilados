@@ -21,8 +21,24 @@ int main(int argc, char* argv[]) {
     pthread_t hilo_interrupt;
     pthread_create(&hilo_interrupt, NULL, escuchar_interrupt, &socketKI);
    
+    msg_process process;
+    instruction instruccion;
+    
+    op_code op_code;
     while (1) {
         // Lógica principal de CPU (agregar según necesidades).
+    op_code=recibir_estructura(&process,deserialize_msg_process,socketKI);
+    if(op_code==PROCESS){
+
+       
+     ejecutar(&process,&instruccion,socketM);
+
+
+
+    }
+        
+
+
     }
 
     log_destroy(logger);

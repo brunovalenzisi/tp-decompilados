@@ -26,7 +26,8 @@
 typedef enum {
     HANDSHAKE,
     INSTRUCTION,
-    INTERRUPTION
+    INTERRUPTION,
+    PROCESS
 } op_code;
 
 typedef enum {
@@ -49,12 +50,18 @@ typedef enum {
     KILL_PROCESS_INTERRUPT
 } interruption_code;
 
+
+typedef enum{
+IS_IN_TLB,
+IS_IN_MEMORY
+}fetch_code;
+
 //------------------------------------------------------------- ESTRUCTURAS DE COMUNICACIÓN ---------------------------------------------
 
 typedef struct {
     uint32_t PID;
     uint32_t PC;
-} msg_instruction;
+} msg_process;
 
 typedef struct {
     module_code module; // diferencia entre conexión interrupt y dispatch
@@ -69,6 +76,22 @@ typedef struct {
 typedef struct {
     interruption_code code;
 } interruption;
+//------------------------------------------------------------- ESTRUCTURAS -------------------------------------------------------
+
+
+
+
+
+
+
+
+//------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
 
 //------------------------------------------------------------- TOOLS DE SERIALIZACIÓN --------------------------------------------------
 
@@ -110,6 +133,7 @@ void deserialize_handshake_cpu_kernel(void* buffer, void* hsk);
 
 
 void deserialize_interruption(void* buffer, interruption* interrupcion);
+void deserialize_msg_process(void* buffer,msg_process* msg);
 
 char* castear_interruption_code(interruption_code ic);
 
