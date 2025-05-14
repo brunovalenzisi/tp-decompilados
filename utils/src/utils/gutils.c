@@ -52,6 +52,29 @@ int iniciar_cliente(char* ip, char* puerto) {
     return socket_cliente;
 }
 
+
+void* lista_buscar(t_list* lista, void* dato, bool (*comparador)(void*, void*)) {  // esta funcion reemplaza a list_find de las commons que esta mas definida y no sirve para pasarle parametros de busqueda
+    t_list_iterator* iterador = list_iterator_create(lista);
+    void* resultado = NULL;
+
+    while(list_iterator_has_next(iterador)) {
+        void* actual = list_iterator_next(iterador);
+        if(comparador(actual, dato)) {
+            resultado = actual;
+            break;
+        }
+    }
+
+    list_iterator_destroy(iterador);
+    return resultado;
+}
+
+
+
+
+
+
+
 //----------------------------------------------------------------- funciones para castear enums -------------------------------------------------------------------
 
 t_log_level cast_log_level(char* nivel) {

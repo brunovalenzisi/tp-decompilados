@@ -1,4 +1,6 @@
 #include "../include/cpu.h"
+#include "../include/tlb.h"
+
 
 bool interrumpido = false; 
 t_config* config;
@@ -86,3 +88,14 @@ void ejecutar(msg_process* process,instruction* instruccion,int socketM){
 
 
 }
+
+
+
+
+
+
+
+
+
+
+

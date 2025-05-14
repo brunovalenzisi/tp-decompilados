@@ -6,7 +6,7 @@
 
 
 
-/*
+
 typedef struct{
 uint32_t pagina_virtual;
 uint32_t marco;
@@ -22,6 +22,6 @@ typedef struct{
 
 t_tlb* tlb_crear();
 void tlb_eliminar(t_tlb* tlb);
-//t_entrada_tlb* tlb_buscar_entrada(t_tlb* tlb, uint32_t direccion_logica);*/
+bool comparador_pagina_virtual(void* elemento, void* contexto);
 
 #endif

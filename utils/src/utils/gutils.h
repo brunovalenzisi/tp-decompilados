@@ -138,4 +138,6 @@ void deserialize_msg_process(void* buffer,msg_process* msg);
 char* castear_interruption_code(interruption_code ic);
 
 int aceptar_cliente(int socket_servidor);
+void* lista_buscar(t_list* lista, void* dato, bool (*comparador)(void*, void*));
+
 #endif // UTILS_HELLO_H_

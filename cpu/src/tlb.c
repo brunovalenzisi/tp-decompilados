@@ -2,7 +2,7 @@
 #include "../include/cpu.h"
 
 
-/*t_tlb* tlb_crear() {
+t_tlb* tlb_crear() {
     int cantidad_entradas = config_get_int_value(config, "ENTRADAS_TLB");
     size_t size = sizeof(t_tlb) + sizeof(bool) * cantidad_entradas;
     t_tlb* tlb = malloc(size);
@@ -33,11 +33,12 @@ void tlb_eliminar(t_tlb* tlb) {
     t_entrada_tlb* entrada = (t_entrada_tlb*) element;
     uint32_t* dir = (uint32_t*) context;
     return entrada->pagina_virtual == *dir;
+}*/
+
+
+bool comparador_pagina_virtual(void* elemento, void* contexto) {
+    t_entrada_tlb* entrada = (t_entrada_tlb*) elemento;
+    uint32_t* pagina_buscada = (uint32_t*) contexto;
+    return entrada->pagina_virtual == *pagina_buscada;
 }
 
-
-
-t_entrada_tlb* tlb_buscar_entrada(t_tlb* tlb, uint32_t direccion_logica) {
-
-    return (t_entrada_tlb*) list_find(tlb->entradas, comparar_direccion_logica);
-}*/
