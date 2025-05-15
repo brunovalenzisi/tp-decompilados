@@ -7,29 +7,7 @@
 #include <readline/history.h>
 
 
-
-/* Estructuras y variables globales del kernel */
-
-extern t_log* logger;
-
-extern uint32_t pid_contador; 
-extern pthread_mutex_t mx_pid_contador;
-
-/* Colas/ listas de estados */
-extern t_queue * cola_new; 
-extern t_queue * cola_ready;
-
-extern pthread_mutex_t mx_cola_new;
-extern pthread_mutex_t mx_cola_ready;
-extern sem_t sem_hay_procesos_new; 
-extern sem_t sem_hay_procesos_ready;
-
-
-extern char *algoritmo_plani_lp; 
-
-
-void * solo_prueba_iniciar_estructuras (void *);
-
+/*Respetar orden: 1-Estructuras, 2-Extern, 3..*/
 
 typedef struct {
     uint32_t pid; 
@@ -54,8 +32,7 @@ typedef struct {
     t_log_level log_level;
 } t_kernel_config; 
 
-/*Respetar orden*/
-extern t_kernel_config* k_config; 
+
 
 /*Estados-> 0:new, 1:ready, 2:exec, 3:blocked, 4:susp blocked, 5:susp ready, 6:exit*/
 typedef struct {
@@ -64,18 +41,47 @@ typedef struct {
 
 }t_metricasEstadoCpu;
 
+typedef struct {
+    t_queue *cola;
+    pthread_mutex_t mx_cola;
+
+}t_cola;
+
+
 typedef struct{
     uint32_t id_cpu;
     int socket;
 }cpu;
 
+/* Estructuras y variables globales del kernel */
+
+extern t_kernel_config* k_config; 
+extern t_log* logger;
+
+extern uint32_t pid_contador; 
+extern pthread_mutex_t mx_pid_contador;
+
+/* Colas/ listas de estados */
+extern t_cola* cola_new;
+extern t_cola* cola_ready;
+
+extern sem_t sem_hay_procesos_new; 
+extern sem_t sem_hay_procesos_ready;
+
+
+extern char *algoritmo_plani_lp; 
+
 /* Funciones */
 
 void cargar_config (char * path_config); 
-void inicializar_mutex ();
 void inicializar_pid_contador ();
 void inicializar_estructuras ();
 void incrementar_pid_contador ();
+
+/*Inicialización de colas*/
+void inicializar_colas_estado();
+
+void * solo_prueba_iniciar_estructuras (void *);
 
 
 /*Funciones relacionadas a planificadores*/
@@ -85,6 +91,7 @@ void* _min_pcb_size_cola_new(void* a, void* b);
 /*Funciones de conexión*/
 void *escuchar_cnxs_cpu_dispatch(void *arg);
 void *escuchar_cnxs_cpu_interrupt(void *arg);
+
 
 
 #endif /* KERNEL_H_ */

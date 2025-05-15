@@ -1,20 +1,16 @@
 #include "../include/kernel.h"
 /*Defino valores iniciales de variables globales*/
 t_kernel_config * k_config = NULL;
-t_log* logger = NULL; // delegar en otra estructura
+t_log* logger = NULL; 
 
 uint32_t pid_contador  = 0;  
 pthread_mutex_t mx_pid_contador;
 
-t_queue * cola_new = NULL; 
-t_queue * cola_ready = NULL;
-
-pthread_mutex_t mx_cola_new; 
-pthread_mutex_t mx_cola_ready;
+t_cola *cola_new = NULL;
+t_cola *cola_ready = NULL;
 
 sem_t sem_hay_procesos_new; 
 sem_t sem_hay_procesos_ready;
-
 
 char *algoritmo_plani_lp; 
 
@@ -42,12 +38,9 @@ void * solo_prueba_iniciar_estructuras (void *){
     return NULL; 
 }
 
-void inicializar_mutex () {
-    pthread_mutex_init (&mx_pid_contador, NULL);
-}
-
 
 void inicializar_pid_contador () {
+    pthread_mutex_init (&mx_pid_contador, NULL);    
     pthread_mutex_lock(&mx_pid_contador);
     pid_contador = 0;     
     pthread_mutex_unlock(&mx_pid_contador);
@@ -60,9 +53,22 @@ void incrementar_pid_contador () {
     pthread_mutex_unlock(&mx_pid_contador);
 }
 
+/*Inicialización de colas*/
+void inicializar_colas_estado (void){
+    cola_new = malloc(sizeof(t_cola));
+    cola_ready = malloc(sizeof(t_cola));
+
+
+    cola_new->cola = queue_create(); 
+    pthread_mutex_init(&cola_new->mx_cola, NULL);
+
+    cola_ready->cola = queue_create(); 
+    pthread_mutex_init(&cola_ready->mx_cola, NULL);
+
+}
+
 void inicializar_estructuras () {
-    cola_new = queue_create();
-    cola_ready = queue_create();
+    inicializar_colas_estado(); 
 
     algoritmo_plani_lp = k_config->algoritmo_ingreso_ready; 
     sem_init(&sem_hay_procesos_new, 0, 0); 
@@ -81,6 +87,7 @@ t_pcb * crear_pcb () {
     return pcb;
 }
 
+
 /*Funciones relacionadas a planificadores*/
 
 void* _min_pcb_size_cola_new(void* a, void* b) {
@@ -88,6 +95,7 @@ void* _min_pcb_size_cola_new(void* a, void* b) {
     t_pcb * otro_pcb = (t_pcb *) b;
     return un_pcb->size_pcb < otro_pcb->size_pcb? un_pcb : otro_pcb; 
 }
+
 
 
 
