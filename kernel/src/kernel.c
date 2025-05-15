@@ -53,6 +53,16 @@ void incrementar_pid_contador () {
     pthread_mutex_unlock(&mx_pid_contador);
 }
 
+t_pcb * crear_pcb () {
+    t_pcb *pcb = (t_pcb*) malloc (sizeof(t_pcb));
+    pthread_mutex_lock(&mx_pid_contador);
+    pcb->pid=pid_contador;
+    pid_contador++;
+    pthread_mutex_unlock(&mx_pid_contador);
+    return pcb;
+}
+
+
 /*Inicialización de colas*/
 void inicializar_colas_estado (void){
     cola_new = malloc(sizeof(t_cola));
@@ -69,7 +79,6 @@ void inicializar_colas_estado (void){
 
 void inicializar_estructuras () {
     inicializar_colas_estado(); 
-
     algoritmo_plani_lp = k_config->algoritmo_ingreso_ready; 
     sem_init(&sem_hay_procesos_new, 0, 0); 
     sem_init(&sem_hay_procesos_ready, 0, 0); 
@@ -77,16 +86,20 @@ void inicializar_estructuras () {
 
 }
 
-
-t_pcb * crear_pcb () {
-    t_pcb *pcb = (t_pcb*) malloc (sizeof(t_pcb));
-    pthread_mutex_lock(&mx_pid_contador);
-    pcb->pid=pid_contador;
-    pid_contador++;
-    pthread_mutex_unlock(&mx_pid_contador);
-    return pcb;
+/*Productor de cola new*/
+void agregar_pcb_cola_new (void* pcb){
+    pthread_mutex_lock(&cola_new->mx_cola);
+    queue_push(cola_new->cola, (void*) pcb);
+    pthread_mutex_unlock(&cola_new->mx_cola);
+    sem_post(&sem_hay_procesos_new);
 }
 
+void agregar_pcb_cola_ready(void *pcb) {
+    pthread_mutex_lock(&cola_ready->mx_cola);
+    queue_push(cola_ready->cola, (void*) pcb);
+    pthread_mutex_unlock(&cola_ready->mx_cola);
+    sem_post(&sem_hay_procesos_ready);
+}
 
 /*Funciones relacionadas a planificadores*/
 

@@ -14,7 +14,8 @@ void transitar_ready (void);
 
 
 void *planificar_largo_plazo (void *arg);
-void agregar_pcb_cola_new (void *pcb);
+void *consumidor_cola_new(void *arg);
+void *productor_cola_new(void *arg); 
 bool cola_new_vacia ();
 
 

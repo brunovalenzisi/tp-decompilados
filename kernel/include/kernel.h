@@ -72,14 +72,17 @@ extern sem_t sem_hay_procesos_ready;
 extern char *algoritmo_plani_lp; 
 
 /* Funciones */
+t_pcb * crear_pcb(); 
 
 void cargar_config (char * path_config); 
 void inicializar_pid_contador ();
 void inicializar_estructuras ();
 void incrementar_pid_contador ();
 
-/*Inicialización de colas*/
+/*Colas de estado*/
 void inicializar_colas_estado();
+void agregar_pcb_cola_new(void *pcb);
+void agregar_pcb_cola_ready(void *pcb);
 
 void * solo_prueba_iniciar_estructuras (void *);
 
