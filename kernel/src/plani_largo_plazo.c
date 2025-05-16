@@ -44,7 +44,7 @@ void encolar_cola_ready (t_pcb* pcb) {
 
 
 /*Consumidor de cola_new*/
-void transitar_ready (void){
+void transitar_ready_fifo (void){
     while (1) {
         sem_wait(&sem_hay_procesos_new); 
         //porque saque un pid de cola_new o espera a que llegue uno 
@@ -57,9 +57,9 @@ void transitar_ready (void){
 
 
 /*-------------------------------------*/
-
-/*Lo empieza ejecutando un hilo en el main... por ahora*/
-void *planificar_largo_plazo (void *arg){
+/*Empieza ejecutando esta función antes de la planificacion del 
+ proceso main (o pid 0), debe respetarse este orden de ejecución*/
+void* inicializar_planificador_largo_plazo (void *arg) {
     log_info(logger, "PLANIFICADOR_LARGO_PLAZO PARADO, ESPERA ENTER POR TECLADO"); 
 
     char* algoritmo_elegido = strdup(k_config->algoritmo_ingreso_ready); 
@@ -70,36 +70,70 @@ void *planificar_largo_plazo (void *arg){
     }
     free(leido);
     log_info(logger, "YA INGRESARON ENTER!");  
-    
-    /*FIFO o PROCESO MÁS CHICO PRIMERO*/
-    
+    log_info(logger, "EL ALGORITMO ELEGIDO ES: %s", algoritmo_elegido);
+    return NULL; 
+}
 
-    
-    algoritmo_elegido = k_config->algoritmo_ingreso_ready; 
-    transitar_ready(); 
 
+
+/*Lo empieza ejecutando un hilo en el main... por ahora*/
+void *planificar_largo_plazo (void *arg){
+
+    if (size_cola(cola_new) == 0) {
+        t_pcb * pcb = crear_pcb();
+
+        int conexion_memoria_efimera = iniciar_cliente(k_config->ip_memoria, k_config->puerto_memoria); 
+        /*Realizo un Handshake primero de confirmación con memoria*/
+
+        /*Luego le envío el paquete y veo si está OK*/
+           if (false) {
+            /*NO OK -> encolo en cola_new y cierro conexión*/
+                
+            agregar_pcb_cola_new(pcb); 
+            close(conexion_memoria_efimera);  
+        }
+
+        /*OK -> ENCOLO EN COLA READY Y CIERRO CONEXIÓN */
+        encolar_cola_ready(pcb); 
+        close(conexion_memoria_efimera);       
+    } 
+    else {
+        char *algoritmo =  (char*)arg; 
+        if (strcmp(algoritmo, "PMCP") == 0)  {
+              
+        }
+        else if (strcmp(algoritmo, "FIFO") == 0) {
+        
+        }
+        /*Manejo d errores*/
+        else {
+
+            log_info(logger, "ERROR POR ALGORITMO MAL INGRESADO EN CONFIG");
+        }
+
+        free(algoritmo); 
+
+    }
+    
     return NULL;
 }
 
 void *consumidor_cola_new (void* arg) {
-    char *algoritmo =  (char*)arg; 
-    if (algoritmo == "PROCESO_MAS_CHICO_ṔRIMERO") {
-        /*Si no no hay procesos no puedo sacar nada*/
-        sem_wait(&sem_hay_procesos_new); 
 
-        t_pcb * pcb_obtenido = sacar_pcb_chico_cola_new();
-        agregar_pcb_cola_ready(pcb_obtenido); 
-    }
-    else if (algoritmo == "FIFO") {
-        transitar_ready(); 
-    }
-    /*Manejo d errores*/
-    else {
+    pthread_mutex_lock(&cola_susp_ready->mx_cola);
+    int value = queue_size(cola_susp_ready->cola);  
+    pthread_mutex_unlock(&cola_susp_ready->mx_cola); 
 
-        log_info(logger, "ERROR POR ALGORITMO MAL INGRESADO EN CONFIG");
+    while (value != 0) {
+        pthread_mutex_lock(&controlador_sr->mx_controlador);
+        pthread_cond_wait(&controlador_sr->condicion, &controlador_sr->mx_controlador); 
+        pthread_mutex_unlock(&controlador_sr->mx_controlador);
+        log_info(logger, "HAY PROCESOS EN SUSP_READY..... NO SE PUEDE CONSUMIR NINGUNO DE NEW"); 
+
+            
     }
 
-    free(algoritmo); 
+    
     return NULL;
 }
 
@@ -123,3 +157,42 @@ bool cola_new_vacia () {
     }
 }
 
+/*Estos algoritmos manejan casos donde ya está creado el PCB entoncs solo debo acceder a su valor, ver su tamanio y meterlos a ready o no*/
+
+
+t_pcb* ordenar_cola_estado_y_sacar (t_cola * cola_estado) {
+    t_pcb *pcb_obtenido = NULL;
+    pthread_mutex_lock(&cola_estado->mx_cola);
+    list_sort(cola_estado->cola->elements, comparador_tamanio_proceso); 
+    pcb_obtenido = (t_pcb *) queue_pop(cola_estado->cola);
+    pthread_mutex_unlock(&cola_estado->mx_cola);
+    return pcb_obtenido; 
+}
+
+void pmcp (){
+    t_pcb * pcb_obtenido = NULL; 
+    /*Si no no hay procesos no puedo sacar nada*/
+    sem_wait(&sem_hay_procesos_new); //SI NO HAY PROCESOS EN NEW, NO SE VA A EJECUTAR
+    
+
+    /*Se libero espacio en memoria -> ordeno lista*/
+    if (true) {
+        pcb_obtenido = ordenar_cola_estado_y_sacar(cola_new);
+        /*mando estructuras, espero OK, sino encolo nomás */
+
+    }
+
+}
+
+void fifo() {
+    t_pcb *pcb_obtenido = desencolar_cola_new(); 
+    int conexion_efimera = iniciar_cliente(k_config->ip_memoria, k_config->puerto_memoria); 
+    transitar_ready_fifo(); /*SI OK*/
+
+    if (false) /*NO OK PETICIÓN A MEMORIA*/
+    {
+        agregar_pcb_cola_new(pcb_obtenido); 
+    }
+
+    close(conexion_efimera);
+}

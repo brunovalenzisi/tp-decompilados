@@ -47,6 +47,18 @@ typedef struct {
 
 }t_cola;
 
+typedef struct {
+    // int value; *me lo puedo manejar simplemente leyendo el valor de sem procesos susp_ready *
+    pthread_mutex_t mx_controlador; 
+    pthread_cond_t condicion; 
+
+}t_controlador_susp_ready;
+
+/*Defino una estructura con los datos a enviar de un proceso a la memoria*/
+typedef struct {
+    char *archivo; 
+    uint32_t tamanio;
+}t_proceso_a_enviar;
 
 typedef struct{
     uint32_t id_cpu;
@@ -64,10 +76,13 @@ extern pthread_mutex_t mx_pid_contador;
 /* Colas/ listas de estados */
 extern t_cola* cola_new;
 extern t_cola* cola_ready;
+extern t_cola* cola_susp_ready; 
 
 extern sem_t sem_hay_procesos_new; 
 extern sem_t sem_hay_procesos_ready;
+extern sem_t sem_hay_procesos_suspended_ready; 
 
+extern t_controlador_susp_ready* controlador_sr; 
 
 extern char *algoritmo_plani_lp; 
 
@@ -84,12 +99,17 @@ void inicializar_colas_estado();
 void agregar_pcb_cola_new(void *pcb);
 void agregar_pcb_cola_ready(void *pcb);
 
+void inicializar_controlador_sr(); 
+
 void * solo_prueba_iniciar_estructuras (void *);
 
 
 /*Funciones relacionadas a planificadores*/
+int size_cola (t_cola * cola_estado); 
 void* _min_pcb_size_cola_new(void* a, void* b); 
 
+void queue_push_front(t_queue* queue, void* element); 
+bool comparador_tamanio_proceso (void *a, void *b);
 
 /*Funciones de conexión*/
 void *escuchar_cnxs_cpu_dispatch(void *arg);

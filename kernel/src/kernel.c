@@ -8,12 +8,16 @@ pthread_mutex_t mx_pid_contador;
 
 t_cola *cola_new = NULL;
 t_cola *cola_ready = NULL;
+t_cola *cola_susp_ready = NULL;
+
 
 sem_t sem_hay_procesos_new; 
 sem_t sem_hay_procesos_ready;
+sem_t sem_hay_procesos_suspended_ready; 
+
+t_controlador_susp_ready *controlador_sr = NULL; 
 
 char *algoritmo_plani_lp; 
-
 /*--------------------*/
 void cargar_config(char *path_config) {
     t_config* config = config_create(path_config);
@@ -67,6 +71,7 @@ t_pcb * crear_pcb () {
 void inicializar_colas_estado (void){
     cola_new = malloc(sizeof(t_cola));
     cola_ready = malloc(sizeof(t_cola));
+    cola_susp_ready = malloc(sizeof(t_cola));
 
 
     cola_new->cola = queue_create(); 
@@ -75,6 +80,9 @@ void inicializar_colas_estado (void){
     cola_ready->cola = queue_create(); 
     pthread_mutex_init(&cola_ready->mx_cola, NULL);
 
+    cola_susp_ready->cola = queue_create(); 
+    pthread_mutex_init(&cola_susp_ready->mx_cola, NULL);
+
 }
 
 void inicializar_estructuras () {
@@ -82,8 +90,7 @@ void inicializar_estructuras () {
     algoritmo_plani_lp = k_config->algoritmo_ingreso_ready; 
     sem_init(&sem_hay_procesos_new, 0, 0); 
     sem_init(&sem_hay_procesos_ready, 0, 0); 
-
-
+    sem_init(&sem_hay_procesos_suspended_ready, 0, 0); 
 }
 
 /*Productor de cola new*/
@@ -102,6 +109,13 @@ void agregar_pcb_cola_ready(void *pcb) {
 }
 
 /*Funciones relacionadas a planificadores*/
+int size_cola(t_cola * cola_estado)
+{
+    pthread_mutex_lock(&cola_estado->mx_cola);
+    int size = queue_size(cola_estado->cola);
+    pthread_mutex_unlock(&cola_estado->mx_cola);
+    return size; 
+}
 
 void* _min_pcb_size_cola_new(void* a, void* b) {
     t_pcb * un_pcb = (t_pcb *) a;
@@ -110,8 +124,23 @@ void* _min_pcb_size_cola_new(void* a, void* b) {
 }
 
 
+void inicializar_controlador_sr(){
+    controlador_sr =  malloc(sizeof(t_controlador_susp_ready)); 
+    pthread_mutex_init(&controlador_sr->mx_controlador, NULL);
+    pthread_cond_init(&controlador_sr->condicion, NULL);
+}   
 
 
+void queue_push_front(t_queue* queue, void* element) {
+    list_add_in_index(queue->elements, 0, element);
+}
+
+bool comparador_tamanio_proceso (void *a, void *b) {
+    t_pcb* un_pcb = (t_pcb*) a;
+    t_pcb* otro_pcb = (t_pcb*) b;
+
+    return un_pcb->size_pcb < otro_pcb->size_pcb;
+}
 
 
 /*Funciones de conexión*/
