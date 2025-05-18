@@ -29,7 +29,6 @@ int main(int argc, char* argv[]) {
         // Lógica principal de CPU (agregar según necesidades).
 
 
-
     op_code=recibir_estructura(&process,deserialize_msg_process,socketKI);
     if(op_code==PROCESS){
 

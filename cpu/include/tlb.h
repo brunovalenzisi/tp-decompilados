@@ -10,18 +10,25 @@
 typedef struct{
 uint32_t pagina_virtual;
 uint32_t marco;
+uint64_t contador_hit;
 
 }t_entrada_tlb;
 
-typedef struct{
-    t_list* entradas;
-    uint32_t cantidad_entradas;
-    bool bitmap_entradas [];
-}t_tlb;
+typedef struct {
+    int cantidad_entradas;
+    int indice_fifo;
+    t_entrada_tlb* entradas;
+    bool* bitmap_entradas;
+    uint64_t contador_hit_total;
+    
+} t_tlb;
 
 
 t_tlb* tlb_crear();
+t_entrada_tlb entrada_tlb_crear(uint32_t direccion, uint32_t marco);
+void tlb_reemplazar_entrada(t_tlb* tlb,t_entrada_tlb* entrada);
 void tlb_eliminar(t_tlb* tlb);
-bool comparador_pagina_virtual(void* elemento, void* contexto);
+void tlb_vaciar(t_tlb* tlb);
+t_entrada_tlb* tlb_buscar_entrada(t_tlb* tlb, uint32_t* direccion);
 
 #endif

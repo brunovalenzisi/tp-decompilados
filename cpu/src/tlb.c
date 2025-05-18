@@ -1,44 +1,134 @@
 #include "../include/tlb.h"
 #include "../include/cpu.h"
 
-
-t_tlb* tlb_crear() {
+t_tlb *tlb_crear()
+{
     int cantidad_entradas = config_get_int_value(config, "ENTRADAS_TLB");
-    size_t size = sizeof(t_tlb) + sizeof(bool) * cantidad_entradas;
-    t_tlb* tlb = malloc(size);
- 
+
+    t_tlb *tlb = malloc(sizeof(t_tlb));
     tlb->cantidad_entradas = cantidad_entradas;
-    tlb->entradas = list_create();
-    // Inicializar el bitmap en false
-    memset(tlb->bitmap_entradas, false, sizeof(bool) * cantidad_entradas);
+
+    // Reservar memoria para entradas y bitmap
+    tlb->indice_fifo=0;
+    tlb->contador_hit_total=0;
+    tlb->entradas = malloc(sizeof(t_entrada_tlb) * cantidad_entradas);
+    tlb->bitmap_entradas = calloc(cantidad_entradas, sizeof(bool)); // calloc inicializa en false todas las posiciones
 
     return tlb;
 }
 
-void tlb_eliminar(t_tlb* tlb) {
-    if (tlb == NULL) return;
-
-    // Liberar cada elemento de la lista y luego la lista misma
-    if (tlb->entradas != NULL) {
-        list_destroy_and_destroy_elements(tlb->entradas, free);
-    }
-
-    // Liberar la estructura completa, incluyendo el arreglo flexible
-    free(tlb);
+t_entrada_tlb entrada_tlb_crear(uint32_t direccion, uint32_t marco){
+t_entrada_tlb nueva_entrada;
+nueva_entrada.contador_hit=0;
+nueva_entrada.pagina_virtual=direccion;
+nueva_entrada.marco=marco;
+return nueva_entrada;
 }
 
+int tlb_buscar_lugar_disponible(t_tlb *tlb)
+{
 
+    int pos = -1;
+    for (int i = 0; i < tlb->cantidad_entradas; i++)
+    {
+        if (tlb->bitmap_entradas[i] == 0)
+        {
+            pos = i;
+            break;
+        }
+    }
+    return pos;
+}
 
-/*bool comparar_direccion_logica(void* element, void* context) {
-    t_entrada_tlb* entrada = (t_entrada_tlb*) element;
-    uint32_t* dir = (uint32_t*) context;
-    return entrada->pagina_virtual == *dir;
-}*/
+void tlb_actualizar_indice_fifo(t_tlb* tlb){
+    tlb->indice_fifo++;
+    if(tlb->indice_fifo>tlb->cantidad_entradas-1){
+        tlb->indice_fifo=0;
+    }
+}
 
+void tlb_reemplazar_entrada(t_tlb* tlb,t_entrada_tlb* entrada){  //FIFO o LRU
+    char* algoritmo;
+    algoritmo=config_get_string_value(config,"REEMPLAZO_TLB");
+    if(strcmp(algoritmo,"FIFO")==0){
+        tlb->entradas[tlb->indice_fifo]=*entrada;
+        tlb_actualizar_indice_fifo(tlb);
+    }
+    else if(strcmp(algoritmo,"LRU")==0){
+        uint64_t min= UINT64_MAX;
+        t_entrada_tlb* reemplazada=NULL;
+        for(int i=0;i<tlb->cantidad_entradas;i++){
+            if(tlb->entradas[i].contador_hit<min){
+                min=tlb->entradas[i].contador_hit;
+                reemplazada=&tlb->entradas[i];
+            }
+        }
+        *reemplazada=*entrada;
 
-bool comparador_pagina_virtual(void* elemento, void* contexto) {
-    t_entrada_tlb* entrada = (t_entrada_tlb*) elemento;
-    uint32_t* pagina_buscada = (uint32_t*) contexto;
+    }
+
+}
+
+void tlb_agregar_entrada(t_tlb *tlb, t_entrada_tlb *entrada)
+{
+    int pos_entrada = tlb_buscar_lugar_disponible(tlb);
+    if(pos_entrada==-1){
+        tlb_reemplazar_entrada(tlb,entrada);
+    }
+    else{
+        tlb->bitmap_entradas[pos_entrada]=1;
+        tlb->entradas[pos_entrada]=*entrada;
+    }
+
+}
+
+bool tlb_comparar_pagina_virtual(void *elemento, void *contexto)
+{
+    t_entrada_tlb *entrada = (t_entrada_tlb *)elemento;
+    uint32_t *pagina_buscada = (uint32_t *)contexto;
     return entrada->pagina_virtual == *pagina_buscada;
 }
 
+t_entrada_tlb* tlb_buscar_entrada(t_tlb* tlb, uint32_t* direccion) {
+    t_entrada_tlb* encontrada = NULL;
+
+    for (int i = 0; i < tlb->cantidad_entradas; i++) {
+        if (tlb->bitmap_entradas[i]) {
+            if (tlb_comparar_pagina_virtual(&tlb->entradas[i], direccion)) {
+                encontrada = &tlb->entradas[i];
+                encontrada->contador_hit++;
+                tlb->contador_hit_total++;
+                break;  
+            }
+        }
+    }
+
+    return encontrada;
+}
+
+void tlb_vaciar(t_tlb* tlb){
+    for (int i=0;i<tlb->cantidad_entradas;i++){
+        tlb->bitmap_entradas[i]=0;
+        memset(&tlb->entradas[i], 0, sizeof(t_entrada_tlb));
+    }
+        tlb->indice_fifo=0;
+        tlb->contador_hit_total=0;
+}
+
+
+
+
+
+void tlb_eliminar(t_tlb *tlb)
+{
+    if (tlb == NULL)
+        return;
+
+    if (tlb->entradas != NULL)
+        free(tlb->entradas);
+
+    if (tlb->bitmap_entradas != NULL)
+        free(tlb->bitmap_entradas);
+
+    free(tlb);
+}

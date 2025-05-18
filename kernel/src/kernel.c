@@ -172,7 +172,8 @@ void *escuchar_cnxs_cpu_dispatch(void *arg)
             response res;
             res.msj = "CPU-DISPATCH agregado con exito";
             res.status = OK;
-
+            // ACA DEBERIA ABRIRSE UN NUEVO HILO PARA ESCUCHAR EN EL SOCKET CREADO  (socket_cliente)EN BUCLE LAS RESPUESTAS DE LAS INTERRUPCIONES (LA DEVOLUCION DE LOS PID + PC)
+            // Y ENCOLARLOS EN UNA COLA GLOBAL (LAS RESPUESTAS DE TODOS LOS CPU VAN A LA MISMA COLA) DE RESPUESTAS PARA IR ATENDIENDOLAS EN ORDEN
             enviar_estructura(&res, HANDSHAKE, serializar_response, socket_cliente);
         }
     }
