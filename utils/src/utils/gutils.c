@@ -105,12 +105,17 @@ void crear_buffer(t_paquete* paquete) {
     paquete->buffer->stream = NULL;
 }
 
+
+
+
+
 t_paquete* crear_paquete(op_code op_code) {
     t_paquete* paquete = malloc(sizeof(t_paquete));
     paquete->codigo_operacion = op_code;
     crear_buffer(paquete);
     return paquete;
 }
+
 
 void agregar_a_paquete(t_paquete* paquete, void* valor, uint32_t tamanio) {
     paquete->buffer->stream = realloc(paquete->buffer->stream, paquete->buffer->size + tamanio + sizeof(uint32_t));
@@ -138,6 +143,8 @@ void* serializar_paquete(t_paquete* paquete, int* tamanio) {
 
     return paqueteSerializado;
 }
+
+
 
 int recibir_operacion(int socket_cliente) {
     op_code op_code;
@@ -285,7 +292,6 @@ int enviar_estructura(void* estructura, op_code code, serializador_t serializado
     t_paquete* paquete = crear_paquete(code);
     int enviados;
     int tamanio_paquete;
-
     serializador(estructura, paquete);  // puntero a la funcion de serializacion
     void* buffer = serializar_paquete(paquete, &tamanio_paquete);
     enviados = send(socket, buffer, tamanio_paquete, 0);
@@ -310,6 +316,9 @@ op_code recibir_estructura(void* estructura, deserializador_t deserializador, in
 }
 
 
+
+
+
 int aceptar_cliente(int socket_servidor) {
     struct sockaddr_in cliente_addr;
     socklen_t addr_len = sizeof(cliente_addr);
@@ -321,3 +330,165 @@ int aceptar_cliente(int socket_servidor) {
 
     return cliente_fd;
 }
+
+
+
+//-----------------Lectura de memoria-----------------------
+
+
+
+void serializar_msg_leer_mem(void* estructura, t_paquete* paquete) {
+    msg_leer_mem* msg = (msg_leer_mem*)estructura;
+    crear_buffer(paquete);
+    agregar_a_paquete(paquete, &(msg->direccion_fisica), sizeof(uint32_t));
+    agregar_a_paquete(paquete, &(msg->tamanio), sizeof(uint32_t));
+}
+
+
+void deserializar_msg_leer_mem(void* buffer, void* estructura) {
+    msg_leer_mem* msg = (msg_leer_mem*)estructura;
+
+    int offset = 0;
+    uint32_t tamanio;
+
+    memcpy(&tamanio, buffer + offset, sizeof(uint32_t));
+    offset += sizeof(uint32_t);
+    memcpy(&(msg->direccion_fisica), buffer + offset, tamanio);
+    offset += tamanio;
+
+    memcpy(&tamanio, buffer + offset, sizeof(uint32_t));
+    offset += sizeof(uint32_t);
+    memcpy(&(msg->tamanio), buffer + offset, tamanio);
+}
+
+
+
+//-----------------Escritura de memoria de memoria-----------------------
+
+
+
+// Serializar
+void serializar_msg_write_mem(void* e, t_paquete* p) {
+  msg_write_mem* m = e;
+  // Asumimos paquete creado y buffer vacío:
+  agregar_a_paquete(p, &m->direccion_fisica, sizeof(uint32_t));
+  agregar_a_paquete(p, &m->tamanio,           sizeof(uint32_t));
+  agregar_a_paquete(p,  m->valor,             m->tamanio);
+}
+
+// Deserializar
+void deserializar_msg_write_mem(void* buffer, void* estructura) {
+    msg_write_mem* msg = (msg_write_mem*)estructura;
+    uint32_t offset = 0;
+    uint32_t field_size;
+
+    // 1) Dirección física
+    //    [4 bytes size][4 bytes valor]
+    memcpy(&field_size, buffer + offset, sizeof(uint32_t));
+    offset += sizeof(uint32_t);
+    // ahora copio exactamente esos 4 bytes en msg->direccion_fisica
+    memcpy(&msg->direccion_fisica, buffer + offset, field_size);
+    offset += field_size;
+
+    // 2) Tamaño del valor
+    //    [4 bytes size][4 bytes valor]
+    memcpy(&field_size, buffer + offset, sizeof(uint32_t));
+    offset += sizeof(uint32_t);
+    memcpy(&msg->tamanio, buffer + offset, field_size);
+    offset += field_size;
+
+    // 3) Valor en sí
+    //    [4 bytes size][<tamanio> bytes de datos]
+    memcpy(&field_size, buffer + offset, sizeof(uint32_t));
+    offset += sizeof(uint32_t);
+    msg->valor = malloc(field_size);
+    memcpy(msg->valor, buffer + offset, field_size);
+    printf("[DEBUG] write_mem: dir=%u, tamanio=%u, valor='%s'\n",
+       msg->direccion_fisica, msg->tamanio, msg->valor);
+
+}
+
+
+
+
+
+
+
+//-----------------PID-----------------------
+
+void serializar_msg_pid(void* estructura, t_paquete* paquete) {
+    msg_pid* msg = (msg_pid*)estructura;
+    crear_buffer(paquete);  // asegurate que el buffer existe
+    agregar_a_paquete(paquete, &(msg->pid), sizeof(uint32_t));
+}
+
+
+
+
+
+
+
+void deserializar_msg_pid(void* buffer, void* estructura) {
+    msg_pid* msg = (msg_pid*)estructura;
+    uint32_t desplazamiento = 0;
+    uint32_t tamanio;
+
+    // 1) Leemos el prefijo de tamaño (uint32_t) que indica cuántos bytes ocupa el PID
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+
+    // 2) Ahora sí copiamos el PID real (tamanio debe ser sizeof(uint32_t))
+    memcpy(&msg->pid, buffer + desplazamiento, tamanio);
+}
+
+
+
+//-----------------Escritura para tamaño PID-----------------------
+
+void serializar_msg_init_proc(void* estructura, t_paquete* paquete) {
+    msg_init_proc* msg = (msg_init_proc*)estructura;
+    paquete->buffer->size = sizeof(uint32_t) * 2;
+    paquete->buffer->stream = malloc(paquete->buffer->size);
+
+    int offset = 0;
+    memcpy(paquete->buffer->stream + offset, &(msg->pid), sizeof(uint32_t));
+    offset += sizeof(uint32_t);
+    memcpy(paquete->buffer->stream + offset, &(msg->tamanio_proceso), sizeof(uint32_t));
+}
+
+void deserializar_msg_init_proc(void* buffer, void* estructura) {
+    msg_init_proc* msg = (msg_init_proc*)estructura;
+
+    int offset = 0;
+    memcpy(&(msg->pid), buffer + offset, sizeof(uint32_t));
+    offset += sizeof(uint32_t);
+    memcpy(&(msg->tamanio_proceso), buffer + offset, sizeof(uint32_t));
+}
+
+
+/// Devuelve el op_code o -1 si hubo error.
+// NO toca el payload ni llama a ningún deserializador.
+op_code recibir_operacion_seria(int socket) {
+    op_code code;
+    ssize_t n = recv(socket, &code, sizeof(code), MSG_WAITALL);
+    if (n <= 0) return -1;
+    return code;
+}
+
+// Lee el payload completo (size + datos), lo deserializa y libera el buffer.
+// Estructura y deserializador deben ser válidos.
+int recibir_payload(void* estructura,deserializador_t deserializador,int socket) {
+    uint32_t payload_size;
+    if (recv(socket, &payload_size, sizeof(payload_size), MSG_WAITALL) <= 0)
+        return -1;
+    void* payload = malloc(payload_size);
+    if (!payload) return -1;
+    if (recv(socket, payload, payload_size, MSG_WAITALL) <= 0) {
+        free(payload);
+        return -1;
+    }
+    deserializador(payload, estructura);
+    free(payload);
+    return 0;
+}
+

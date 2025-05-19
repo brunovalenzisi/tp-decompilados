@@ -4,6 +4,7 @@
 #include <utils/gutils.h>
 
 
+
 typedef struct {
     
 }t_memoria;
@@ -49,10 +50,7 @@ typedef enum {
 // } t_opCpu;
 
 // Resultados posibles para las respuestas
-// typedef enum {
-//     RESULTADOOPERACION, 
-//     OPERACION
-// } t_resultado_operacion;
+
 
 // Mensaje genérico de header (común a todas las operaciones)
 typedef struct  {
@@ -82,4 +80,22 @@ void manejar_cliente_correcto (void *un_parametro);
 void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger, char* puerto);
 void manejar_comunicacion_kernel(t_clienteArgs* args);
 void manejar_comunicacion_cpu(t_clienteArgs* args);
+
+
+void inicializar_estructuras(uint32_t pid, uint32_t tamanio);
+void suspender_proceso(uint32_t pid);
+void finalizar_proceso(uint32_t pid);
+void dump_memoria(uint32_t pid);
+
+char* obtener_instruccion(uint32_t pid, uint32_t program_counter);
+char* leer_memoria(uint32_t direccion_fisica);
+void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio);
+
+void enviar_instruccion(int fd, char* instruccion);
+void enviar_valor(int fd, char* valor);
+
+
+void inicializar_estructuras(uint32_t pid, uint32_t tamanio);
+
+
 #endif

@@ -30,6 +30,22 @@ typedef enum {
     PROCESS
 } op_code;
 
+// OP CODE FUCNIONAL CON MEMEORIA
+/*
+typedef enum {
+    HANDSHAKE = 0,
+    OBTENER_INSTRUCCION,
+    LEER_MEMORIA,
+    ESCRIBIR_MEMORIA,
+    TRADUCIR_DIRECCION,
+    INICIALIZAR_PROCESO,
+    SUSPENDER_PROCESO,
+    DESUSPENDER_PROCESO,
+    FINALIZAR_PROCESO,
+    DUMP_MEMORIA
+} op_code;
+*/
+
 typedef enum {
     KERNEL,
     MEMORIA,
@@ -139,5 +155,55 @@ char* castear_interruption_code(interruption_code ic);
 
 int aceptar_cliente(int socket_servidor);
 void* lista_buscar(t_list* lista, void* dato, bool (*comparador)(void*, void*));
+
+//---------------------------------Funciones de serializacion y deserealziacion para interactuar con memoria 
+//Estructiras para armar mensajes para memoria 
+
+typedef struct {
+    uint32_t pid;
+} msg_pid;
+
+typedef struct {
+    uint32_t pid;
+    uint32_t tamanio_proceso;
+} msg_init_proc;
+
+
+typedef struct {
+    uint32_t direccion_fisica;
+    uint32_t tamanio;
+} msg_leer_mem;
+
+typedef struct {
+    uint32_t direccion_fisica;
+    uint32_t tamanio;
+    char* valor;
+} msg_write_mem;
+void serializar_msg_pid(void* estructura, t_paquete* paquete);
+void deserializar_msg_pid(void* buffer, void* estructura);
+
+void serializar_msg_init_proc(void* estructura, t_paquete* paquete);
+void deserializar_msg_init_proc(void* buffer, void* estructura);
+
+void serializar_msg_leer_mem(void* estructura, t_paquete* paquete);
+void deserializar_msg_leer_mem(void* buffer, void* estructura);
+
+void serializar_msg_write_mem(void* estructura, t_paquete* paquete);
+void deserializar_msg_write_mem(void* buffer, void* estructura);
+
+//Funciones dump para que compile 
+void inicializar_estructuras(uint32_t pid, uint32_t tamanio);
+void suspender_proceso(uint32_t pid);
+void finalizar_proceso(uint32_t pid);
+void dump_memoria(uint32_t pid);
+char* obtener_instruccion(uint32_t pid, uint32_t pc);
+void enviar_instruccion(int fd, char* instruccion);
+char* leer_memoria(uint32_t direccion_fisica);
+void enviar_valor(int fd, char* valor);
+void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio);
+
+op_code recibir_operacion_seria(int socket);
+int recibir_payload(void* estructura,deserializador_t deserializador,int socket);
+
 
 #endif // UTILS_HELLO_H_

@@ -1,87 +1,227 @@
 #include "../include/memory.h"
+#include"../include/estructuras_memoria.h"
+
+#define MARCOS_TOTAL 1024
+#define TAM_PALABRA 64
+
+// Simulación de marcos físicos reales
+char memoria_fisica[MARCOS_TOTAL][TAM_PALABRA];
+
+// Tabla raíz para el sistema de páginas
+tabla_paginas_t* tabla_raiz_global = NULL;
+
+//#include "../../utils/src/utils/gutils.h"
+t_log* logger = NULL;
+
+
 
 t_config* cargar_configuracion(char* path) {
     return config_create(path);
 }
 
-// Función que maneja cada conexión en un hilo
+void manejar_comunicacion_kernel(t_clienteArgs* args) {
+    while (1) {
+        //op_code_test_mem codigo_operacion = recibir_operacion(args->cliente_fd);
+        op_code codigo_operacion = recibir_operacion(args->cliente_fd);
+        printf("Memoria recibió op_code: %d\n", codigo_operacion);
+        if (codigo_operacion == -1) break;
+
+        switch (codigo_operacion) {
+            case INICIALIZAR_PROCESO: {
+                msg_init_proc init_msg;
+                recibir_estructura(&init_msg, deserializar_msg_init_proc, args->cliente_fd);
+                inicializar_estructuras(init_msg.pid, init_msg.tamanio_proceso);
+                break;
+            }
+
+            case SUSPENDER_PROCESO:
+            case FINALIZAR_PROCESO:
+            case DUMP_MEMORIA: {
+                msg_pid pid_msg;
+                recibir_estructura(&pid_msg, deserializar_msg_pid, args->cliente_fd);
+
+                if (codigo_operacion == SUSPENDER_PROCESO)
+                    suspender_proceso(pid_msg.pid);
+                else if (codigo_operacion == FINALIZAR_PROCESO)
+                    finalizar_proceso(pid_msg.pid);
+                else
+                    dump_memoria(pid_msg.pid);
+                break;
+            }
+
+            default:
+                log_warning(args->logger, "Operación Kernel desconocida: %d", codigo_operacion);
+                break;
+        }
+    }
+
+    log_info(args->logger, "Kernel desconectado");
+    close(args->cliente_fd);
+}
+
+
+
+void manejar_comunicacion_cpu(t_clienteArgs* args) {
+    while (1) {
+        // 1) Leemos SOLO el op_code
+        op_code codigo = recibir_operacion_seria(args->cliente_fd);
+        if (codigo == -1) break;
+        printf("Memoria recibió op_code: %d\n", codigo);
+
+        // 2) Despachamos y, para cada caso, llamamos a recibir_payload
+        switch (codigo) {
+            case OBTENER_INSTRUCCION: {
+                msg_pid pid_msg;
+                recibir_payload(&pid_msg,deserializar_msg_pid,args->cliente_fd);
+                printf(" PID recibido: %u\n", pid_msg.pid);
+                char* inst = obtener_instruccion(pid_msg.pid, 0);
+                enviar_instruccion(args->cliente_fd, inst);
+                free(inst);
+                break;
+            }
+            case LEER_MEMORIA: {
+                msg_leer_mem lm;
+                recibir_payload(&lm,deserializar_msg_leer_mem,args->cliente_fd);
+                printf("Leer memoria: dir=%u, size=%u\n",lm.direccion_fisica, lm.tamanio);
+                char* val = leer_memoria(lm.direccion_fisica);
+                enviar_valor(args->cliente_fd, val);
+                free(val);
+                break;
+            }
+            case ESCRIBIR_MEMORIA: {
+                msg_write_mem wm;
+                recibir_payload(&wm,deserializar_msg_write_mem,args->cliente_fd);
+                printf("Escribir memoria: dir=%u, size=%u, val='%s'\n",wm.direccion_fisica, wm.tamanio, wm.valor);
+                escribir_memoria(wm.direccion_fisica, wm.valor, wm.tamanio);
+                free(wm.valor);
+                break;
+            }
+            default:
+                log_warning(logger, "Operación CPU desconocida: %d", codigo);
+        }
+    }
+    log_info(logger, "CPU desconectada");
+    close(args->cliente_fd);
+}
+
+
+
+
+
+
+
+
+
+
+
 void manejar_cliente(t_clienteArgs* args) {
-    char tipo_cliente[10];
-    recv(args->cliente_fd, tipo_cliente, sizeof(tipo_cliente), 0);
+    char tipo_cliente[10] = {0};
+    int bytes = recv(args->cliente_fd, tipo_cliente, sizeof(tipo_cliente), 0);
+
+    if (bytes <= 0) {
+        printf(" Error recibiendo tipo de cliente\n");
+        close(args->cliente_fd);
+        return;
+    }
+
+    printf(" Tipo cliente recibido: '%s'\n", tipo_cliente);
+
+    // RESPONDER AL HANDSHAKE
+    send(args->cliente_fd, "OK", strlen("OK") + 1, 0);
 
     if (strcmp(tipo_cliente, "KERNEL") == 0) {
-        log_info(args->logger, "Conexión aceptada del Kernel");
+        printf(" Conexión aceptada del Kernel\n");
         manejar_comunicacion_kernel(args);
     } else if (strcmp(tipo_cliente, "CPU") == 0) {
-        log_info(args->logger, "Conexión aceptada de una CPU");
+        printf(" Conexión aceptada de una CPU\n");
         manejar_comunicacion_cpu(args);
     } else {
-        log_warning(args->logger, "Conexión de tipo desconocido: %s", tipo_cliente);
+        printf("Tipo de cliente no reconocido: '%s'\n", tipo_cliente);
         close(args->cliente_fd);
     }
 }
 
-// Wrapper compatible con pthread_create
+
 void* manejar_cliente_wrapper(void* arg) {
     t_clienteArgs* args = (t_clienteArgs*) arg;
     manejar_cliente(args);
-    free(args); // liberar memoria asignada
+    free(args);
     return NULL;
 }
 
-// Función principal del servidor
-void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger, char* puerto) {
+void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger_ext, char* puerto) {
     int servidor_fd = iniciar_servidor(puerto);
+    logger = logger_ext;
+
+    tabla_raiz_global = crear_tabla_niveles(3, 16); // 3 niveles, 16 entradas por tabla
 
     while (1) {
         int cliente_fd = aceptar_cliente(servidor_fd);
-        
-        // Crear estructura para pasar al hilo
+
         t_clienteArgs* args = malloc(sizeof(t_clienteArgs));
         args->cliente_fd = cliente_fd;
         args->logger = logger;
         args->memoria = memoria;
 
-        // Crear hilo para manejar la conexión
         pthread_t hilo;
         pthread_create(&hilo, NULL, manejar_cliente_wrapper, args);
         pthread_detach(hilo);
     }
 }
 
-// Manejo para el Kernel
-void manejar_comunicacion_kernel(t_clienteArgs* args) {
-    t_mensajeKernel msg;
+//FUNCIONES VACIAS
 
-    while (1) {
-        size_t bytes = recv(args->cliente_fd, &msg, sizeof(msg), 0);
-        if (bytes <= 0) break;
-
-        switch (msg.operacion) {
-            case INIT_PROC:
-                log_info(args->logger, "Recibido INIT_PROC para PID: %d", msg.pid);
-                break;
-            case DUMP_MEMORY:
-                break;
-            // Otros casos
-        }
-    }
+void suspender_proceso(uint32_t pid) {
+    log_info(logger, "Suspendiendo proceso %d", pid);
 }
 
-// Manejo para CPU
-void manejar_comunicacion_cpu(t_clienteArgs* args) {
-    t_mensajeCpu msg;
+void finalizar_proceso(uint32_t pid) {
+    log_info(logger, "Finalizando proceso %d", pid);
+}
 
-    while (1) {
-        ssize_t bytes = recv(args->cliente_fd, &msg, sizeof(msg), 0);
-        if (bytes <= 0) break;
+void dump_memoria(uint32_t pid) {
+    log_info(logger, "Realizando dump de memoria para PID %d", pid);
+}
 
-        switch (msg.operacion) {
-            case READ_MEM:
-                break;
-            case WRITE_MEM:
-                break;
-            // Otros casos
-        }
+char* obtener_instruccion(uint32_t pid, uint32_t pc) {
+    log_info(logger, "Obteniendo instrucción para PID: %d, PC: %d", pid, pc);
+    return strdup("NOOP");  // Siempre retorna la misma para test
+}
+
+
+void enviar_instruccion(int fd, char* instruccion) {
+    printf("[debug] Enviando instrucción '%s' al socket %d\n", instruccion, fd);
+    send(fd, instruccion, strlen(instruccion) + 1, 0);
+}
+
+
+char* leer_memoria(uint32_t direccion_fisica) {
+    if (direccion_fisica >= MARCOS_TOTAL) {
+        log_warning(logger, "Intento de lectura fuera de rango");
+        return strdup("<INVALID>");
     }
+    printf("📖 DEBUG: lectura de marco %d = '%s'\n", direccion_fisica, memoria_fisica[direccion_fisica]);
+    return strdup(memoria_fisica[direccion_fisica]);
+}
+
+
+void enviar_valor(int fd, char* valor) {
+    send(fd, valor, strlen(valor) + 1, 0);
+}
+
+void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio) {
+    printf(" DEBUG: escritura en marco %d -> '%s' (%d bytes)\n", direccion_fisica, valor, tamanio);
+    if (direccion_fisica >= MARCOS_TOTAL) {
+        log_warning(logger, "Intento de escritura fuera de rango");
+        return;
+    }
+
+    strncpy(memoria_fisica[direccion_fisica], valor, TAM_PALABRA);
+    memoria_fisica[direccion_fisica][TAM_PALABRA - 1] = '\0'; // seguridad
+    log_info(logger, "Escribiendo en marco %d: '%s'", direccion_fisica, memoria_fisica[direccion_fisica]);
+}
+
+void inicializar_estructuras(uint32_t pid, uint32_t tamanio) {
+    log_info(logger, "Inicializando estructuras para PID %d (tamanio %d)", pid, tamanio);
+    // tabla_raiz_global ya creada
 }
