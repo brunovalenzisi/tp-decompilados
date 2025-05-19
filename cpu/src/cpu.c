@@ -3,6 +3,9 @@
 
 
 bool interrumpido = false; 
+int niveles_memoria; //esto deberia salir del hanshake con memoria
+int tamanio_pagina; //esto deberia salir del hanshake con memoria
+int entradas_tabla; //esto deberia salir del hanshake con memoria
 t_config* config;
 t_log* logger;
 
@@ -40,6 +43,8 @@ void handshakeKernel(char* id_cpu, int socketKI, int socketKD) {
 
 void handshakeMemoria() {
     // Implementar la lógica de handshake con memoria aquí si es necesario.
+
+
 }
 
 void* escuchar_interrupt(void* arg) { 

@@ -4,6 +4,10 @@
 #include <utils/gutils.h>
 
 extern bool interrumpido; 
+extern int niveles_memoria; //esto deberia salir del hanshake con memoria
+extern int tamanio_pagina; //esto deberia salir del hanshake con memoria
+extern int entradas_tabla; //esto deberia salir del hanshake con memoria
+
 extern t_config* config;
 extern t_log* logger;
 

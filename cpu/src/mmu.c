@@ -1,0 +1,63 @@
+#include "../include/mmu.h"
+#include "../include/cpu.h"
+
+
+
+t_mmu *mmu_crear()
+{
+    t_mmu *mmu = malloc(sizeof(t_mmu));
+    if (!mmu)
+        return NULL;
+
+    mmu->cantidad_niveles = niveles_memoria;
+    mmu->entradas_tabla = entradas_tabla;
+    mmu->tamanio_pagina = tamanio_pagina;
+
+    mmu->direccion.desplazamiento = 0;
+    mmu->direccion.entradas = malloc(sizeof(uint32_t) * niveles_memoria);
+    if (!mmu->direccion.entradas)
+    {
+        free(mmu);
+        return NULL;
+    }
+
+    return mmu;
+}
+
+uint32_t pow_uint(uint32_t base, uint32_t exp) {
+    uint32_t result = 1;
+    for (uint32_t i = 0; i < exp; i++)
+        result *= base;
+    return result;
+}
+
+
+t_direccion_logica *mmu_traducir(t_mmu *mmu, uint32_t direccion)
+{
+   
+    uint32_t numero_de_pagina;
+    uint32_t desplazamiento;
+    uint32_t entrada;
+    int cantidad_entradas = mmu->entradas_tabla;
+    int niveles = mmu->cantidad_niveles;
+    numero_de_pagina = direccion / mmu->tamanio_pagina;
+    desplazamiento = direccion % mmu->tamanio_pagina;
+    mmu->direccion.desplazamiento = desplazamiento;
+
+    for (int i = 0; i < niveles; i++)
+    {
+        entrada = (numero_de_pagina / (pow_uint(cantidad_entradas, niveles - i - 1))) % cantidad_entradas;
+        mmu->direccion.entradas[i] = entrada;
+        // entrada_nivel_X = floor(nro_página  / cant_entradas_tabla ^ (N - X)) % cant_entradas_tabla
+    }
+   
+    return  &mmu->direccion;
+}
+
+
+void mmu_destruir(t_mmu* mmu) {
+    if (mmu) {
+        free(mmu->direccion.entradas);
+        free(mmu);
+    }
+}
