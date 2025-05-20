@@ -30,7 +30,7 @@ int main(int argc, char* argv[]) {
 
 
     op_code=recibir_estructura(&process,deserialize_msg_process,socketKI);
-    if(op_code==PROCESS){
+    if(op_code==PROCESS_ID){
 
        
      ejecutar(&process,&instruccion,socketM);

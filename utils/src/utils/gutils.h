@@ -23,15 +23,15 @@
 
 //------------------------------------------------------------- ENUMS ------------------------------------------------------------------
 
-typedef enum {
+/*typedef enum {
     HANDSHAKE,
     INSTRUCTION,
     INTERRUPTION,
     PROCESS
-} op_code;
+} op_code;*/
 
 // OP CODE FUCNIONAL CON MEMEORIA
-/*
+
 typedef enum {
     HANDSHAKE = 0,
     OBTENER_INSTRUCCION,
@@ -42,9 +42,11 @@ typedef enum {
     SUSPENDER_PROCESO,
     DESUSPENDER_PROCESO,
     FINALIZAR_PROCESO,
-    DUMP_MEMORIA
+    DUMP_MEMORIA,
+    PROCESS_ID,
+    INTERRUPTION
 } op_code;
-*/
+
 
 typedef enum {
     KERNEL,
@@ -192,7 +194,7 @@ void serializar_msg_write_mem(void* estructura, t_paquete* paquete);
 void deserializar_msg_write_mem(void* buffer, void* estructura);
 
 //Funciones dump para que compile 
-void inicializar_estructuras(uint32_t pid, uint32_t tamanio);
+void inicializar_estructuras_memoria(uint32_t pid, uint32_t tamanio);
 void suspender_proceso(uint32_t pid);
 void finalizar_proceso(uint32_t pid);
 void dump_memoria(uint32_t pid);

@@ -30,7 +30,7 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
             case INICIALIZAR_PROCESO: {
                 msg_init_proc init_msg;
                 recibir_estructura(&init_msg, deserializar_msg_init_proc, args->cliente_fd);
-                inicializar_estructuras(init_msg.pid, init_msg.tamanio_proceso);
+                inicializar_estructuras_memoria(init_msg.pid, init_msg.tamanio_proceso);
                 break;
             }
 
@@ -152,7 +152,7 @@ void* manejar_cliente_wrapper(void* arg) {
 void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger_ext, char* puerto) {
     int servidor_fd = iniciar_servidor(puerto);
     logger = logger_ext;
-
+    log_info(logger,"Servicio de memoria online");
     tabla_raiz_global = crear_tabla_niveles(3, 16); // 3 niveles, 16 entradas por tabla
 
     while (1) {
@@ -221,7 +221,7 @@ void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio) 
     log_info(logger, "Escribiendo en marco %d: '%s'", direccion_fisica, memoria_fisica[direccion_fisica]);
 }
 
-void inicializar_estructuras(uint32_t pid, uint32_t tamanio) {
+void inicializar_estructuras_memoria(uint32_t pid, uint32_t tamanio) {
     log_info(logger, "Inicializando estructuras para PID %d (tamanio %d)", pid, tamanio);
     // tabla_raiz_global ya creada
 }
