@@ -194,7 +194,6 @@ void serializar_msg_write_mem(void* estructura, t_paquete* paquete);
 void deserializar_msg_write_mem(void* buffer, void* estructura);
 
 //Funciones dump para que compile 
-void inicializar_estructuras_memoria(uint32_t pid, uint32_t tamanio);
 void suspender_proceso(uint32_t pid);
 void finalizar_proceso(uint32_t pid);
 void dump_memoria(uint32_t pid);

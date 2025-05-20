@@ -4,6 +4,8 @@
 #define MARCOS_TOTAL 1024
 #define TAM_PALABRA 64
 
+void inicializar_estructuras(uint32_t pid, uint32_t tamanio);
+
 // Simulación de marcos físicos reales
 char memoria_fisica[MARCOS_TOTAL][TAM_PALABRA];
 
