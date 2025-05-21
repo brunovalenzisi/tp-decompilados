@@ -10,6 +10,7 @@ uint32_t numero_pagina;
 uint32_t pid;
 uint32_t counter_hit;
 bool dirty;
+bool accedido;
 void* contenido_pagina; 
 }t_entrada_cache;
 
@@ -19,6 +20,7 @@ uint32_t cantidad_entradas;
 uint32_t counter_hit_total;
 uint32_t counter_miss_total;
 uint32_t tamanio_de_pagina;
+uint32_t puntero_reemplazo;
 bool* bitmap;
 t_entrada_cache* entradas;
 
