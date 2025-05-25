@@ -2,12 +2,13 @@
 #include "../include/cache.h"
 
 
-t_entrada_cache* entrada_cache_crear(uint32_t numero_pagina,uint32_t pid){
+t_entrada_cache* entrada_cache_crear(uint32_t numero_pagina,uint32_t numero_marco,uint32_t pid){
 
     t_entrada_cache* entrada=malloc(sizeof(t_entrada_cache));
     entrada->dirty=false;
     entrada->accedido=false;
     entrada->numero_pagina=numero_pagina;
+    entrada->numero_marco=numero_marco;
     entrada->pid=pid;
     entrada->counter_hit=0;
     entrada->contenido_pagina=calloc(tamanio_pagina,sizeof(char));//variable global del cpu obtenida por handshake con memoria
@@ -25,10 +26,11 @@ void entrada_cache_eliminar(t_entrada_cache* entrada) {
 
 
 
-t_cache* cache_crear(){
+t_cache* cache_crear(int socket_conexion_memoria){
     uint32_t cantidad_entradas = config_get_int_value(config, "ENTRADAS_CACHE");
 
     t_cache* cache = malloc(sizeof(t_cache));
+    cache->socket_conexion_memoria=socket_conexion_memoria;
     cache->cantidad_entradas = cantidad_entradas;
     cache->counter_hit_total = 0;
     cache->counter_miss_total = 0;
@@ -120,6 +122,7 @@ void cache_mover_puntero_reemplazo(t_cache* cache){
 
 void entrada_cache_copiar(t_entrada_cache* destino, t_entrada_cache* origen, uint32_t tamanio) {
     destino->numero_pagina = origen->numero_pagina;
+    destino->numero_marco = origen->numero_marco;
     destino->pid = origen->pid;
     destino->counter_hit = origen->counter_hit;
     destino->dirty = origen->dirty;
@@ -127,7 +130,7 @@ void entrada_cache_copiar(t_entrada_cache* destino, t_entrada_cache* origen, uin
     memcpy(destino->contenido_pagina, origen->contenido_pagina, tamanio);
 }
 
-void cache_reemplazar_pagina(t_cache* cache, t_entrada_cache* entrada) {
+void cache_reemplazar_pagina(t_cache* cache, t_entrada_cache* entrada) { //falta agregar la funcion de actualizacion en memoria if dirty
     char* algoritmo = config_get_string_value(config,"REEMPLAZO_CACHE");
     bool reemplazado = false;
 
@@ -196,11 +199,31 @@ void cache_agregar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t pid){
 }
 
 
+void cache_modificar_pagina(t_cache* cache,uint32_t numero_pagina,uint32_t pid, uint32_t byte_inicio,uint32_t offset,void* data){
+    t_entrada_cache* entrada=cache_buscar_pagina(cache,numero_pagina,pid);
+    if(entrada!=NULL&& byte_inicio+offset<=cache->tamanio_de_pagina){
+        void* contenido_pagina=entrada->contenido_pagina;
+    memcpy(contenido_pagina+byte_inicio,data,offset);
+        entrada->dirty=true;
+        }
+    
+}
+
+void cache_actualizar_memoria(t_cache* cache,t_entrada_cache* entrada){
+
+
+
+
+
+
+}
+
 /*
 
-cache_agregar_pagina;
-cache_reemplazar_pagina;
-cache_eliminar_pagina;
-cache_modificar_pagina;
+
+cache_actualizar_memoria;
+
+
+
 cache_desalojar_proceso;
-cache_actualizar_memoria;*/
+*/

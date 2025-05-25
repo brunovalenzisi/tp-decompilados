@@ -12,10 +12,12 @@ uint32_t counter_hit;
 bool dirty;
 bool accedido;
 void* contenido_pagina; 
+uint32_t numero_marco;
 }t_entrada_cache;
 
 
 typedef struct{
+int socket_conexion_memoria;
 uint32_t cantidad_entradas;
 uint32_t counter_hit_total;
 uint32_t counter_miss_total;
@@ -26,7 +28,7 @@ t_entrada_cache* entradas;
 
 }t_cache;
 
-t_entrada_cache* entrada_cache_crear(uint32_t numero_pagina,uint32_t pid);
+t_entrada_cache* entrada_cache_crear(uint32_t numero_pagina,uint32_t numero_marco,uint32_t pid);
 void entrada_cache_eliminar(t_entrada_cache* entrada);
 t_cache* cache_crear();
 t_entrada_cache* cache_buscar_pagina(t_cache* cache,uint32_t numero_pagina,uint32_t pid);
