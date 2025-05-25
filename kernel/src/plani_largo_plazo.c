@@ -76,46 +76,29 @@ void* inicializar_planificador_largo_plazo (void *arg) {
 
 
 
-/*Lo empieza ejecutando un hilo en el main... por ahora*/
-void *planificar_largo_plazo (void *arg){
 
-    if (size_cola(cola_new) == 0) {
-        t_pcb * pcb = crear_pcb();
+void *planificar_largo_plazo (void arg*) {
+    char *algoritmo_ingreso_ready = strdup(k_config->algoritmo_ingreso_ready); 
 
-        int conexion_memoria_efimera = iniciar_cliente(k_config->ip_memoria, k_config->puerto_memoria); 
-        /*Realizo un Handshake primero de confirmación con memoria*/
+    while(1) {
+        /*Si no hay procesos en NEW no se ejecuta quedando bloqueado el hilo*/
+        sem_wait(&sem_hay_procesos_new);
+        int conexion_efimera = iniciar_cliente(k_config->ip_memoria, k_config->puerto_memoria); 
+         /*verifico con size_cola para ver que hacer primero*/
+        int size = size_cola(cola_new); 
 
-        /*Luego le envío el paquete y veo si está OK*/
-           if (false) {
-            /*NO OK -> encolo en cola_new y cierro conexión*/
-                
-            agregar_pcb_cola_new(pcb); 
-            close(conexion_memoria_efimera);  
+        if (size == 0) {
+            t_pcb * pcb= desencolar_cola_new();
+            encolar_cola_ready(pcb); 
+            close(conexion_efimera);           
         }
-
-        /*OK -> ENCOLO EN COLA READY Y CIERRO CONEXIÓN */
-        encolar_cola_ready(pcb); 
-        close(conexion_memoria_efimera);       
-    } 
-    else {
-        char *algoritmo =  (char*)arg; 
-        if (strcmp(algoritmo, "PMCP") == 0)  {
-              
-        }
-        else if (strcmp(algoritmo, "FIFO") == 0) {
-        
-        }
-        /*Manejo d errores*/
-        else {
-
-            log_info(logger, "ERROR POR ALGORITMO MAL INGRESADO EN CONFIG");
-        }
-
-        free(algoritmo); 
 
     }
     
-    return NULL;
+
+    /*Por fuera habrá que ver si el planificador finaliza o no*/
+    return NULL; 
+
 }
 
 void *consumidor_cola_new (void* arg) {
@@ -185,9 +168,11 @@ void pmcp (){
 }
 
 void fifo() {
+
+
     t_pcb *pcb_obtenido = desencolar_cola_new(); 
     int conexion_efimera = iniciar_cliente(k_config->ip_memoria, k_config->puerto_memoria); 
-    transitar_ready_fifo(); /*SI OK*/
+
 
     if (false) /*NO OK PETICIÓN A MEMORIA*/
     {

@@ -60,6 +60,11 @@ typedef struct {
     uint32_t tamanio;
 }t_proceso_a_enviar;
 
+typedef struct  {
+    t_list *lista;
+    pthread_mutex_t mx_lista;
+}t_lista;
+
 typedef struct{
     uint32_t id_cpu;
     int socket;
@@ -78,13 +83,15 @@ extern t_cola* cola_new;
 extern t_cola* cola_ready;
 extern t_cola* cola_susp_ready; 
 
+extern t_lista* procesos;
+
+
 extern sem_t sem_hay_procesos_new; 
 extern sem_t sem_hay_procesos_ready;
 extern sem_t sem_hay_procesos_suspended_ready; 
 
 extern t_controlador_susp_ready* controlador_sr; 
 
-extern char *algoritmo_plani_lp; 
 
 /* Funciones */
 t_pcb * crear_pcb(); 

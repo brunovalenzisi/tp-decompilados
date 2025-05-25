@@ -17,7 +17,6 @@ sem_t sem_hay_procesos_suspended_ready;
 
 t_controlador_susp_ready *controlador_sr = NULL; 
 
-char *algoritmo_plani_lp; 
 /*--------------------*/
 void cargar_config(char *path_config) {
     t_config* config = config_create(path_config);
@@ -63,6 +62,7 @@ t_pcb * crear_pcb () {
     pcb->pid=pid_contador;
     pid_contador++;
     pthread_mutex_unlock(&mx_pid_contador);
+    pcb->pc=0; 
     return pcb;
 }
 
