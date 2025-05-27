@@ -158,6 +158,14 @@ char* castear_interruption_code(interruption_code ic);
 int aceptar_cliente(int socket_servidor);
 void* lista_buscar(t_list* lista, void* dato, bool (*comparador)(void*, void*));
 
+void crear_buffer (t_paquete *paquete);
+t_paquete *crear_paquete(op_code op_code);
+void agregar_a_paquete (t_paquete * paquete, void * valor, uint32_t tamanio);
+void *serializar_paquete(t_paquete *paquete, int *tamanio);
+void *recibir_buffer(uint32_t *size, int socket_cliente);
+
+
+
 //---------------------------------Funciones de serializacion y deserealziacion para interactuar con memoria 
 //Estructiras para armar mensajes para memoria 
 
