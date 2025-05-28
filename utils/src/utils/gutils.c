@@ -70,8 +70,12 @@ void* lista_buscar(t_list* lista, void* dato, bool (*comparador)(void*, void*)) 
 }
 
 
-
-
+int esperar_cliente(int socket_servidor)
+{
+	// Aceptamos un nuevo cliente
+	int socket_cliente = accept(socket_servidor, NULL, NULL);
+	return socket_cliente;
+}
 
 
 
@@ -490,5 +494,72 @@ int recibir_payload(void* estructura,deserializador_t deserializador,int socket)
     deserializador(payload, estructura);
     free(payload);
     return 0;
+}
+
+
+
+bool send_proceso(int fd, char* archivo, uint32_t tamanio) {
+    size_t size; 
+    void *stream = serializar_proceso(&size,archivo, tamanio);
+    if (send(fd, stream, size, 0)!= size){
+        free(stream);
+        return false;
+    }   
+    free(stream);
+    return true; 
+
+}
+
+bool recv_proceso (int fd, char**archivo, uint32_t *tamanio){
+    size_t size_payload;
+    if (recv(fd, &size_payload, sizeof(size_t), 0) != sizeof(size_t)) {
+        return false;
+    }
+    void *stream =  malloc (sizeof(size_payload));
+
+    if (recv(fd, stream, size_payload, 0) != size_payload ) {
+        free(stream); 
+        return false;
+    }
+    descerializar_proceso(stream, archivo, tamanio);
+    free(stream);
+    return true; 
+}
+
+void *serializar_proceso(size_t *size,char* archivo,uint32_t tamanio){
+    size_t size_archivo = strlen(archivo)+1; 
+    *size = 
+            sizeof(op_code) 
+        +   sizeof(size_t)
+        +   sizeof(size_t)
+        +   size_archivo
+        +   sizeof(uint32_t);
+    size_t size_payload = *size - sizeof(op_code) - sizeof(size_t);     
+
+    void *stream = malloc (*size);
+    op_code code = PROCESO;
+
+    memcpy(stream, &code, sizeof(op_code));
+    memcpy(stream+sizeof(op_code), &size_payload, sizeof(size_t));
+    memcpy(stream+sizeof(op_code)+sizeof(size_t), &size_archivo, sizeof(size_t));
+    memcpy(stream+sizeof(op_code)+sizeof(size_t) + sizeof(size_t), archivo, size_archivo);
+    memcpy(stream+sizeof(op_code)+sizeof(size_t) + sizeof(size_t)+size_archivo, &tamanio, sizeof(uint32_t));
+
+
+    return stream;
+}
+
+
+
+void descerializar_proceso (void  *stream, char**archivo, uint32_t *tamanio) {
+    size_t size_archivo;
+    memcpy(&size_archivo, stream, sizeof(size_t));
+
+    char *r_archivo = malloc(sizeof(size_archivo));
+    memcpy(r_archivo, stream+sizeof(size_t), size_archivo);
+
+    *archivo =  r_archivo;  
+
+    memcpy(tamanio, stream+sizeof(size_t)+size_archivo, sizeof(uint32_t));
 }
 
