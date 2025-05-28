@@ -54,12 +54,6 @@ typedef struct {
 
 }t_controlador_susp_ready;
 
-/*Defino una estructura con los datos a enviar de un proceso a la memoria*/
-typedef struct {
-    char *archivo; 
-    uint32_t tamanio;
-}t_proceso_a_enviar;
-
 typedef struct  {
     t_list *lista;
     pthread_mutex_t mx_lista;

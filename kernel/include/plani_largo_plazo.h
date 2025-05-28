@@ -3,7 +3,7 @@
 
 #include "kernel.h"
 
-extern pthread_t hilo_planificar_largo_plazo; 
+// extern pthread_t hilo_planificar_largo_plazo; 
 
 
 t_pcb * desencolar_cola_new (void);

@@ -87,7 +87,6 @@ void inicializar_colas_estado (void){
 
 void inicializar_estructuras () {
     inicializar_colas_estado(); 
-    algoritmo_plani_lp = k_config->algoritmo_ingreso_ready; 
     sem_init(&sem_hay_procesos_new, 0, 0); 
     sem_init(&sem_hay_procesos_ready, 0, 0); 
     sem_init(&sem_hay_procesos_suspended_ready, 0, 0); 

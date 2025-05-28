@@ -44,7 +44,8 @@ typedef enum {
     FINALIZAR_PROCESO,
     DUMP_MEMORIA,
     PROCESS_ID,
-    INTERRUPTION
+    INTERRUPTION,
+    PROCESO
 } op_code;
 
 
@@ -96,9 +97,13 @@ typedef struct {
 } interruption;
 //------------------------------------------------------------- ESTRUCTURAS -------------------------------------------------------
 
-
-
-
+/*Esta estructura va a ser utilizada por los 3 módulos: Kernel - Memoria - CPU
+para las operaciones de iniciar_proceso: kernel -> memoria
+                    &   INIT_PROC      : CPU -> kernel  */
+typedef struct {
+    char *archivo; 
+    uint32_t tamanio;
+}t_proceso;
 
 
 
@@ -213,6 +218,17 @@ void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio);
 
 op_code recibir_operacion_seria(int socket);
 int recibir_payload(void* estructura,deserializador_t deserializador,int socket);
+
+
+/*funciones de prueba*/
+void *serializar_proceso(size_t *size, char *archivo, uint32_t tamanio); 
+void descerializar_proceso (void  *stream, char**archivo, uint32_t *tamanio); 
+
+bool recv_proceso (int fd, char**archivo, uint32_t *tamanio);
+bool send_proceso(int fd, char* archivo, uint32_t tamanio);
+
+
+int esperar_cliente(int socket_servidor); 
 
 
 #endif // UTILS_HELLO_H_

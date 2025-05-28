@@ -1,7 +1,7 @@
 #include "../include/plani_largo_plazo.h"
 
 /*Estructuras a ser utilizadas*/
-pthread_t hilo_planificar_largo_plazo; 
+extern pthread_t hilo_planificar_largo_plazo; 
 
 /*Por algoritmo FIFO*/
 t_pcb * desencolar_cola_new (void){
@@ -60,6 +60,8 @@ void transitar_ready_fifo (void){
 /*Empieza ejecutando esta función antes de la planificacion del 
  proceso main (o pid 0), debe respetarse este orden de ejecución*/
 void* inicializar_planificador_largo_plazo (void *arg) {
+    t_proceso * proceso = NULL;
+    
     log_info(logger, "PLANIFICADOR_LARGO_PLAZO PARADO, ESPERA ENTER POR TECLADO"); 
 
     char* algoritmo_elegido = strdup(k_config->algoritmo_ingreso_ready); 
@@ -71,13 +73,33 @@ void* inicializar_planificador_largo_plazo (void *arg) {
     free(leido);
     log_info(logger, "YA INGRESARON ENTER!");  
     log_info(logger, "EL ALGORITMO ELEGIDO ES: %s", algoritmo_elegido);
+    
+    /*Armar un paquete y enviar los datos fundamentales 
+    a memoria del proceso....
+    */
+    proceso = (t_proceso *) arg;
+    int conexion_efimera_memoria = iniciar_cliente(k_config->ip_memoria, k_config->puerto_memoria);
+
+    if (conexion_efimera_memoria == -1) {
+        log_info(logger,"fallo conexión memoria");
+        return NULL;
+    }
+
+    bool b = send_proceso(conexion_efimera_memoria, proceso->archivo, proceso->tamanio);
+    if (b == false) {
+        log_info(logger,"fallo send proceso");
+        return NULL; 
+    }
+
+
+
     return NULL; 
 }
 
 
 
 
-void *planificar_largo_plazo (void arg*) {
+void *planificar_largo_plazo (void *arg) {
     char *algoritmo_ingreso_ready = strdup(k_config->algoritmo_ingreso_ready); 
 
     while(1) {
@@ -180,4 +202,6 @@ void fifo() {
     }
 
     close(conexion_efimera);
+
 }
+
