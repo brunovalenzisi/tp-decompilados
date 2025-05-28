@@ -15,15 +15,6 @@ t_entrada_cache* entrada_cache_crear(uint32_t numero_pagina,uint32_t numero_marc
     return entrada;
 }
 
-void entrada_cache_eliminar(t_entrada_cache* entrada) {
-    if (entrada != NULL) {
-        if (entrada->contenido_pagina != NULL) {
-
-            free(entrada->contenido_pagina);
-        }
-        free(entrada);
-    }
-}
 
 
 
@@ -143,6 +134,9 @@ void cache_reemplazar_pagina(t_cache* cache, t_entrada_cache* entrada) { //falta
                 actual->accedido = false;
                 cache_mover_puntero_reemplazo(cache);
             } else {
+                if(actual->dirty){
+                    cache_actualizar_memoria(cache,actual);
+                }
                 entrada_cache_copiar(actual, entrada, cache->tamanio_de_pagina);
                 reemplazado = true;
             }
@@ -152,6 +146,9 @@ void cache_reemplazar_pagina(t_cache* cache, t_entrada_cache* entrada) { //falta
             t_entrada_cache* actual = &cache->entradas[cache->puntero_reemplazo];
 
             if (!actual->accedido && !actual->dirty) {
+                     if(actual->dirty){
+                    cache_actualizar_memoria(cache,actual);
+                }
                 entrada_cache_copiar(actual, entrada, cache->tamanio_de_pagina);
                 reemplazado = true;
                 break;
@@ -165,6 +162,9 @@ void cache_reemplazar_pagina(t_cache* cache, t_entrada_cache* entrada) { //falta
                 t_entrada_cache* actual = &cache->entradas[cache->puntero_reemplazo];
 
                 if (!actual->accedido && actual->dirty) {
+                         if(actual->dirty){
+                    cache_actualizar_memoria(cache,actual);
+                }
                     entrada_cache_copiar(actual, entrada, cache->tamanio_de_pagina);
                     reemplazado = true;
                     break;
@@ -177,8 +177,20 @@ void cache_reemplazar_pagina(t_cache* cache, t_entrada_cache* entrada) { //falta
 
         if (!reemplazado) {
             t_entrada_cache* actual = &cache->entradas[cache->puntero_reemplazo];
+                 if(actual->dirty){
+                    cache_actualizar_memoria(cache,actual);
+                }
             entrada_cache_copiar(actual, entrada, cache->tamanio_de_pagina);
         }
+    }
+}
+void entrada_cache_eliminar(t_entrada_cache* entrada) {
+    if (entrada != NULL) {
+        if (entrada->contenido_pagina != NULL) {
+
+            free(entrada->contenido_pagina);
+        }
+        free(entrada);
     }
 }
 
@@ -186,7 +198,21 @@ void cache_reemplazar_pagina(t_cache* cache, t_entrada_cache* entrada) { //falta
 
 
 void cache_agregar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t numero_marco, uint32_t pid){
+    int recibido;
     t_entrada_cache* nueva_entrada = entrada_cache_crear(numero_pagina,numero_marco, pid);
+    
+    msg_leer_mem leer = { .direccion_fisica = numero_marco, .tamanio = cache->tamanio_de_pagina};
+    enviar_estructura(&leer, LEER_MEMORIA, serializar_msg_leer_mem, cache->socket_conexion_memoria);
+
+  recibido=  recv(cache->socket_conexion_memoria,nueva_entrada->contenido_pagina, cache->tamanio_de_pagina, MSG_WAITALL);
+    if(recibido==-1){
+
+log_error(logger,"Error al recibir pagina desde memoria");
+
+    }
+
+else{
+
     int pos_entrada = cache_buscar_posicion_libre(cache);
 
     if (pos_entrada == -1) {
@@ -195,6 +221,8 @@ void cache_agregar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t numer
         cache->bitmap[pos_entrada] = true;
         entrada_cache_copiar(&cache->entradas[pos_entrada], nueva_entrada, cache->tamanio_de_pagina);
     }
+
+}
 
     entrada_cache_eliminar(nueva_entrada);  // Libera contenido correctamente
 }
@@ -211,20 +239,46 @@ void cache_modificar_pagina(t_cache* cache,uint32_t numero_pagina,uint32_t pid, 
 }
 
 void cache_actualizar_memoria(t_cache* cache,t_entrada_cache* entrada){
+    
+    msg_write_mem escribir = {
+        .direccion_fisica = entrada->numero_marco,
+        .tamanio = cache->tamanio_de_pagina,
+        .valor = entrada->contenido_pagina
+    };
+    
+    enviar_estructura(&escribir, ESCRIBIR_MEMORIA, serializar_msg_write_mem, cache->socket_conexion_memoria);
 
-
-
-
-
+    
+   
+    printf("Mensaje de escritura enviado.\n");
 
 }
 
-/*
+
+void cache_eliminar_entrada(t_cache* cache, int pos) {
+    if (cache->entradas[pos].contenido_pagina != NULL) {
+        free(cache->entradas[pos].contenido_pagina);
+        cache->entradas[pos].contenido_pagina = NULL;
+    }
+    cache->bitmap[pos] = false;
+}
+
+void cache_desalojar_proceso(t_cache* cache,uint32_t pid){
+
+    for(int i=0;i<cache->cantidad_entradas;i++){
+        if(cache->bitmap[i]){
+            if(cache->entradas[i].pid==pid){
+                t_entrada_cache* entrada=&cache->entradas[i];
+                if(entrada->dirty){
+                    cache_actualizar_memoria(cache,entrada);
+                    }
+                cache_eliminar_entrada(cache,i);
+            }
+
+        }
+
+    }
+
+}
 
 
-cache_actualizar_memoria;
-
-
-
-cache_desalojar_proceso;
-*/
