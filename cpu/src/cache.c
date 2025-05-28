@@ -18,6 +18,7 @@ t_entrada_cache* entrada_cache_crear(uint32_t numero_pagina,uint32_t numero_marc
 void entrada_cache_eliminar(t_entrada_cache* entrada) {
     if (entrada != NULL) {
         if (entrada->contenido_pagina != NULL) {
+
             free(entrada->contenido_pagina);
         }
         free(entrada);
@@ -184,8 +185,8 @@ void cache_reemplazar_pagina(t_cache* cache, t_entrada_cache* entrada) { //falta
 
 
 
-void cache_agregar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t pid){
-    t_entrada_cache* nueva_entrada = entrada_cache_crear(numero_pagina, pid);
+void cache_agregar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t numero_marco, uint32_t pid){
+    t_entrada_cache* nueva_entrada = entrada_cache_crear(numero_pagina,numero_marco, pid);
     int pos_entrada = cache_buscar_posicion_libre(cache);
 
     if (pos_entrada == -1) {
