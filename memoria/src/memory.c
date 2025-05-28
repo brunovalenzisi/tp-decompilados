@@ -21,6 +21,20 @@ t_config* cargar_configuracion(char* path) {
     return config_create(path);
 }
 
+
+t_memoria* memoria_crear(t_config* config){
+t_memoria* memoria=malloc(sizeof(t_memoria));
+memoria->entradas_tabla=config_get_int_value(config,"ENTRADAS_POR_TABLA");
+memoria->niveles_memoria=config_get_int_value(config,"CANTIDAD_NIVELES");
+memoria->tamanio_pagina=config_get_int_value(config,"TAM_PAGINA");
+//seguir completando aca todos los campos que se agreguen a t_memoria(tablas de paginas, heap, etc)
+
+return memoria;
+
+
+}
+
+
 void manejar_comunicacion_kernel(t_clienteArgs* args) {
     while (1) {
         //op_code_test_mem codigo_operacion = recibir_operacion(args->cliente_fd);
@@ -117,6 +131,7 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
 
 
 void manejar_cliente(t_clienteArgs* args) {
+    t_memoria* memoria=args->memoria;
     char tipo_cliente[10] = {0};
     int bytes = recv(args->cliente_fd, tipo_cliente, sizeof(tipo_cliente), 0);
 
@@ -129,12 +144,19 @@ void manejar_cliente(t_clienteArgs* args) {
     printf(" Tipo cliente recibido: '%s'\n", tipo_cliente);
 
     // RESPONDER AL HANDSHAKE
-    send(args->cliente_fd, "OK", strlen("OK") + 1, 0);
 
     if (strcmp(tipo_cliente, "KERNEL") == 0) {
+        send(args->cliente_fd, "OK", strlen("OK") + 1, 0);
         printf(" Conexión aceptada del Kernel\n");
+        send(args->cliente_fd, "OK", strlen("OK") + 1, 0);
         manejar_comunicacion_kernel(args);
     } else if (strcmp(tipo_cliente, "CPU") == 0) {
+        res_hsk_cpu_memoria res;
+        res.entradas_tabla=memoria->entradas_tabla;
+        res.niveles_memoria=memoria->niveles_memoria;
+        res.tamanio_pagina=memoria->tamanio_pagina;
+
+        enviar_estructura(&res,HANDSHAKE,serializar_res_hsk_cpu_memoria,args->cliente_fd);
         printf(" Conexión aceptada de una CPU\n");
         manejar_comunicacion_cpu(args);
     } else {

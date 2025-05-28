@@ -563,3 +563,10 @@ void descerializar_proceso (void  *stream, char**archivo, uint32_t *tamanio) {
     memcpy(tamanio, stream+sizeof(size_t)+size_archivo, sizeof(uint32_t));
 }
 
+
+void* serializar_res_hsk_cpu_memoria(void* resp,t_paquete* paquete ){
+res_hsk_cpu_memoria* res = (res_hsk_cpu_memoria *) resp;
+agregar_a_paquete(paquete, &res->entradas_tabla, sizeof(res->entradas_tabla));
+agregar_a_paquete(paquete, &res->niveles_memoria, sizeof(res->niveles_memoria));
+agregar_a_paquete(paquete, &res->tamanio_pagina, sizeof(res->tamanio_pagina));
+}

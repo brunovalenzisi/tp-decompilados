@@ -6,7 +6,11 @@
 
 
 typedef struct {
-    
+ uint32_t niveles_memoria; //avisar si cambian esto
+ uint32_t tamanio_pagina; //avisar si cambian esto
+ uint32_t entradas_tabla; //avisar si cambian esto
+
+ //ir agregando aca las estructuras de memoria(tabla de paginas, heap, etc)
 }t_memoria;
 typedef struct {
     int cliente_fd;
@@ -75,6 +79,7 @@ typedef struct {
 
 //----------------------FUNCIONES----------------------
 t_config * cargar_configuracion(char * path);
+t_memoria* memoria_crear(t_config* config);
 void manejar_cliente(t_clienteArgs* args);
 void manejar_cliente_correcto (void *un_parametro);
 void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger, char* puerto);

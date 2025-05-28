@@ -11,9 +11,9 @@ int main(int argc, char* argv[]) {
     int socketKD = iniciar_cliente(config_get_string_value(config, "IP_KERNEL"), config_get_string_value(config, "PUERTO_KERNEL_DISPATCH"));  // Socket cliente kernel Dispatch
     int socketM = iniciar_cliente(config_get_string_value(config, "IP_MEMORIA"), config_get_string_value(config, "PUERTO_MEMORIA"));   // Socket cliente Memoria
  
-    //handshakeMemoria(); // primero inicializa la memoria
+    handshakeMemoria(socketM); 
     log_info(logger, "Hola desde CPU con id: %s", idCPU);
-    handshakeKernel(idCPU, socketKI, socketKD);  // luego inicializa el kernel
+    handshakeKernel(idCPU, socketKI, socketKD);  
     
     pthread_mutex_t mutex_interrupcion;
     pthread_mutex_init(&mutex_interrupcion, NULL);
@@ -26,7 +26,7 @@ int main(int argc, char* argv[]) {
     
     op_code op_code;
     while (1) {
-        // Lógica principal de CPU (agregar según necesidades).
+        
 
 
     op_code=recibir_estructura(&process,deserialize_msg_process,socketKI);

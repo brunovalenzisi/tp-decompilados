@@ -171,6 +171,7 @@ void *recibir_buffer(uint32_t *size, int socket_cliente);
 
 
 
+
 //---------------------------------Funciones de serializacion y deserealziacion para interactuar con memoria 
 //Estructiras para armar mensajes para memoria 
 
@@ -194,6 +195,23 @@ typedef struct {
     uint32_t tamanio;
     char* valor;
 } msg_write_mem;
+
+typedef struct {
+   
+ uint32_t niveles_memoria; 
+ uint32_t tamanio_pagina; 
+ uint32_t entradas_tabla; 
+} res_hsk_cpu_memoria;
+
+
+
+
+
+
+
+
+
+
 void serializar_msg_pid(void* estructura, t_paquete* paquete);
 void deserializar_msg_pid(void* buffer, void* estructura);
 
@@ -229,6 +247,8 @@ bool send_proceso(int fd, char* archivo, uint32_t tamanio);
 
 
 int esperar_cliente(int socket_servidor); 
+
+void* serializar_res_hsk_cpu_memoria(void* resp,t_paquete* paquete);
 
 
 #endif // UTILS_HELLO_H_

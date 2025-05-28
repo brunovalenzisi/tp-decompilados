@@ -2,10 +2,12 @@
 
 int main() {
     t_log* logger = log_create("memoria.log", "Memoria", true, LOG_LEVEL_INFO);
-    t_config* config = cargar_configuracion("./memoria.config");
 
     // Acá podrías inicializar la estructura t_memoria si la necesitás
-    t_memoria* memoria = malloc(sizeof(t_memoria)); // completar con tus campos
+    t_config* config = cargar_configuracion("./memoria.config");
+    t_memoria* memoria=memoria_crear(config);
+
+    
 
     /*hardocdeado solo para pruebas*/
     // int escucha_memoria  = iniciar_servidor("8002"); 
@@ -36,9 +38,9 @@ int main() {
 
 
 
-    // Podrías usar el puerto del config más adelante
-    // char* puerto = "4044";
-    // iniciar_servicio_memoria(memoria, logger, puerto);
+    //Podrías usar el puerto del config más adelante
+    char* puerto = "4044";
+    iniciar_servicio_memoria(memoria, logger, puerto);
 
 
     log_destroy(logger);

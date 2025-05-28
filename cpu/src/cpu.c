@@ -41,10 +41,12 @@ void handshakeKernel(char* id_cpu, int socketKI, int socketKD) {
     }
 }
 
-void handshakeMemoria() {
-    // Implementar la lógica de handshake con memoria aquí si es necesario.
-
-
+void handshakeMemoria(int socket_memoria) {
+    int err;
+     response_handsake_cpu_memoria res;
+     char tipo_cliente[] = "KERNEL";
+     send(socket_memoria, tipo_cliente, sizeof(tipo_cliente), 0);
+     recibir_estructura
 }
 
 void* escuchar_interrupt(void* arg) { 
