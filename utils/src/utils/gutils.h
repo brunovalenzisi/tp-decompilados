@@ -249,6 +249,7 @@ bool send_proceso(int fd, char* archivo, uint32_t tamanio);
 int esperar_cliente(int socket_servidor); 
 
 void* serializar_res_hsk_cpu_memoria(void* resp,t_paquete* paquete);
+void deserialize_res_hsk_cpu_memoria(void* buffer,res_hsk_cpu_memoria* res);
 
 
 #endif // UTILS_HELLO_H_

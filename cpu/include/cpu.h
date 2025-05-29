@@ -47,6 +47,7 @@ void handshakeMemoria();
  * @return NULL.
  */
 void* escuchar_interrupt(void* arg);
+void ejecutar(msg_process* process,instruction* instruccion);
 
 /**
  * @brief Función principal que inicializa la configuración, los logs y los sockets para la CPU.

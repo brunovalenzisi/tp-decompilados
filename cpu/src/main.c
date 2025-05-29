@@ -9,9 +9,8 @@ int main(int argc, char* argv[]) {
 
     int socketKI = iniciar_cliente(config_get_string_value(config, "IP_KERNEL"), config_get_string_value(config, "PUERTO_KERNEL_INTERRUPT"));  // Socket cliente kernel Interrupt
     int socketKD = iniciar_cliente(config_get_string_value(config, "IP_KERNEL"), config_get_string_value(config, "PUERTO_KERNEL_DISPATCH"));  // Socket cliente kernel Dispatch
-    int socketM = iniciar_cliente(config_get_string_value(config, "IP_MEMORIA"), config_get_string_value(config, "PUERTO_MEMORIA"));   // Socket cliente Memoria
  
-    handshakeMemoria(socketM); 
+    handshakeMemoria(); 
     log_info(logger, "Hola desde CPU con id: %s", idCPU);
     handshakeKernel(idCPU, socketKI, socketKD);  
     
@@ -33,7 +32,7 @@ int main(int argc, char* argv[]) {
     if(op_code==PROCESS_ID){
 
        
-     ejecutar(&process,&instruccion,socketM);
+     ejecutar(&process,&instruccion);
 
 
 

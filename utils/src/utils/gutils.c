@@ -324,9 +324,8 @@ op_code recibir_estructura(void* estructura, deserializador_t deserializador, in
 
 
 int aceptar_cliente(int socket_servidor) {
-    struct sockaddr_in cliente_addr;
-    socklen_t addr_len = sizeof(cliente_addr);
-    int cliente_fd = accept(socket_servidor, (struct sockaddr*)&cliente_addr, &addr_len);
+    int cliente_fd = accept(socket_servidor, NULL,NULL);
+    saludar("nuevo cliente");
 
     if (cliente_fd == -1) {
         perror("Error al aceptar cliente");
@@ -570,3 +569,23 @@ agregar_a_paquete(paquete, &res->entradas_tabla, sizeof(res->entradas_tabla));
 agregar_a_paquete(paquete, &res->niveles_memoria, sizeof(res->niveles_memoria));
 agregar_a_paquete(paquete, &res->tamanio_pagina, sizeof(res->tamanio_pagina));
 }
+
+void deserialize_res_hsk_cpu_memoria(void* buffer,res_hsk_cpu_memoria* res){
+   uint32_t desplazamiento = 0;
+    uint32_t tamanio;
+
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&res->entradas_tabla, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
+
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&res->niveles_memoria, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
+    
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&res->tamanio_pagina, buffer + desplazamiento, tamanio);
+}
+

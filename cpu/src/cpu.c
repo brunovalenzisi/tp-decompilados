@@ -41,12 +41,19 @@ void handshakeKernel(char* id_cpu, int socketKI, int socketKD) {
     }
 }
 
-void handshakeMemoria(int socket_memoria) {
-    int err;
-     response_handsake_cpu_memoria res;
-     char tipo_cliente[] = "KERNEL";
-     send(socket_memoria, tipo_cliente, sizeof(tipo_cliente), 0);
-     recibir_estructura
+void handshakeMemoria() {
+    int socketM = iniciar_cliente(config_get_string_value(config, "IP_MEMORIA"), config_get_string_value(config, "PUERTO_MEMORIA"));
+     res_hsk_cpu_memoria res;
+        char tipo_cliente[10] = "CPU";  
+       send(socketM, tipo_cliente, sizeof(tipo_cliente), 0);
+   
+     recibir_estructura(&res,deserialize_res_hsk_cpu_memoria,socketM);
+     niveles_memoria=res.niveles_memoria;
+     tamanio_pagina=res.tamanio_pagina;
+     entradas_tabla=res.entradas_tabla; 
+
+
+     close(socketM);
 }
 
 void* escuchar_interrupt(void* arg) { 
@@ -67,7 +74,7 @@ void* escuchar_interrupt(void* arg) {
 
 
 
-fetch_code fetch(msg_process* process,instruction* instruccion,int socketM){
+fetch_code fetch(msg_process* process,instruction* instruccion){
     fetch_code f_code;
     
 
@@ -82,12 +89,12 @@ fetch_code fetch(msg_process* process,instruction* instruccion,int socketM){
 
 
 
-void ejecutar(msg_process* process,instruction* instruccion,int socketM){
+void ejecutar(msg_process* process,instruction* instruccion){
     fetch_code f_code;
     
     while(1){
 
-    f_code=fetch(process,instruccion,socketM);
+    f_code=fetch(process,instruccion);
     //decode();
     //execute();
     //check_interrupt(); // aca va el break

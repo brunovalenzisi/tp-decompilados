@@ -131,6 +131,7 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
 
 
 void manejar_cliente(t_clienteArgs* args) {
+        
     t_memoria* memoria=args->memoria;
     char tipo_cliente[10] = {0};
     int bytes = recv(args->cliente_fd, tipo_cliente, sizeof(tipo_cliente), 0);
@@ -148,14 +149,12 @@ void manejar_cliente(t_clienteArgs* args) {
     if (strcmp(tipo_cliente, "KERNEL") == 0) {
         send(args->cliente_fd, "OK", strlen("OK") + 1, 0);
         printf(" Conexión aceptada del Kernel\n");
-        send(args->cliente_fd, "OK", strlen("OK") + 1, 0);
         manejar_comunicacion_kernel(args);
     } else if (strcmp(tipo_cliente, "CPU") == 0) {
         res_hsk_cpu_memoria res;
         res.entradas_tabla=memoria->entradas_tabla;
         res.niveles_memoria=memoria->niveles_memoria;
         res.tamanio_pagina=memoria->tamanio_pagina;
-
         enviar_estructura(&res,HANDSHAKE,serializar_res_hsk_cpu_memoria,args->cliente_fd);
         printf(" Conexión aceptada de una CPU\n");
         manejar_comunicacion_cpu(args);
@@ -181,6 +180,7 @@ void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger_ext, char* puert
 
     while (1) {
         int cliente_fd = aceptar_cliente(servidor_fd);
+        
 
         t_clienteArgs* args = malloc(sizeof(t_clienteArgs));
         args->cliente_fd = cliente_fd;
