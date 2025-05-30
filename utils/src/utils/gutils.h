@@ -239,11 +239,8 @@ int recibir_payload(void* estructura,deserializador_t deserializador,int socket)
 
 
 /*funciones de prueba*/
-void *serializar_proceso(size_t *size, char *archivo, uint32_t tamanio); 
-void descerializar_proceso (void  *stream, char**archivo, uint32_t *tamanio); 
-
-bool recv_proceso (int fd, char**archivo, uint32_t *tamanio);
-bool send_proceso(int fd, char* archivo, uint32_t tamanio);
+void serializar_proceso(void *estructura, t_paquete* paquete);
+void descerializar_proceso(void *buffer, t_proceso *proceso); 
 
 
 int esperar_cliente(int socket_servidor); 

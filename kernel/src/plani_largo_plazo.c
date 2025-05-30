@@ -85,12 +85,7 @@ void* inicializar_planificador_largo_plazo (void *arg) {
         return NULL;
     }
 
-    bool b = send_proceso(conexion_efimera_memoria, proceso->archivo, proceso->tamanio);
-    if (b == false) {
-        log_info(logger,"fallo send proceso");
-        return NULL; 
-    }
-
+    enviar_estructura((void*)proceso, PROCESO, serializar_proceso, conexion_efimera_memoria);
 
 
     return NULL; 

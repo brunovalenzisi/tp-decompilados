@@ -222,6 +222,33 @@ void deserialize_response(void* buffer, response* res) {
     memcpy(res->msj, buffer + desplazamiento, tamanio);
 }
 
+
+void serializar_proceso(void *estructura, t_paquete* paquete){
+    t_proceso * proceso = (t_proceso*) estructura; 
+
+    agregar_a_paquete(paquete, &proceso->tamanio, sizeof(uint32_t));
+    agregar_a_paquete(paquete, proceso->archivo, sizeof(strlen(proceso->archivo)+1));
+
+}
+void descerializar_proceso(void *buffer, t_proceso *proceso){
+    uint32_t desplazamiento = 0;
+    uint32_t tamanio_archivo;
+
+    // Leer tamanio de proceso (uint32_t)
+    memcpy(&proceso->tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+
+    // Leer tamanio del archivo (uint32_t)
+    memcpy(&tamanio_archivo, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+
+    // Alocar memoria y copiar archivo
+    proceso->archivo = malloc(tamanio_archivo);
+    memcpy(proceso->archivo, buffer + desplazamiento, tamanio_archivo);
+
+}
+
+
 // void deserialize_handshake_cpu_kernel(void* buffer, handshake_cpu_kernel* hsk) {
 //     uint32_t desplazamiento = 0;
 //     uint32_t tamanio;
@@ -426,11 +453,6 @@ void serializar_msg_pid(void* estructura, t_paquete* paquete) {
 }
 
 
-
-
-
-
-
 void deserializar_msg_pid(void* buffer, void* estructura) {
     msg_pid* msg = (msg_pid*)estructura;
     uint32_t desplazamiento = 0;
@@ -497,70 +519,6 @@ int recibir_payload(void* estructura,deserializador_t deserializador,int socket)
 
 
 
-bool send_proceso(int fd, char* archivo, uint32_t tamanio) {
-    size_t size; 
-    void *stream = serializar_proceso(&size,archivo, tamanio);
-    if (send(fd, stream, size, 0)!= size){
-        free(stream);
-        return false;
-    }   
-    free(stream);
-    return true; 
-
-}
-
-bool recv_proceso (int fd, char**archivo, uint32_t *tamanio){
-    size_t size_payload;
-    if (recv(fd, &size_payload, sizeof(size_t), 0) != sizeof(size_t)) {
-        return false;
-    }
-    void *stream =  malloc (sizeof(size_payload));
-
-    if (recv(fd, stream, size_payload, 0) != size_payload ) {
-        free(stream); 
-        return false;
-    }
-    descerializar_proceso(stream, archivo, tamanio);
-    free(stream);
-    return true; 
-}
-
-void *serializar_proceso(size_t *size,char* archivo,uint32_t tamanio){
-    size_t size_archivo = strlen(archivo)+1; 
-    *size = 
-            sizeof(op_code) 
-        +   sizeof(size_t)
-        +   sizeof(size_t)
-        +   size_archivo
-        +   sizeof(uint32_t);
-    size_t size_payload = *size - sizeof(op_code) - sizeof(size_t);     
-
-    void *stream = malloc (*size);
-    op_code code = PROCESO;
-
-    memcpy(stream, &code, sizeof(op_code));
-    memcpy(stream+sizeof(op_code), &size_payload, sizeof(size_t));
-    memcpy(stream+sizeof(op_code)+sizeof(size_t), &size_archivo, sizeof(size_t));
-    memcpy(stream+sizeof(op_code)+sizeof(size_t) + sizeof(size_t), archivo, size_archivo);
-    memcpy(stream+sizeof(op_code)+sizeof(size_t) + sizeof(size_t)+size_archivo, &tamanio, sizeof(uint32_t));
-
-
-    return stream;
-}
-
-
-
-void descerializar_proceso (void  *stream, char**archivo, uint32_t *tamanio) {
-    size_t size_archivo;
-    memcpy(&size_archivo, stream, sizeof(size_t));
-
-    char *r_archivo = malloc(sizeof(size_archivo));
-    memcpy(r_archivo, stream+sizeof(size_t), size_archivo);
-
-    *archivo =  r_archivo;  
-
-    memcpy(tamanio, stream+sizeof(size_t)+size_archivo, sizeof(uint32_t));
-}
 
 
 void* serializar_res_hsk_cpu_memoria(void* resp,t_paquete* paquete ){
