@@ -105,10 +105,15 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                 break;
             }
             case ESCRIBIR_MEMORIA: {
+                response* res;
                 msg_write_mem wm;
                 recibir_payload(&wm,deserializar_msg_write_mem,args->cliente_fd);
                 printf("Escribir memoria: dir=%u, size=%u, val='%s'\n",wm.direccion_fisica, wm.tamanio, wm.valor);
                 escribir_memoria(wm.direccion_fisica, wm.valor, wm.tamanio);
+                res->status=OK;
+                res->msj="OK";
+                enviar_estructura(res,ESCRIBIR_MEMORIA,serializar_response,args->cliente_fd);
+
                 free(wm.valor);
                 break;
             }
@@ -152,6 +157,7 @@ void manejar_cliente(t_clienteArgs* args) {
         manejar_comunicacion_kernel(args);
     } else if (strcmp(tipo_cliente, "CPU") == 0) {
         res_hsk_cpu_memoria res;
+        res.status=OK;
         res.entradas_tabla=memoria->entradas_tabla;
         res.niveles_memoria=memoria->niveles_memoria;
         res.tamanio_pagina=memoria->tamanio_pagina;
@@ -230,7 +236,11 @@ char* leer_memoria(uint32_t direccion_fisica) {
 
 
 void enviar_valor(int fd, char* valor) {
-    send(fd, valor, strlen(valor) + 1, 0);
+    response res;
+    res.status=OK;
+    res.msj=valor;
+    enviar_estructura(&res,LEER_MEMORIA,serializar_msg_leer_mem,fd);
+       
 }
 
 void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio) {

@@ -6,14 +6,15 @@
 
 
 typedef struct {
-uint32_t numero_pagina;
-uint32_t pid;
-uint32_t counter_hit;
-bool dirty;
-bool accedido;
-void* contenido_pagina; 
-uint32_t numero_marco;
-}t_entrada_cache;
+    uint32_t numero_pagina;
+    uint32_t numero_marco;
+    uint32_t pid;
+    bool dirty;
+    bool accedido;
+    uint32_t counter_hit;
+    char* contenido_pagina;
+} t_entrada_cache;
+
 
 
 typedef struct{
@@ -28,7 +29,7 @@ t_entrada_cache* entradas;
 
 }t_cache;
 
-t_entrada_cache* entrada_cache_crear(uint32_t numero_pagina,uint32_t numero_marco,uint32_t pid);
+
 t_cache* cache_crear(int socket_conexion_memoria);
 void cache_eliminar(t_cache* cache);
 t_entrada_cache* cache_buscar_pagina(t_cache* cache,uint32_t numero_pagina,uint32_t pid);
@@ -43,7 +44,7 @@ void cache_modificar_pagina(t_cache* cache,uint32_t numero_pagina,uint32_t pid, 
 void cache_actualizar_memoria(t_cache* cache,t_entrada_cache* entrada);
 void cache_eliminar_entrada(t_cache* cache, int pos);
 void cache_desalojar_proceso(t_cache* cache,uint32_t pid);
-void entrada_cache_eliminar(t_entrada_cache* entrada) ;
+
 
 
 

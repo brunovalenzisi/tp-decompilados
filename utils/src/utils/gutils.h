@@ -197,7 +197,7 @@ typedef struct {
 } msg_write_mem;
 
 typedef struct {
-   
+    status status;
  uint32_t niveles_memoria; 
  uint32_t tamanio_pagina; 
  uint32_t entradas_tabla; 

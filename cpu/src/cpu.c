@@ -3,9 +3,9 @@
 
 
 bool interrumpido = false; 
-int niveles_memoria; //esto deberia salir del hanshake con memoria
-int tamanio_pagina; //esto deberia salir del hanshake con memoria
-int entradas_tabla; //esto deberia salir del hanshake con memoria
+int niveles_memoria =0; //esto deberia salir del hanshake con memoria
+int tamanio_pagina=0; //esto deberia salir del hanshake con memoria
+int entradas_tabla=0; //esto deberia salir del hanshake con memoria
 t_config* config;
 t_log* logger;
 
@@ -48,9 +48,16 @@ void handshakeMemoria() {
        send(socketM, tipo_cliente, sizeof(tipo_cliente), 0);
    
      recibir_estructura(&res,deserialize_res_hsk_cpu_memoria,socketM);
+     if(res.status==OK){
      niveles_memoria=res.niveles_memoria;
      tamanio_pagina=res.tamanio_pagina;
      entradas_tabla=res.entradas_tabla; 
+     }
+     else{
+
+        log_error(logger,"Hubo un error al conectar con memoria");
+        
+     }
 
 
      close(socketM);
