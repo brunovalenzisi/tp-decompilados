@@ -69,15 +69,21 @@ void tlb_reemplazar_entrada(t_tlb* tlb,t_entrada_tlb* entrada){  //FIFO o LRU
 
 }
 
-void tlb_agregar_entrada(t_tlb *tlb, t_entrada_tlb *entrada)
-{
+void tlb_agregar_entrada(t_tlb *tlb, uint32_t numero_pagina,uint32_t numero_marco)
+{   
+    t_entrada_tlb nueva_entrada;
+    nueva_entrada.marco=numero_marco;
+    nueva_entrada.pagina_virtual=numero_pagina;
+    nueva_entrada.contador_hit=0;
+
+
     int pos_entrada = tlb_buscar_lugar_disponible(tlb);
     if(pos_entrada==-1){
-        tlb_reemplazar_entrada(tlb,entrada);
+        tlb_reemplazar_entrada(tlb,&nueva_entrada);
     }
     else{
         tlb->bitmap_entradas[pos_entrada]=1;
-        tlb->entradas[pos_entrada]=*entrada;
+        tlb->entradas[pos_entrada]=nueva_entrada;
     }
 
 }

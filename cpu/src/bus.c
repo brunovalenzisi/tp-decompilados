@@ -4,18 +4,23 @@
 #include "../include/mmu.h"
 #include "../include/cache.h"
 
-status bus_hsk_cpu_memoria(int socketM)
-{
+
+int bus_iniciar_cliente(){
+return iniciar_cliente(config_get_string_value(config, "IP_MEMORIA"), config_get_string_value(config, "PUERTO_MEMORIA"));
+}
+
+status bus_hsk_cpu_memoria()
+{  int socket= bus_iniciar_cliente();
     res_hsk_cpu_memoria res;
     char tipo_cliente[10] = "CPU";
-    send(socketM, tipo_cliente, sizeof(tipo_cliente), 0);
+    send(socket, tipo_cliente, sizeof(tipo_cliente), 0);
 
-    recibir_estructura(&res, deserialize_res_hsk_cpu_memoria, socketM);
+    recibir_estructura(&res, deserialize_res_hsk_cpu_memoria, socket);
     return res.status;
 }
 
-status bus_enviar_msg_escribir_memoria(uint32_t marco, uint32_t tamanio, void *contenido_pagina, int socket)
-{
+status bus_enviar_msg_escribir_memoria(uint32_t marco, uint32_t tamanio, void *contenido_pagina)
+{   int socket= bus_iniciar_cliente();
     response res;
     status status = bus_hsk_cpu_memoria(socket);
     if (status == OK)
@@ -48,27 +53,25 @@ status bus_enviar_msg_escribir_memoria(uint32_t marco, uint32_t tamanio, void *c
     return res.status;
 }
 
-char* bus_enviar_msg_leer_memoria(uint32_t numero_marco,uint32_t tamanio_pagina,int socket)
+char * bus_enviar_msg_leer_memoria(uint32_t numero_marco, uint32_t tamanio_pagina)
 {
-
-response res;
+int socket= bus_iniciar_cliente();
+    response res;
     status status = bus_hsk_cpu_memoria(socket);
     if (status == OK)
     {
 
         msg_leer_mem leer = {
-        .direccion_fisica = numero_marco,
-        .tamanio = tamanio_pagina};
+            .direccion_fisica = numero_marco,
+            .tamanio = tamanio_pagina};
 
         enviar_estructura(&leer, LEER_MEMORIA, serializar_msg_leer_mem, socket);
 
-     
         recibir_estructura(&res, deserialize_response, socket);
         if (res.status == OK)
         {
             log_info(logger, "Memoria leida con exito");
             return res.msj;
-
         }
         else
         {
@@ -83,9 +86,46 @@ response res;
     }
     close(socket);
     return res.msj;
+}
+
+
+char* bus_enviar_msg_solicitar_instruccion(msg_process* process){
+    int socket= bus_iniciar_cliente();
+    response res;
+    status status = bus_hsk_cpu_memoria(socket);
+    if (status == OK)
+    {
+
+      
+        enviar_estructura(process, OBTENER_INSTRUCCION, serializar_msg_process, socket);
+
+        recibir_estructura(&res, deserialize_response, socket);
+        if (res.status == OK)
+        {
+            log_info(logger, "Intruccion obtenida");
+            return res.msj;
+        }
+        else
+        {
+
+            log_error(logger, "Hubo un error al obtener instruccion");
+        }
+    }
+    else
+    {
+
+        log_error(logger, "Hubo un error al conectar con memoria");
+    }
+    close(socket);
+    return res.msj;
+
+
+}
+
+uint32_t bus_enviar_msg_solicitar_marco(){
 
 
 
 
- 
+    
 }

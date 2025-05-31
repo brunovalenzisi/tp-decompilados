@@ -11,8 +11,8 @@ int main(int argc, char* argv[]) {
     int socketKD = iniciar_cliente(config_get_string_value(config, "IP_KERNEL"), config_get_string_value(config, "PUERTO_KERNEL_DISPATCH"));  // Socket cliente kernel Dispatch
  
     handshakeMemoria(); 
-    log_info(logger, "Hola desde CPU con id: %s", idCPU);
     handshakeKernel(idCPU, socketKI, socketKD);  
+    log_info(logger, "CPU iniciada con exito.id: %s", idCPU);
     
     pthread_mutex_t mutex_interrupcion;
     pthread_mutex_init(&mutex_interrupcion, NULL);
@@ -21,7 +21,7 @@ int main(int argc, char* argv[]) {
     pthread_create(&hilo_interrupt, NULL, escuchar_interrupt, &socketKI);
    
     msg_process process;
-    instruction instruccion;
+    
     
     op_code op_code;
     while (1) {
@@ -32,7 +32,7 @@ int main(int argc, char* argv[]) {
     if(op_code==PROCESS_ID){
 
        
-     ejecutar(&process,&instruccion);
+     ejecutar(&process);
 
 
 

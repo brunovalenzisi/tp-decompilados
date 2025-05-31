@@ -2,11 +2,11 @@
 #include "../include/cache.h"
 #include "../include/bus.h"
 
-t_cache* cache_crear(int socket_conexion_memoria) {
+t_cache* cache_crear() {
     uint32_t cantidad_entradas = config_get_int_value(config, "ENTRADAS_CACHE");
 
     t_cache* cache = malloc(sizeof(t_cache));
-    cache->socket_conexion_memoria = socket_conexion_memoria;
+  
     cache->cantidad_entradas = cantidad_entradas;
     cache->counter_hit_total = 0;
     cache->counter_miss_total = 0;
@@ -155,7 +155,7 @@ void cache_reemplazar_pagina(t_cache* cache, t_entrada_cache* nueva_entrada) {
 
 void cache_agregar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t numero_marco, uint32_t pid) {
 
-    char* nuevo_marco=bus_enviar_msg_leer_memoria(numero_marco,cache->tamanio_de_pagina,cache->socket_conexion_memoria);
+    char* nuevo_marco=bus_enviar_msg_leer_memoria(numero_marco,cache->tamanio_de_pagina);
     t_entrada_cache nueva_entrada;
     nueva_entrada.numero_pagina = numero_pagina;
     nueva_entrada.numero_marco = numero_marco;
@@ -184,7 +184,7 @@ void cache_modificar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t pid
 }
 
 void cache_actualizar_memoria(t_cache* cache, t_entrada_cache* entrada) {
-    status estado = bus_enviar_msg_escribir_memoria(entrada->numero_marco, cache->tamanio_de_pagina, entrada->contenido_pagina, cache->socket_conexion_memoria);
+    status estado = bus_enviar_msg_escribir_memoria(entrada->numero_marco, cache->tamanio_de_pagina, entrada->contenido_pagina);
     if (estado == ERROR) {
         log_error(logger, "Proceso finalizado por error conectando con memoria");
         exit(ERROR);

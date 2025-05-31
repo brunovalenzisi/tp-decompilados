@@ -70,10 +70,7 @@ typedef enum {
 } interruption_code;
 
 
-typedef enum{
-IS_IN_TLB,
-IS_IN_MEMORY
-}fetch_code;
+
 
 //------------------------------------------------------------- ESTRUCTURAS DE COMUNICACIÓN ---------------------------------------------
 
@@ -156,6 +153,7 @@ void deserialize_handshake_cpu_kernel(void* buffer, void* hsk);
 
 
 void deserialize_interruption(void* buffer, interruption* interrupcion);
+void serializar_msg_process(msg_process* msg, t_paquete* paquete);
 void deserialize_msg_process(void* buffer,msg_process* msg);
 
 char* castear_interruption_code(interruption_code ic);
@@ -177,6 +175,7 @@ void *recibir_buffer(uint32_t *size, int socket_cliente);
 
 typedef struct {
     uint32_t pid;
+    
 } msg_pid;
 
 typedef struct {

@@ -1,5 +1,6 @@
 #include "../include/cpu.h"
 #include "../include/tlb.h"
+#include "../include/bus.h"
 
 
 bool interrumpido = false; 
@@ -81,27 +82,26 @@ void* escuchar_interrupt(void* arg) {
 
 
 
-fetch_code fetch(msg_process* process,instruction* instruccion){
-    fetch_code f_code;
+fetch(msg_process* process,instruction* instruccion){
+  
     
-
-
-
-    //buscar_en_tlb();
-    //buscar_en_memoria();
-
-
-
+char* buffer=bus_enviar_msg_solicitar_instruccion(process);
+if(instruccion->data!=NULL){
+    free(instruccion->data);
+}
+instruccion->data=strdup(buffer);
+free(buffer);
 }
 
 
 
-void ejecutar(msg_process* process,instruction* instruccion){
-    fetch_code f_code;
+void ejecutar(msg_process* process){
+   
+    instruction instruction;
     
     while(1){
 
-    f_code=fetch(process,instruccion);
+    fetch(process,&instruction); // aca obtengo la instruccion en el campo instruction->data
     //decode();
     //execute();
     //check_interrupt(); // aca va el break

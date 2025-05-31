@@ -23,10 +23,8 @@ IC_EXIT
 }instruction_code;
 
 typedef struct{
-
-uint32_t fisical_direction;
 instruction_code code;
-t_buffer* data;
+char* data;
 }instruction;
 
 
@@ -47,7 +45,7 @@ void handshakeMemoria();
  * @return NULL.
  */
 void* escuchar_interrupt(void* arg);
-void ejecutar(msg_process* process,instruction* instruccion);
+void ejecutar(msg_process* process);
 
 /**
  * @brief Función principal que inicializa la configuración, los logs y los sockets para la CPU.

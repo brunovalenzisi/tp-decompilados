@@ -87,10 +87,12 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
         // 2) Despachamos y, para cada caso, llamamos a recibir_payload
         switch (codigo) {
             case OBTENER_INSTRUCCION: {
-                msg_pid pid_msg;
-                recibir_payload(&pid_msg,deserializar_msg_pid,args->cliente_fd);
-                printf(" PID recibido: %u\n", pid_msg.pid);
-                char* inst = obtener_instruccion(pid_msg.pid, 0);
+                msg_process process_msg;
+                
+
+                recibir_payload(&process_msg,deserialize_msg_process,args->cliente_fd);
+                printf(" PID recibido: %u\n", process_msg.PID);
+                char* inst = obtener_instruccion(process_msg.PID,process_msg.PC);
                 enviar_instruccion(args->cliente_fd, inst);
                 free(inst);
                 break;
@@ -220,8 +222,11 @@ char* obtener_instruccion(uint32_t pid, uint32_t pc) {
 
 
 void enviar_instruccion(int fd, char* instruccion) {
+    response res;
+    res.status=OK;
+    res.msj=instruccion;
+    enviar_estructura(&res,OBTENER_INSTRUCCION,serializar_response,fd);
     printf("[debug] Enviando instrucción '%s' al socket %d\n", instruccion, fd);
-    send(fd, instruccion, strlen(instruccion) + 1, 0);
 }
 
 
