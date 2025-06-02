@@ -19,12 +19,14 @@ IC_GOTO,
 IC_IO,
 IC_INIT_PROC,
 IC_DUMP_MEMORY,
-IC_EXIT
+IC_EXIT,
+IC_INVALIDO
 }instruction_code;
 
 typedef struct{
 instruction_code code;
 char* data;
+char** splited_instruction;
 }instruction;
 
 
