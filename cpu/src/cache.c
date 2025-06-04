@@ -6,6 +6,12 @@ t_cache* cache_crear() {
     uint32_t cantidad_entradas = config_get_int_value(config, "ENTRADAS_CACHE");
 
     t_cache* cache = malloc(sizeof(t_cache));
+    if(cantidad_entradas>0){
+        cache->is_active=true;
+
+    }else{
+        cache->is_active=false;
+    }
   
     cache->cantidad_entradas = cantidad_entradas;
     cache->counter_hit_total = 0;

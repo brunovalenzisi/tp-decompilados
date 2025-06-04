@@ -20,6 +20,7 @@ typedef struct {
     t_entrada_tlb* entradas;
     bool* bitmap_entradas;
     uint64_t contador_hit_total;
+    bool is_active;
     
 } t_tlb;
 

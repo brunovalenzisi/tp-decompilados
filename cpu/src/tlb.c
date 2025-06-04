@@ -7,6 +7,11 @@ t_tlb *tlb_crear()
 
     t_tlb *tlb = malloc(sizeof(t_tlb));
     tlb->cantidad_entradas = cantidad_entradas;
+    if(cantidad_entradas>0){
+        tlb->is_active=true;
+    }else{
+        tlb->is_active=false;
+    }
 
     // Reservar memoria para entradas y bitmap
     tlb->indice_fifo=0;

@@ -2,6 +2,9 @@
 #define _CPU_H_
 
 #include <utils/gutils.h>
+#include <../include/mmu.h>
+#include <../include/tlb.h>
+#include <../include/cache.h>
 
 extern bool interrumpido; 
 extern int niveles_memoria; //esto deberia salir del hanshake con memoria
@@ -10,6 +13,9 @@ extern int entradas_tabla; //esto deberia salir del hanshake con memoria
 
 extern t_config* config;
 extern t_log* logger;
+extern t_mmu* mmu;
+extern t_tlb* tlb;
+extern t_cache* cache;
 
 typedef enum{
 IC_NOOP,
@@ -26,8 +32,14 @@ IC_INVALIDO
 typedef struct{
 instruction_code code;
 char* data;
-char** splited_instruction;
 }instruction;
+
+typedef struct{
+instruction_code code;
+char* operando;
+uint32_t direccion;
+}decoded_instruction;
+
 
 
 

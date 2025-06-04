@@ -26,6 +26,7 @@ uint32_t tamanio_de_pagina;
 uint32_t puntero_reemplazo;
 bool* bitmap;
 t_entrada_cache* entradas;
+bool is_active;
 
 }t_cache;
 

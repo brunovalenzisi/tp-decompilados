@@ -19,7 +19,7 @@ instruction_code castear_instruction_code(char* splited) {
 
 
 
-void split_instruction(instruction* ins){
+/*void split_instruction(instruction* ins){
     if (ins->splited_instruction != NULL) {
         string_array_destroy(ins->splited_instruction);
     }
@@ -41,3 +41,23 @@ void split_instruction(instruction* ins){
 void translate_instruction(instruction* ins){
 
 }
+
+
+
+
+
+void translate_instruction(instruction* ins){
+if(ins->code==IC_READ || ins->code==IC_WRITE){
+
+    if(tlb->is_active){
+
+
+    }
+
+
+}
+
+
+
+
+}*/

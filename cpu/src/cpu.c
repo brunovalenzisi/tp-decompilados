@@ -1,5 +1,7 @@
 #include "../include/cpu.h"
 #include "../include/tlb.h"
+#include "../include/mmu.h"
+#include "../include/cache.h"
 #include "../include/bus.h"
 #include "../include/utils_cpu.h"
 
@@ -10,6 +12,10 @@ int tamanio_pagina=0; //esto deberia salir del hanshake con memoria
 int entradas_tabla=0; //esto deberia salir del hanshake con memoria
 t_config* config;
 t_log* logger;
+t_cache* cache;
+t_mmu* mmu;
+t_tlb* tlb;
+
 
 void handshakeKernel(char* id_cpu, int socketKI, int socketKD) {
     int err = 0;
@@ -96,8 +102,11 @@ instruccion->data=strdup(buffer);
 free(buffer);
 }
 
+
+
 void decode(instruction* ins) {
-    split_instruction(ins);
+   // decode_instruction(ins);
+   // translate_instruction(ins);
 
 }
 
