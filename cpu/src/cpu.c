@@ -104,10 +104,11 @@ free(buffer);
 
 
 
-void decode(instruction* ins) {
-   // decode_instruction(ins);
-   // translate_instruction(ins);
-
+void* decode(instruction* ins) {
+    
+     char** splited_instruction=split_instruction(ins);
+     void* decoded_instruction= decode_instruction(ins,splited_instruction);
+     return decoded_instruction;
 }
 
 
@@ -118,13 +119,13 @@ void ejecutar(msg_process* process){
     instruction instruction;
     
     while(1){
-
+    //clear_instruction
     fetch(process,&instruction); // aca obtengo la instruccion en el campo instruction->data
 
-    //decode();
+    void* decoded_instruction=decode(&instruction);
     //execute();
     //check_interrupt(); // aca va el break
-
+    //liberar_estructuras
 
     }
 }

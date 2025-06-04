@@ -29,16 +29,54 @@ IC_EXIT,
 IC_INVALIDO
 }instruction_code;
 
+typedef struct {
+instruction_code type;  
+} Noop_instruction;
+
+typedef struct {
+    instruction_code type;      
+    uint32_t direccion;  
+    char* datos;    
+} Write_instruction;
+
+typedef struct {
+    instruction_code type;       
+    uint32_t direccion;   
+    uint32_t tamanio;      
+} Read_instruction;
+
+typedef struct {
+   instruction_code type;     
+    uint32_t valor;      
+} Goto_instruction;
+
+typedef struct {
+    instruction_code type;     
+    char* dispositivo; 
+    uint32_t tiempo;      
+} IO_instruction;
+
+typedef struct {
+    instruction_code type;          
+    char* archivo;      
+    uint32_t tamanio;         
+} Init_proc_instruction;
+
+typedef struct {
+    instruction_code type;  
+} Dump_memory_instruction;
+
+typedef struct {
+   instruction_code type;  
+} Exit_instruction;
+
+
+
 typedef struct{
 instruction_code code;
 char* data;
 }instruction;
 
-typedef struct{
-instruction_code code;
-char* operando;
-uint32_t direccion;
-}decoded_instruction;
 
 
 

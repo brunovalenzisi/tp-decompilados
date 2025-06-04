@@ -3,9 +3,9 @@
 
 #include <utils/gutils.h>
 #include <../include/cpu.h>
-void split_instruction(instruction* ins);
+char** split_instruction(instruction* ins);
 instruction_code castear_instruction_code(char* splited);
-void translate_instruction(instruction* ins);
+
 
 
 
