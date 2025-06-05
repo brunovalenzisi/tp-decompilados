@@ -98,6 +98,7 @@ void handshakeMemoria();
  */
 void* escuchar_interrupt(void* arg);
 void ejecutar(msg_process* process);
+int iniciar_comunicacion_memoria();
 
 /**
  * @brief Función principal que inicializa la configuración, los logs y los sockets para la CPU.

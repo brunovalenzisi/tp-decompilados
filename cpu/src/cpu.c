@@ -71,6 +71,26 @@ void handshakeMemoria() {
      close(socketM);
 }
 
+int iniciar_comunicacion_memoria() {
+    int socketM = iniciar_cliente(config_get_string_value(config, "IP_MEMORIA"), config_get_string_value(config, "PUERTO_MEMORIA"));
+     res_hsk_cpu_memoria res;
+        char tipo_cliente[10] = "CPU";  
+       send(socketM, tipo_cliente, sizeof(tipo_cliente), 0);
+   
+     recibir_estructura(&res,deserialize_res_hsk_cpu_memoria,socketM);
+     if(res.status==OK){
+     return socketM;
+     }
+     else{
+
+        log_error(logger,"Hubo un error al conectar con memoria");
+        close(socketM);
+        
+     }
+}
+
+
+
 void* escuchar_interrupt(void* arg) { 
     int socketKI = *((int*)arg);
     
@@ -104,11 +124,35 @@ free(buffer);
 
 
 
-void* decode(instruction* ins) {
+void* decode(instruction* ins,instruction_code* code) {
     
      char** splited_instruction=split_instruction(ins);
-     void* decoded_instruction= decode_instruction(ins,splited_instruction);
+     void* decoded_instruction= decode_instruction(ins,splited_instruction,code);
      return decoded_instruction;
+}
+
+void execute(msg_process* process ,void* decoded_instruction,instruction_code code){
+
+switch (code)
+{
+case IC_DUMP_MEMORY:ejecutar_dump_memory(decoded_instruction);
+    break;
+case IC_EXIT:ejecutar_exit(decoded_instruction);
+    break;
+case IC_GOTO:ejecutar_goto(decoded_instruction);
+    break;
+case IC_INIT_PROC:ejecutar_init_proc(decoded_instruction);
+    break;
+case IC_IO:ejecutar_io(decoded_instruction);
+    break;
+case IC_NOOP:ejecutar_noop(decoded_instruction);
+    break;
+case IC_READ:ejecutar_read(decoded_instruction,process);
+    break;
+case IC_WRITE:ejecutar_write(decoded_instruction);
+    break;
+}
+
 }
 
 
@@ -119,13 +163,13 @@ void ejecutar(msg_process* process){
     instruction instruction;
     
     while(1){
-    //clear_instruction
+    instruction_code code;
     fetch(process,&instruction); // aca obtengo la instruccion en el campo instruction->data
-
-    void* decoded_instruction=decode(&instruction);
-    //execute();
+    void* decoded_instruction=decode(&instruction,&code);
+    execute(process,decoded_instruction,code);
     //check_interrupt(); // aca va el break
     //liberar_estructuras
+    //clear_instruction
 
     }
 }

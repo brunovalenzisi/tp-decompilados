@@ -45,11 +45,12 @@ char** split_instruction(instruction* ins){
 return splited_instruction;
 }
 
-void* decode_instruction(instruction* ins,char** splited_instruction){
+void* decode_instruction(instruction* ins,char** splited_instruction,instruction_code* code){
 int lineas=string_array_size(splited_instruction);
 
 
 ins->code=castear_instruction_code(splited_instruction[0]);
+*code=ins->code;
 if(ins->code==IC_NOOP){
     Noop_instruction* noop_ins=malloc(sizeof(Noop_instruction));
     noop_ins->type=IC_NOOP;
@@ -104,6 +105,61 @@ if(ins->code==IC_EXIT){
     return ex_ins;
 }     
 
+}
+
+
+void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion,char* valor) {
+   
+       
+    log_info(logger, "PID: %u, Accion: %s, Direccion fisica: %u, Valor: %s", pid, accion,direccion,valor);
+        
+    
+}
+
+uint32_t traducir_direccion_logica(){
+
+return 0;
+
+}
+
+
+
+
+    status ejecutar_read(void* decoded_instruction, msg_process* process){
+    Read_instruction* ins = (Read_instruction*)decoded_instruction;
+    uint32_t marco= traducir_direccion_logica(ins->direccion);
+    int socket=iniciar_comunicacion_memoria();
+    msg_leer_mem msj;
+    response res;
+    msj.direccion_fisica=marco;
+    msj.tamanio=ins->tamanio;
+    enviar_estructura(&msj,LEER_MEMORIA,serializar_msg_leer_mem,socket);
+    recibir_estructura(&res,deserialize_response,socket);
+    imprimir_valor(logger,process->PID,"LEER",marco,res.msj);
+    free(res.msj);
+    close(socket);
+    return OK;
+}
+status ejecutar_write(void* decoded_instruction){
+return 0;
+}
+status ejecutar_goto(void* decoded_instruction){
+return 0;
+}
+status ejecutar_dump_memory(void* decoded_instruction){
+return 0;
+}
+status ejecutar_noop(void* decoded_instruction){
+return 0;
+}
+status ejecutar_exit(void* decoded_instruction){
+return 0;
+}
+status ejecutar_init_proc(void* decoded_instruction){
+return 0;
+}
+status ejecutar_io(void* decoded_instruction){
+return 0;
 }
 
 
