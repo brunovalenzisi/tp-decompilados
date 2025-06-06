@@ -116,30 +116,91 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
     
 }
 
-uint32_t traducir_direccion_logica(){
 
-return 0;
+t_marco* solicitar_marco_memoria(socket,entrada_a_tabla){
+    t_marco nuevo_marco;
+    return &nuevo_marco;
+
 
 }
+
+
+
+
+
+
+   void manejar_read_en_cache(Read_instruction* ins,msg_process* process){
+
+        /* t_entrada_cache* entrada_cache=cache_buscar_pagina(cache,ins->direccion,process->PID);
+        if(entrada_cache!=NULL){
+            //resolver en cache;
+
+        }
+            else{
+            t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion);
+            uint32_t numero_marco;
+            if(entrada_tlb!=NULL){
+                numero_marco=entrada_tlb->marco;
+
+            }else{
+                int socket=iniciar_comunicacion_memoria();
+                t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
+                t_marco* nuevo_marco= solicitar_marco_memoria(socket,entrada_a_tabla);
+                //agregar marco a cache
+                //agregar numero de marco a tlb
+                
+                free(res.msj);
+                close(socket);
+                return OK;
+            }
+            }
+
+    */
+
+
+   }
+
+   void manejar_read_en_memoria(Read_instruction* ins,msg_process* process){
+                     uint32_t numero_marco;
+                     t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion);
+                     if(entrada_tlb!=NULL){
+                        numero_marco=entrada_tlb->marco;
+                        }
+                    else{
+                        t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
+                        t_marco* nuevo_marco= solicitar_marco_memoria(socket,entrada_a_tabla);
+                        numero_marco=nuevo_marco->numero;
+                        int socket=iniciar_comunicacion_memoria();
+                        msg_leer_mem msj;
+                        response res;
+                        msj.direccion_fisica=numero_marco;
+                        msj.tamanio=ins->tamanio;
+                        enviar_estructura(&msj,LEER_MEMORIA,serializar_msg_leer_mem,socket);
+                        recibir_estructura(&res,deserialize_response,socket);
+                        imprimir_valor(logger,process->PID,"LEER",numero_marco,res.msj);
+                        free(res.msj);
+                        free(nuevo_marco->buffer);
+                        close(socket);
+
+                    }
+
+   } 
+
 
 
 
 
     status ejecutar_read(void* decoded_instruction, msg_process* process){
     Read_instruction* ins = (Read_instruction*)decoded_instruction;
-    uint32_t marco= traducir_direccion_logica(ins->direccion);
-    int socket=iniciar_comunicacion_memoria();
-    msg_leer_mem msj;
-    response res;
-    msj.direccion_fisica=marco;
-    msj.tamanio=ins->tamanio;
-    enviar_estructura(&msj,LEER_MEMORIA,serializar_msg_leer_mem,socket);
-    recibir_estructura(&res,deserialize_response,socket);
-    imprimir_valor(logger,process->PID,"LEER",marco,res.msj);
-    free(res.msj);
-    close(socket);
-    return OK;
-}
+    if(cache->entradas>0){
+        manejar_read_en_cache(ins,process);
+    }
+    else{
+        manejar_read_en_memoria(ins,process);
+    };
+   
+    }
+
 status ejecutar_write(void* decoded_instruction){
 return 0;
 }

@@ -202,6 +202,12 @@ typedef struct {
  uint32_t entradas_tabla; 
 } res_hsk_cpu_memoria;
 
+typedef struct {
+ uint32_t numero;
+ char* buffer; 
+} t_marco;
+
+
 
 
 

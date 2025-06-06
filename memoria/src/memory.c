@@ -86,6 +86,9 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
 
         // 2) Despachamos y, para cada caso, llamamos a recibir_payload
         switch (codigo) {
+
+            /////falta el caso obtener marco (debe devolver un t_marco -esta en gutils.h-)
+
             case OBTENER_INSTRUCCION: {
                 msg_process process_msg;
                 
