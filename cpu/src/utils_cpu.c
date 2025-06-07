@@ -1,5 +1,6 @@
 #include "../include/utils_cpu.h"
 #include "../include/cpu.h"
+#include "../include/bus.h"
 
 
 instruction_code castear_instruction_code(char* splited) {
@@ -117,45 +118,35 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
 }
 
 
-t_marco* solicitar_marco_memoria(socket,entrada_a_tabla){
-    t_marco nuevo_marco;
-    return &nuevo_marco;
-
-
-}
-
-
-
-
 
 
    void manejar_read_en_cache(Read_instruction* ins,msg_process* process){
+            uint32_t numero_marco;
 
-        /* t_entrada_cache* entrada_cache=cache_buscar_pagina(cache,ins->direccion,process->PID);
-        if(entrada_cache!=NULL){
-            //resolver en cache;
+        t_entrada_cache* entrada_cache=cache_buscar_pagina(cache,ins->direccion,process->PID);
+        if(entrada_cache==NULL){
+            t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion);
+            if(entrada_tlb!=NULL){
+                numero_marco=entrada_tlb->marco;
+            }else{
+                t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
+                numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla);
+            }
+                char* buffer=bus_enviar_msg_leer_memoria(numero_marco,cache->tamanio_de_pagina);
+                tlb_agregar_entrada(tlb,ins->direccion,numero_marco);
+                cache_agregar_pagina(cache,ins->direccion,numero_marco,buffer,process->PID);  
+                imprimir_valor(logger,process->PID,"LEER",numero_marco,buffer);
+                free(buffer);
 
         }
             else{
-            t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion);
-            uint32_t numero_marco;
-            if(entrada_tlb!=NULL){
-                numero_marco=entrada_tlb->marco;
-
-            }else{
-                int socket=iniciar_comunicacion_memoria();
-                t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
-                t_marco* nuevo_marco= solicitar_marco_memoria(socket,entrada_a_tabla);
-                //agregar marco a cache
-                //agregar numero de marco a tlb
+           
+                imprimir_valor(logger,process->PID,"LEER",entrada_cache->numero_marco,entrada_cache->contenido_pagina);
                 
-                free(res.msj);
-                close(socket);
-                return OK;
-            }
+           
             }
 
-    */
+    
 
 
    }
@@ -163,27 +154,17 @@ t_marco* solicitar_marco_memoria(socket,entrada_a_tabla){
    void manejar_read_en_memoria(Read_instruction* ins,msg_process* process){
                      uint32_t numero_marco;
                      t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion);
-                     if(entrada_tlb!=NULL){
-                        numero_marco=entrada_tlb->marco;
-                        }
-                    else{
+                     if(entrada_tlb==NULL){
                         t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
-                        t_marco* nuevo_marco= solicitar_marco_memoria(socket,entrada_a_tabla);
-                        numero_marco=nuevo_marco->numero;
-                        int socket=iniciar_comunicacion_memoria();
-                        msg_leer_mem msj;
-                        response res;
-                        msj.direccion_fisica=numero_marco;
-                        msj.tamanio=ins->tamanio;
-                        enviar_estructura(&msj,LEER_MEMORIA,serializar_msg_leer_mem,socket);
-                        recibir_estructura(&res,deserialize_response,socket);
-                        imprimir_valor(logger,process->PID,"LEER",numero_marco,res.msj);
-                        free(res.msj);
-                        free(nuevo_marco->buffer);
-                        close(socket);
-
-                    }
-
+                        numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla);
+                        tlb_agregar_entrada(tlb,ins->direccion,numero_marco);
+                        }
+                        else{
+                            numero_marco=entrada_tlb->marco;
+                            }
+                        char* buffer=bus_enviar_msg_leer_memoria(numero_marco,cache->tamanio_de_pagina);
+                        imprimir_valor(logger,process->PID,"LEER",numero_marco,buffer);
+                        free(buffer);
    } 
 
 
@@ -192,12 +173,12 @@ t_marco* solicitar_marco_memoria(socket,entrada_a_tabla){
 
     status ejecutar_read(void* decoded_instruction, msg_process* process){
     Read_instruction* ins = (Read_instruction*)decoded_instruction;
-    if(cache->entradas>0){
+    if(cache->cantidad_entradas>0){
         manejar_read_en_cache(ins,process);
     }
     else{
         manejar_read_en_memoria(ins,process);
-    };
+    }
    
     }
 

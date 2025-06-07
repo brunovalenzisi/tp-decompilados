@@ -87,8 +87,15 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
         // 2) Despachamos y, para cada caso, llamamos a recibir_payload
         switch (codigo) {
 
-            /////falta el caso obtener marco (debe devolver un t_marco -esta en gutils.h-)
-
+            case OBTENER_MARCO: {
+                msg_entrada_a_tabla entrada_a_tabla_msg;
+                
+                recibir_estructura(&entrada_a_tabla_msg,deserializar_msg_entrada_a_tabla,args->cliente_fd);
+                uint32_t numero_marco= obtener_marco(entrada_a_tabla_msg);
+                enviar_marco(numero_marco);
+                free(entrada_a_tabla_msg.entradas); // corregir para que libere todas las posiciones del array
+                break;
+            }
             case OBTENER_INSTRUCCION: {
                 msg_process process_msg;
                 
@@ -267,3 +274,17 @@ void inicializar_estructuras_memoria(uint32_t pid, uint32_t tamanio) {
     log_info(logger, "Inicializando estructuras para PID %d (tamanio %d)", pid, tamanio);
     // tabla_raiz_global ya creada
 }
+
+uint32_t obtener_marco(msg_entrada_a_tabla entrada){
+uint32_t numero_marco=0;
+return numero_marco;
+
+};
+
+
+void enviar_marco( uint32_t numero_marco){
+
+
+
+
+};

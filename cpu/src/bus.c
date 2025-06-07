@@ -122,10 +122,42 @@ char* bus_enviar_msg_solicitar_instruccion(msg_process* process){
 
 }
 
-uint32_t bus_enviar_msg_solicitar_marco(){
+uint32_t bus_enviar_msg_solicitar_marco(t_direccion_logica* entrada_a_tabla){
+    uint32_t numero_marco;
+int socket= bus_iniciar_cliente();
+    response res;
+    status status = bus_hsk_cpu_memoria(socket);
+    if (status == OK)
+    {
+
+        msg_entrada_a_tabla msg = {
+            .cantidad_entradas = entrada_a_tabla->cantidad_entradas,
+            .desplazamiento = entrada_a_tabla->desplazamiento,
+             .entradas= entrada_a_tabla->entradas
+            };
+
+        enviar_estructura(&msg, OBTENER_MARCO, serializar_msg_entrada_a_tabla, socket);
+
+        recibir_estructura(&res, deserialize_response, socket);
+        if (res.status == OK)
+        {
+            numero_marco = (uint32_t) strtoul(res.msj, NULL, 10);
+            log_info(logger, "Numero de marco obtenido con exito");
+        }
+        else
+        {
+
+            log_error(logger, "Hubo un error al obtener el marco");
+        }
+    }
+    else
+    {
+
+        log_error(logger, "Hubo un error al conectar con memoria");
+    }
+    free(res.msj);
+    close(socket);
+    return numero_marco;
 
 
-
-
-    
 }

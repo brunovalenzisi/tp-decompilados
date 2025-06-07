@@ -42,6 +42,7 @@ void cache_eliminar(t_cache* cache) {
 }
 
 t_entrada_cache* cache_buscar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t pid) {
+    if(cache->cantidad_entradas==0){return NULL;}
     for (int i = 0; i < cache->cantidad_entradas; i++) {
         if (cache->bitmap[i]) {
             if (cache->entradas[i].numero_pagina == numero_pagina && cache->entradas[i].pid == pid) {
@@ -159,9 +160,9 @@ void cache_reemplazar_pagina(t_cache* cache, t_entrada_cache* nueva_entrada) {
     }
 }
 
-void cache_agregar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t numero_marco, uint32_t pid) {
+void cache_agregar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t numero_marco, char* buffer, uint32_t pid) {
 
-    char* nuevo_marco=bus_enviar_msg_leer_memoria(numero_marco,cache->tamanio_de_pagina);
+   
     t_entrada_cache nueva_entrada;
     nueva_entrada.numero_pagina = numero_pagina;
     nueva_entrada.numero_marco = numero_marco;
@@ -169,7 +170,7 @@ void cache_agregar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t numer
     nueva_entrada.dirty = false;
     nueva_entrada.accedido = false;
     nueva_entrada.counter_hit = 0;
-    nueva_entrada.contenido_pagina = nuevo_marco;
+    nueva_entrada.contenido_pagina = buffer;
 
     int pos_entrada = cache_buscar_posicion_libre(cache);
     if (pos_entrada == -1) {
@@ -178,7 +179,7 @@ void cache_agregar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t numer
       entrada_cache_copiar(&cache->entradas[pos_entrada],&nueva_entrada,cache->tamanio_de_pagina);
       cache->bitmap[pos_entrada] = true;
     }
-    free(nuevo_marco);
+    
 }
 
 void cache_modificar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t pid, uint32_t byte_inicio, uint32_t offset, void* data) {

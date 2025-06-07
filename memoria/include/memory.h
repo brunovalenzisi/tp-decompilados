@@ -98,6 +98,9 @@ void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio);
 
 void enviar_instruccion(int fd, char* instruccion);
 void enviar_valor(int fd, char* valor);
+uint32_t obtener_marco(msg_entrada_a_tabla entrada);
+void enviar_marco( uint32_t numero_marco);
+
 
 
 

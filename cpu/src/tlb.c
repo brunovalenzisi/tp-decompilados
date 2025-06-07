@@ -101,6 +101,7 @@ bool tlb_comparar_pagina_virtual(void *elemento, void *contexto)
 }
 
 t_entrada_tlb* tlb_buscar_entrada(t_tlb* tlb, uint32_t* direccion) {
+    if(tlb->cantidad_entradas==0){return NULL;}
     t_entrada_tlb* encontrada = NULL;
 
     for (int i = 0; i < tlb->cantidad_entradas; i++) {

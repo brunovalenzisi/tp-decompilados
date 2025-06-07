@@ -43,6 +43,7 @@ t_direccion_logica *mmu_traducir(t_mmu *mmu, uint32_t direccion)
     numero_de_pagina = direccion / mmu->tamanio_pagina;
     desplazamiento = direccion % mmu->tamanio_pagina;
     mmu->direccion.desplazamiento = desplazamiento;
+    mmu->direccion.cantidad_entradas=mmu->cantidad_niveles;
 
     for (int i = 0; i < niveles; i++)
     {

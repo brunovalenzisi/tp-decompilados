@@ -36,6 +36,7 @@ typedef enum {
     HANDSHAKE = 0,
     OBTENER_INSTRUCCION,
     LEER_MEMORIA,
+    OBTENER_MARCO,
     ESCRIBIR_MEMORIA,
     TRADUCIR_DIRECCION,
     INICIALIZAR_PROCESO,
@@ -202,10 +203,12 @@ typedef struct {
  uint32_t entradas_tabla; 
 } res_hsk_cpu_memoria;
 
+
 typedef struct {
- uint32_t numero;
- char* buffer; 
-} t_marco;
+uint32_t desplazamiento;
+uint32_t cantidad_entradas;
+uint32_t* entradas;
+} msg_entrada_a_tabla;
 
 
 
@@ -216,6 +219,10 @@ typedef struct {
 
 
 
+
+
+void serializar_msg_entrada_a_tabla(void* estructura, t_paquete* paquete);
+void deserializar_msg_entrada_a_tabla(void* buffer, void* estructura);
 
 void serializar_msg_pid(void* estructura, t_paquete* paquete);
 void deserializar_msg_pid(void* buffer, void* estructura);

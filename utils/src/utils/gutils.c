@@ -578,7 +578,7 @@ agregar_a_paquete(paquete, &res->tamanio_pagina, sizeof(res->tamanio_pagina));
 
 void deserialize_res_hsk_cpu_memoria(void* buffer,res_hsk_cpu_memoria* res){
    uint32_t desplazamiento = 0;
-    uint32_t tamanio;
+   uint32_t tamanio;
 
     memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
     desplazamiento += sizeof(uint32_t);
@@ -599,4 +599,35 @@ void deserialize_res_hsk_cpu_memoria(void* buffer,res_hsk_cpu_memoria* res){
     desplazamiento += sizeof(uint32_t);
     memcpy(&res->tamanio_pagina, buffer + desplazamiento, tamanio);
 }
+
+
+void serializar_msg_entrada_a_tabla(void* estructura, t_paquete* paquete){
+    msg_entrada_a_tabla* msg = (msg_entrada_a_tabla*)estructura;
+    
+    agregar_a_paquete(paquete, &msg->desplazamiento, sizeof(msg->desplazamiento));
+    agregar_a_paquete(paquete, &msg->cantidad_entradas, sizeof(msg->cantidad_entradas));
+    agregar_a_paquete(paquete, msg->entradas, sizeof(*msg->entradas) * msg->cantidad_entradas);
+
+};
+void deserializar_msg_entrada_a_tabla(void* buffer, void* estructura){
+    msg_entrada_a_tabla* msg=(msg_entrada_a_tabla*)estructura;
+    int32_t desplazamiento = 0;
+    uint32_t tamanio;
+
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&msg->desplazamiento, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
+
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&msg->cantidad_entradas, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
+
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    msg->entradas=malloc(tamanio);
+    memcpy(msg->entradas,buffer + desplazamiento, tamanio);
+};
+
 

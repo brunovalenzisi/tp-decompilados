@@ -40,7 +40,7 @@ int cache_buscar_posicion_libre(t_cache* cache);
 void cache_mover_puntero_reemplazo(t_cache* cache);
 void entrada_cache_copiar(t_entrada_cache* destino, t_entrada_cache* origen, uint32_t tamanio);
 void cache_reemplazar_pagina(t_cache* cache, t_entrada_cache* entrada);
-void cache_agregar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t numero_marco, uint32_t pid);
+void cache_agregar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t numero_marco,char* buffer, uint32_t pid);
 void cache_modificar_pagina(t_cache* cache,uint32_t numero_pagina,uint32_t pid, uint32_t byte_inicio,uint32_t offset,void* data);
 void cache_actualizar_memoria(t_cache* cache,t_entrada_cache* entrada);
 void cache_eliminar_entrada(t_cache* cache, int pos);

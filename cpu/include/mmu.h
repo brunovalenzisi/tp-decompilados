@@ -6,6 +6,7 @@
 typedef struct{
 
 uint32_t desplazamiento;
+uint32_t cantidad_entradas;
 uint32_t* entradas;
 }t_direccion_logica;
 
