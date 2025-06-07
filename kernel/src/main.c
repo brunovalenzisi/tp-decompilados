@@ -7,10 +7,8 @@ int main(int argc, char* argv[]) {
     cargar_config("./kernel.config");
     logger=log_create("./logs/kernel_logs.log","Kernel",true,k_config->log_level);
     
-    t_proceso *proceso_kernel = malloc(sizeof(t_proceso));
-    proceso_kernel->archivo= strdup(argv[1]); 
-    proceso_kernel->tamanio = (uint32_t) atoi(argv[2]);
-
+    inicializar_estructuras(); 
+    inicializar_proceso_main(argv[1], argv[2]); 
 
 
     t_list* cpus_dispatch= list_create();

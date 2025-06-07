@@ -200,3 +200,9 @@ void fifo() {
 
 }
 
+void manejar_procesos (void) {
+    while (1) {
+        sem_wait(&sem_hay_procesos_new);
+
+    }
+}

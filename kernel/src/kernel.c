@@ -42,14 +42,6 @@ void * solo_prueba_iniciar_estructuras (void *){
 }
 
 
-void inicializar_pid_contador () {
-    pthread_mutex_init (&mx_pid_contador, NULL);    
-    pthread_mutex_lock(&mx_pid_contador);
-    pid_contador = 0;     
-    pthread_mutex_unlock(&mx_pid_contador);
-
-}
-
 void incrementar_pid_contador () {
     pthread_mutex_lock(&mx_pid_contador);
     pid_contador ++;
@@ -65,6 +57,14 @@ t_pcb * crear_pcb () {
     pcb->pc=0; 
     return pcb;
 }
+
+t_proceso * crear_proceso(char *nombre_archivo, char* tamanio_archivo){
+    t_proceso * proceso = malloc(sizeof(t_proceso));
+    proceso->archivo= strdup(nombre_archivo); 
+    proceso->tamanio = (uint32_t) atoi(tamanio_archivo); 
+    proceso->pcb = crear_pcb();
+    return proceso;
+} 
 
 
 /*Inicialización de colas*/
@@ -100,6 +100,13 @@ void agregar_pcb_cola_new (void* pcb){
     sem_post(&sem_hay_procesos_new);
 }
 
+void agregar_proceso_cola_new(void *proceso)
+{
+    pthread_mutex_lock(&cola_new->mx_cola);
+    queue_push(cola_new->cola, (void*) proceso);
+    pthread_mutex_unlock(&cola_new->mx_cola);
+    sem_post(&sem_hay_procesos_new);
+}
 void agregar_pcb_cola_ready(void *pcb) {
     pthread_mutex_lock(&cola_ready->mx_cola);
     queue_push(cola_ready->cola, (void*) pcb);
@@ -120,6 +127,13 @@ void* _min_pcb_size_cola_new(void* a, void* b) {
     t_pcb * un_pcb = (t_pcb *) a;
     t_pcb * otro_pcb = (t_pcb *) b;
     return un_pcb->size_pcb < otro_pcb->size_pcb? un_pcb : otro_pcb; 
+}
+
+void *_min_proceso_size_cola_new (void *a, void *b) 
+{
+    t_proceso * un_proceso = (t_proceso *) a;
+    t_proceso * otro_proceso = (t_proceso *) b;
+    return un_proceso->size_archivo < otro_proceso->size_archivo? un_proceso : otro_proceso;
 }
 
 
@@ -210,4 +224,9 @@ void *escuchar_cnxs_cpu_interrupt(void *arg)
             enviar_estructura(&res, HANDSHAKE, serializar_response, socket_cliente);
         }
     }
+}
+
+void inicializar_proceso_main(char * archivo_pseudo, char * tamanio_proceso) {
+    t_proceso *proceso_cero = crear_proceso(archivo_pseudo, tamanio_proceso);
+    agregar_proceso_cola_new (proceso_cero); 
 }
