@@ -3,154 +3,157 @@
 #include <utils/gutils.h>
 #include <commons/collections/list.h>
 #include <commons/collections/queue.h>
-#include <readline/readline.h> 
+#include <readline/readline.h>
 #include <readline/history.h>
-
 
 /*Respetar orden: 1-Estructuras, 2-Extern, 3..*/
 
-typedef struct {
-    uint32_t pid; 
+typedef struct
+{
+    uint32_t pid;
     uint32_t pc;
-    t_list * me; 
-    t_list * mt; 
+    t_list *me;
+    t_list *mt;
     uint8_t id_cpu; /*variable que me indica en que cpu está el pcb*/
-}t_pcb; 
+} t_pcb;
 
-typedef struct {
-    char * nombre_archivo;
+typedef struct
+{
+    char *nombre_archivo;
     uint32_t size_archivo;
-    t_pcb* pcb = NULL; 
-}
-t_proceso; 
+    t_pcb *pcb = NULL;
+} t_proceso;
 
-typedef struct {
-    char* ip_memoria; 
-    char* puerto_memoria; 
-    char* puerto_esc_interrupt;
-    char* puerto_esc_dispatch;
-    char* puerto_esc_io; 
-    char* algoritmo_pcp;
-    char* algoritmo_ingreso_ready;
-    char* alfa; 
-    char* est_inicial; 
-    char* tiempo_susp; 
+typedef struct
+{
+    char *ip_memoria;
+    char *puerto_memoria;
+    char *puerto_esc_interrupt;
+    char *puerto_esc_dispatch;
+    char *puerto_esc_io;
+    char *algoritmo_pcp;
+    char *algoritmo_ingreso_ready;
+    char *alfa;
+    char *est_inicial;
+    char *tiempo_susp;
     t_log_level log_level;
-} t_kernel_config; 
+} t_kernel_config;
 
-typedef enum {
-    KERNEL, 
-    CPU, 
-    MODULO_IO,     
+typedef enum
+{
+    KERNEL,
+    CPU,
+    MODULO_IO,
     /* OPERACIONES QUE SE REALIZAN CON MEMORIA*/
-    PEDIDO_INICIAR_PROCESO, /*OP QUE SE REALIZA PRIMERO PARA VER SI MEMORIA PUEDE INICIAR EL PROCESO*/ 
-    INICIAR_PROCESO,    
-    FINALIZAR_PROCESO, 
-    DUMPEAR_MEMORIA, 
+    PEDIDO_INICIAR_PROCESO, /*OP QUE SE REALIZA PRIMERO PARA VER SI MEMORIA PUEDE INICIAR EL PROCESO*/
+    INICIAR_PROCESO,
+    FINALIZAR_PROCESO,
+    DUMPEAR_MEMORIA,
     /*OPERACIONES QUE SE REALIZAN CON CPU*/
-    INIT_PROC, 
-    EXIT, 
-    DUMP_MEMORY, 
+    INIT_PROC,
+    EXIT,
+    DUMP_MEMORY,
     IO
-}op_code_kernel; 
+} op_code_kernel;
 
-
-/*op_code_kernel funciona de manera que las primeras 3 
+/*op_code_kernel funciona de manera que las primeras 3
 enum son para operaciones de tipo handshake, al ser
 cliente de memoria, debe mandar KERNEL para que memoria acepté y vea que hacer en base a eso
 y al ser server de CPU, IO, debe esperar CPU o IO y ver que hacer en base al módulo.
 */
 
 /*Estados-> 0:new, 1:ready, 2:exec, 3:blocked, 4:susp blocked, 5:susp ready, 6:exit*/
-typedef struct {
+typedef struct
+{
     uint32_t te;
-    uint32_t estado; 
+    uint32_t estado;
 
-}t_metricasEstadoCpu;
+} t_metricasEstadoCpu;
 
-typedef struct {
+typedef struct
+{
     t_queue *cola;
     pthread_mutex_t mx_cola;
 
-}t_cola;
+} t_cola;
 
-typedef struct {
+typedef struct
+{
     // int value; *me lo puedo manejar simplemente leyendo el valor de sem procesos susp_ready *
-    pthread_mutex_t mx_controlador; 
-    pthread_cond_t condicion; 
+    pthread_mutex_t mx_controlador;
+    pthread_cond_t condicion;
 
-}t_controlador_susp_ready;
+} t_controlador_susp_ready;
 
-typedef struct  {
+typedef struct
+{
     t_list *lista;
     pthread_mutex_t mx_lista;
-}t_lista;
+} t_lista;
 
-typedef struct{
+typedef struct
+{
     uint32_t id_cpu;
     int socket;
-}cpu;
+} cpu;
 
 /* Estructuras y variables globales del kernel */
 
-extern t_kernel_config* k_config; 
-extern t_log* logger;
+extern t_kernel_config *k_config;
+extern t_log *logger;
 
-extern uint32_t pid_contador; 
+extern uint32_t pid_contador;
 extern pthread_mutex_t mx_pid_contador;
 
 /* Colas/ listas de estados */
-extern t_cola* cola_new;
-extern t_cola* cola_ready;
-extern t_cola* cola_susp_ready; 
+extern t_cola *cola_new;
+extern t_cola *cola_ready;
+extern t_cola *cola_susp_ready;
 
-extern t_lista* procesos;
+extern t_lista *procesos;
 
-
-extern sem_t sem_hay_procesos_new; 
+extern sem_t sem_hay_procesos_new;
 extern sem_t sem_hay_procesos_ready;
-extern sem_t sem_hay_procesos_suspended_ready; 
+extern sem_t sem_hay_procesos_suspended_ready;
 
-extern t_controlador_susp_ready* controlador_sr; 
-
+extern t_controlador_susp_ready *controlador_sr;
 
 /* Funciones */
-t_pcb * crear_pcb(); 
-t_proceso * crear_proceso(char *nombre_archivo, char* tamanio_archivo); 
+t_pcb *crear_pcb();
+t_proceso *crear_proceso(char *nombre_archivo, char *tamanio_archivo);
+t_pcb *extraer_pcb_y_destruir_proceso(t_proceso *proceso);
 
-void cargar_config (char * path_config); 
-void inicializar_estructuras ();
-void incrementar_pid_contador ();
+void cargar_config(char *path_config);
+void inicializar_estructuras();
+void incrementar_pid_contador();
 
 /*Colas de estado*/
 void inicializar_colas_estado();
-void agregar_pcb_cola_new(void *pcb);
+void agregar_proceso_cola_new(void *proceso);
+
+/*Funciones del largo plazo*/
+
+/*Debería abstraerse esta función y hacer todos los casos para los cuáles 
+va a sacar el proceso según el algoritmo*/
+t_proceso * sacar_proceso_new (); 
 void agregar_pcb_cola_ready(void *pcb);
-void agregar_proceso_cola_new(void *proceso); 
 
-void inicializar_controlador_sr(); 
-
-void * solo_prueba_iniciar_estructuras (void *);
-
+void inicializar_controlador_sr();
+void *solo_prueba_iniciar_estructuras(void *);
 
 /*Funciones relacionadas a planificadores*/
-int size_cola (t_cola * cola_estado); 
-void* _min_pcb_size_cola_new(void* a, void* b); 
-void *_min_proceso_size_cola_new (void *a, void *b) ;
+int size_cola(t_cola *cola_estado);
 
+bool comparador_tamanio_proceso(void *a, void *b);
+void *_min_proceso_size_cola_new(void *a, void *b);
 
-void queue_push_front(t_queue* queue, void* element); 
-bool comparador_tamanio_proceso (void *a, void *b);
+void queue_push_front(t_queue *queue, void *element);
 
 /*Funciones de conexión*/
 void *escuchar_cnxs_cpu_dispatch(void *arg);
 void *escuchar_cnxs_cpu_interrupt(void *arg);
 
-
 /*Arma la estructura para un proceso 0 y lo deja en NEW*/
-void inicializar_proceso_main(char * archivo_pseudo, char * tamanio_proceso);
-
+void inicializar_proceso_main(char *archivo_pseudo, char *tamanio_proceso);
 
 #endif /* KERNEL_H_ */
-
-    

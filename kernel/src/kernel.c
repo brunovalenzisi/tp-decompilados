@@ -66,6 +66,13 @@ t_proceso * crear_proceso(char *nombre_archivo, char* tamanio_archivo){
     return proceso;
 } 
 
+t_pcb* extraer_pcb_y_destruir_proceso(t_proceso* proceso) {
+    t_pcb* pcb = proceso->pcb;
+    free(proceso->archivo);
+    free(proceso);
+    return pcb;
+}
+
 
 /*Inicialización de colas*/
 void inicializar_colas_estado (void){
@@ -93,12 +100,6 @@ void inicializar_estructuras () {
 }
 
 /*Productor de cola new*/
-void agregar_pcb_cola_new (void* pcb){
-    pthread_mutex_lock(&cola_new->mx_cola);
-    queue_push(cola_new->cola, (void*) pcb);
-    pthread_mutex_unlock(&cola_new->mx_cola);
-    sem_post(&sem_hay_procesos_new);
-}
 
 void agregar_proceso_cola_new(void *proceso)
 {
@@ -123,10 +124,12 @@ int size_cola(t_cola * cola_estado)
     return size; 
 }
 
-void* _min_pcb_size_cola_new(void* a, void* b) {
-    t_pcb * un_pcb = (t_pcb *) a;
-    t_pcb * otro_pcb = (t_pcb *) b;
-    return un_pcb->size_pcb < otro_pcb->size_pcb? un_pcb : otro_pcb; 
+
+bool comparador_tamanio_proceso (void *a, void *b) {
+    t_proceso* un_pcb = (t_proceso*) a;
+    t_proceso* otro_pcb = (t_proceso*) b;
+
+    return un_pcb->size_archivo < otro_pcb->size_archivo;
 }
 
 void *_min_proceso_size_cola_new (void *a, void *b) 
@@ -148,12 +151,7 @@ void queue_push_front(t_queue* queue, void* element) {
     list_add_in_index(queue->elements, 0, element);
 }
 
-bool comparador_tamanio_proceso (void *a, void *b) {
-    t_pcb* un_pcb = (t_pcb*) a;
-    t_pcb* otro_pcb = (t_pcb*) b;
 
-    return un_pcb->size_pcb < otro_pcb->size_pcb;
-}
 
 
 /*Funciones de conexión*/
@@ -230,3 +228,8 @@ void inicializar_proceso_main(char * archivo_pseudo, char * tamanio_proceso) {
     t_proceso *proceso_cero = crear_proceso(archivo_pseudo, tamanio_proceso);
     agregar_proceso_cola_new (proceso_cero); 
 }
+
+t_proceso * sacar_proceso_new () {
+    t_proceso * proceso = NULL;
+
+} 

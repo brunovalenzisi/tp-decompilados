@@ -4,27 +4,38 @@
 extern pthread_t hilo_planificar_largo_plazo; 
 
 /*Por algoritmo FIFO*/
-t_pcb * desencolar_cola_new (void){
+t_proceso * desencolar_cola_new (void){
     
-    t_pcb * pcb = NULL;
+    t_proceso * proceso = NULL;
     pthread_mutex_lock(&cola_new->mx_cola);
-    pcb = (t_pcb *) queue_pop(cola_new->cola);
+    proceso = (t_proceso *) queue_pop(cola_new->cola);
     pthread_mutex_unlock(&cola_new->mx_cola);
-    return pcb;
+    return proceso;
+}
+
+
+
+t_proceso* ordenar_cola_estado_y_sacar (t_cola * cola_estado) {
+    t_proceso *proceso_obtenido = NULL;
+    pthread_mutex_lock(&cola_estado->mx_cola);
+    list_sort(cola_estado->cola->elements, comparador_tamanio_proceso); 
+    proceso_obtenido = (t_proceso *) queue_pop(cola_estado->cola);
+    pthread_mutex_unlock(&cola_estado->mx_cola);
+    return proceso_obtenido; 
 }
 
 
 /*Por algoritmo proceso más chico primero*/
-t_pcb* sacar_pcb_chico_cola_new(void) {
+t_proceso* sacar_pcb_chico_cola_new(void) {
     pthread_mutex_lock(&cola_new->mx_cola);
     int size = list_size(cola_new->cola->elements);
-    t_pcb* pcb_min = NULL;
+    t_proceso* proceso_min = NULL;
     int index_min = 0;
 
     for (int i = 0; i < size; i++) {
-        t_pcb* pcb_actual = list_get(cola_new->cola->elements, i);
-        if (pcb_min == NULL || pcb_actual->size_pcb < pcb_min->size_pcb) {
-            pcb_min = pcb_actual;
+        t_proceso* proceso_actual = list_get(cola_new->cola->elements, i);
+        if (proceso_min == NULL || proceso_actual->size_archivo < proceso_min->size_archivo) {
+            proceso_min = proceso_actual;
             index_min = i;
         }
     }
@@ -32,7 +43,7 @@ t_pcb* sacar_pcb_chico_cola_new(void) {
     list_remove(cola_new->cola->elements, index_min);
 
     pthread_mutex_unlock(&cola_new->mx_cola);
-    return pcb_min;
+    return proceso_min;
 }
 
 
@@ -92,55 +103,59 @@ void* inicializar_planificador_largo_plazo (void *arg) {
 }
 
 
-
+/*función retorna el valor de un puntero, se usa por arriba de fifo y pmcp
+    por condición de mediano plazo
+*/
+void * leer_puntero_cola (){
+    pthread_mutex_lock(&cola_susp_ready->mx_cola);
+    void *puntero_cola = cola_susp_ready->cola; 
+    pthread_mutex_unlock(&cola_susp_ready->mx_cola);
+    return puntero_cola; 
+}
 
 void *planificar_largo_plazo (void *arg) {
+    
     char *algoritmo_ingreso_ready = strdup(k_config->algoritmo_ingreso_ready); 
+    void *puntero_cola_suspended_ready;
+    t_proceso *proceso = NULL;
+    /*llega proceso a new*/
+    sem_wait(&sem_hay_procesos_new); 
+    /*bloqueo la cola y operó sobre ella dependiendo de si hay más de un 
+    proceso*/
+    pthread_mutex_lock(&cola_new->mx_cola);
+    do
+    {
+        puntero_cola_suspended_ready = leer_puntero_cola();
 
-    while(1) {
-        /*Si no hay procesos en NEW no se ejecuta quedando bloqueado el hilo*/
-        sem_wait(&sem_hay_procesos_new);
-        int conexion_efimera = iniciar_cliente(k_config->ip_memoria, k_config->puerto_memoria); 
-         /*verifico con size_cola para ver que hacer primero*/
-        int size = size_cola(cola_new); 
-
-        if (size == 0) {
-            t_pcb * pcb= desencolar_cola_new();
-            encolar_cola_ready(pcb); 
-            close(conexion_efimera);           
+        /*cola de un proceso, solo saco el proceso y hago peticiones a memoria */
+        if (queue_size(cola_new->cola) == 1) {
+            proceso =(t_proceso*) queue_pop(cola_new->cola);
+            /*... demás operandos*/
         }
+        else {
+            switch (algoritmo_ingreso_ready)
+            {
+            case "FIFO":
+                proceso =(t_proceso*) queue_pop(cola_new->cola);
+                fifo (proceso);
 
-    }
+                break;
+            /*PMCP -> sacar el último que entró*/
+            default:
+                int size_new = list_size (cola_new->cola->elements); 
+                proceso = (t_proceso *) list_remove (cola_new->cola->elements, size_new-1);
+                
+                
+                break;
+            }
+            
+        } 
+
+    } while (puntero_cola_suspended_ready == NULL);
     
 
     /*Por fuera habrá que ver si el planificador finaliza o no*/
-    return NULL; 
-
-}
-
-void *consumidor_cola_new (void* arg) {
-
-    pthread_mutex_lock(&cola_susp_ready->mx_cola);
-    int value = queue_size(cola_susp_ready->cola);  
-    pthread_mutex_unlock(&cola_susp_ready->mx_cola); 
-
-    while (value != 0) {
-        pthread_mutex_lock(&controlador_sr->mx_controlador);
-        pthread_cond_wait(&controlador_sr->condicion, &controlador_sr->mx_controlador); 
-        pthread_mutex_unlock(&controlador_sr->mx_controlador);
-        log_info(logger, "HAY PROCESOS EN SUSP_READY..... NO SE PUEDE CONSUMIR NINGUNO DE NEW"); 
-
-            
-    }
-
-    
-    return NULL;
-}
-
-void *productor_cola_new (void *arg){
-    /*Ver como traer los datos del pcb acá*/
-    t_pcb *pcb = crear_pcb ();
-    agregar_pcb_cola_new(pcb);
+    pthread_mutex_unlock(&cola_new->mx_cola);
     return NULL; 
 }
 
@@ -157,46 +172,42 @@ bool cola_new_vacia () {
     }
 }
 
-/*Estos algoritmos manejan casos donde ya está creado el PCB entoncs solo debo acceder a su valor, ver su tamanio y meterlos a ready o no*/
-
-
-t_pcb* ordenar_cola_estado_y_sacar (t_cola * cola_estado) {
-    t_pcb *pcb_obtenido = NULL;
-    pthread_mutex_lock(&cola_estado->mx_cola);
-    list_sort(cola_estado->cola->elements, comparador_tamanio_proceso); 
-    pcb_obtenido = (t_pcb *) queue_pop(cola_estado->cola);
-    pthread_mutex_unlock(&cola_estado->mx_cola);
-    return pcb_obtenido; 
-}
-
+/*Estos algoritmos ya manejan casos donde la cola de procesos está ocupada por al menos
+2 procesos (>1) */
 void pmcp (){
-    t_pcb * pcb_obtenido = NULL; 
-    /*Si no no hay procesos no puedo sacar nada*/
-    sem_wait(&sem_hay_procesos_new); //SI NO HAY PROCESOS EN NEW, NO SE VA A EJECUTAR
-    
+
 
     /*Se libero espacio en memoria -> ordeno lista*/
     if (true) {
-        pcb_obtenido = ordenar_cola_estado_y_sacar(cola_new);
         /*mando estructuras, espero OK, sino encolo nomás */
 
     }
 
 }
 
-void fifo() {
+void fifo(t_proceso * proceso) {
 
-
-    t_pcb *pcb_obtenido = desencolar_cola_new(); 
-    int conexion_efimera = iniciar_cliente(k_config->ip_memoria, k_config->puerto_memoria); 
-
-
-    if (false) /*NO OK PETICIÓN A MEMORIA*/
+    int op_code;
+    // DESPUÉS DE LA CONEXIÓN Y HANDSHAKE DE MEMORIA
+    // -1 desencolo de cola_new el t_proceso
+    
+    // -2 envio en un paquete solo el tamanio a memoria 
+    // -3 memoira del otro lado verifica si tiene ese espacio 
+   
+    switch (op_code)
     {
-        agregar_pcb_cola_new(pcb_obtenido); 
-    }
+    case OK_TAMANIO:
+        /*enviar en un paquete el pid y archivo*/        
+        break;
+    
+    default:
 
-    close(conexion_efimera);
+        /*cualquier otra respuesta, va a ser NO_OK, vuelvo a agregar el proceso 
+        en cola_new y cierro conexion*/
+
+
+        break;
+    }
 
 }
 
