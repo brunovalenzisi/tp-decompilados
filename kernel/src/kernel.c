@@ -233,3 +233,19 @@ t_proceso * sacar_proceso_new () {
     t_proceso * proceso = NULL;
 
 } 
+
+int32_t handshake_kernel_memoria (int fd_conexion, op_code_kernel codigo_op) {
+    size_t bytes;
+    op_code_kernel resultado_handshake; 
+    
+    bytes = send (fd_conexion, &codigo_op, siezeof(int), 0 );
+    bytes = recv (fd_conexion, &resultado_handshake, sizeof(int), 0);
+
+    if (resultado_handshake == NO_OK_HANDSHAKE) {
+        close(fd_conexion); 
+        return -1;
+    } 
+
+    return 0; 
+
+}   

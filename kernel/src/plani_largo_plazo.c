@@ -124,7 +124,15 @@ void *planificar_largo_plazo (void *arg) {
     proceso*/
     pthread_mutex_lock(&cola_new->mx_cola);
     do
-    {
+    {   
+        /*la conexión se abrirá por arriba, con 
+        el determinado handshake, los mensajes de inicializar proceso se 
+        delegaran en las funciones de planificacion, incluido su cierre
+        */
+        int fd_conexion = iniciar_cliente(k_config->ip_memoria, k_config->puerto_memoria); 
+        if (handshake_kernel_memoria == -1) return;
+
+
         puntero_cola_suspended_ready = leer_puntero_cola();
 
         /*cola de un proceso, solo saco el proceso y hago peticiones a memoria */
@@ -142,10 +150,16 @@ void *planificar_largo_plazo (void *arg) {
                 break;
             /*PMCP -> sacar el último que entró*/
             default:
+                /*con cola_new bloqueada, debo determinar el
+                tamanio más chico de un proceso en la cola */
+                
+
                 int size_new = list_size (cola_new->cola->elements); 
                 proceso = (t_proceso *) list_remove (cola_new->cola->elements, size_new-1);
+                /*saco el último proceso y lo comparo con el resto */
+                pmcp(proceso, fd_conexion); 
                 
-                
+
                 break;
             }
             
@@ -158,6 +172,18 @@ void *planificar_largo_plazo (void *arg) {
     pthread_mutex_unlock(&cola_new->mx_cola);
     return NULL; 
 }
+
+uint32_t determninar_tamanio_mas_chico(t_queue *cola ){
+    t_proceso * proceso_mas_chico = list_get_minimum(cola->elements, _min_proceso_size_cola_new);
+    return proceso_mas_chico->size_archivo;
+}  
+
+
+bool enviar_peticion_proceso_memoria (t_proceso * proceso, int fd_conexion)  {
+    
+    return false; 
+}
+
 
 
 bool cola_new_vacia () {
@@ -174,14 +200,14 @@ bool cola_new_vacia () {
 
 /*Estos algoritmos ya manejan casos donde la cola de procesos está ocupada por al menos
 2 procesos (>1) */
-void pmcp (){
-
-
-    /*Se libero espacio en memoria -> ordeno lista*/
-    if (true) {
-        /*mando estructuras, espero OK, sino encolo nomás */
-
+void pmcp (t_proceso * proceso, int fd_conexion){
+    
+    uint32_t tamanio_pmc = determninar_tamanio_mas_chico(cola_new->cola);  
+    if(proceso->size_archivo <= tamanio_pmc) {
+        enviar_peticion_proceso_memoria (proceso); 
     }
+
+    
 
 }
 

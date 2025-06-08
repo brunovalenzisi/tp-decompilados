@@ -41,7 +41,7 @@ typedef struct
 
 typedef enum
 {
-    KERNEL,
+    KERNEL_HANDSHAKE,
     CPU,
     MODULO_IO,
     /* OPERACIONES QUE SE REALIZAN CON MEMORIA*/
@@ -53,7 +53,9 @@ typedef enum
     INIT_PROC,
     EXIT,
     DUMP_MEMORY,
-    IO
+    IO, 
+    OK_HANDHSAKE, 
+    NO_OK_HANDSHAKE
 } op_code_kernel;
 
 /*op_code_kernel funciona de manera que las primeras 3
@@ -153,7 +155,13 @@ void queue_push_front(t_queue *queue, void *element);
 void *escuchar_cnxs_cpu_dispatch(void *arg);
 void *escuchar_cnxs_cpu_interrupt(void *arg);
 
+
+int32_t handshake_kernel_memoria (int fd_conexion, op_code_kernel codigo_op);
+
+
 /*Arma la estructura para un proceso 0 y lo deja en NEW*/
 void inicializar_proceso_main(char *archivo_pseudo, char *tamanio_proceso);
+
+
 
 #endif /* KERNEL_H_ */

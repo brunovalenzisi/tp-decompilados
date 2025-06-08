@@ -31,6 +31,8 @@ void *leer_puntero_cola ();
 void pmcp();
 void fifo(t_proceso * proceso);
 
+bool enviar_peticion_proceso_memoria (t_proceso * proceso, int fd_conexion); 
+
 
 
 #endif
