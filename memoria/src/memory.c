@@ -15,6 +15,7 @@ tabla_paginas_t* tabla_raiz_global = NULL;
 //#include "../../utils/src/utils/gutils.h"
 t_log* logger = NULL;
 
+static t_memoria* memoria_global = NULL;
 
 
 t_config* cargar_configuracion(char* path) {
@@ -29,9 +30,11 @@ memoria->niveles_memoria=config_get_int_value(config,"CANTIDAD_NIVELES");
 memoria->tamanio_pagina=config_get_int_value(config,"TAM_PAGINA");
 //seguir completando aca todos los campos que se agreguen a t_memoria(tablas de paginas, heap, etc)
 
+memoria->tabla_raiz = crear_tabla_niveles(memoria->niveles_memoria,memoria->entradas_tabla);
+memoria->scripts    = dictionary_create();
+memoria->path_instrucciones = config_get_string_value(config, "PATH_INSTRUCCIONES");
+   
 return memoria;
-
-
 }
 
 
@@ -45,8 +48,14 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
         switch (codigo_operacion) {
             case INICIALIZAR_PROCESO: {
                 msg_init_proc init_msg;
-                recibir_estructura(&init_msg, deserializar_msg_init_proc, args->cliente_fd);
+                recibir_payload(&init_msg,deserializar_msg_init_proc,args->cliente_fd);
+                //recibir_estructura(&init_msg, deserializar_msg_init_proc, args->cliente_fd);
                 inicializar_estructuras_memoria(init_msg.pid, init_msg.tamanio_proceso);
+                char* ruta = string_from_format("%s/%u",args->memoria->path_instrucciones,init_msg.pid);
+                cargar_pseudocodigo(args->memoria,init_msg.pid,ruta);
+                response res = { .status = OK, .msj = "OK" };
+                enviar_estructura(&res,INICIALIZAR_PROCESO,serializar_response,args->cliente_fd);
+                free(ruta);
                 break;
             }
 
@@ -54,8 +63,8 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
             case FINALIZAR_PROCESO:
             case DUMP_MEMORIA: {
                 msg_pid pid_msg;
-                recibir_estructura(&pid_msg, deserializar_msg_pid, args->cliente_fd);
-
+                recibir_payload(&pid_msg,deserializar_msg_pid,args->cliente_fd);
+                //recibir_estructura(&pid_msg, deserializar_msg_pid, args->cliente_fd);
                 if (codigo_operacion == SUSPENDER_PROCESO)
                     suspender_proceso(pid_msg.pid);
                 else if (codigo_operacion == FINALIZAR_PROCESO)
@@ -102,9 +111,19 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
 
                 recibir_payload(&process_msg,deserialize_msg_process,args->cliente_fd);
                 printf(" PID recibido: %u\n", process_msg.PID);
-                char* inst = obtener_instruccion(process_msg.PID,process_msg.PC);
-                enviar_instruccion(args->cliente_fd, inst);
-                free(inst);
+                char* key = string_itoa(process_msg.PID);
+                t_list* insts = dictionary_get(args->memoria->scripts, key);
+                free(key);
+                char* instruccion;
+                if (!insts || process_msg.PC >= list_size(insts)) {
+                    log_warning(logger,"PID %u: PC %u fuera de rango", process_msg.PID, process_msg.PC);
+                    instruccion = strdup("NOOP");
+                } else {
+                    instruccion = strdup(list_get(insts, process_msg.PC));
+                }
+                response res = { .status = OK, .msj = instruccion };
+                enviar_estructura(&res,OBTENER_INSTRUCCION,serializar_response,args->cliente_fd);
+                free(instruccion);
                 break;
             }
             case LEER_MEMORIA: {
@@ -226,10 +245,23 @@ void dump_memoria(uint32_t pid) {
 }
 
 char* obtener_instruccion(uint32_t pid, uint32_t pc) {
-    log_info(logger, "Obteniendo instrucción para PID: %d, PC: %d", pid, pc);
-    return strdup("NOOP");  // Siempre retorna la misma para test
-}
+    // Convierte el PID a string para usarlo de clave
+    char* key = string_itoa(pid);
+    t_list* insts = dictionary_get(memoria_global->scripts, key);
+    free(key);
 
+    if (!insts) {
+        log_warning(logger, "PID %u no registrado", pid);
+        return strdup("NOOP");
+    }
+    if (pc >= list_size(insts)) {
+        log_warning(logger, "PID %u: PC %u fuera de rango (total=%u)",
+                    pid, pc, list_size(insts));
+        return strdup("NOOP");
+    }
+    // Duplicá la cadena para que el caller la pueda free()
+    return strdup(list_get(insts, pc));
+}
 
 void enviar_instruccion(int fd, char* instruccion) {
     response res;
@@ -288,3 +320,26 @@ void enviar_marco( uint32_t numero_marco){
 
 
 };
+void cargar_pseudocodigo(t_memoria* memoria, uint32_t pid, const char* path) {
+    FILE* f = fopen(path, "r");
+    if (!f) {
+        log_error(logger, "No pude abrir %s para PID %u", path, pid);
+        return;
+    }
+
+    t_list* insts = list_create();
+    char* linea = NULL;
+    size_t len = 0;
+    ssize_t read;
+    while ((read = getline(&linea, &len, f)) != -1) {
+        if (read > 0 && linea[read-1] == '\n')
+            linea[read-1] = '\0';
+        list_add(insts, string_duplicate(linea));
+    }
+    free(linea);
+    fclose(f);
+
+    char* key = string_itoa(pid);
+    dictionary_put(memoria->scripts, key, insts);
+    free(key);
+}

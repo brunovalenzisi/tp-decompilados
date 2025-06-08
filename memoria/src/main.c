@@ -6,10 +6,20 @@ int main() {
     // Acá podrías inicializar la estructura t_memoria si la necesitás
     t_config* config = cargar_configuracion("./memoria.config");
     t_memoria* memoria=memoria_crear(config);
+    //Podrías usar el puerto del config más adelante
+    char* puerto = "4044";
+    iniciar_servicio_memoria(memoria, logger, puerto);
 
-    
 
-    /*hardocdeado solo para pruebas*/
+    log_destroy(logger);
+    config_destroy(config);
+    free(memoria);
+
+    return 0;
+}
+
+
+   /*hardocdeado solo para pruebas*/
     // int escucha_memoria  = iniciar_servidor("8002"); 
     // log_info(logger, "Servidor listo para recibir al cliente");
     // int cliente_socket  = esperar_cliente(escucha_memoria);
@@ -33,19 +43,3 @@ int main() {
     //             break;
     //         }
     //     }
-
-
-
-
-
-    //Podrías usar el puerto del config más adelante
-    char* puerto = "4044";
-    iniciar_servicio_memoria(memoria, logger, puerto);
-
-
-    log_destroy(logger);
-    config_destroy(config);
-    free(memoria);
-
-    return 0;
-}
