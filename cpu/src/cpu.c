@@ -111,7 +111,7 @@ void* escuchar_interrupt(void* arg) {
 
 
 
-fetch(msg_process* process,instruction* instruccion){
+void fetch(msg_process* process,instruction* instruccion){
   
     
 char* buffer=bus_enviar_msg_solicitar_instruccion(process);
@@ -131,25 +131,25 @@ void* decode(instruction* ins,instruction_code* code) {
      return decoded_instruction;
 }
 
-void execute(msg_process* process ,void* decoded_instruction,instruction_code code){
+status execute(msg_process* process ,void* decoded_instruction,instruction_code code){
 
 switch (code)
 {
-case IC_DUMP_MEMORY:ejecutar_dump_memory(decoded_instruction);
+case IC_DUMP_MEMORY:return ejecutar_dump_memory(decoded_instruction);
     break;
-case IC_EXIT:ejecutar_exit(decoded_instruction);
+case IC_EXIT:return ejecutar_exit(decoded_instruction);
     break;
-case IC_GOTO:ejecutar_goto(decoded_instruction);
+case IC_GOTO:return ejecutar_goto(decoded_instruction,process);
     break;
-case IC_INIT_PROC:ejecutar_init_proc(decoded_instruction);
+case IC_INIT_PROC:return ejecutar_init_proc(decoded_instruction);
     break;
-case IC_IO:ejecutar_io(decoded_instruction);
+case IC_IO:return ejecutar_io(decoded_instruction);
     break;
-case IC_NOOP:ejecutar_noop(decoded_instruction);
+case IC_NOOP:return ejecutar_noop(decoded_instruction);
     break;
-case IC_READ:ejecutar_read(decoded_instruction,process);
+case IC_READ:return ejecutar_read(decoded_instruction,process);
     break;
-case IC_WRITE:ejecutar_write(decoded_instruction,process);
+case IC_WRITE:return ejecutar_write(decoded_instruction,process);
     break;
 }
 
@@ -166,12 +166,19 @@ void ejecutar(msg_process* process){
     instruction_code code;
     fetch(process,&instruction); // aca obtengo la instruccion en el campo instruction->data
     void* decoded_instruction=decode(&instruction,&code);
-    execute(process,decoded_instruction,code);
+    status status=execute(process,decoded_instruction,code);
+    if(code!=IC_GOTO){
+        process->PC++;
+    }
+    if(status==INTERRUPTED){
+        break;
+    }
     //check_interrupt(); // aca va el break
     //liberar_estructuras
     //clear_instruction
 
     }
+    //devolver_proceso()
 }
 
 

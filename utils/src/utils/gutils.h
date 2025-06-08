@@ -55,6 +55,7 @@ typedef enum {
 
 typedef enum {
     OK,
+    INTERRUPTED,
     ERROR
 } status;
 

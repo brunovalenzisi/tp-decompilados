@@ -5,6 +5,10 @@
 #include <../include/cpu.h>
 char** split_instruction(instruction* ins);
 instruction_code castear_instruction_code(char* splited);
+status ejecutar_read(void* decoded_instruction, msg_process* process);
+status ejecutar_write(void* decoded_instruction,msg_process* process);
+status ejecutar_goto(void* decoded_instruction,msg_process* process);
+void ejecutar_syscall(void* instruction);
 
 
 

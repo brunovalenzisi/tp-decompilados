@@ -1,6 +1,7 @@
 #include "../include/utils_cpu.h"
 #include "../include/cpu.h"
 #include "../include/bus.h"
+#include <unistd.h>
 
 
 instruction_code castear_instruction_code(char* splited) {
@@ -208,6 +209,12 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
                         
    } 
 
+   void  ejecutar_syscall(void* instruction){
+
+
+
+   }
+
 
 
 
@@ -219,6 +226,7 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
     else{
         manejar_read_en_memoria(ins,process);
     }
+    return OK;
    
     }
 
@@ -230,26 +238,39 @@ status ejecutar_write(void* decoded_instruction,msg_process* process){
     else{
         manejar_write_en_memoria(ins,process);
     }
+    return OK;
 }
 
 
-status ejecutar_goto(void* decoded_instruction){
-return 0;
-}
-status ejecutar_dump_memory(void* decoded_instruction){
-return 0;
+status ejecutar_goto(void* decoded_instruction,msg_process* process){
+        Goto_instruction* ins=(Goto_instruction*)decoded_instruction;
+        process->PC=ins->valor;
+        return OK;
+        
 }
 status ejecutar_noop(void* decoded_instruction){
-return 0;
+    log_info(logger, "Ejecutando NOOP: sleep 500ms");
+    usleep(500);
+    return OK;
+}
+status ejecutar_dump_memory(void* decoded_instruction){
+     ejecutar_syscall(decoded_instruction);
+    return INTERRUPTED;
+
 }
 status ejecutar_exit(void* decoded_instruction){
-return 0;
+    
+    ejecutar_syscall(decoded_instruction);
+      return INTERRUPTED;
 }
 status ejecutar_init_proc(void* decoded_instruction){
-return 0;
+    ejecutar_syscall(decoded_instruction);
+    return INTERRUPTED;
 }
 status ejecutar_io(void* decoded_instruction){
-return 0;
+   
+    ejecutar_syscall(decoded_instruction);
+    return INTERRUPTED;
 }
 
 
