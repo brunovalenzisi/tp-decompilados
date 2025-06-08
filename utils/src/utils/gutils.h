@@ -23,14 +23,6 @@
 
 //------------------------------------------------------------- ENUMS ------------------------------------------------------------------
 
-/*typedef enum {
-    HANDSHAKE,
-    INSTRUCTION,
-    INTERRUPTION,
-    PROCESS
-} op_code;*/
-
-// OP CODE FUCNIONAL CON MEMEORIA
 
 typedef enum {
     HANDSHAKE = 0,
@@ -48,6 +40,9 @@ typedef enum {
     INTERRUPTION,
     PROCESO
 } op_code;
+
+
+
 
 
 typedef enum {
@@ -236,6 +231,8 @@ void deserializar_msg_leer_mem(void* buffer, void* estructura);
 void serializar_msg_write_mem(void* estructura, t_paquete* paquete);
 void deserializar_msg_write_mem(void* buffer, void* estructura);
 
+
+
 //Funciones dump para que compile 
 void suspender_proceso(uint32_t pid);
 void finalizar_proceso(uint32_t pid);
@@ -248,6 +245,9 @@ void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio);
 
 op_code recibir_operacion_seria(int socket);
 int recibir_payload(void* estructura,deserializador_t deserializador,int socket);
+
+
+
 
 
 /*funciones de prueba*/
@@ -263,5 +263,8 @@ int esperar_cliente(int socket_servidor);
 void* serializar_res_hsk_cpu_memoria(void* resp,t_paquete* paquete);
 void deserialize_res_hsk_cpu_memoria(void* buffer,res_hsk_cpu_memoria* res);
 
+
+
+//
 
 #endif // UTILS_HELLO_H_
