@@ -149,7 +149,7 @@ case IC_NOOP:ejecutar_noop(decoded_instruction);
     break;
 case IC_READ:ejecutar_read(decoded_instruction,process);
     break;
-case IC_WRITE:ejecutar_write(decoded_instruction);
+case IC_WRITE:ejecutar_write(decoded_instruction,process);
     break;
 }
 

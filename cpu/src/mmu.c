@@ -62,3 +62,14 @@ void mmu_destruir(t_mmu* mmu) {
         free(mmu);
     }
 }
+
+void mmu_eliminar_entrada_a_tabla(t_direccion_logica* direccion) {
+    if (direccion == NULL) return;
+
+    if (direccion->entradas != NULL) {
+        free(direccion->entradas);
+        direccion->entradas = NULL;
+    }
+
+    free(direccion);
+}

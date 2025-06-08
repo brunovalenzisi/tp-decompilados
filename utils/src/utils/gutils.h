@@ -207,6 +207,7 @@ typedef struct {
 typedef struct {
 uint32_t desplazamiento;
 uint32_t cantidad_entradas;
+uint32_t pid;
 uint32_t* entradas;
 } msg_entrada_a_tabla;
 

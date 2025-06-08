@@ -606,6 +606,7 @@ void serializar_msg_entrada_a_tabla(void* estructura, t_paquete* paquete){
     
     agregar_a_paquete(paquete, &msg->desplazamiento, sizeof(msg->desplazamiento));
     agregar_a_paquete(paquete, &msg->cantidad_entradas, sizeof(msg->cantidad_entradas));
+    agregar_a_paquete(paquete, &msg->pid, sizeof(msg->pid));
     agregar_a_paquete(paquete, msg->entradas, sizeof(*msg->entradas) * msg->cantidad_entradas);
 
 };
@@ -622,6 +623,11 @@ void deserializar_msg_entrada_a_tabla(void* buffer, void* estructura){
     memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
     desplazamiento += sizeof(uint32_t);
     memcpy(&msg->cantidad_entradas, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
+
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&msg->pid, buffer + desplazamiento, tamanio);
     desplazamiento += tamanio;
 
     memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));

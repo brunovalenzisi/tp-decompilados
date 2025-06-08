@@ -117,20 +117,18 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
     
 }
 
-
-
-
    void manejar_read_en_cache(Read_instruction* ins,msg_process* process){
             uint32_t numero_marco;
 
-        t_entrada_cache* entrada_cache=cache_buscar_pagina(cache,ins->direccion,process->PID);
-        if(entrada_cache==NULL){
+        bool is_in_cache=cache_contiene_pagina(cache,ins->direccion,process->PID);
+        if(!is_in_cache){
             t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion);
             if(entrada_tlb!=NULL){
                 numero_marco=entrada_tlb->marco;
             }else{
                 t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
-                numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla);
+                numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla,process->PID);
+                mmu_eliminar_entrada_a_tabla(entrada_a_tabla);
             }
                 char* buffer=bus_enviar_msg_leer_memoria(numero_marco,cache->tamanio_de_pagina);
                 tlb_agregar_entrada(tlb,ins->direccion,numero_marco);
@@ -140,14 +138,9 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
 
         }
             else{
-           
-                imprimir_valor(logger,process->PID,"LEER",entrada_cache->numero_marco,entrada_cache->contenido_pagina);
-                
-           
+                t_entrada_cache* entrada=cache_buscar_pagina(cache,ins->direccion,process->PID);
+                imprimir_valor(logger,process->PID,"LEER",entrada->numero_marco,entrada->contenido_pagina);
             }
-
-    
-
 
    }
 
@@ -156,8 +149,9 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
                      t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion);
                      if(entrada_tlb==NULL){
                         t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
-                        numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla);
+                        numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla,process->PID);
                         tlb_agregar_entrada(tlb,ins->direccion,numero_marco);
+                mmu_eliminar_entrada_a_tabla(entrada_a_tabla);
                         }
                         else{
                             numero_marco=entrada_tlb->marco;
@@ -167,6 +161,52 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
                         free(buffer);
    } 
 
+
+   void manejar_write_en_cache(Write_instruction* ins,msg_process* process){
+    uint32_t numero_marco;
+
+        bool is_in_cache=cache_contiene_pagina(cache,ins->direccion,process->PID);
+        if(!is_in_cache){
+            t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion);
+            if(entrada_tlb!=NULL){
+                numero_marco=entrada_tlb->marco;
+            }else{
+                t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
+                numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla,process->PID);
+                mmu_eliminar_entrada_a_tabla(entrada_a_tabla);
+            }
+                char* buffer=bus_enviar_msg_leer_memoria(numero_marco,cache->tamanio_de_pagina);
+                tlb_agregar_entrada(tlb,ins->direccion,numero_marco);
+                cache_agregar_pagina(cache,ins->direccion,numero_marco,buffer,process->PID);  
+                cache_modificar_pagina(cache,ins->direccion,process->PID,0,strlen(ins->datos)+1,ins->datos); 
+                imprimir_valor(logger,process->PID,"ESCRIBIR",numero_marco,ins->datos);
+                free(buffer);
+
+        }
+            else{
+                numero_marco=cache_devolver_numero_marco(cache,ins->direccion,process->PID);
+                cache_modificar_pagina(cache,ins->direccion,process->PID,0,strlen(ins->datos)+1,ins->datos); 
+                imprimir_valor(logger,process->PID,"ESCRIBIR",numero_marco,ins->datos);
+                
+            }
+
+   }
+   void manejar_write_en_memoria(Write_instruction* ins,msg_process* process){
+                     uint32_t numero_marco;
+                     t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion);
+                     if(entrada_tlb==NULL){
+                        t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
+                        numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla,process->PID);
+                        tlb_agregar_entrada(tlb,ins->direccion,numero_marco);
+                mmu_eliminar_entrada_a_tabla(entrada_a_tabla);
+                        }
+                        else{
+                            numero_marco=entrada_tlb->marco;
+                            }
+                        bus_enviar_msg_escribir_memoria(numero_marco,strlen(ins->datos)+1,ins->datos);
+                        imprimir_valor(logger,process->PID,"ESCRIBIR",numero_marco,ins->datos);
+                        
+   } 
 
 
 
@@ -182,9 +222,17 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
    
     }
 
-status ejecutar_write(void* decoded_instruction){
-return 0;
+status ejecutar_write(void* decoded_instruction,msg_process* process){
+ Write_instruction* ins = (Write_instruction*)decoded_instruction;
+    if(cache->cantidad_entradas>0){
+        manejar_write_en_cache(ins,process);
+    }
+    else{
+        manejar_write_en_memoria(ins,process);
+    }
 }
+
+
 status ejecutar_goto(void* decoded_instruction){
 return 0;
 }
