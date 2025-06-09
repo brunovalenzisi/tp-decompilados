@@ -5,34 +5,47 @@
 
 #include "kernel.h"
 
-// extern pthread_t hilo_planificar_largo_plazo; 
 
 
-void encolar_cola_ready (t_pcb * pcb_obtenido); 
-void transitar_ready_fifo (void); 
+typedef void *(*rutina_algoritmo_t)(void *arg);
+
+typedef struct {
+    const char *algoritmo;
+    rutina_algoritmo_t rutina;
+}t_planificador;
+
+
+extern t_planificador * largo_plazo;
+extern pthread_t hilo_rutina_largo_plazo; 
+
+
+void *rutina_pmcp (void *arg); 
+void *rutina_fifo (void *arg);
+
 
 t_proceso *desencolar_cola_new (void);
 t_proceso * sacar_pcb_chico_cola_new (void );
 t_proceso* ordenar_cola_estado_y_sacar (t_cola * cola_estado); 
 
 
-
 void *inicializar_planificador_largo_plazo (void *arg); 
 void *planificar_largo_plazo (void *arg);
 
-
 bool cola_new_vacia ();
 
-/*Solo para suspended ready, verificar si hay que hacer esto en otra 
-cola más y mandarla a kernel.c*/
-void *leer_puntero_cola ();
 
 /*Algoritmos de ingreso a READY*/
-void pmcp();
-void fifo(t_proceso * proceso);
 
-bool enviar_peticion_proceso_memoria (t_proceso * proceso, int fd_conexion); 
+/*el proceso por parámetro es el último que llego
+se tiene que liberar ya que no es una copia*/
 
+bool peticion_proceso_memoria (uint32_t tamanio, int fd_conexion); 
+void  agregar_proceso_cola_new_en_head(t_proceso *proceso);
+bool _has_pid_smaller_than (void *a, void *b);
+ 
 
+//funciones de t_planificador
+t_planificador *cargar_planificador(void);
+void cargar_hilos_planificador (void);
 
 #endif

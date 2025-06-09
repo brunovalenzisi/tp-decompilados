@@ -1,7 +1,9 @@
 #include "../include/plani_largo_plazo.h"
 
-/*Estructuras a ser utilizadas*/
+/*Estructuras a ser utilizadas en main*/
 extern pthread_t hilo_planificar_largo_plazo; 
+pthread_t hilo_rutina_largo_plazo;
+t_planificador * largo_plazo = NULL;
 
 /*Por algoritmo FIFO*/
 t_proceso * desencolar_cola_new (void){
@@ -47,26 +49,6 @@ t_proceso* sacar_pcb_chico_cola_new(void) {
 }
 
 
-void encolar_cola_ready (t_pcb* pcb) {
-    pthread_mutex_lock(&cola_ready->mx_cola); 
-    queue_push(cola_ready->cola, (void*)pcb); 
-    pthread_mutex_unlock(&cola_ready->mx_cola); 
-}
-
-
-/*Consumidor de cola_new*/
-void transitar_ready_fifo (void){
-    while (1) {
-        sem_wait(&sem_hay_procesos_new); 
-        //porque saque un pid de cola_new o espera a que llegue uno 
-        t_pcb * pcb_obtenido = desencolar_cola_new(); 
-        encolar_cola_ready (pcb_obtenido); 
-        sem_post(&sem_hay_procesos_ready);
-    }
-} 
-
-
-
 /*-------------------------------------*/
 /*Empieza ejecutando esta función antes de la planificacion del 
  proceso main (o pid 0), debe respetarse este orden de ejecución*/
@@ -98,91 +80,37 @@ void* inicializar_planificador_largo_plazo (void *arg) {
 
     enviar_estructura((void*)proceso, PROCESO, serializar_proceso, conexion_efimera_memoria);
 
-
     return NULL; 
 }
 
 
-/*función retorna el valor de un puntero, se usa por arriba de fifo y pmcp
-    por condición de mediano plazo
-*/
-void * leer_puntero_cola (){
-    pthread_mutex_lock(&cola_susp_ready->mx_cola);
-    void *puntero_cola = cola_susp_ready->cola; 
-    pthread_mutex_unlock(&cola_susp_ready->mx_cola);
-    return puntero_cola; 
-}
 
-void *planificar_largo_plazo (void *arg) {
-    
-    char *algoritmo_ingreso_ready = strdup(k_config->algoritmo_ingreso_ready); 
-    void *puntero_cola_suspended_ready;
-    t_proceso *proceso = NULL;
-    /*llega proceso a new*/
-    sem_wait(&sem_hay_procesos_new); 
-    /*bloqueo la cola y operó sobre ella dependiendo de si hay más de un 
-    proceso*/
-    pthread_mutex_lock(&cola_new->mx_cola);
-    do
-    {   
-        /*la conexión se abrirá por arriba, con 
+/*la conexión se abrirá por arriba, con 
         el determinado handshake, los mensajes de inicializar proceso se 
         delegaran en las funciones de planificacion, incluido su cierre
-        */
-        int fd_conexion = iniciar_cliente(k_config->ip_memoria, k_config->puerto_memoria); 
-        if (handshake_kernel_memoria == -1) return;
+*/
 
+/*
+    habrá ver bien que hacer con los mutex de cola_new 
+    si delegar esto a las funciones de sacar proceso en cada algoritmo
+    u otra manera
+*/
 
-        puntero_cola_suspended_ready = leer_puntero_cola();
-
-        /*cola de un proceso, solo saco el proceso y hago peticiones a memoria */
-        if (queue_size(cola_new->cola) == 1) {
-            proceso =(t_proceso*) queue_pop(cola_new->cola);
-            /*... demás operandos*/
-        }
-        else {
-            switch (algoritmo_ingreso_ready)
-            {
-            case "FIFO":
-                proceso =(t_proceso*) queue_pop(cola_new->cola);
-                fifo (proceso);
-
-                break;
-            /*PMCP -> sacar el último que entró*/
-            default:
-                /*con cola_new bloqueada, debo determinar el
-                tamanio más chico de un proceso en la cola */
-                
-
-                int size_new = list_size (cola_new->cola->elements); 
-                proceso = (t_proceso *) list_remove (cola_new->cola->elements, size_new-1);
-                /*saco el último proceso y lo comparo con el resto */
-                pmcp(proceso, fd_conexion); 
-                
-
-                break;
-            }
-            
-        } 
-
-    } while (puntero_cola_suspended_ready == NULL);
-    
-
-    /*Por fuera habrá que ver si el planificador finaliza o no*/
-    pthread_mutex_unlock(&cola_new->mx_cola);
-    return NULL; 
-}
 
 uint32_t determninar_tamanio_mas_chico(t_queue *cola ){
     t_proceso * proceso_mas_chico = list_get_minimum(cola->elements, _min_proceso_size_cola_new);
     return proceso_mas_chico->size_archivo;
 }  
 
+// typedef void (*serializador_t)(void *, t_paquete *)
 
-bool enviar_peticion_proceso_memoria (t_proceso * proceso, int fd_conexion)  {
-    
-    return false; 
+op_code_kernel peticion_proceso_memoria (uint32_t tamanio, int fd_conexion)  {
+    /*comunicación con memoria...*/
+    /*primero mando el tamanio, si responde OK, retornó true..*/
+    op_code_kernel res;
+    return res; 
 }
+
 
 
 
@@ -198,48 +126,96 @@ bool cola_new_vacia () {
     }
 }
 
-/*Estos algoritmos ya manejan casos donde la cola de procesos está ocupada por al menos
-2 procesos (>1) */
-void pmcp (t_proceso * proceso, int fd_conexion){
-    
-    uint32_t tamanio_pmc = determninar_tamanio_mas_chico(cola_new->cola);  
-    if(proceso->size_archivo <= tamanio_pmc) {
-        enviar_peticion_proceso_memoria (proceso); 
-    }
 
-    
+
+
+void* rutina_pmcp(void *arg){
+
+    return NULL; 
+}
+
+void* rutina_fifo(void *arg) {
+    while (1)
+    {   
+        sem_wait(&sem_hay_procesos_new); 
+        /*Con el semáforo binario me fijo que la cola de suspended esté vacía*/
+        sem_wait(&sem_cola_vacia_sr);
+  
+        int fd_conexion = iniciar_cliente(k_config->ip_memoria, k_config->puerto_memoria); 
+            if (handshake_kernel_memoria == -1) break;   
+
+        t_proceso *proceso = desencolar_cola_new(); 
+        /*Ya tengo el proceso debo intentar inicializarlo*/
+        /*
+            1- agrego a paquete y mando solo un uint32_t -> tamanio_archivo
+            2- me quedo esperando la respuesta
+            3- si ok, agrego los otros dos datos a paquete y 
+            finalizo conexión
+            4-saco el pcb del proceso, destruyo proceso en kernel
+            5-agrego pcb a cola ready
+            6-incremento semaforo binario para que otro hilo
+            pueda seguir trabajando 
+        */
+        op_code_kernel cod = peticion_proceso_memoria(proceso->size_archivo, fd_conexion);
+        
+        switch (cod)
+        {
+            case OK_TAMANIO_PROCESO:
+                iniciar_proceso_memoria (proceso->nombre_archivo, proceso->pcb->pid, fd_conexion); 
+                t_pcb * pcb_a_ready =  extraer_pcb_y_destruir_proceso(proceso);
+                agregar_pcb_cola_ready((void*) pcb_a_ready);
+                close(fd_conexion); 
+                break;
+            
+            default: /*no se aceptó el proceso...*/
+                agregar_proceso_cola_new_en_head(proceso); 
+                close(fd_conexion); 
+                break;
+        }
+        sem_post(&sem_cola_vacia_sr);
+
+    }
+    return NULL; 
+}
+
+void iniciar_proceso_memoria (char *archivo, uint32_t pid_proceso, int fd_socket) {
+    /*envio archivo, pid, espero que recibir PROCESO_INICIALIZADO_EN_MEMORIA*/
+
+} 
+
+void  agregar_proceso_cola_new_en_head(t_proceso *proceso) {
+    pthread_mutex_lock(&cola_new->mx_cola);
+    list_add_sorted(cola_new->cola->elements, (void *) proceso, _has_pid_smaller_than);
+    sem_post(&sem_hay_procesos_new);
+    pthread_mutex_unlock(&cola_new->mx_cola);
 
 }
 
-void fifo(t_proceso * proceso) {
-
-    int op_code;
-    // DESPUÉS DE LA CONEXIÓN Y HANDSHAKE DE MEMORIA
-    // -1 desencolo de cola_new el t_proceso
+bool _has_pid_smaller_than (void *a, void *b) {
+    t_proceso *a = (t_proceso*) a;
+    t_proceso *b = (t_proceso*) b;
+    return a->pcb->pid <= b->pcb->pid;
     
-    // -2 envio en un paquete solo el tamanio a memoria 
-    // -3 memoira del otro lado verifica si tiene ese espacio 
-   
-    switch (op_code)
-    {
-    case OK_TAMANIO:
-        /*enviar en un paquete el pid y archivo*/        
-        break;
-    
-    default:
+}
 
-        /*cualquier otra respuesta, va a ser NO_OK, vuelvo a agregar el proceso 
-        en cola_new y cierro conexion*/
+ 
 
-
-        break;
+t_planificador* cargar_planificador () {
+    t_planificador * planificador = malloc(sizeof(t_planificador));
+    planificador->algoritmo = string_duplicate(k_config->algoritmo_ingreso_ready);
+    if (string_equals_ignore_case(planificador->algoritmo, "FIFO") == 0) {
+        planificador->rutina_algoritmo = rutina_fifo;
+    } else {
+        planificador->rutina_algoritmo = rutina_pmcp;
     }
+
+    return planificador;
 
 }
 
-void manejar_procesos (void) {
-    while (1) {
-        sem_wait(&sem_hay_procesos_new);
-
+void cargar_hilos_planificador (void) {
+    if (pthread_create(&hilo_rutina_largo_plazo, NULL, (void*)largo_plazo->rutina, NULL) != 0) {
+        perror("Error al crear hilo");
+        return EXIT_FAILURE;
     }
 }

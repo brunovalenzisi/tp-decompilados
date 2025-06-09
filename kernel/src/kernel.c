@@ -97,6 +97,7 @@ void inicializar_estructuras () {
     sem_init(&sem_hay_procesos_new, 0, 0); 
     sem_init(&sem_hay_procesos_ready, 0, 0); 
     sem_init(&sem_hay_procesos_suspended_ready, 0, 0); 
+    sem_init(&sem_cola_vacia_sr, 0, 1);
 }
 
 /*Productor de cola new*/
@@ -233,6 +234,7 @@ t_proceso * sacar_proceso_new () {
     t_proceso * proceso = NULL;
 
 } 
+
 
 int32_t handshake_kernel_memoria (int fd_conexion, op_code_kernel codigo_op) {
     size_t bytes;

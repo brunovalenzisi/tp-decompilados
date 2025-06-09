@@ -24,6 +24,7 @@ typedef struct
     t_pcb *pcb = NULL;
 } t_proceso;
 
+
 typedef struct
 {
     char *ip_memoria;
@@ -45,7 +46,8 @@ typedef enum
     CPU,
     MODULO_IO,
     /* OPERACIONES QUE SE REALIZAN CON MEMORIA*/
-    PEDIDO_INICIAR_PROCESO, /*OP QUE SE REALIZA PRIMERO PARA VER SI MEMORIA PUEDE INICIAR EL PROCESO*/
+    TAMANIO_PROCESO, /*OP QUE SE REALIZA PRIMERO PARA VER SI MEMORIA PUEDE INICIAR EL PROCESO*/
+    OK_TAMANIO_PROCESO,         
     INICIAR_PROCESO,
     FINALIZAR_PROCESO,
     DUMPEAR_MEMORIA,
@@ -117,6 +119,11 @@ extern t_lista *procesos;
 extern sem_t sem_hay_procesos_new;
 extern sem_t sem_hay_procesos_ready;
 extern sem_t sem_hay_procesos_suspended_ready;
+/*Semáforo binario de Suspended Ready
+1-- Si la cola está vacía
+0 -- si al menos tiene un proceso*/
+extern sem_t sem_cola_vacia_sr; 
+
 
 extern t_controlador_susp_ready *controlador_sr;
 
