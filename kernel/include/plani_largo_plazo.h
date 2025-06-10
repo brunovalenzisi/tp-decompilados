@@ -39,13 +39,16 @@ bool cola_new_vacia ();
 /*el proceso por parámetro es el último que llego
 se tiene que liberar ya que no es una copia*/
 
-bool peticion_proceso_memoria (uint32_t tamanio, int fd_conexion); 
+op_code_kernel peticion_proceso_memoria (uint32_t tamanio, int fd_conexion); 
 void  agregar_proceso_cola_new_en_head(t_proceso *proceso);
 bool _has_pid_smaller_than (void *a, void *b);
  
 
 //funciones de t_planificador
 t_planificador *cargar_planificador(void);
-void cargar_hilos_planificador (void);
+int cargar_hilos_planificador (void);
+
+void iniciar_proceso_memoria(char *archivo, uint32_t pid, int fd_conexion); 
+
 
 #endif

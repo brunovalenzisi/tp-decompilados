@@ -1,7 +1,6 @@
 #include "../include/plani_largo_plazo.h"
 
 /*Estructuras a ser utilizadas en main*/
-extern pthread_t hilo_planificar_largo_plazo; 
 pthread_t hilo_rutina_largo_plazo;
 t_planificador * largo_plazo = NULL;
 
@@ -78,7 +77,7 @@ void* inicializar_planificador_largo_plazo (void *arg) {
         return NULL;
     }
 
-    enviar_estructura((void*)proceso, PROCESO, serializar_proceso, conexion_efimera_memoria);
+    // enviar_estructura((void*)proceso, PROCESO, serializar_proceso, conexion_efimera_memoria);
 
     return NULL; 
 }
@@ -142,7 +141,7 @@ void* rutina_fifo(void *arg) {
         sem_wait(&sem_cola_vacia_sr);
   
         int fd_conexion = iniciar_cliente(k_config->ip_memoria, k_config->puerto_memoria); 
-            if (handshake_kernel_memoria == -1) break;   
+            if (handshake_kernel_memoria(fd_conexion, KERNEL_HANDSHAKE)== -1) break;   
 
         t_proceso *proceso = desencolar_cola_new(); 
         /*Ya tengo el proceso debo intentar inicializarlo*/
@@ -161,7 +160,7 @@ void* rutina_fifo(void *arg) {
         switch (cod)
         {
             case OK_TAMANIO_PROCESO:
-                iniciar_proceso_memoria (proceso->nombre_archivo, proceso->pcb->pid, fd_conexion); 
+                iniciar_proceso_memoria (proceso->nombre_archivo, proceso->un_pcb->pid, fd_conexion); 
                 t_pcb * pcb_a_ready =  extraer_pcb_y_destruir_proceso(proceso);
                 agregar_pcb_cola_ready((void*) pcb_a_ready);
                 close(fd_conexion); 
@@ -185,16 +184,22 @@ void iniciar_proceso_memoria (char *archivo, uint32_t pid_proceso, int fd_socket
 
 void  agregar_proceso_cola_new_en_head(t_proceso *proceso) {
     pthread_mutex_lock(&cola_new->mx_cola);
-    list_add_sorted(cola_new->cola->elements, (void *) proceso, _has_pid_smaller_than);
-    sem_post(&sem_hay_procesos_new);
-    pthread_mutex_unlock(&cola_new->mx_cola);
+    if (queue_is_empty(cola_new->cola)) {
+        queue_push(cola_new->cola, (void *)proceso);
+        sem_post(&sem_hay_procesos_new);
+        pthread_mutex_unlock(&cola_new->mx_cola);
+    }else {
+        list_add_sorted(cola_new->cola->elements, (void *) proceso, _has_pid_smaller_than);
+        sem_post(&sem_hay_procesos_new);
+        pthread_mutex_unlock(&cola_new->mx_cola);
+    }
 
 }
 
 bool _has_pid_smaller_than (void *a, void *b) {
-    t_proceso *a = (t_proceso*) a;
-    t_proceso *b = (t_proceso*) b;
-    return a->pcb->pid <= b->pcb->pid;
+    t_proceso *un_proceso = (t_proceso*) a;
+    t_proceso *otro_proceso  = (t_proceso*) b;
+    return un_proceso->un_pcb->pid <= otro_proceso->un_pcb->pid;
     
 }
 
@@ -203,19 +208,20 @@ bool _has_pid_smaller_than (void *a, void *b) {
 t_planificador* cargar_planificador () {
     t_planificador * planificador = malloc(sizeof(t_planificador));
     planificador->algoritmo = string_duplicate(k_config->algoritmo_ingreso_ready);
-    if (string_equals_ignore_case(planificador->algoritmo, "FIFO") == 0) {
-        planificador->rutina_algoritmo = rutina_fifo;
+    if (string_equals_ignore_case((char*)planificador->algoritmo, "FIFO") == 0) {
+        planificador->rutina = rutina_fifo;
     } else {
-        planificador->rutina_algoritmo = rutina_pmcp;
+        planificador->rutina = rutina_pmcp;
     }
 
     return planificador;
 
 }
 
-void cargar_hilos_planificador (void) {
+int cargar_hilos_planificador (void) {
     if (pthread_create(&hilo_rutina_largo_plazo, NULL, (void*)largo_plazo->rutina, NULL) != 0) {
         perror("Error al crear hilo");
         return EXIT_FAILURE;
     }
+    return 0; //caso exito
 }

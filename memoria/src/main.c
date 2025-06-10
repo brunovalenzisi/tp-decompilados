@@ -17,13 +17,14 @@ int main() {
     while (1) {
 
             t_proceso * proceso = malloc(sizeof(t_proceso));
-            int cod_op = recibir_estructura(proceso, (void*) (*descerializar_proceso), cliente_socket); 
+            int cod_op = recibir_estructura(proceso,  descerializar_proceso, cliente_socket); 
 
             switch (cod_op) {
             case PROCESO:
 
-                log_info(logger,"Me llego el archivo: %s, de kernel", proceso->archivo);
-                log_info(logger,"Me llego el tamanio: %u, del archivo", proceso->tamanio);
+                // log_info(logger,"Me llego el archivo: %s, de kernel", proceso->archivo);
+                // log_info(logger,"Me llego el tamanio: %u, del archivo", proceso->tamanio);
+                printf("Me llego el archivo: %s de tamanio: %d \n", proceso->archivo, (int)proceso->tamanio);
                 break;
 
             case -1:

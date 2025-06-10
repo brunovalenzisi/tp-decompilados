@@ -14,6 +14,7 @@ t_cola *cola_susp_ready = NULL;
 sem_t sem_hay_procesos_new; 
 sem_t sem_hay_procesos_ready;
 sem_t sem_hay_procesos_suspended_ready; 
+sem_t sem_cola_vacia_sr; 
 
 t_controlador_susp_ready *controlador_sr = NULL; 
 
@@ -60,15 +61,15 @@ t_pcb * crear_pcb () {
 
 t_proceso * crear_proceso(char *nombre_archivo, char* tamanio_archivo){
     t_proceso * proceso = malloc(sizeof(t_proceso));
-    proceso->archivo= strdup(nombre_archivo); 
-    proceso->tamanio = (uint32_t) atoi(tamanio_archivo); 
-    proceso->pcb = crear_pcb();
+    proceso->nombre_archivo= strdup(nombre_archivo); 
+    proceso->size_archivo = (uint32_t) atoi(tamanio_archivo); 
+    proceso->un_pcb = crear_pcb();
     return proceso;
 } 
 
 t_pcb* extraer_pcb_y_destruir_proceso(t_proceso* proceso) {
-    t_pcb* pcb = proceso->pcb;
-    free(proceso->archivo);
+    t_pcb* pcb = proceso->un_pcb;
+    free(proceso->nombre_archivo);
     free(proceso);
     return pcb;
 }
@@ -153,8 +154,6 @@ void queue_push_front(t_queue* queue, void* element) {
 }
 
 
-
-
 /*Funciones de conexión*/
 
 void *escuchar_cnxs_cpu_dispatch(void *arg)
@@ -230,17 +229,12 @@ void inicializar_proceso_main(char * archivo_pseudo, char * tamanio_proceso) {
     agregar_proceso_cola_new (proceso_cero); 
 }
 
-t_proceso * sacar_proceso_new () {
-    t_proceso * proceso = NULL;
-
-} 
-
 
 int32_t handshake_kernel_memoria (int fd_conexion, op_code_kernel codigo_op) {
     size_t bytes;
     op_code_kernel resultado_handshake; 
     
-    bytes = send (fd_conexion, &codigo_op, siezeof(int), 0 );
+    bytes = send (fd_conexion, &codigo_op, sizeof(int), 0 );
     bytes = recv (fd_conexion, &resultado_handshake, sizeof(int), 0);
 
     if (resultado_handshake == NO_OK_HANDSHAKE) {

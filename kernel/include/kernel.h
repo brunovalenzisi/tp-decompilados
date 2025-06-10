@@ -21,7 +21,7 @@ typedef struct
 {
     char *nombre_archivo;
     uint32_t size_archivo;
-    t_pcb *pcb = NULL;
+    t_pcb *un_pcb;
 } t_proceso;
 
 
@@ -49,13 +49,13 @@ typedef enum
     TAMANIO_PROCESO, /*OP QUE SE REALIZA PRIMERO PARA VER SI MEMORIA PUEDE INICIAR EL PROCESO*/
     OK_TAMANIO_PROCESO,         
     INICIAR_PROCESO,
-    FINALIZAR_PROCESO,
+    // FINALIZAR_PROCESO,
     DUMPEAR_MEMORIA,
     /*OPERACIONES QUE SE REALIZAN CON CPU*/
     INIT_PROC,
     EXIT,
     DUMP_MEMORY,
-    IO, 
+    // IO, 
     OK_HANDHSAKE, 
     NO_OK_HANDSHAKE
 } op_code_kernel;
@@ -141,10 +141,6 @@ void inicializar_colas_estado();
 void agregar_proceso_cola_new(void *proceso);
 
 /*Funciones del largo plazo*/
-
-/*Debería abstraerse esta función y hacer todos los casos para los cuáles 
-va a sacar el proceso según el algoritmo*/
-t_proceso * sacar_proceso_new (); 
 void agregar_pcb_cola_ready(void *pcb);
 
 void inicializar_controlador_sr();

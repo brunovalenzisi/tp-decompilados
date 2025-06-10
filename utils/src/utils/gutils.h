@@ -97,21 +97,8 @@ typedef struct {
 } interruption;
 //------------------------------------------------------------- ESTRUCTURAS -------------------------------------------------------
 
-/*Esta estructura va a ser utilizada por los 3 módulos: Kernel - Memoria - CPU
-para las operaciones de iniciar_proceso: kernel -> memoria
-                    &   INIT_PROC      : CPU -> kernel  */
-typedef struct {
-    char *archivo; 
-    uint32_t tamanio;
-}t_proceso;
-
-
-
 
 //------------------------------------------------------------------------------------------------------------------------------
-
-
-
 
 
 
@@ -239,8 +226,8 @@ int recibir_payload(void* estructura,deserializador_t deserializador,int socket)
 
 
 /*funciones de prueba*/
-void serializar_proceso(void *estructura, t_paquete* paquete);
-void descerializar_proceso(void *buffer, t_proceso *proceso); 
+// void serializar_proceso(void *estructura, t_paquete* paquete);
+// void descerializar_proceso(void *buffer, t_proceso *proceso); 
 
 
 int esperar_cliente(int socket_servidor); 

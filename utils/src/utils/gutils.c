@@ -223,54 +223,48 @@ void deserialize_response(void* buffer, response* res) {
 }
 
 
-void serializar_proceso(void *estructura, t_paquete* paquete){
-    t_proceso * proceso = (t_proceso*) estructura; 
+// void serializar_proceso(void *estructura, t_paquete* paquete){
+//     t_proceso* proceso = (t_proceso*) estructura;
 
-    agregar_a_paquete(paquete, &proceso->tamanio, sizeof(uint32_t));
-    agregar_a_paquete(paquete, proceso->archivo, sizeof(strlen(proceso->archivo)+1));
+//     agregar_a_paquete(paquete, &(proceso->tamanio), sizeof(uint32_t));
 
-}
-void descerializar_proceso(void *buffer, t_proceso *proceso){
-    uint32_t desplazamiento = 0;
-    uint32_t tamanio_archivo;
-
-    // Leer tamanio de proceso (uint32_t)
-    memcpy(&proceso->tamanio, buffer + desplazamiento, sizeof(uint32_t));
-    desplazamiento += sizeof(uint32_t);
-
-    // Leer tamanio del archivo (uint32_t)
-    memcpy(&tamanio_archivo, buffer + desplazamiento, sizeof(uint32_t));
-    desplazamiento += sizeof(uint32_t);
-
-    // Alocar memoria y copiar archivo
-    proceso->archivo = malloc(tamanio_archivo);
-    memcpy(proceso->archivo, buffer + desplazamiento, tamanio_archivo);
-
-}
-
-
-// void deserialize_handshake_cpu_kernel(void* buffer, handshake_cpu_kernel* hsk) {
+//     uint32_t tamanio_archivo = strlen(proceso->archivo) + 1;  // Para incluir '\0'
+//     agregar_a_paquete(paquete, &tamanio_archivo, sizeof(uint32_t));
+//     agregar_a_paquete(paquete, proceso->archivo, tamanio_archivo);
+// }
+// void descerializar_proceso(void *buffer, t_proceso *proceso){
 //     uint32_t desplazamiento = 0;
-//     uint32_t tamanio;
+//     uint32_t tamanio_campo = 0;
 
-//     memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+//     // 1. Deserializar 'tamanio'
+//     memcpy(&tamanio_campo, buffer + desplazamiento, sizeof(uint32_t));
 //     desplazamiento += sizeof(uint32_t);
-//     memcpy(&hsk->id_cpu, buffer + desplazamiento, tamanio);
-//     desplazamiento += tamanio;
 
-//     memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+//     // if (tamanio_campo != sizeof(uint32_t)) {
+//     //     printf("Error: tamanio_campo inesperado para campo 'tamanio': %u\n", tamanio_campo);
+//     //     return;
+//     // }
+
+//     memcpy(&proceso->tamanio, buffer + desplazamiento, tamanio_campo);
+//     desplazamiento += tamanio_campo;
+
+//     // 2. Deserializar tamanio_archivo
+//     memcpy(&tamanio_campo, buffer + desplazamiento, sizeof(uint32_t));
 //     desplazamiento += sizeof(uint32_t);
-//     memcpy(&hsk->module, buffer + desplazamiento, tamanio);
+
+//     uint32_t tamanio_archivo = 0;
+//     memcpy(&tamanio_archivo, buffer + desplazamiento, tamanio_campo);
+//     desplazamiento += tamanio_campo;
+
+//     // 3. Deserializar archivo
+//     memcpy(&tamanio_campo, buffer + desplazamiento, sizeof(uint32_t));
+//     desplazamiento += sizeof(uint32_t);
+
+//     proceso->archivo = malloc(tamanio_campo);
+//     memcpy(proceso->archivo, buffer + desplazamiento, tamanio_campo);
+
 // }
 
-/*void deserialize_handshake_cpu_kernel (void *buffer, void *hsk) {
-    
-    handshake_cpu_kernel* handshake = (handshake_cpu_kernel*) hsk;    
-    uint32_t desplazamiento = 0;
-    memcpy(&handshake->id_cpu, buffer + desplazamiento, sizeof(uint32_t));
-    desplazamiento += sizeof(uint32_t);
-    memcpy(&handshake->module, buffer + desplazamiento, sizeof(uint32_t));
-}*/
 
 void deserialize_handshake_cpu_kernel (void *buffer, void *hsk) {
     
@@ -522,10 +516,11 @@ int recibir_payload(void* estructura,deserializador_t deserializador,int socket)
 
 
 void* serializar_res_hsk_cpu_memoria(void* resp,t_paquete* paquete ){
-res_hsk_cpu_memoria* res = (res_hsk_cpu_memoria *) resp;
-agregar_a_paquete(paquete, &res->entradas_tabla, sizeof(res->entradas_tabla));
-agregar_a_paquete(paquete, &res->niveles_memoria, sizeof(res->niveles_memoria));
-agregar_a_paquete(paquete, &res->tamanio_pagina, sizeof(res->tamanio_pagina));
+    res_hsk_cpu_memoria* res = (res_hsk_cpu_memoria *) resp;
+    agregar_a_paquete(paquete, &res->entradas_tabla, sizeof(res->entradas_tabla));
+    agregar_a_paquete(paquete, &res->niveles_memoria, sizeof(res->niveles_memoria));
+    agregar_a_paquete(paquete, &res->tamanio_pagina, sizeof(res->tamanio_pagina));
+    return NULL; 
 }
 
 void deserialize_res_hsk_cpu_memoria(void* buffer,res_hsk_cpu_memoria* res){
