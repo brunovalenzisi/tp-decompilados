@@ -520,20 +520,12 @@ int recibir_payload(void* estructura,deserializador_t deserializador,int socket)
 
 
 void* serializar_res_hsk_cpu_memoria(void* resp,t_paquete* paquete ){
-<<<<<<< HEAD
-    res_hsk_cpu_memoria* res = (res_hsk_cpu_memoria *) resp;
-    agregar_a_paquete(paquete, &res->entradas_tabla, sizeof(res->entradas_tabla));
-    agregar_a_paquete(paquete, &res->niveles_memoria, sizeof(res->niveles_memoria));
-    agregar_a_paquete(paquete, &res->tamanio_pagina, sizeof(res->tamanio_pagina));
-    return NULL; 
-=======
 res_hsk_cpu_memoria* res = (res_hsk_cpu_memoria *) resp;
 
 agregar_a_paquete(paquete, &res->status, sizeof(res->status));
 agregar_a_paquete(paquete, &res->entradas_tabla, sizeof(res->entradas_tabla));
 agregar_a_paquete(paquete, &res->niveles_memoria, sizeof(res->niveles_memoria));
 agregar_a_paquete(paquete, &res->tamanio_pagina, sizeof(res->tamanio_pagina));
->>>>>>> 6bc8c6ca7d8a91595ede384f98af525cc8c6d6e7
 }
 
 void deserialize_res_hsk_cpu_memoria(void* buffer,res_hsk_cpu_memoria* res){

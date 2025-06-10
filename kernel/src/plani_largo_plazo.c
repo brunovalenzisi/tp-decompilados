@@ -4,8 +4,15 @@
 pthread_t hilo_rutina_largo_plazo;
 t_planificador * largo_plazo = NULL;
 
+/*funciones que solo el planificador largo plazo tiene permitido hacer*/
+static void  agregar_proceso_cola_new_en_head(t_proceso *proceso);
+static bool _has_pid_smaller_than(void *a, void *b);
+static t_proceso * desencolar_cola_new (void); 
+
+
+
 /*Por algoritmo FIFO*/
-t_proceso * desencolar_cola_new (void){
+static t_proceso * desencolar_cola_new (void){
     
     t_proceso * proceso = NULL;
     pthread_mutex_lock(&cola_new->mx_cola);
@@ -182,7 +189,7 @@ void iniciar_proceso_memoria (char *archivo, uint32_t pid_proceso, int fd_socket
 
 } 
 
-void  agregar_proceso_cola_new_en_head(t_proceso *proceso) {
+static void  agregar_proceso_cola_new_en_head(t_proceso *proceso) {
     pthread_mutex_lock(&cola_new->mx_cola);
     if (queue_is_empty(cola_new->cola)) {
         queue_push(cola_new->cola, (void *)proceso);
@@ -196,7 +203,7 @@ void  agregar_proceso_cola_new_en_head(t_proceso *proceso) {
 
 }
 
-bool _has_pid_smaller_than (void *a, void *b) {
+static bool _has_pid_smaller_than (void *a, void *b) {
     t_proceso *un_proceso = (t_proceso*) a;
     t_proceso *otro_proceso  = (t_proceso*) b;
     return un_proceso->un_pcb->pid <= otro_proceso->un_pcb->pid;
