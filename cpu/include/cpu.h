@@ -2,6 +2,9 @@
 #define _CPU_H_
 
 #include <utils/gutils.h>
+#include <../include/mmu.h>
+#include <../include/tlb.h>
+#include <../include/cache.h>
 
 extern bool interrumpido; 
 extern int niveles_memoria; //esto deberia salir del hanshake con memoria
@@ -10,6 +13,9 @@ extern int entradas_tabla; //esto deberia salir del hanshake con memoria
 
 extern t_config* config;
 extern t_log* logger;
+extern t_mmu* mmu;
+extern t_tlb* tlb;
+extern t_cache* cache;
 
 typedef enum{
 IC_NOOP,
@@ -19,15 +25,59 @@ IC_GOTO,
 IC_IO,
 IC_INIT_PROC,
 IC_DUMP_MEMORY,
-IC_EXIT
+IC_EXIT,
+IC_INVALIDO
 }instruction_code;
 
-typedef struct{
+typedef struct {
+instruction_code type;  
+} Noop_instruction;
 
-uint32_t fisical_direction;
+typedef struct {
+    instruction_code type;      
+    uint32_t direccion;  
+    char* datos;    
+} Write_instruction;
+
+typedef struct {
+    instruction_code type;       
+    uint32_t direccion;   
+    uint32_t tamanio;      
+} Read_instruction;
+
+typedef struct {
+   instruction_code type;     
+    uint32_t valor;      
+} Goto_instruction;
+
+typedef struct {
+    instruction_code type;     
+    char* dispositivo; 
+    uint32_t tiempo;      
+} IO_instruction;
+
+typedef struct {
+    instruction_code type;          
+    char* archivo;      
+    uint32_t tamanio;         
+} Init_proc_instruction;
+
+typedef struct {
+    instruction_code type;  
+} Dump_memory_instruction;
+
+typedef struct {
+   instruction_code type;  
+} Exit_instruction;
+
+
+
+typedef struct{
 instruction_code code;
-t_buffer* data;
+char* data;
 }instruction;
+
+
 
 
 
@@ -47,7 +97,8 @@ void handshakeMemoria();
  * @return NULL.
  */
 void* escuchar_interrupt(void* arg);
-void ejecutar(msg_process* process,instruction* instruccion);
+void ejecutar(msg_process* process);
+int iniciar_comunicacion_memoria();
 
 /**
  * @brief Función principal que inicializa la configuración, los logs y los sockets para la CPU.

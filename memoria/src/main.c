@@ -6,40 +6,6 @@ int main() {
     // Acá podrías inicializar la estructura t_memoria si la necesitás
     t_config* config = cargar_configuracion("./memoria.config");
     t_memoria* memoria=memoria_crear(config);
-
-    
-
-    /*hardocdeado solo para pruebas*/
-    int escucha_memoria  = iniciar_servidor("8002"); 
-    log_info(logger, "Servidor listo para recibir al cliente");
-    int cliente_socket  = esperar_cliente(escucha_memoria);
-
-    while (1) {
-
-            t_proceso * proceso = malloc(sizeof(t_proceso));
-            int cod_op = recibir_estructura(proceso,  descerializar_proceso, cliente_socket); 
-
-            switch (cod_op) {
-            case PROCESO:
-
-                // log_info(logger,"Me llego el archivo: %s, de kernel", proceso->archivo);
-                // log_info(logger,"Me llego el tamanio: %u, del archivo", proceso->tamanio);
-                printf("Me llego el archivo: %s de tamanio: %d \n", proceso->archivo, (int)proceso->tamanio);
-                break;
-
-            case -1:
-                log_error(logger, "el cliente se desconecto. Terminando servidor");
-                return EXIT_FAILURE;
-            default:
-                log_warning(logger,"Operacion desconocida. No quieras meter la pata");
-                break;
-            }
-        }
-
-
-
-
-
     //Podrías usar el puerto del config más adelante
     char* puerto = "4044";
     iniciar_servicio_memoria(memoria, logger, puerto);
@@ -51,3 +17,5 @@ int main() {
 
     return 0;
 }
+
+

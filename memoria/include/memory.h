@@ -2,15 +2,23 @@
 #define _MEMORY_H_
 
 #include <utils/gutils.h>
-
+#include <commons/collections/dictionary.h>
+#include <commons/collections/list.h>
+#include <commons/string.h>
+#include "estructuras_memoria.h"
 
 
 typedef struct {
  uint32_t niveles_memoria; //avisar si cambian esto
  uint32_t tamanio_pagina; //avisar si cambian esto
  uint32_t entradas_tabla; //avisar si cambian esto
+ 
 
  //ir agregando aca las estructuras de memoria(tabla de paginas, heap, etc)
+  tabla_paginas_t* tabla_raiz;
+ // Diccionario PID → t_list* de instrucciones (char*)
+ t_dictionary*   scripts; //Connjunto donde se almacenan las instrucciones por PID
+  char*           path_instrucciones;
 }t_memoria;
 typedef struct {
     int cliente_fd;
@@ -98,7 +106,9 @@ void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio);
 
 void enviar_instruccion(int fd, char* instruccion);
 void enviar_valor(int fd, char* valor);
-
+uint32_t obtener_marco(msg_entrada_a_tabla entrada);
+void enviar_marco( uint32_t numero_marco);
+void cargar_pseudocodigo(t_memoria* memoria, uint32_t pid, const char* path);
 
 
 

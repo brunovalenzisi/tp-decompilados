@@ -1,13 +1,21 @@
 #include "../include/cpu.h"
 #include "../include/tlb.h"
+#include "../include/mmu.h"
+#include "../include/cache.h"
+#include "../include/bus.h"
+#include "../include/utils_cpu.h"
 
 
 bool interrumpido = false; 
-int niveles_memoria; //esto deberia salir del hanshake con memoria
-int tamanio_pagina; //esto deberia salir del hanshake con memoria
-int entradas_tabla; //esto deberia salir del hanshake con memoria
+int niveles_memoria =0; //esto deberia salir del hanshake con memoria
+int tamanio_pagina=0; //esto deberia salir del hanshake con memoria
+int entradas_tabla=0; //esto deberia salir del hanshake con memoria
 t_config* config;
 t_log* logger;
+t_cache* cache;
+t_mmu* mmu;
+t_tlb* tlb;
+
 
 void handshakeKernel(char* id_cpu, int socketKI, int socketKD) {
     int err = 0;
@@ -48,13 +56,40 @@ void handshakeMemoria() {
        send(socketM, tipo_cliente, sizeof(tipo_cliente), 0);
    
      recibir_estructura(&res,deserialize_res_hsk_cpu_memoria,socketM);
+     if(res.status==OK){
      niveles_memoria=res.niveles_memoria;
      tamanio_pagina=res.tamanio_pagina;
      entradas_tabla=res.entradas_tabla; 
+     }
+     else{
+
+        log_error(logger,"Hubo un error al conectar con memoria");
+        
+     }
 
 
      close(socketM);
 }
+
+int iniciar_comunicacion_memoria() {
+    int socketM = iniciar_cliente(config_get_string_value(config, "IP_MEMORIA"), config_get_string_value(config, "PUERTO_MEMORIA"));
+     res_hsk_cpu_memoria res;
+        char tipo_cliente[10] = "CPU";  
+       send(socketM, tipo_cliente, sizeof(tipo_cliente), 0);
+   
+     recibir_estructura(&res,deserialize_res_hsk_cpu_memoria,socketM);
+     if(res.status==OK){
+     return socketM;
+     }
+     else{
+
+        log_error(logger,"Hubo un error al conectar con memoria");
+        close(socketM);
+        
+     }
+}
+
+
 
 void* escuchar_interrupt(void* arg) { 
     int socketKI = *((int*)arg);
@@ -74,33 +109,76 @@ void* escuchar_interrupt(void* arg) {
 
 
 
-fetch_code fetch(msg_process* process,instruction* instruccion){
-    fetch_code f_code;
+
+
+void fetch(msg_process* process,instruction* instruccion){
+  
     
+char* buffer=bus_enviar_msg_solicitar_instruccion(process);
+if(instruccion->data!=NULL){
+    free(instruccion->data);
+}
+instruccion->data=strdup(buffer);
+free(buffer);
+}
 
 
 
-    //buscar_en_tlb();
-    //buscar_en_memoria();
+void* decode(instruction* ins,instruction_code* code) {
+    
+     char** splited_instruction=split_instruction(ins);
+     void* decoded_instruction= decode_instruction(ins,splited_instruction,code);
+     return decoded_instruction;
+}
 
+status execute(msg_process* process ,void* decoded_instruction,instruction_code code){
 
+switch (code)
+{
+case IC_DUMP_MEMORY:return ejecutar_dump_memory(decoded_instruction);
+    break;
+case IC_EXIT:return ejecutar_exit(decoded_instruction);
+    break;
+case IC_GOTO:return ejecutar_goto(decoded_instruction,process);
+    break;
+case IC_INIT_PROC:return ejecutar_init_proc(decoded_instruction);
+    break;
+case IC_IO:return ejecutar_io(decoded_instruction);
+    break;
+case IC_NOOP:return ejecutar_noop(decoded_instruction);
+    break;
+case IC_READ:return ejecutar_read(decoded_instruction,process);
+    break;
+case IC_WRITE:return ejecutar_write(decoded_instruction,process);
+    break;
+}
 
 }
 
 
 
-void ejecutar(msg_process* process,instruction* instruccion){
-    fetch_code f_code;
+
+void ejecutar(msg_process* process){
+   
+    instruction instruction;
     
     while(1){
-
-    f_code=fetch(process,instruccion);
-    //decode();
-    //execute();
+    instruction_code code;
+    fetch(process,&instruction); // aca obtengo la instruccion en el campo instruction->data
+    void* decoded_instruction=decode(&instruction,&code);
+    status status=execute(process,decoded_instruction,code);
+    if(code!=IC_GOTO){
+        process->PC++;
+    }
+    if(status==INTERRUPTED){
+        break;
+    }
     //check_interrupt(); // aca va el break
-
+    //liberar_estructuras
+    //clear_instruction
 
     }
+    //devolver_proceso()
 }
 
 

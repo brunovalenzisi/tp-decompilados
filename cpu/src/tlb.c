@@ -7,6 +7,11 @@ t_tlb *tlb_crear()
 
     t_tlb *tlb = malloc(sizeof(t_tlb));
     tlb->cantidad_entradas = cantidad_entradas;
+    if(cantidad_entradas>0){
+        tlb->is_active=true;
+    }else{
+        tlb->is_active=false;
+    }
 
     // Reservar memoria para entradas y bitmap
     tlb->indice_fifo=0;
@@ -69,15 +74,21 @@ void tlb_reemplazar_entrada(t_tlb* tlb,t_entrada_tlb* entrada){  //FIFO o LRU
 
 }
 
-void tlb_agregar_entrada(t_tlb *tlb, t_entrada_tlb *entrada)
-{
+void tlb_agregar_entrada(t_tlb *tlb, uint32_t numero_pagina,uint32_t numero_marco)
+{   
+    t_entrada_tlb nueva_entrada;
+    nueva_entrada.marco=numero_marco;
+    nueva_entrada.pagina_virtual=numero_pagina;
+    nueva_entrada.contador_hit=0;
+
+
     int pos_entrada = tlb_buscar_lugar_disponible(tlb);
     if(pos_entrada==-1){
-        tlb_reemplazar_entrada(tlb,entrada);
+        tlb_reemplazar_entrada(tlb,&nueva_entrada);
     }
     else{
         tlb->bitmap_entradas[pos_entrada]=1;
-        tlb->entradas[pos_entrada]=*entrada;
+        tlb->entradas[pos_entrada]=nueva_entrada;
     }
 
 }
@@ -90,6 +101,7 @@ bool tlb_comparar_pagina_virtual(void *elemento, void *contexto)
 }
 
 t_entrada_tlb* tlb_buscar_entrada(t_tlb* tlb, uint32_t* direccion) {
+    if(tlb->cantidad_entradas==0){return NULL;}
     t_entrada_tlb* encontrada = NULL;
 
     for (int i = 0; i < tlb->cantidad_entradas; i++) {

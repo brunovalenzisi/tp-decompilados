@@ -23,19 +23,12 @@
 
 //------------------------------------------------------------- ENUMS ------------------------------------------------------------------
 
-/*typedef enum {
-    HANDSHAKE,
-    INSTRUCTION,
-    INTERRUPTION,
-    PROCESS
-} op_code;*/
-
-// OP CODE FUCNIONAL CON MEMEORIA
 
 typedef enum {
     HANDSHAKE = 0,
     OBTENER_INSTRUCCION,
     LEER_MEMORIA,
+    OBTENER_MARCO,
     ESCRIBIR_MEMORIA,
     TRADUCIR_DIRECCION,
     INICIALIZAR_PROCESO,
@@ -49,6 +42,9 @@ typedef enum {
 } op_code;
 
 
+
+
+
 typedef enum {
     KERNEL,
     MEMORIA,
@@ -59,6 +55,7 @@ typedef enum {
 
 typedef enum {
     OK,
+    INTERRUPTED,
     ERROR
 } status;
 
@@ -70,10 +67,7 @@ typedef enum {
 } interruption_code;
 
 
-typedef enum{
-IS_IN_TLB,
-IS_IN_MEMORY
-}fetch_code;
+
 
 //------------------------------------------------------------- ESTRUCTURAS DE COMUNICACIÓN ---------------------------------------------
 
@@ -143,6 +137,7 @@ void deserialize_handshake_cpu_kernel(void* buffer, void* hsk);
 
 
 void deserialize_interruption(void* buffer, interruption* interrupcion);
+void serializar_msg_process(msg_process* msg, t_paquete* paquete);
 void deserialize_msg_process(void* buffer,msg_process* msg);
 
 char* castear_interruption_code(interruption_code ic);
@@ -164,6 +159,7 @@ void *recibir_buffer(uint32_t *size, int socket_cliente);
 
 typedef struct {
     uint32_t pid;
+    
 } msg_pid;
 
 typedef struct {
@@ -184,13 +180,19 @@ typedef struct {
 } msg_write_mem;
 
 typedef struct {
-   
+    status status;
  uint32_t niveles_memoria; 
  uint32_t tamanio_pagina; 
  uint32_t entradas_tabla; 
 } res_hsk_cpu_memoria;
 
 
+typedef struct {
+uint32_t desplazamiento;
+uint32_t cantidad_entradas;
+uint32_t pid;
+uint32_t* entradas;
+} msg_entrada_a_tabla;
 
 
 
@@ -198,6 +200,13 @@ typedef struct {
 
 
 
+
+
+
+
+
+void serializar_msg_entrada_a_tabla(void* estructura, t_paquete* paquete);
+void deserializar_msg_entrada_a_tabla(void* buffer, void* estructura);
 
 void serializar_msg_pid(void* estructura, t_paquete* paquete);
 void deserializar_msg_pid(void* buffer, void* estructura);
@@ -210,6 +219,8 @@ void deserializar_msg_leer_mem(void* buffer, void* estructura);
 
 void serializar_msg_write_mem(void* estructura, t_paquete* paquete);
 void deserializar_msg_write_mem(void* buffer, void* estructura);
+
+
 
 //Funciones dump para que compile 
 void suspender_proceso(uint32_t pid);
@@ -225,6 +236,9 @@ op_code recibir_operacion_seria(int socket);
 int recibir_payload(void* estructura,deserializador_t deserializador,int socket);
 
 
+
+
+
 /*funciones de prueba*/
 // void serializar_proceso(void *estructura, t_paquete* paquete);
 // void descerializar_proceso(void *buffer, t_proceso *proceso); 
@@ -235,5 +249,8 @@ int esperar_cliente(int socket_servidor);
 void* serializar_res_hsk_cpu_memoria(void* resp,t_paquete* paquete);
 void deserialize_res_hsk_cpu_memoria(void* buffer,res_hsk_cpu_memoria* res);
 
+
+
+//
 
 #endif // UTILS_HELLO_H_
