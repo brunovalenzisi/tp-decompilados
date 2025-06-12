@@ -2,6 +2,25 @@
 #include "../include/plani_largo_plazo.h"
 #include "../include/plani_corto_plazo.h"
 
+static pthread_t hilo_espera_por_consola_enter; 
+
+static void *espera_por_consola_enter (void *arg) {
+    while (1) { 
+        log_info(logger, "PLANIFICADOR_LARGO_PLAZO PARADO, ESPERA ENTER POR TECLADO"); 
+        char* leido = readline(">>");
+        if (leido == NULL) {
+            log_warning(logger, "Entrada por teclado interrumpida.");
+            return NULL;
+        }
+        free(leido);
+        log_info(logger, "YA INGRESARON ENTER!");  
+
+        break; //rompó el bucle infinito
+    }
+    return NULL;   
+}
+
+
 int main(int argc, char* argv[]) {
 
     cargar_config("./kernel.config");
@@ -19,16 +38,26 @@ int main(int argc, char* argv[]) {
     pthread_create(&hilo_escuchar_cnxs_cpu_dispatch, NULL,escuchar_cnxs_cpu_dispatch,cpus_dispatch);   //hilo escuchar conexiones cpu_DISPATCH
     pthread_create(&hilo_escuchar_cnxs_cpu_interrupt, NULL,escuchar_cnxs_cpu_interrupt,cpus_interrupt); //hilo escuchar conexiones cpu_INTERRUPT
     
-while (1)
-{
-//no borrar, este bucle evita que finalice en proceso del kernel
-
-
-}
+    /*Primero pasa todo esto, creación por atrás de las estructuras necesarias, después un hilo
+    se va a marcar como join para que solamente se quede esperando la entrada por cónsola de un ENTER para el largo 
+    plazo*/
+    if (pthread_create(&hilo_espera_por_consola_enter, NULL, espera_por_consola_enter, NULL) != 0) {
+        perror("Error al crear el hilo");
+        return 1;
+    }
+    //espero al enter, una vez hecho se inicializaría el Planificador Largo Plazo
+    pthread_join(hilo_espera_por_consola_enter, NULL);
 
 
     
-    
+
+
+    while (1)
+    {
+    //no borrar, este bucle evita que finalice en proceso del kernel
+
+
+    }
 
 
     return 0;

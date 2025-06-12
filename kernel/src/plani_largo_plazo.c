@@ -55,40 +55,6 @@ t_proceso* sacar_pcb_chico_cola_new(void) {
 }
 
 
-/*-------------------------------------*/
-/*Empieza ejecutando esta función antes de la planificacion del 
- proceso main (o pid 0), debe respetarse este orden de ejecución*/
-void* inicializar_planificador_largo_plazo (void *arg) {
-    t_proceso * proceso = NULL;
-    
-    log_info(logger, "PLANIFICADOR_LARGO_PLAZO PARADO, ESPERA ENTER POR TECLADO"); 
-
-    char* algoritmo_elegido = strdup(k_config->algoritmo_ingreso_ready); 
-    char* leido = readline(">>");
-    if (leido == NULL) {
-        log_warning(logger, "Entrada por teclado interrumpida.");
-        return NULL;
-    }
-    free(leido);
-    log_info(logger, "YA INGRESARON ENTER!");  
-    log_info(logger, "EL ALGORITMO ELEGIDO ES: %s", algoritmo_elegido);
-    
-    /*Armar un paquete y enviar los datos fundamentales 
-    a memoria del proceso....
-    */
-    proceso = (t_proceso *) arg;
-    int conexion_efimera_memoria = iniciar_cliente(k_config->ip_memoria, k_config->puerto_memoria);
-
-    if (conexion_efimera_memoria == -1) {
-        log_info(logger,"fallo conexión memoria");
-        return NULL;
-    }
-
-    // enviar_estructura((void*)proceso, PROCESO, serializar_proceso, conexion_efimera_memoria);
-
-    return NULL; 
-}
-
 
 
 /*la conexión se abrirá por arriba, con 
@@ -136,7 +102,7 @@ bool cola_new_vacia () {
 
 
 void* rutina_pmcp(void *arg){
-
+    
     return NULL; 
 }
 
@@ -183,6 +149,8 @@ void* rutina_fifo(void *arg) {
     }
     return NULL; 
 }
+// 1 3 5 
+
 
 void iniciar_proceso_memoria (char *archivo, uint32_t pid_proceso, int fd_socket) {
     /*envio archivo, pid, espero que recibir PROCESO_INICIALIZADO_EN_MEMORIA*/

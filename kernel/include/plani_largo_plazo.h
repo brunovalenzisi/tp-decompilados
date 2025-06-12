@@ -24,10 +24,6 @@ void *rutina_fifo (void *arg);
 t_proceso * sacar_pcb_chico_cola_new (void );
 t_proceso* ordenar_cola_estado_y_sacar (t_cola * cola_estado); 
 
-
-void *inicializar_planificador_largo_plazo (void *arg); 
-void *planificar_largo_plazo (void *arg);
-
 bool cola_new_vacia ();
 
 op_code_kernel peticion_proceso_memoria (uint32_t tamanio, int fd_conexion); 
