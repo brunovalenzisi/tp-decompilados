@@ -52,7 +52,6 @@ int iniciar_cliente(char* ip, char* puerto) {
     return socket_cliente;
 }
 
-
 void* lista_buscar(t_list* lista, void* dato, bool (*comparador)(void*, void*)) {  // esta funcion reemplaza a list_find de las commons que esta mas definida y no sirve para pasarle parametros de busqueda
     t_list_iterator* iterador = list_iterator_create(lista);
     void* resultado = NULL;
@@ -134,6 +133,7 @@ void agregar_a_paquete(t_paquete* paquete, void* valor, uint32_t tamanio) {
     paquete->buffer->size += tamanio + sizeof(uint32_t);
 }
 
+
 void* serializar_paquete(t_paquete* paquete, int* tamanio) {
     uint32_t tamanioTotal = paquete->buffer->size + 2 * sizeof(uint32_t);
     *tamanio = tamanioTotal;
@@ -164,7 +164,6 @@ int recibir_operacion(int socket_cliente) {
         return -1;
     }
 }
-
 void* recibir_buffer(uint32_t* size, int socket_cliente) {
     void* buffer;
 

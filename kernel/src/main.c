@@ -18,6 +18,13 @@ int main(int argc, char* argv[]) {
     pthread_t hilo_escuchar_cnxs_cpu_interrupt;
     pthread_create(&hilo_escuchar_cnxs_cpu_dispatch, NULL,escuchar_cnxs_cpu_dispatch,cpus_dispatch);   //hilo escuchar conexiones cpu_DISPATCH
     pthread_create(&hilo_escuchar_cnxs_cpu_interrupt, NULL,escuchar_cnxs_cpu_interrupt,cpus_interrupt); //hilo escuchar conexiones cpu_INTERRUPT
+    
+while (1)
+{
+//no borrar, este bucle evita que finalice en proceso del kernel
+
+
+}
 
 
     

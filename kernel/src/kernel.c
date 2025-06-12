@@ -157,7 +157,7 @@ void queue_push_front(t_queue* queue, void* element) {
 /*Funciones de conexión*/
 
 void *escuchar_cnxs_cpu_dispatch(void *arg)
-{
+{   
     t_list *cpus_dispatch = (t_list *)arg;
     
     int  socket_nvas_cxns = iniciar_servidor(k_config->puerto_esc_dispatch);
@@ -165,9 +165,10 @@ void *escuchar_cnxs_cpu_dispatch(void *arg)
     log_info(logger, "Servidor Dispatch/Kernel escuchando");
 
     while (1)
-    {
+    {  
         int socket_cliente;
         socket_cliente = accept(socket_nvas_cxns, NULL, NULL);
+         saludar("test");
         log_info(logger, "Se conecto un cliente!");
 
         handshake_cpu_kernel hsk;
@@ -205,6 +206,7 @@ void *escuchar_cnxs_cpu_interrupt(void *arg)
     {
         int socket_cliente;
         socket_cliente = accept(socket_nvas_cxns, NULL, NULL);
+         saludar("dentro");
         log_info(logger, "Se conecto un cliente!");
 
         handshake_cpu_kernel hsk;
