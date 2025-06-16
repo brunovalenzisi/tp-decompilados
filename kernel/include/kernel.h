@@ -25,6 +25,8 @@ typedef struct
 } t_proceso;
 
 
+
+
 typedef struct
 {
     char *ip_memoria;
@@ -59,6 +61,12 @@ typedef enum
     OK_HANDHSAKE, 
     NO_OK_HANDSHAKE
 } op_code_kernel;
+typedef struct
+{
+    uint32_t pid;
+    uint32_t pc;
+    op_code motivo_devolucion;
+} t_proceso_devuelto;
 
 /*op_code_kernel funciona de manera que las primeras 3
 enum son para operaciones de tipo handshake, al ser
@@ -109,16 +117,20 @@ extern t_log *logger;
 extern uint32_t pid_contador;
 extern pthread_mutex_t mx_pid_contador;
 
+extern sem_t nuevo_en_cola_devuletos;
+
 /* Colas/ listas de estados */
 extern t_cola *cola_new;
 extern t_cola *cola_ready;
 extern t_cola *cola_susp_ready;
+extern t_cola* cola_procesos_devueltos; //cola de procesos que volvieron de execute
 
 extern t_lista *procesos;
 
 extern sem_t sem_hay_procesos_new;
 extern sem_t sem_hay_procesos_ready;
 extern sem_t sem_hay_procesos_suspended_ready;
+extern sem_t sem_hay_procesos_devueltos;
 /*Semáforo binario de Suspended Ready
 1-- Si la cola está vacía
 0 -- si al menos tiene un proceso*/

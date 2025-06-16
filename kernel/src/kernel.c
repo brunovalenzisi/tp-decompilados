@@ -9,12 +9,14 @@ pthread_mutex_t mx_pid_contador;
 t_cola *cola_new = NULL;
 t_cola *cola_ready = NULL;
 t_cola *cola_susp_ready = NULL;
+t_cola *cola_procesos_devueltos = NULL;
 
 
 sem_t sem_hay_procesos_new; 
 sem_t sem_hay_procesos_ready;
 sem_t sem_hay_procesos_suspended_ready; 
 sem_t sem_cola_vacia_sr; 
+sem_t sem_hay_procesos_devueltos; 
 
 t_controlador_susp_ready *controlador_sr = NULL; 
 
@@ -80,6 +82,7 @@ void inicializar_colas_estado (void){
     cola_new = malloc(sizeof(t_cola));
     cola_ready = malloc(sizeof(t_cola));
     cola_susp_ready = malloc(sizeof(t_cola));
+    cola_procesos_devueltos=malloc(sizeof(t_cola));
 
 
     cola_new->cola = queue_create(); 
@@ -91,6 +94,8 @@ void inicializar_colas_estado (void){
     cola_susp_ready->cola = queue_create(); 
     pthread_mutex_init(&cola_susp_ready->mx_cola, NULL);
 
+    cola_procesos_devueltos->cola = queue_create(); 
+    pthread_mutex_init(&cola_procesos_devueltos->mx_cola, NULL);
 }
 
 void inicializar_estructuras () {
@@ -99,6 +104,8 @@ void inicializar_estructuras () {
     sem_init(&sem_hay_procesos_ready, 0, 0); 
     sem_init(&sem_hay_procesos_suspended_ready, 0, 0); 
     sem_init(&sem_cola_vacia_sr, 0, 1);
+    sem_init(&sem_hay_procesos_devueltos, 0, 0);
+
 }
 
 /*Productor de cola new*/
@@ -156,6 +163,26 @@ void queue_push_front(t_queue* queue, void* element) {
 
 /*Funciones de conexión*/
 
+void escuchar_devoluciones_cpu(void* arg){
+    int socket_escucha = *(int*)arg;
+    msg_process process;
+    op_code code;
+    while(1){
+        code=recibir_estructura(&process,deserialize_msg_process,socket_escucha);
+        t_proceso_devuelto devuelto;
+        devuelto.pc=process.PC;
+        devuelto.pid=process.PID;
+        devuelto.motivo_devolucion=code;
+        sem_wait(&cola_procesos_devueltos->mx_cola);
+        queue_push(cola_procesos_devueltos->cola, &devuelto); //esta cola debe revisarse en el algoritmo de corto plazo
+        sem_post(&cola_procesos_devueltos->mx_cola);
+        sem_post(&sem_hay_procesos_devueltos);
+    }
+}
+
+
+
+
 void *escuchar_cnxs_cpu_dispatch(void *arg)
 {   
     t_list *cpus_dispatch = (t_list *)arg;
@@ -168,7 +195,6 @@ void *escuchar_cnxs_cpu_dispatch(void *arg)
     {  
         int socket_cliente;
         socket_cliente = accept(socket_nvas_cxns, NULL, NULL);
-         saludar("test");
         log_info(logger, "Se conecto un cliente!");
 
         handshake_cpu_kernel hsk;
@@ -184,9 +210,11 @@ void *escuchar_cnxs_cpu_dispatch(void *arg)
             response res;
             res.msj = "CPU-DISPATCH agregado con exito";
             res.status = OK;
-            // ACA DEBERIA ABRIRSE UN NUEVO HILO PARA ESCUCHAR EN EL SOCKET CREADO  (socket_cliente)EN BUCLE LAS RESPUESTAS DE LAS INTERRUPCIONES (LA DEVOLUCION DE LOS PID + PC)
-            // Y ENCOLARLOS EN UNA COLA GLOBAL (LAS RESPUESTAS DE TODOS LOS CPU VAN A LA MISMA COLA) DE RESPUESTAS PARA IR ATENDIENDOLAS EN ORDEN
             enviar_estructura(&res, HANDSHAKE, serializar_response, socket_cliente);
+            pthread_t hilo_escucha_devoluciones_cpu;
+            pthread_create(&hilo_escucha_devoluciones_cpu, NULL,escuchar_devoluciones_cpu,&socket_cliente);
+            // este hilo se abre  PARA ESCUCHAR EN EL SOCKET CREADO  (socket_cliente)EN BUCLE LAS RESPUESTAS DE LAS INTERRUPCIONES (LA DEVOLUCION DE LOS PID + PC + motivo)
+            // Y ENCOLARLOS EN UNA COLA GLOBAL (LAS RESPUESTAS DE TODOS LOS CPU VAN A LA MISMA COLA) DE RESPUESTAS PARA IR ATENDIENDOLAS EN ORDEN
         }
     }
 }
@@ -206,7 +234,6 @@ void *escuchar_cnxs_cpu_interrupt(void *arg)
     {
         int socket_cliente;
         socket_cliente = accept(socket_nvas_cxns, NULL, NULL);
-         saludar("dentro");
         log_info(logger, "Se conecto un cliente!");
 
         handshake_cpu_kernel hsk;

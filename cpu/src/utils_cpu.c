@@ -265,7 +265,7 @@ status ejecutar_exit(void* decoded_instruction){
 }
 status ejecutar_init_proc(void* decoded_instruction){
     ejecutar_syscall(decoded_instruction);
-    return INTERRUPTED;
+    return INTERRUPTED; // esto hay que revisarlo. segun enunciado init proc no bloquea;
 }
 status ejecutar_io(void* decoded_instruction){
    

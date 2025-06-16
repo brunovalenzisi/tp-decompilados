@@ -54,6 +54,7 @@ int main(int argc, char* argv[]) {
 
     while (1)
     {
+        
     //no borrar, este bucle evita que finalice en proceso del kernel
 
 
