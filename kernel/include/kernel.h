@@ -25,6 +25,13 @@ typedef struct
 } t_proceso;
 
 
+typedef void *(*rutina_algoritmo_t)(void *arg);
+
+typedef struct {
+    const char *algoritmo;
+    rutina_algoritmo_t rutina;
+}t_planificador;
+
 
 
 typedef struct
@@ -131,6 +138,7 @@ extern sem_t sem_hay_procesos_new;
 extern sem_t sem_hay_procesos_ready;
 extern sem_t sem_hay_procesos_suspended_ready;
 extern sem_t sem_hay_procesos_devueltos;
+extern sem_t sem_iniciar_planificador_largo_plazo;
 /*Semáforo binario de Suspended Ready
 1-- Si la cola está vacía
 0 -- si al menos tiene un proceso*/
@@ -139,14 +147,6 @@ extern sem_t sem_cola_vacia_sr;
 
 extern t_controlador_susp_ready *controlador_sr;
 
-/* Funciones */
-t_pcb *crear_pcb();
-t_proceso *crear_proceso(char *nombre_archivo, char *tamanio_archivo);
-t_pcb *extraer_pcb_y_destruir_proceso(t_proceso *proceso);
-
-void cargar_config(char *path_config);
-void inicializar_estructuras();
-void incrementar_pid_contador();
 
 /*Colas de estado*/
 void inicializar_colas_estado();
@@ -176,6 +176,7 @@ int32_t handshake_kernel_memoria (int fd_conexion, op_code_kernel codigo_op);
 
 /*Arma la estructura para un proceso 0 y lo deja en NEW*/
 void inicializar_proceso_main(char *archivo_pseudo, char *tamanio_proceso);
+int cargar_hilos_planificador (pthread_t* hilo, t_planificador* planificador) ;
 
 
 

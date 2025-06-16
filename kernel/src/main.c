@@ -13,6 +13,7 @@ static void *espera_por_consola_enter (void *arg) {
             return NULL;
         }
         free(leido);
+        sem_post(&sem_iniciar_planificador_largo_plazo);
         log_info(logger, "YA INGRESARON ENTER!");  
 
         break; //rompó el bucle infinito
@@ -32,11 +33,22 @@ int main(int argc, char* argv[]) {
 
     t_list* cpus_dispatch= list_create();
     t_list* cpus_interrupt= list_create();
+
+    t_planificador* planificador_largo_plazo=cargar_planificador_largo_plazo();
     
     pthread_t hilo_escuchar_cnxs_cpu_dispatch;
     pthread_t hilo_escuchar_cnxs_cpu_interrupt;
+    pthread_t hilo_manejar_devoluciones;
+    pthread_t hilo_manejar_syscall;
+    pthread_t hilo_planificador_largo_plazo;
+    pthread_t hilo_planificador_corto_plazo;
+    pthread_t hilo_planificador_mediano_plazo;
+
+
     pthread_create(&hilo_escuchar_cnxs_cpu_dispatch, NULL,escuchar_cnxs_cpu_dispatch,cpus_dispatch);   //hilo escuchar conexiones cpu_DISPATCH
     pthread_create(&hilo_escuchar_cnxs_cpu_interrupt, NULL,escuchar_cnxs_cpu_interrupt,cpus_interrupt); //hilo escuchar conexiones cpu_INTERRUPT
+    cargar_hilos_planificador(&hilo_planificador_largo_plazo,planificador_largo_plazo);
+  
     
     /*Primero pasa todo esto, creación por atrás de las estructuras necesarias, después un hilo
     se va a marcar como join para que solamente se quede esperando la entrada por cónsola de un ENTER para el largo 
@@ -54,7 +66,7 @@ int main(int argc, char* argv[]) {
 
     while (1)
     {
-        
+
     //no borrar, este bucle evita que finalice en proceso del kernel
 
 

@@ -1,8 +1,5 @@
 #include "../include/plani_largo_plazo.h"
 
-/*Estructuras a ser utilizadas en main*/
-pthread_t hilo_rutina_largo_plazo;
-t_planificador * largo_plazo = NULL;
 
 /*funciones que solo el planificador largo plazo tiene permitido hacer*/
 static void  agregar_proceso_cola_new_en_head(t_proceso *proceso);
@@ -108,7 +105,7 @@ void* rutina_pmcp(void *arg){
 
 void* rutina_fifo(void *arg) {
     while (1)
-    {   
+    {   sem_wait(&sem_iniciar_planificador_largo_plazo);
         sem_wait(&sem_hay_procesos_new); 
         /*Con el semáforo binario me fijo que la cola de suspended esté vacía*/
         sem_wait(&sem_cola_vacia_sr);
@@ -180,7 +177,7 @@ static bool _has_pid_smaller_than (void *a, void *b) {
 
  
 
-t_planificador* cargar_planificador () {
+t_planificador* cargar_planificador_largo_plazo () {
     t_planificador * planificador = malloc(sizeof(t_planificador));
     planificador->algoritmo = string_duplicate(k_config->algoritmo_ingreso_ready);
     if (string_equals_ignore_case((char*)planificador->algoritmo, "FIFO") == 0) {
@@ -193,10 +190,7 @@ t_planificador* cargar_planificador () {
 
 }
 
-int cargar_hilos_planificador (void) {
-    if (pthread_create(&hilo_rutina_largo_plazo, NULL, (void*)largo_plazo->rutina, NULL) != 0) {
-        perror("Error al crear hilo");
-        return EXIT_FAILURE;
-    }
-    return 0; //caso exito
-}
+
+
+
+

@@ -12,6 +12,7 @@ t_cola *cola_susp_ready = NULL;
 t_cola *cola_procesos_devueltos = NULL;
 
 
+sem_t sem_iniciar_planificador_largo_plazo; 
 sem_t sem_hay_procesos_new; 
 sem_t sem_hay_procesos_ready;
 sem_t sem_hay_procesos_suspended_ready; 
@@ -77,6 +78,7 @@ t_pcb* extraer_pcb_y_destruir_proceso(t_proceso* proceso) {
 }
 
 
+
 /*Inicialización de colas*/
 void inicializar_colas_estado (void){
     cola_new = malloc(sizeof(t_cola));
@@ -105,6 +107,7 @@ void inicializar_estructuras () {
     sem_init(&sem_hay_procesos_suspended_ready, 0, 0); 
     sem_init(&sem_cola_vacia_sr, 0, 1);
     sem_init(&sem_hay_procesos_devueltos, 0, 0);
+    sem_init(&sem_iniciar_planificador_largo_plazo, 0, 0);
 
 }
 
@@ -148,7 +151,6 @@ void *_min_proceso_size_cola_new (void *a, void *b)
     return un_proceso->size_archivo < otro_proceso->size_archivo? un_proceso : otro_proceso;
 }
 
-
 void inicializar_controlador_sr(){
     controlador_sr =  malloc(sizeof(t_controlador_susp_ready)); 
     pthread_mutex_init(&controlador_sr->mx_controlador, NULL);
@@ -179,7 +181,6 @@ void escuchar_devoluciones_cpu(void* arg){
         sem_post(&sem_hay_procesos_devueltos);
     }
 }
-
 
 
 
@@ -274,3 +275,16 @@ int32_t handshake_kernel_memoria (int fd_conexion, op_code_kernel codigo_op) {
     return 0; 
 
 }   
+
+
+
+int cargar_hilos_planificador (pthread_t* hilo, t_planificador* planificador) {
+ if (pthread_create(hilo, NULL, planificador->rutina, NULL) != 0) {
+        perror("Error al crear hilo");
+        return EXIT_FAILURE;
+    }
+    return 0; //caso exito
+}
+
+
+

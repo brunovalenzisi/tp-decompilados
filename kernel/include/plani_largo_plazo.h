@@ -5,16 +5,11 @@
 
 #include "kernel.h"
 
-typedef void *(*rutina_algoritmo_t)(void *arg);
-
-typedef struct {
-    const char *algoritmo;
-    rutina_algoritmo_t rutina;
-}t_planificador;
 
 
-extern t_planificador * largo_plazo;
-extern pthread_t hilo_rutina_largo_plazo; 
+
+
+
 
 
 void *rutina_pmcp (void *arg); 
@@ -30,8 +25,8 @@ op_code_kernel peticion_proceso_memoria (uint32_t tamanio, int fd_conexion);
  
 
 //funciones de t_planificador
-t_planificador *cargar_planificador(void);
-int cargar_hilos_planificador (void);
+t_planificador *cargar_planificador_largo_plazo(void);
+
 
 void iniciar_proceso_memoria(char *archivo, uint32_t pid, int fd_conexion); 
 
