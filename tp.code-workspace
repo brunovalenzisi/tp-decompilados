@@ -23,6 +23,10 @@
     {
       "name": "tests",
       "path": "tests"
+    },
+    {
+      "name": "scripts",
+      "path": "scripts"
     }
   ],
   "settings": {

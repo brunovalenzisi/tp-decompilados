@@ -45,17 +45,33 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
         printf("Memoria recibió op_code: %d\n", codigo_operacion);
         if (codigo_operacion == -1) break;
 
-        switch (codigo_operacion) {
+        switch (codigo_operacion) { //modifique estas lineas para que reciba el nombre del programa por mensaje(al comienzo memoria no sabe que pid le corresponde a cada programa)
             case INICIALIZAR_PROCESO: {
                 msg_init_proc init_msg;
+                response res;
+                char* ruta;
                 recibir_payload(&init_msg,deserializar_msg_init_proc,args->cliente_fd);
                 //recibir_estructura(&init_msg, deserializar_msg_init_proc, args->cliente_fd);
-                inicializar_estructuras_memoria(init_msg.pid, init_msg.tamanio_proceso);
-                char* ruta = string_from_format("%s/%u",args->memoria->path_instrucciones,init_msg.pid);
-                cargar_pseudocodigo(args->memoria,init_msg.pid,ruta);
-                response res = { .status = OK, .msj = "OK" };
+                if(check_space(init_msg.tamanio_proceso)){
+                inicializar_estructuras_memoria(init_msg.pid,init_msg.tamanio_proceso,init_msg.nombre);
+                ruta = string_from_format("%s/%s", args->memoria->path_instrucciones, init_msg.nombre);
+                status code=cargar_pseudocodigo(args->memoria,init_msg.pid,ruta);
+                if(code==OK){
+                res.status = OK; 
+                res.msj = "OK";
+                }else{
+                res.status = ERROR; 
+                res.msj = "no se encuentra el archivo de pseudocodigo";
+                }
+                }
+                    else{
+                    res.status=ERROR;
+                    res.msj = "Lugar insuficiente";
+                    }
+
                 enviar_estructura(&res,INICIALIZAR_PROCESO,serializar_response,args->cliente_fd);
                 free(ruta);
+                free(init_msg.nombre);
                 break;
             }
 
@@ -183,7 +199,10 @@ void manejar_cliente(t_clienteArgs* args) {
     // RESPONDER AL HANDSHAKE
 
     if (strcmp(tipo_cliente, "KERNEL") == 0) {
-        send(args->cliente_fd, "OK", strlen("OK") + 1, 0);
+        response res;
+        res.msj="ok";
+        res.status=OK;
+        enviar_estructura(&res,HANDSHAKE,serializar_response,args->cliente_fd);
         printf(" Conexión aceptada del Kernel\n");
         manejar_comunicacion_kernel(args);
     } else if (strcmp(tipo_cliente, "CPU") == 0) {
@@ -302,8 +321,9 @@ void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio) 
     log_info(logger, "Escribiendo en marco %d: '%s'", direccion_fisica, memoria_fisica[direccion_fisica]);
 }
 
-void inicializar_estructuras_memoria(uint32_t pid, uint32_t tamanio) {
+void inicializar_estructuras_memoria(uint32_t pid, uint32_t tamanio,char* nombre) {
     log_info(logger, "Inicializando estructuras para PID %d (tamanio %d)", pid, tamanio);
+    log_info(logger, nombre);
     // tabla_raiz_global ya creada
 }
 
@@ -320,11 +340,11 @@ void enviar_marco( uint32_t numero_marco){
 
 
 };
-void cargar_pseudocodigo(t_memoria* memoria, uint32_t pid, const char* path) {
+status cargar_pseudocodigo(t_memoria* memoria, uint32_t pid, const char* path) {
     FILE* f = fopen(path, "r");
     if (!f) {
         log_error(logger, "No pude abrir %s para PID %u", path, pid);
-        return;
+        return ERROR;
     }
 
     t_list* insts = list_create();
@@ -342,4 +362,14 @@ void cargar_pseudocodigo(t_memoria* memoria, uint32_t pid, const char* path) {
     char* key = string_itoa(pid);
     dictionary_put(memoria->scripts, key, insts);
     free(key);
+    return OK;
+}
+
+
+check_space(uint32_t tamanio){
+
+
+//implementar la logica para que devuelva false en el caso de que el proceso no entre en la memoria disponible
+return true;
+
 }

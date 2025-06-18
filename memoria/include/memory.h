@@ -95,7 +95,7 @@ void manejar_comunicacion_kernel(t_clienteArgs* args);
 void manejar_comunicacion_cpu(t_clienteArgs* args);
 
 
-void inicializar_estructuras_memoria(uint32_t pid, uint32_t tamanio);
+void inicializar_estructuras_memoria(uint32_t pid, uint32_t tamanio,char* nombre);
 void suspender_proceso(uint32_t pid);
 void finalizar_proceso(uint32_t pid);
 void dump_memoria(uint32_t pid);
@@ -108,7 +108,7 @@ void enviar_instruccion(int fd, char* instruccion);
 void enviar_valor(int fd, char* valor);
 uint32_t obtener_marco(msg_entrada_a_tabla entrada);
 void enviar_marco( uint32_t numero_marco);
-void cargar_pseudocodigo(t_memoria* memoria, uint32_t pid, const char* path);
+status cargar_pseudocodigo(t_memoria* memoria, uint32_t pid, const char* path);
 
 
 

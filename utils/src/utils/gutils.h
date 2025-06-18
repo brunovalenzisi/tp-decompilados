@@ -165,6 +165,7 @@ typedef struct {
 typedef struct {
     uint32_t pid;
     uint32_t tamanio_proceso;
+    char* nombre;
 } msg_init_proc;
 
 

@@ -349,7 +349,6 @@ op_code recibir_estructura(void* estructura, deserializador_t deserializador, in
 
 int aceptar_cliente(int socket_servidor) {
     int cliente_fd = accept(socket_servidor, NULL,NULL);
-    saludar("nuevo cliente");
 
     if (cliente_fd == -1) {
         perror("Error al aceptar cliente");
@@ -467,7 +466,11 @@ void deserializar_msg_pid(void* buffer, void* estructura) {
 
 //-----------------Escritura para tamaño PID-----------------------
 
-void serializar_msg_init_proc(void* estructura, t_paquete* paquete) {
+
+
+//fue modificada para agregar el nombre del archivo en el mensaje (inicialmente memoria no sabe que pid corresponde a cada programa,
+// memoria se lo asigna cuando recibe el pid junto con el nombre del archivo de pseudocodigo en la peticion de iniciar porceso)
+/*void serializar_msg_init_proc(void* estructura, t_paquete* paquete) {
     msg_init_proc* msg = (msg_init_proc*)estructura;
     paquete->buffer->size = sizeof(uint32_t) * 2;
     paquete->buffer->stream = malloc(paquete->buffer->size);
@@ -478,6 +481,7 @@ void serializar_msg_init_proc(void* estructura, t_paquete* paquete) {
     memcpy(paquete->buffer->stream + offset, &(msg->tamanio_proceso), sizeof(uint32_t));
 }
 
+
 void deserializar_msg_init_proc(void* buffer, void* estructura) {
     msg_init_proc* msg = (msg_init_proc*)estructura;
 
@@ -486,6 +490,49 @@ void deserializar_msg_init_proc(void* buffer, void* estructura) {
     offset += sizeof(uint32_t);
     memcpy(&(msg->tamanio_proceso), buffer + offset, sizeof(uint32_t));
 }
+
+
+*/
+
+
+void serializar_msg_init_proc(void* estructura, t_paquete* paquete) {
+    
+    msg_init_proc* msg = (msg_init_proc*)estructura;
+    
+    agregar_a_paquete(paquete,&msg->pid,sizeof(msg->pid));
+    agregar_a_paquete(paquete,&msg->tamanio_proceso,sizeof(msg->tamanio_proceso));
+    agregar_a_paquete(paquete, msg->nombre, strlen(msg->nombre) + 1);
+}
+
+
+
+void deserializar_msg_init_proc(void* buffer, void* estructura) {
+    msg_init_proc* msg = (msg_init_proc*)estructura;
+    uint32_t desplazamiento = 0;
+    uint32_t tamanio;
+
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&msg->pid, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
+    
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&msg->tamanio_proceso, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
+
+    // Leer tamaño y mensaje
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+
+    msg->nombre = malloc(tamanio);  
+    memcpy(msg->nombre, buffer + desplazamiento, tamanio);
+}
+
+
+
+
+
 
 
 /// Devuelve el op_code o -1 si hubo error.

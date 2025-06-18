@@ -95,7 +95,6 @@ void* escuchar_interrupt(void* arg) {
     int socketKI = *((int*)arg);
     
     while (1) {
-        saludar("esperando interrupcion");
         interruption interrupcion;
         op_code code;
         

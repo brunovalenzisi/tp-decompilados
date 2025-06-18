@@ -9,8 +9,8 @@ int bus_iniciar_cliente(){
 return iniciar_cliente(config_get_string_value(config, "IP_MEMORIA"), config_get_string_value(config, "PUERTO_MEMORIA"));
 }
 
-status bus_hsk_cpu_memoria()
-{  int socket= bus_iniciar_cliente();
+status bus_hsk_cpu_memoria(int socket)
+{  
     res_hsk_cpu_memoria res;
     char tipo_cliente[10] = "CPU";
     send(socket, tipo_cliente, sizeof(tipo_cliente), 0);

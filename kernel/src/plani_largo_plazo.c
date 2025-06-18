@@ -1,4 +1,5 @@
 #include "../include/plani_largo_plazo.h"
+#include "../include/bus.h"
 
 
 /*funciones que solo el planificador largo plazo tiene permitido hacer*/
@@ -110,9 +111,7 @@ void* rutina_fifo(void *arg) {
         /*Con el semáforo binario me fijo que la cola de suspended esté vacía*/
         sem_wait(&sem_cola_vacia_sr);
   
-        int fd_conexion = iniciar_cliente(k_config->ip_memoria, k_config->puerto_memoria); 
-            if (handshake_kernel_memoria(fd_conexion, KERNEL_HANDSHAKE)== -1) break;   
-
+ 
         t_proceso *proceso = desencolar_cola_new(); 
         /*Ya tengo el proceso debo intentar inicializarlo*/
         /*
@@ -125,20 +124,17 @@ void* rutina_fifo(void *arg) {
             6-incremento semaforo binario para que otro hilo
             pueda seguir trabajando 
         */
-        op_code_kernel cod = peticion_proceso_memoria(proceso->size_archivo, fd_conexion);
+        status cod = bus_enviar_msg_iniciar_proceso(proceso->un_pcb->pid,proceso->size_archivo,proceso->nombre_archivo);
         
         switch (cod)
         {
-            case OK_TAMANIO_PROCESO:
-                iniciar_proceso_memoria (proceso->nombre_archivo, proceso->un_pcb->pid, fd_conexion); 
+            case OK:
                 t_pcb * pcb_a_ready =  extraer_pcb_y_destruir_proceso(proceso);
                 agregar_pcb_cola_ready((void*) pcb_a_ready);
-                close(fd_conexion); 
                 break;
             
             default: /*no se aceptó el proceso...*/
                 agregar_proceso_cola_new_en_head(proceso); 
-                close(fd_conexion); 
                 break;
         }
         sem_post(&sem_cola_vacia_sr);
@@ -146,7 +142,6 @@ void* rutina_fifo(void *arg) {
     }
     return NULL; 
 }
-// 1 3 5 
 
 
 void iniciar_proceso_memoria (char *archivo, uint32_t pid_proceso, int fd_socket) {
