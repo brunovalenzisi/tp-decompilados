@@ -113,7 +113,9 @@ typedef struct
 typedef struct
 {
     uint32_t id_cpu;
-    int socket;
+    int socket_interrupt;
+    int socket_dispath;
+    bool disponible;
 } cpu;
 
 /* Estructuras y variables globales del kernel */
@@ -133,12 +135,14 @@ extern t_cola *cola_susp_ready;
 extern t_cola* cola_procesos_devueltos; //cola de procesos que volvieron de execute
 
 extern t_lista *procesos;
+extern t_lista *lista_cpus;
 
 extern sem_t sem_hay_procesos_new;
 extern sem_t sem_hay_procesos_ready;
 extern sem_t sem_hay_procesos_suspended_ready;
 extern sem_t sem_hay_procesos_devueltos;
 extern sem_t sem_iniciar_planificador_largo_plazo;
+extern sem_t sem_hay_cpu_disponible;
 /*Semáforo binario de Suspended Ready
 1-- Si la cola está vacía
 0 -- si al menos tiene un proceso*/
@@ -167,8 +171,8 @@ void *_min_proceso_size_cola_new(void *a, void *b);
 void queue_push_front(t_queue *queue, void *element);
 
 /*Funciones de conexión*/
-void *escuchar_cnxs_cpu_dispatch(void *arg);
-void *escuchar_cnxs_cpu_interrupt(void *arg);
+void *escuchar_cnxs_cpu_dispatch();
+void *escuchar_cnxs_cpu_interrupt();
 
 
 int32_t handshake_kernel_memoria (int fd_conexion, op_code_kernel codigo_op);

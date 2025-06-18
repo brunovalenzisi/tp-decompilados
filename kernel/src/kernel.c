@@ -11,6 +11,8 @@ t_cola *cola_ready = NULL;
 t_cola *cola_susp_ready = NULL;
 t_cola *cola_procesos_devueltos = NULL;
 
+t_lista* lista_cpus=NULL;
+
 
 sem_t sem_iniciar_planificador_largo_plazo; 
 sem_t sem_hay_procesos_new; 
@@ -18,6 +20,7 @@ sem_t sem_hay_procesos_ready;
 sem_t sem_hay_procesos_suspended_ready; 
 sem_t sem_cola_vacia_sr; 
 sem_t sem_hay_procesos_devueltos; 
+sem_t sem_hay_cpu_disponible; 
 
 t_controlador_susp_ready *controlador_sr = NULL; 
 
@@ -100,14 +103,28 @@ void inicializar_colas_estado (void){
     pthread_mutex_init(&cola_procesos_devueltos->mx_cola, NULL);
 }
 
+void inicializar_listas(){
+    lista_cpus=malloc(sizeof(t_lista));
+    
+    lista_cpus->lista=list_create();
+    pthread_mutex_init(&lista_cpus->mx_lista,NULL);
+
+
+
+}
+
+
 void inicializar_estructuras () {
-    inicializar_colas_estado(); 
+    inicializar_colas_estado();
+    inicializar_listas();
+   
     sem_init(&sem_hay_procesos_new, 0, 0); 
     sem_init(&sem_hay_procesos_ready, 0, 0); 
     sem_init(&sem_hay_procesos_suspended_ready, 0, 0); 
     sem_init(&sem_cola_vacia_sr, 0, 1);
     sem_init(&sem_hay_procesos_devueltos, 0, 0);
     sem_init(&sem_iniciar_planificador_largo_plazo, 0, 0);
+    sem_init(&sem_hay_cpu_disponible, 0, 0);
 
 }
 
@@ -182,11 +199,51 @@ void escuchar_devoluciones_cpu(void* arg){
     }
 }
 
+bool comparar_id_cpu(void* parametro1,void* parametro2){
+     cpu* nuevo_cpu = (cpu*) parametro1; 
+     int* id = (int*) parametro2; 
+     return nuevo_cpu->id_cpu==*id;
+}
 
 
-void *escuchar_cnxs_cpu_dispatch(void *arg)
+void agregar_cpu(uint32_t id_cpu,int socket,int type){
+    pthread_mutex_lock(&lista_cpus->mx_lista);
+    saludar("agregando cpu");
+cpu* nuevo_cpu=lista_buscar(lista_cpus->lista,&id_cpu,comparar_id_cpu);
+if(nuevo_cpu==NULL){
+    nuevo_cpu=malloc(sizeof(cpu));
+    nuevo_cpu->disponible=true;
+    nuevo_cpu->id_cpu=id_cpu;
+    if(type==0){
+        nuevo_cpu->socket_dispath=socket;
+    }
+    else if(type==1){
+        nuevo_cpu->socket_interrupt=socket;
+    }
+    list_add(lista_cpus->lista,nuevo_cpu);
+}
+else{
+    if(type==0){
+        nuevo_cpu->socket_dispath=socket;
+    }
+    else if(type==1){
+        nuevo_cpu->socket_interrupt=socket;
+    }
+}
+    
+    pthread_mutex_unlock(&lista_cpus->mx_lista);
+    if(type==0){
+        sem_post(&sem_hay_cpu_disponible);
+    }
+}
+
+
+
+
+
+void *escuchar_cnxs_cpu_dispatch()
 {   
-    t_list *cpus_dispatch = (t_list *)arg;
+    
     
     int  socket_nvas_cxns = iniciar_servidor(k_config->puerto_esc_dispatch);
     
@@ -202,12 +259,9 @@ void *escuchar_cnxs_cpu_dispatch(void *arg)
         op_code code = recibir_estructura(&hsk, deserialize_handshake_cpu_kernel, socket_cliente);
 
         if (code == HANDSHAKE)
-        {
+        {   
             log_info(logger, "NUEVO CPU DISPATCH");
-            cpu *new_cpu = malloc(sizeof(cpu));
-            new_cpu->id_cpu = hsk.id_cpu;
-            new_cpu->socket = socket_cliente;
-            list_add(cpus_dispatch, new_cpu);
+            agregar_cpu(hsk.id_cpu,socket_cliente,0);   
             response res;
             res.msj = "CPU-DISPATCH agregado con exito";
             res.status = OK;
@@ -223,9 +277,8 @@ void *escuchar_cnxs_cpu_dispatch(void *arg)
 // comentarios
 // ctrl k +  ctrl c para comentarios en linux - vsc
 
-void *escuchar_cnxs_cpu_interrupt(void *arg)
+void *escuchar_cnxs_cpu_interrupt()
 {
-    t_list *cpus_interrupt = (t_list *)arg;
     
 
     int socket_nvas_cxns = iniciar_servidor (k_config->puerto_esc_interrupt);
@@ -242,10 +295,7 @@ void *escuchar_cnxs_cpu_interrupt(void *arg)
         if (code == HANDSHAKE)
         {
             log_info(logger, "NUEVO CPU INTERRUPT");
-            cpu *new_cpu = malloc(sizeof(cpu));
-            new_cpu->id_cpu = hsk.id_cpu;
-            new_cpu->socket = socket_cliente;
-            list_add(cpus_interrupt, new_cpu);
+            agregar_cpu(hsk.id_cpu,socket_cliente,1);
             response res;
             res.msj = "CPU-INTERRUPT agregado con exito";
             res.status = OK;

@@ -31,11 +31,10 @@ int main(int argc, char* argv[]) {
     inicializar_proceso_main(argv[1], argv[2]); 
 
 
-    t_list* cpus_dispatch= list_create();
-    t_list* cpus_interrupt= list_create();
-
+    //estructuras planificador
     t_planificador* planificador_largo_plazo=cargar_planificador_largo_plazo();
-    
+    t_planificador* planificador_corto_plazo=cargar_planificador_corto_plazo();
+    //estructuras hilo
     pthread_t hilo_escuchar_cnxs_cpu_dispatch;
     pthread_t hilo_escuchar_cnxs_cpu_interrupt;
     pthread_t hilo_manejar_devoluciones;
@@ -44,10 +43,12 @@ int main(int argc, char* argv[]) {
     pthread_t hilo_planificador_corto_plazo;
     pthread_t hilo_planificador_mediano_plazo;
 
-
-    pthread_create(&hilo_escuchar_cnxs_cpu_dispatch, NULL,escuchar_cnxs_cpu_dispatch,cpus_dispatch);   //hilo escuchar conexiones cpu_DISPATCH
-    pthread_create(&hilo_escuchar_cnxs_cpu_interrupt, NULL,escuchar_cnxs_cpu_interrupt,cpus_interrupt); //hilo escuchar conexiones cpu_INTERRUPT
+    //hilos de escucha nuevos cpu
+    pthread_create(&hilo_escuchar_cnxs_cpu_dispatch, NULL,escuchar_cnxs_cpu_dispatch,NULL);   //hilo escuchar conexiones cpu_DISPATCH
+    pthread_create(&hilo_escuchar_cnxs_cpu_interrupt, NULL,escuchar_cnxs_cpu_interrupt,NULL); //hilo escuchar conexiones cpu_INTERRUPT
+    //hilos de planificacion
     cargar_hilos_planificador(&hilo_planificador_largo_plazo,planificador_largo_plazo);
+    cargar_hilos_planificador(&hilo_planificador_corto_plazo,planificador_corto_plazo);
   
     
     /*Primero pasa todo esto, creación por atrás de las estructuras necesarias, después un hilo
