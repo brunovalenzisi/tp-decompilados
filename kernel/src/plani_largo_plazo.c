@@ -5,8 +5,14 @@
 /*funciones que solo el planificador largo plazo tiene permitido hacer*/
 static void  agregar_proceso_cola_new_en_head(t_proceso *proceso);
 static bool _has_pid_smaller_than(void *a, void *b);
-static t_proceso * desencolar_cola_new (void); 
+static void* _return_pid_higher_than (void *a, void *b); 
+static bool es_menor_en_cola_new(t_proceso *proceso_referencia); 
 
+static t_proceso * desencolar_cola_new (void); 
+static t_proceso * sacar_y_comparar_proceso(void); 
+static t_proceso * sacar_ultimo_proceso_new(void);
+/*0  exito, 1 error */
+static int iniciar_proceso (void (*puntero_funcion) (t_proceso *), t_proceso * proceso);
 
 
 /*Por algoritmo FIFO*/
@@ -17,6 +23,37 @@ static t_proceso * desencolar_cola_new (void){
     proceso = (t_proceso *) queue_pop(cola_new->cola);
     pthread_mutex_unlock(&cola_new->mx_cola);
     return proceso;
+}
+
+/*La cola ya está protegida por mutex desde la función que lo utiliza*/
+static t_proceso  * sacar_ultimo_proceso_new(void) {
+    t_proceso * proceso =  NULL; 
+    proceso = list_get_maximum(cola_new->cola->elements, _return_pid_higher_than);
+    return proceso; 
+}
+
+/*Para algoritmo PMCP*/
+static t_proceso * sacar_y_comparar_proceso (void)  {
+    t_proceso * proceso = NULL;
+    pthread_mutex_lock(&cola_new->mx_cola);
+    sem_wait(&sem_hay_procesos_new);  
+
+    if (queue_size(cola_new->cola) == 1) {
+        proceso = queue_pop(cola_new->cola);
+        pthread_mutex_unlock(&cola_new->mx_cola); 
+        return proceso; 
+    }    
+
+    proceso = sacar_ultimo_proceso_new();    
+    /*acá solamente debo comparar este tamanio con el resto de los procesos en new
+    si es el menor de todos, retorno el proceso, sino NULL*/
+    /*debería pensarlo como un iterador de lista que devuelva un bool*/
+    if (es_menor_en_cola_new(proceso)) {
+        return proceso;     
+    } else {
+        return NULL;
+    }
+
 }
 
 
@@ -30,6 +67,26 @@ t_proceso* ordenar_cola_estado_y_sacar (t_cola * cola_estado) {
     return proceso_obtenido; 
 }
 
+
+/*viene protegida la cola por la función que lo utiliza... */
+/*función que si el proceso referncia es 
+el menor retorna true y sino lo agrega a cola new*/
+static bool es_menor_en_cola_new(t_proceso *proceso_referencia) {
+
+    int size = list_size(cola_new->cola->elements);
+
+    for (int i = 0; i < size; i++) {
+        t_proceso *otro_proceso = list_get(cola_new->cola->elements, i);
+        if (otro_proceso->size_archivo < proceso_referencia->size_archivo) {
+            queue_push(cola_new->cola, (void*) proceso_referencia);
+            pthread_mutex_unlock(&cola_new->mx_cola);
+            sem_post(&sem_hay_procesos_new);
+            return false;  // Hay uno más chico, no es el menor. Encoló en la cola devuelta 
+        }
+    }
+    pthread_mutex_unlock(&cola_new->mx_cola);
+    return true;  // Ninguno fue más chico, entonces sí es el menor
+}
 
 /*Por algoritmo proceso más chico primero*/
 t_proceso* sacar_pcb_chico_cola_new(void) {
@@ -97,10 +154,41 @@ bool cola_new_vacia () {
 }
 
 
+/*hace el proceso de iniciar proceso dentro de memoria, solo pasandole el proceso*/
+static int iniciar_proceso (void (*puntero_funcion) (t_proceso *), t_proceso * proceso) {
+    status cod = bus_enviar_msg_iniciar_proceso(proceso->un_pcb->pid,proceso->size_archivo,proceso->nombre_archivo);
+        
+        switch (cod)
+        {
+            case OK:
+                t_pcb * pcb_a_ready =  extraer_pcb_y_destruir_proceso(proceso);
+                agregar_pcb_cola_ready((void*) pcb_a_ready);
+                break;
+            
+            default: /*no se aceptó el proceso...*/
+                puntero_funcion(proceso); 
+                break;
+        }
+
+}
+
 
 
 void* rutina_pmcp(void *arg){
+    sem_wait (&sem_iniciar_planificador_largo_plazo);
+    while (1) {
+        sem_wait(&sem_cola_vacia_sr); 
+        sem_wait(&sem_hay_procesos_new); 
+        /*sacó el último que llego y me fijo si es de menor tamaño que el resto*/
+        t_proceso * proceso = sacar_y_comparar_proceso(); 
+
+        /*Si lo obtengo lo intento inicializar*/
+        if( proceso != NULL) {
+            iniciar_proceso(agregar_proceso_cola_new, proceso); 
+        }
+        sem_post(&sem_cola_vacia_sr);
     
+    }
     return NULL; 
 }
 
@@ -170,7 +258,11 @@ static bool _has_pid_smaller_than (void *a, void *b) {
     
 }
 
- 
+static void* _return_pid_higher_than (void *a, void *b) {
+    t_proceso *un_proceso = (t_proceso*) a;
+    t_proceso *otro_proceso  = (t_proceso*) b;
+    return un_proceso->un_pcb->pid > otro_proceso->un_pcb->pid ? un_proceso : otro_proceso;
+} 
 
 t_planificador* cargar_planificador_largo_plazo () {
     t_planificador * planificador = malloc(sizeof(t_planificador));

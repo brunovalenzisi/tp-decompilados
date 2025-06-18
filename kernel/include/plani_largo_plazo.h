@@ -6,12 +6,6 @@
 #include "kernel.h"
 
 
-
-
-
-
-
-
 void *rutina_pmcp (void *arg); 
 void *rutina_fifo (void *arg);
 
