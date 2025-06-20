@@ -125,6 +125,7 @@ extern sem_t nuevo_en_cola_devuletos;
 extern t_cola *cola_new;
 extern t_cola *cola_ready;
 extern t_cola *cola_blocked; 
+extern t_cola *cola_exec; 
 extern t_cola *cola_susp_ready;
 extern t_cola* cola_procesos_devueltos; //cola de procesos que volvieron de execute
 
@@ -133,6 +134,7 @@ extern t_lista *lista_cpus;
 
 extern sem_t sem_hay_procesos_new;
 extern sem_t sem_hay_procesos_ready;
+extern sem_t sem_hay_procesos_exec; 
 extern sem_t sem_hay_procesos_suspended_ready;
 extern sem_t sem_hay_procesos_devueltos;
 extern sem_t sem_iniciar_planificador_largo_plazo;

@@ -8,6 +8,7 @@ pthread_mutex_t mx_pid_contador;
 
 t_cola *cola_new = NULL;
 t_cola *cola_ready = NULL;
+t_cola *cola_exec = NULL;
 t_cola *cola_susp_ready = NULL;
 t_cola *cola_blocked = NULL; 
 t_cola *cola_procesos_devueltos = NULL;
@@ -18,6 +19,7 @@ t_lista* lista_cpus=NULL;
 sem_t sem_iniciar_planificador_largo_plazo; 
 sem_t sem_hay_procesos_new; 
 sem_t sem_hay_procesos_ready;
+sem_t sem_hay_procesos_exec; 
 sem_t sem_hay_procesos_suspended_ready; 
 sem_t sem_cola_vacia_sr; 
 sem_t sem_hay_procesos_devueltos; 
@@ -140,7 +142,8 @@ void inicializar_estructuras () {
     inicializar_listas();
    
     sem_init(&sem_hay_procesos_new, 0, 0); 
-    sem_init(&sem_hay_procesos_ready, 0, 0); 
+    sem_init(&sem_hay_procesos_ready, 0, 0);
+    sem_init(&sem_hay_procesos_exec, 0, 0); 
     sem_init(&sem_hay_procesos_suspended_ready, 0, 0); 
     sem_init(&sem_cola_vacia_sr, 0, 1);
     sem_init(&sem_hay_procesos_devueltos, 0, 0);
