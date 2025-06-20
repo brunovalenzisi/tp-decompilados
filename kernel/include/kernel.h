@@ -181,6 +181,7 @@ int32_t handshake_kernel_memoria (int fd_conexion, op_code_kernel codigo_op);
 /*Arma la estructura para un proceso 0 y lo deja en NEW*/
 void inicializar_proceso_main(char *archivo_pseudo, char *tamanio_proceso);
 int cargar_hilos_planificador (pthread_t* hilo, t_planificador* planificador) ;
+t_pcb* extraer_pcb_y_destruir_proceso(t_proceso* proceso);
 
 
 

@@ -1,9 +1,8 @@
 #include "../include/plani_largo_plazo.h"
 #include "../include/bus.h"
 
-
 /*funciones que solo el planificador largo plazo tiene permitido hacer*/
-static void  agregar_proceso_cola_new_en_head(t_proceso *proceso);
+static void  agregar_proceso_cola_new_en_head(void *proceso_parametro);
 static bool _has_pid_smaller_than(void *a, void *b);
 static void* _return_pid_higher_than (void *a, void *b); 
 static bool es_menor_en_cola_new(t_proceso *proceso_referencia); 
@@ -11,8 +10,8 @@ static bool es_menor_en_cola_new(t_proceso *proceso_referencia);
 static t_proceso * desencolar_cola_new (void); 
 static t_proceso * sacar_y_comparar_proceso(void); 
 static t_proceso * sacar_ultimo_proceso_new(void);
-/*0  exito, 1 error */
-static int iniciar_proceso (void (*puntero_funcion) (t_proceso *), t_proceso * proceso);
+
+static void iniciar_proceso (void (*puntero_funcion) (void *), void * proceso_parametro);
 
 
 /*Por algoritmo FIFO*/
@@ -22,6 +21,11 @@ static t_proceso * desencolar_cola_new (void){
     pthread_mutex_lock(&cola_new->mx_cola);
     proceso = (t_proceso *) queue_pop(cola_new->cola);
     pthread_mutex_unlock(&cola_new->mx_cola);
+    log_info(logger, "datos ingresados para proceso 0:");
+    log_info(logger, "pid: %d", proceso->un_pcb->pid);
+    log_info(logger, "nombre_archivo: %s", proceso->nombre_archivo);
+    log_info(logger, "tamaño:  %d", proceso->size_archivo);
+    /*log_info solo esta de prueba... después eliinarlo*/
     return proceso;
 }
 
@@ -155,7 +159,8 @@ bool cola_new_vacia () {
 
 
 /*hace el proceso de iniciar proceso dentro de memoria, solo pasandole el proceso*/
-static int iniciar_proceso (void (*puntero_funcion) (t_proceso *), t_proceso * proceso) {
+static void iniciar_proceso (void (*puntero_funcion) (void *), void * proceso_parametro) {
+    t_proceso * proceso = (t_proceso *)proceso_parametro; 
     status cod = bus_enviar_msg_iniciar_proceso(proceso->un_pcb->pid,proceso->size_archivo,proceso->nombre_archivo);
         
         switch (cod)
@@ -237,7 +242,8 @@ void iniciar_proceso_memoria (char *archivo, uint32_t pid_proceso, int fd_socket
 
 } 
 
-static void  agregar_proceso_cola_new_en_head(t_proceso *proceso) {
+static void  agregar_proceso_cola_new_en_head(void *proceso_parametro) {
+    t_proceso * proceso = (t_proceso *) proceso_parametro; 
     pthread_mutex_lock(&cola_new->mx_cola);
     if (queue_is_empty(cola_new->cola)) {
         queue_push(cola_new->cola, (void *)proceso);
