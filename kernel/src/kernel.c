@@ -9,6 +9,7 @@ pthread_mutex_t mx_pid_contador;
 t_cola *cola_new = NULL;
 t_cola *cola_ready = NULL;
 t_cola *cola_susp_ready = NULL;
+t_cola *cola_blocked = NULL; 
 t_cola *cola_procesos_devueltos = NULL;
 
 t_lista* lista_cpus=NULL;
@@ -22,7 +23,6 @@ sem_t sem_cola_vacia_sr;
 sem_t sem_hay_procesos_devueltos; 
 sem_t sem_hay_cpu_disponible; 
 
-t_controlador_susp_ready *controlador_sr = NULL; 
 
 /*--------------------*/
 void cargar_config(char *path_config) {
@@ -39,14 +39,12 @@ void cargar_config(char *path_config) {
     k_config->alfa = strdup(config_get_string_value(config, "ALFA"));
     k_config->est_inicial = strdup(config_get_string_value(config, "ESTIMACION_INICIAL"));
     k_config->tiempo_susp = strdup(config_get_string_value(config, "TIEMPO_SUSPENSION"));
-    
-
     config_destroy(config);
 }
 
-void * solo_prueba_iniciar_estructuras (void *){
-    return NULL; 
-}
+static void _destroy_list_mt (void *ptr); 
+static void _destroy_list_me (void *ptr); 
+
 
 
 void incrementar_pid_contador () {
@@ -80,6 +78,29 @@ t_pcb* extraer_pcb_y_destruir_proceso(t_proceso* proceso) {
     return pcb;
 }
 
+static void _destroy_list_me (void * ptr) {
+    /*casteo inicial con la estructura pensada para las metricas de estado*/
+
+}
+
+static void _destroy_list_mt (void *ptr) {
+    /*casteo inicial con la estructura pensada para las metricas de tiempo*/
+
+}
+
+void destruir_pcb (t_pcb * pcb) {
+    if (pcb == NULL) return;
+
+    if (pcb->me != NULL) {
+        list_destroy_and_destroy_elements(pcb->me, _destroy_list_me);  // Libera elementos y luego la lista
+    }
+
+    if (pcb->mt != NULL) {
+        list_destroy_and_destroy_elements(pcb->mt, _destroy_list_mt);
+    }
+
+    free(pcb);
+}
 
 
 /*Inicialización de colas*/
@@ -168,11 +189,6 @@ void *_min_proceso_size_cola_new (void *a, void *b)
     return un_proceso->size_archivo < otro_proceso->size_archivo? un_proceso : otro_proceso;
 }
 
-void inicializar_controlador_sr(){
-    controlador_sr =  malloc(sizeof(t_controlador_susp_ready)); 
-    pthread_mutex_init(&controlador_sr->mx_controlador, NULL);
-    pthread_cond_init(&controlador_sr->condicion, NULL);
-}   
 
 
 void queue_push_front(t_queue* queue, void* element) {

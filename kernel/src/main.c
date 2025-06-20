@@ -13,9 +13,8 @@ static void *espera_por_consola_enter (void *arg) {
             return NULL;
         }
         free(leido);
-        sem_post(&sem_iniciar_planificador_largo_plazo);
         log_info(logger, "YA INGRESARON ENTER!");  
-
+        sem_post(&sem_iniciar_planificador_largo_plazo);
         break; //rompó el bucle infinito
     }
     return NULL;   
@@ -47,8 +46,8 @@ int main(int argc, char* argv[]) {
     pthread_create(&hilo_escuchar_cnxs_cpu_dispatch, NULL,escuchar_cnxs_cpu_dispatch,NULL);   //hilo escuchar conexiones cpu_DISPATCH
     pthread_create(&hilo_escuchar_cnxs_cpu_interrupt, NULL,escuchar_cnxs_cpu_interrupt,NULL); //hilo escuchar conexiones cpu_INTERRUPT
     //hilos de planificacion
-    cargar_hilos_planificador(&hilo_planificador_largo_plazo,planificador_largo_plazo);
     cargar_hilos_planificador(&hilo_planificador_corto_plazo,planificador_corto_plazo);
+    cargar_hilos_planificador(&hilo_planificador_largo_plazo,planificador_largo_plazo);
   
     
     /*Primero pasa todo esto, creación por atrás de las estructuras necesarias, después un hilo
@@ -60,7 +59,6 @@ int main(int argc, char* argv[]) {
     }
     //espero al enter, una vez hecho se inicializaría el Planificador Largo Plazo
     pthread_join(hilo_espera_por_consola_enter, NULL);
-
 
     
 

@@ -280,7 +280,6 @@ t_planificador* cargar_planificador_largo_plazo () {
     }
 
     return planificador;
-
 }
 
 

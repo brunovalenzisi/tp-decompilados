@@ -96,13 +96,6 @@ typedef struct
 
 } t_cola;
 
-typedef struct
-{
-    // int value; *me lo puedo manejar simplemente leyendo el valor de sem procesos susp_ready *
-    pthread_mutex_t mx_controlador;
-    pthread_cond_t condicion;
-
-} t_controlador_susp_ready;
 
 typedef struct
 {
@@ -131,6 +124,7 @@ extern sem_t nuevo_en_cola_devuletos;
 /* Colas/ listas de estados */
 extern t_cola *cola_new;
 extern t_cola *cola_ready;
+extern t_cola *cola_blocked; 
 extern t_cola *cola_susp_ready;
 extern t_cola* cola_procesos_devueltos; //cola de procesos que volvieron de execute
 
@@ -148,31 +142,26 @@ extern sem_t sem_hay_cpu_disponible;
 0 -- si al menos tiene un proceso*/
 extern sem_t sem_cola_vacia_sr; 
 
-
-extern t_controlador_susp_ready *controlador_sr;
-
+void incrementar_pid_contador(); 
 
 /*Colas de estado*/
 void inicializar_colas_estado();
+void inicializar_listas();
+void inicializar_estructuras(); 
 void agregar_proceso_cola_new(void *proceso);
 
-/*Funciones del largo plazo*/
-void agregar_pcb_cola_ready(void *pcb);
 
-void inicializar_controlador_sr();
-void *solo_prueba_iniciar_estructuras(void *);
 
 /*Funciones relacionadas a planificadores*/
 int size_cola(t_cola *cola_estado);
 
+/*Funciones del largo plazo*/
+void agregar_pcb_cola_ready(void *pcb);
 bool comparador_tamanio_proceso(void *a, void *b);
 void *_min_proceso_size_cola_new(void *a, void *b);
-
 void queue_push_front(t_queue *queue, void *element);
 
-/*Funciones de conexión*/
-void *escuchar_cnxs_cpu_dispatch();
-void *escuchar_cnxs_cpu_interrupt();
+
 
 
 int32_t handshake_kernel_memoria (int fd_conexion, op_code_kernel codigo_op);
@@ -181,8 +170,20 @@ int32_t handshake_kernel_memoria (int fd_conexion, op_code_kernel codigo_op);
 /*Arma la estructura para un proceso 0 y lo deja en NEW*/
 void inicializar_proceso_main(char *archivo_pseudo, char *tamanio_proceso);
 int cargar_hilos_planificador (pthread_t* hilo, t_planificador* planificador) ;
+
+/* declaraciones funciones de proceso -- pcb */
+t_proceso * crear_proceso(char *nombre_archivo, char* tamanio_archivo); 
+t_pcb * crear_pcb(); 
 t_pcb* extraer_pcb_y_destruir_proceso(t_proceso* proceso);
+/*Solo puede ser utilizada una vez terminado todo el procedimiento de finalizar proceso*/
+void destruir_pcb(t_pcb *pcb);
 
 
+/*Funciones de conexión*/
+void escuchar_devoluciones_cpu (void *arg);
+bool comparar_id_cpu(void* parametro1,void* parametro2);
+void agregar_cpu(uint32_t id_cpu,int socket,int type);
+void *escuchar_cnxs_cpu_dispatch(); 
+void *escuchar_cnxs_cpu_interrupt(); 
 
 #endif /* KERNEL_H_ */
