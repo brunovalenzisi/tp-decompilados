@@ -4,6 +4,7 @@
 #include <utils/gutils.h>
 #include <commons/collections/dictionary.h>
 #include <commons/collections/list.h>
+#include <commons/bitarray.h>
 #include <commons/string.h>
 #include "estructuras_memoria.h"
 
@@ -16,7 +17,9 @@ typedef struct {
 
  //ir agregando aca las estructuras de memoria(tabla de paginas, heap, etc)
   tabla_paginas_t* tabla_raiz;
- // Diccionario PID → t_list* de instrucciones (char*)
+  t_dictionary*   tablas_por_pid;    // clave = string PID, valor = tabla_paginas_t*
+  t_bitarray*     marcos_libres;
+
  t_dictionary*   scripts; //Connjunto donde se almacenan las instrucciones por PID
   char*           path_instrucciones;
 }t_memoria;
@@ -107,9 +110,10 @@ void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio);
 void enviar_instruccion(int fd, char* instruccion);
 void enviar_valor(int fd, char* valor);
 uint32_t obtener_marco(msg_entrada_a_tabla entrada);
-void enviar_marco( uint32_t numero_marco);
+void enviar_marco( uint32_t numero_marco,int cliente_fd);
 status cargar_pseudocodigo(t_memoria* memoria, uint32_t pid, const char* path);
 
+check_space(uint32_t tamanio);
 
 
 

@@ -1,7 +1,22 @@
-CC=gcc
-CFLAGS=-I../../memoria/include
-SRC=test_tabla_memoria.c ../../memoria/src/estructuras_memoria.c
-OUT=test_tabla_memoria
+# Makefile para compilar ambos tests en esta carpeta
 
-all:
-	$(CC) $(CFLAGS) $(SRC) -o $(OUT) -lm
+CC      := gcc
+CFLAGS  := -Wall -Wextra -g -I../../memoria/include
+
+# Tests a compilar
+TARGETS := test_tabla_memoria test_paginas
+
+all: $(TARGETS)
+
+# Test de tabla de memoria
+test_tabla_memoria: test_tabla_memoria.c ../../memoria/src/estructuras_memoria.c
+	$(CC) $(CFLAGS) $^ -o $@ -lm
+
+# Test multinivel (el anterior test_paginas)
+test_paginas: test_paginas.c ../../memoria/src/estructuras_memoria.c
+	$(CC) $(CFLAGS) $^ -o $@ -lm
+
+clean:
+	rm -f $(TARGETS)
+
+.PHONY: all clean

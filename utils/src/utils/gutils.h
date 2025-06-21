@@ -189,11 +189,15 @@ typedef struct {
 
 
 typedef struct {
+uint32_t pid;
 uint32_t desplazamiento;
 uint32_t cantidad_entradas;
-uint32_t pid;
 uint32_t* entradas;
 } msg_entrada_a_tabla;
+
+typedef struct {
+    uint32_t frame;
+} msg_frame;
 
 
 
@@ -220,6 +224,9 @@ void deserializar_msg_leer_mem(void* buffer, void* estructura);
 
 void serializar_msg_write_mem(void* estructura, t_paquete* paquete);
 void deserializar_msg_write_mem(void* buffer, void* estructura);
+
+void serializar_msg_frame(void* e, t_paquete* paquete);
+void deserializar_msg_frame(void* buffer, void* e);
 
 
 

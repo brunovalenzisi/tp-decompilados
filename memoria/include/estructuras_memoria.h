@@ -24,6 +24,10 @@ tabla_paginas_t* crear_tabla(uint32_t entradas_por_tabla);
 tabla_paginas_t* crear_tabla_niveles(uint32_t niveles_restantes, uint32_t entradas_por_tabla);
 
 
+// Devuelve el marco asignado a nro_pagina, o UINT32_MAX si no está mappeada
+uint32_t obtener_marco_pagina(tabla_paginas_t* tabla,uint32_t niveles_restantes,uint32_t entradas_por_tabla,uint32_t nro_pagina);
 
+// Asigna el marco dado a nro_pagina (crea subtablas si es necesario)
+void asignar_marco_pagina(tabla_paginas_t* tabla,uint32_t niveles_restantes,uint32_t entradas_por_tabla,uint32_t nro_pagina,uint32_t marco);
 
 #endif // ESTRUCTURAS_MEMORIA_H
