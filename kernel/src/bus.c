@@ -63,3 +63,36 @@ status bus_enviar_msg_iniciar_proceso(uint32_t pid,uint32_t tamanio,char* nombre
     return res.status;
 }
 
+status bus_enviar_msg_dump_memory(uint32_t pid)
+{   int socket= bus_iniciar_cliente();
+    response res;
+    status status = bus_hsk_kernel_memoria(socket);
+    if (status == OK)
+    {
+
+        msg_pid msg = {
+            .pid=pid
+            };
+
+        enviar_estructura(&msg,DUMP_MEMORIA, serializar_msg_pid, socket);
+        recibir_estructura(&res, deserialize_response, socket);
+        if (res.status == OK)
+        {
+            log_info(logger, res.msj);
+        }
+        else
+        {
+
+            log_error(logger,res.msj);
+        }
+    }
+    else
+    {
+
+        log_error(logger, "Hubo un error al conectar con memoria");
+    }
+    close(socket);
+    free(res.msj);
+    return res.status;
+}
+

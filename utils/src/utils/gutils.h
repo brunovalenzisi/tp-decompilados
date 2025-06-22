@@ -91,6 +91,23 @@ typedef struct {
 typedef struct {
     interruption_code code;
 } interruption;
+
+
+typedef struct{
+    uint32_t pid;
+    uint32_t pc;
+    uint32_t tiempo;
+    char* modulo;
+}msg_syscall_io;
+
+typedef struct{
+    uint32_t pid;
+    uint32_t pc;
+    uint32_t tamanio;
+    char* nombre_archivo;
+}msg_syscall_init_proc;
+
+
 //------------------------------------------------------------- ESTRUCTURAS -------------------------------------------------------
 
 
@@ -142,6 +159,11 @@ void deserialize_handshake_cpu_kernel(void* buffer, void* hsk);
 void deserialize_interruption(void* buffer, interruption* interrupcion);
 void serializar_msg_process(msg_process* msg, t_paquete* paquete);
 void deserialize_msg_process(void* buffer,msg_process* msg);
+
+void serializar_msg_syscall_io(void* estructura, t_paquete* paquete);
+void deserialize_msg_syscall_io(void *buffer, void *estructura);
+void serializar_msg_syscall_init_proc(void* estructura, t_paquete* paquete);
+void deserialize_msg_syscall_init_proc(void *buffer, void *estructura);
 
 char* castear_interruption_code(interruption_code ic);
 

@@ -118,6 +118,7 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
             case FINALIZAR_PROCESO:
             case DUMP_MEMORIA: {
                 msg_pid pid_msg;
+                response res;
                 recibir_payload(&pid_msg,deserializar_msg_pid,args->cliente_fd);
                 //recibir_estructura(&pid_msg, deserializar_msg_pid, args->cliente_fd);
                 if (codigo_operacion == SUSPENDER_PROCESO)
@@ -126,6 +127,8 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
                     finalizar_proceso(pid_msg.pid);
                 else
                     dump_memoria(pid_msg.pid);
+                    res.status=OK;
+                    res.msj="Dump realizado con exito";
                 break;
             }
 
@@ -318,6 +321,8 @@ void finalizar_proceso(uint32_t pid) {
 }
 
 void dump_memoria(uint32_t pid) {
+
+    //aca es importante devolver el status OK si salio todo bien o ERROR si hubo error, para que el kernel lo maneje adecuadamente y termine el proceso
     log_info(logger, "Realizando dump de memoria para PID %d", pid);
 }
 

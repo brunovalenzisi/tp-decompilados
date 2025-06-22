@@ -17,7 +17,8 @@ READY,
 EXECUTE,
 BLOCKED,
 SUSP_BLOCKED,
-SUSP_READY
+SUSP_READY,
+FINISH
 }estado_proceso;
 
 
@@ -219,5 +220,6 @@ t_tgp* tgp_crear();
 void tgp_agregar_pcb(t_tgp* tgp,t_pcb* pcb);
 t_pcb* tgp_buscar_pcb_por_pid(t_tgp* tgp,uint32_t pid);
 void tgp_eliminar_pcb(t_tgp* tgp,uint32_t pid);
+char* cast_estado_proceso(estado_proceso estado);
 
 #endif /* KERNEL_H_ */

@@ -1,4 +1,5 @@
 #include "../include/kernel.h"
+#include "../include/syscalls.h"
 
 /*Defino valores iniciales de variables globales*/
 t_kernel_config * k_config = NULL;
@@ -128,6 +129,17 @@ t_pcb* extraer_pcb_y_destruir_proceso(t_proceso* proceso) {
     return pcb;
 }
 
+
+char* cast_estado_proceso(estado_proceso estado) {
+    if (estado==BLOCKED) return "BLOCKED";
+    if (estado==EXECUTE) return "EXECUTE";
+    if (estado==SUSP_BLOCKED) return "SUSP_BLOCKED";
+    if (estado==SUSP_READY) return "SUSP_READY";
+    if (estado==NEW) return "NEW";
+    if (estado==FINISH) return "FINISH";
+    if (estado==READY) return "READY";
+}
+
 static void _destroy_list_me (void * ptr) {
     /*casteo inicial con la estructura pensada para las metricas de estado*/
 
@@ -250,16 +262,40 @@ void queue_push_front(t_queue* queue, void* element) {
 
 void escuchar_devoluciones_cpu(void* arg){
     int socket_escucha = *(int*)arg;
-    msg_process process;
     op_code code;
+    t_pcb* pcb=NULL;
     while(1){
         code=inspeccionar_operacion(socket_escucha);
         switch (code)
         {
         case PETICION_IO:
-            /* code */
+            msg_syscall_io msg_io;
+            recibir_estructura(&msg_io,deserialize_msg_syscall_io,socket_escucha);
+            ejecutar_syscall_io(msg_io);
+            pcb= tgp_buscar_pcb_por_pid(tabla_global_procesos,msg_io.pid);
+            log_info(logger,"## (%u) - Bloqueado por IO: %s ",msg_io.pid,msg_io.modulo);
+            log_info(logger,"## (%u) Pasa del estado %s al estado BLOCKED",msg_io.pid,cast_estado_proceso(pcb->estado));
+            pcb->estado=BLOCKED;
+            pcb->pc=msg_io.pc;
+            free(msg_io.modulo);
+
             break;
         case DUMP_MEMORIA:
+        msg_process msg_dump;
+        recibir_estructura(&msg_dump,deserialize_msg_process,socket_escucha);
+            pcb= tgp_buscar_pcb_por_pid(tabla_global_procesos,msg_dump.PID);
+            log_info(logger,"## (%u) - Bloqueado por DUMP-MEMORY",msg_dump.PID);
+            log_info(logger,"## (%u) Pasa del estado %s al estado BLOCKED",msg_dump.PID,cast_estado_proceso(pcb->estado));
+            pcb->estado=BLOCKED;
+            pcb->pc=msg_dump.PC;
+            status status=ejecutar_syscall_dump_memory(msg_dump);
+            if(status=OK){
+                log_info(logger,"## (%u) Pasa del estado %s al estado READY",msg_dump.PID,cast_estado_proceso(pcb->estado));
+                pcb->estado=READY;
+                }
+                else{
+                ejecutar_syscall_exit(msg_dump.PID);
+                }
             /* code */
             break;
         case INICIALIZAR_PROCESO:
