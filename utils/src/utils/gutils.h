@@ -94,18 +94,21 @@ typedef struct {
 
 
 typedef struct{
-    uint32_t pid;
-    uint32_t pc;
     uint32_t tiempo;
     char* modulo;
 }msg_syscall_io;
 
 typedef struct{
-    uint32_t pid;
-    uint32_t pc;
     uint32_t tamanio;
     char* nombre_archivo;
 }msg_syscall_init_proc;
+typedef struct{
+    status stat;
+}msg_syscall_dump_memory;
+typedef struct{
+    status stat;
+}msg_syscall_exit;
+
 
 
 //------------------------------------------------------------- ESTRUCTURAS -------------------------------------------------------
@@ -164,6 +167,10 @@ void serializar_msg_syscall_io(void* estructura, t_paquete* paquete);
 void deserialize_msg_syscall_io(void *buffer, void *estructura);
 void serializar_msg_syscall_init_proc(void* estructura, t_paquete* paquete);
 void deserialize_msg_syscall_init_proc(void *buffer, void *estructura);
+void serializar_msg_syscall_exit(void* estructura, t_paquete* paquete);
+void deserialize_msg_syscall_init_proc(void *buffer, void *estructura);
+void serializar_msg_syscall_exit(void* estructura, t_paquete* paquete);
+void deserialize_msg_syscall_exit(void *buffer, void *estructura);
 
 char* castear_interruption_code(interruption_code ic);
 

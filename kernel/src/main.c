@@ -1,10 +1,14 @@
 #include "../include/kernel.h"
 #include "../include/plani_largo_plazo.h"
 #include "../include/plani_corto_plazo.h"
+#include "../include/syscalls.h"
 
 static pthread_t hilo_espera_por_consola_enter; 
 
 static void *espera_por_consola_enter (void *arg) {
+    char** argumentos=(char**)arg;
+    char* nombre=argumentos[1];
+    uint32_t tamanio = (uint32_t) atoi(argumentos[2]);
     while (1) { 
         log_info(logger, "PLANIFICADOR_LARGO_PLAZO PARADO, ESPERA ENTER POR TECLADO"); 
         char* leido = readline(">>");
@@ -15,6 +19,8 @@ static void *espera_por_consola_enter (void *arg) {
         free(leido);
         log_info(logger, "YA INGRESARON ENTER!");  
         sem_post(&sem_iniciar_planificador_largo_plazo);
+    
+        ejecutar_syscall_init_proc(nombre,tamanio,0);
         break; //rompó el bucle infinito
     }
     return NULL;   
@@ -27,7 +33,7 @@ int main(int argc, char* argv[]) {
     logger=log_create("./logs/kernel_logs.log","Kernel",true,k_config->log_level);
     
     inicializar_estructuras(); 
-    inicializar_proceso_main(argv[1], argv[2]); 
+     
 
 
     //estructuras planificador
@@ -51,7 +57,7 @@ int main(int argc, char* argv[]) {
     /*Primero pasa todo esto, creación por atrás de las estructuras necesarias, después un hilo
     se va a marcar como join para que solamente se quede esperando la entrada por cónsola de un ENTER para el largo 
     plazo*/
-    if (pthread_create(&hilo_espera_por_consola_enter, NULL, espera_por_consola_enter, NULL) != 0) {
+    if (pthread_create(&hilo_espera_por_consola_enter, NULL, espera_por_consola_enter, argv) != 0) {
         perror("Error al crear el hilo");
         return 1;
     }

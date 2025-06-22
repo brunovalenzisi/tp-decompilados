@@ -197,11 +197,11 @@ int32_t handshake_kernel_memoria (int fd_conexion, op_code_kernel codigo_op);
 
 
 /*Arma la estructura para un proceso 0 y lo deja en NEW*/
-void inicializar_proceso_main(char *archivo_pseudo, char *tamanio_proceso);
+uint32_t inicializar_proceso(char *archivo_pseudo, uint32_t tamanio_proceso);
 int cargar_hilos_planificador (pthread_t* hilo, t_planificador* planificador) ;
 
 /* declaraciones funciones de proceso -- pcb */
-t_proceso * crear_proceso(char *nombre_archivo, char* tamanio_archivo); 
+t_proceso * crear_proceso(char *nombre_archivo, uint32_t tamanio_archivo); 
 t_pcb * crear_pcb(); 
 t_pcb* extraer_pcb_y_destruir_proceso(t_proceso* proceso);
 /*Solo puede ser utilizada una vez terminado todo el procedimiento de finalizar proceso*/
@@ -214,6 +214,7 @@ bool comparar_id_cpu(void* parametro1,void* parametro2);
 void agregar_cpu(uint32_t id_cpu,int socket,int type);
 void *escuchar_cnxs_cpu_dispatch(); 
 void *escuchar_cnxs_cpu_interrupt(); 
+cpu* buscar_cpu_por_socket(int socket);
 
 
 t_tgp* tgp_crear();

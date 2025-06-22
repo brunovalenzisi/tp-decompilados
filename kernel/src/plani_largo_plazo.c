@@ -21,11 +21,11 @@ static t_proceso * desencolar_cola_new (void){
     pthread_mutex_lock(&cola_new->mx_cola);
     proceso = (t_proceso *) queue_pop(cola_new->cola);
     pthread_mutex_unlock(&cola_new->mx_cola);
-    log_info(logger, "datos ingresados para proceso 0:");
+    /*log_info(logger, "datos ingresados para proceso 0:");
     log_info(logger, "pid: %d", proceso->un_pcb->pid);
     log_info(logger, "nombre_archivo: %s", proceso->nombre_archivo);
     log_info(logger, "tamaño:  %d", proceso->size_archivo);
-    /*log_info solo esta de prueba... después eliinarlo*/
+    /*log_info solo esta de prueba... después eliinarlo  (ya esta resuelto en los logs obligatorios)*/
     return proceso;
 }
 

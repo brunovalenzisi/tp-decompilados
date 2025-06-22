@@ -18,7 +18,6 @@ int main(int argc, char* argv[]) {
     tlb=tlb_crear();
     mmu=mmu_crear();
     cache=cache_crear();
-    printf("El número es: %d\n", cache->tamanio_de_pagina);
     
     pthread_mutex_t mutex_interrupcion;
     pthread_mutex_init(&mutex_interrupcion, NULL);

@@ -89,10 +89,15 @@ void tgp_agregar_pcb(t_tgp* tgp,t_pcb* pcb){
 
 
 
-bool comparar_pid(void* parametro1,void* parametro2){
+bool tgp_comparar_pid(void* parametro1,void* parametro2){
      t_pcb* pcb  = (t_pcb*) parametro1; 
      uint32_t* pid = (uint32_t*) parametro2; 
      return pcb->pid==*pid;
+}
+bool tgp_comparar_id_cpu(void* parametro1,void* parametro2){
+     t_pcb* pcb  = (t_pcb*) parametro1; 
+     uint32_t* id_cpu = (uint32_t*) parametro2; 
+     return pcb->id_cpu==*id_cpu;
 }
 
 
@@ -100,24 +105,33 @@ bool comparar_pid(void* parametro1,void* parametro2){
 t_pcb* tgp_buscar_pcb_por_pid(t_tgp* tgp,uint32_t pid){
 
     pthread_mutex_lock(&tgp->lista->mx_lista);
-    t_pcb* pcb=lista_buscar(tgp->lista->lista,&pid,comparar_pid);
+    t_pcb* pcb=lista_buscar(tgp->lista->lista,&pid,tgp_comparar_pid);
+    pthread_mutex_unlock(&tgp->lista->mx_lista);
+    return pcb;
+}
+t_pcb* tgp_buscar_pcb_por_id_cpu(t_tgp* tgp,uint32_t id_cpu){
+
+    pthread_mutex_lock(&tgp->lista->mx_lista);
+    t_pcb* pcb=lista_buscar(tgp->lista->lista,&id_cpu,tgp_comparar_id_cpu);
     pthread_mutex_unlock(&tgp->lista->mx_lista);
     return pcb;
 }
 
+
 void tgp_eliminar_pcb(t_tgp* tgp,uint32_t pid){
     pthread_mutex_lock(&tgp->lista->mx_lista);
-    t_pcb* pcb=lista_buscar(tgp->lista->lista,&pid,comparar_pid);
+    t_pcb* pcb=lista_buscar(tgp->lista->lista,&pid,tgp_comparar_pid);
     list_remove_element(tgp->lista->lista,pcb);
     pthread_mutex_unlock(&tgp->lista->mx_lista);
     free(pcb);
 
 }
 
-t_proceso * crear_proceso(char *nombre_archivo, char* tamanio_archivo){
+t_proceso * crear_proceso(char *nombre_archivo, uint32_t tamanio_archivo){
+
     t_proceso * proceso = malloc(sizeof(t_proceso));
     proceso->nombre_archivo= strdup(nombre_archivo); 
-    proceso->size_archivo = (uint32_t) atoi(tamanio_archivo); 
+    proceso->size_archivo = tamanio_archivo; 
     proceso->un_pcb = crear_pcb();
     return proceso;
 } 
@@ -257,13 +271,31 @@ void queue_push_front(t_queue* queue, void* element) {
 /*Funciones de conexión*/
 
 
+bool comparar_socket(void* parametro1,void* parametro2){
+     cpu* nuevo_cpu = (cpu*) parametro1; 
+     int* socket = (int*) parametro2; 
+     return nuevo_cpu->socket_dispath==*socket;
+}
+
+cpu* buscar_cpu_por_socket(int socket){
+    pthread_mutex_lock(&lista_cpus->mx_lista);
+    cpu* encontrado=lista_buscar(lista_cpus->lista,&socket,comparar_socket);
+    pthread_mutex_unlock(&lista_cpus->mx_lista);
+    return encontrado;
+
+}
+
+
 
 
 
 void escuchar_devoluciones_cpu(void* arg){
     int socket_escucha = *(int*)arg;
+    cpu* cpu_asignado=buscar_cpu_por_socket(socket_escucha); 
+    uint32_t pid; 
     op_code code;
     t_pcb* pcb = NULL;
+    char* estado_anterior;
 
     while (1) {
         code = inspeccionar_operacion(socket_escucha);
@@ -275,43 +307,49 @@ void escuchar_devoluciones_cpu(void* arg){
         switch (code) {
             case PETICION_IO: {
                 msg_syscall_io msg_io;
+                pcb=tgp_buscar_pcb_por_id_cpu(tabla_global_procesos,cpu_asignado->id_cpu);
+                pid=pcb->pid;
                 recibir_estructura(&msg_io, deserialize_msg_syscall_io, socket_escucha);
-                ejecutar_syscall_io(msg_io);
-                pcb = tgp_buscar_pcb_por_pid(tabla_global_procesos, msg_io.pid);
-                char* estado_anterior = cast_estado_proceso(pcb->estado);
-                log_info(logger, "## (%u) - Bloqueado por IO: %s", msg_io.pid, msg_io.modulo);
+                ejecutar_syscall_io(msg_io.modulo,msg_io.tiempo,pid);
+                estado_anterior = cast_estado_proceso(pcb->estado);
+                log_info(logger, "## (%d) - Bloqueado por IO: %s", pid, msg_io.modulo);
                 pcb->estado = BLOCKED;
-                log_info(logger, "## (%u) Pasa del estado %s al estado BLOCKED", msg_io.pid, estado_anterior);
-                pcb->pc = msg_io.pc;
+                log_info(logger, "## (%d) Pasa del estado %s al estado BLOCKED", pid, estado_anterior);
+                cpu_asignado->disponible=true;
+                sem_post(&sem_hay_cpu_disponible);
                 free(msg_io.modulo);
                 break;
             }
 
             case DUMP_MEMORIA: {
-                msg_process msg_dump;
+                msg_syscall_dump_memory msg_dump;
                 recibir_estructura(&msg_dump, deserialize_msg_process, socket_escucha);
-                pcb = tgp_buscar_pcb_por_pid(tabla_global_procesos, msg_dump.PID);
-                char* estado_anterior = cast_estado_proceso(pcb->estado);
-                log_info(logger, "## (%u) - Bloqueado por DUMP-MEMORY", msg_dump.PID);
+                pcb = tgp_buscar_pcb_por_id_cpu(tabla_global_procesos, cpu_asignado->id_cpu);
+                pid=pcb->pid;
+                estado_anterior = cast_estado_proceso(pcb->estado);
+                log_info(logger, "## (%d) - Bloqueado por DUMP-MEMORY", pid);
                 pcb->estado = BLOCKED;
-                log_info(logger, "## (%u) Pasa del estado %s al estado BLOCKED", msg_dump.PID, estado_anterior);
-                pcb->pc = msg_dump.PC;
-                status status = ejecutar_syscall_dump_memory(msg_dump);
+                log_info(logger, "## (%d) Pasa del estado %s al estado BLOCKED", pid, estado_anterior);
+                status status = ejecutar_syscall_dump_memory(pid);
                 if (status == OK) {
-                    log_info(logger, "## (%u) Pasa del estado BLOCKED al estado READY", msg_dump.PID);
+                    log_info(logger, "## (%d) Pasa del estado BLOCKED al estado READY", pid);
                     pcb->estado = READY;
-                    pthread_mutex_lock(&cola_ready->mx_cola);
-                    queue_push(cola_ready->cola,pcb);
-                    pthread_mutex_unlock(&cola_ready->mx_cola);
-                    sem_post(&sem_hay_procesos_ready);
+                    agregar_pcb_cola_ready(pcb);
                 } else {
-                    ejecutar_syscall_exit(msg_dump.PID);
+                    ejecutar_syscall_exit(pid);
                 }
+                cpu_asignado->disponible=true;
+                sem_post(&sem_hay_cpu_disponible);
                 break;
             }
 
             case INICIALIZAR_PROCESO:
-                // implementar si es necesario
+            msg_syscall_init_proc msg_init_proc;
+            recibir_estructura(&msg_init_proc,deserialize_msg_syscall_init_proc,socket_escucha);
+            pcb = tgp_buscar_pcb_por_id_cpu(tabla_global_procesos, cpu_asignado->id_cpu);
+            pid=pcb->pid;
+            estado_anterior = cast_estado_proceso(pcb->estado);
+            ejecutar_syscall_init_proc(msg_init_proc.nombre_archivo,msg_init_proc.tamanio,pid);
                 break;
 
             case FINALIZAR_PROCESO:
@@ -335,14 +373,13 @@ void escuchar_devoluciones_cpu(void* arg){
 
 bool comparar_id_cpu(void* parametro1,void* parametro2){
      cpu* nuevo_cpu = (cpu*) parametro1; 
-     int* id = (int*) parametro2; 
+     uint32_t* id = (uint32_t*) parametro2; 
      return nuevo_cpu->id_cpu==*id;
 }
 
 
 void agregar_cpu(uint32_t id_cpu,int socket,int type){
     pthread_mutex_lock(&lista_cpus->mx_lista);
-    saludar("agregando cpu");
 cpu* nuevo_cpu=lista_buscar(lista_cpus->lista,&id_cpu,comparar_id_cpu);
 if(nuevo_cpu==NULL){
     nuevo_cpu=malloc(sizeof(cpu));
@@ -364,12 +401,13 @@ else{
         nuevo_cpu->socket_interrupt=socket;
     }
 }
-    
+
     pthread_mutex_unlock(&lista_cpus->mx_lista);
     if(type==0){
         sem_post(&sem_hay_cpu_disponible);
     }
 }
+
 
 
 
@@ -438,10 +476,11 @@ void *escuchar_cnxs_cpu_interrupt()
     }
 }
 
-void inicializar_proceso_main(char * archivo_pseudo, char * tamanio_proceso) {
-    t_proceso *proceso_cero = crear_proceso(archivo_pseudo, tamanio_proceso);
-    tgp_agregar_pcb(tabla_global_procesos,proceso_cero->un_pcb);
-    agregar_proceso_cola_new (proceso_cero); 
+uint32_t inicializar_proceso(char * archivo_pseudo, uint32_t tamanio_proceso) {
+    t_proceso *proceso = crear_proceso(archivo_pseudo, tamanio_proceso);
+    tgp_agregar_pcb(tabla_global_procesos,proceso->un_pcb);
+    agregar_proceso_cola_new (proceso); 
+    return proceso->un_pcb->pid;
 }
 
 
