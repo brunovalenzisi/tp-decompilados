@@ -263,55 +263,72 @@ void queue_push_front(t_queue* queue, void* element) {
 void escuchar_devoluciones_cpu(void* arg){
     int socket_escucha = *(int*)arg;
     op_code code;
-    t_pcb* pcb=NULL;
-    while(1){
-        code=inspeccionar_operacion(socket_escucha);
-        switch (code)
-        {
-        case PETICION_IO:
-            msg_syscall_io msg_io;
-            recibir_estructura(&msg_io,deserialize_msg_syscall_io,socket_escucha);
-            ejecutar_syscall_io(msg_io);
-            pcb= tgp_buscar_pcb_por_pid(tabla_global_procesos,msg_io.pid);
-            log_info(logger,"## (%u) - Bloqueado por IO: %s ",msg_io.pid,msg_io.modulo);
-            log_info(logger,"## (%u) Pasa del estado %s al estado BLOCKED",msg_io.pid,cast_estado_proceso(pcb->estado));
-            pcb->estado=BLOCKED;
-            pcb->pc=msg_io.pc;
-            free(msg_io.modulo);
+    t_pcb* pcb = NULL;
 
+    while (1) {
+        code = inspeccionar_operacion(socket_escucha);
+        if (code == -1) {
+            log_info(logger, "CPU desconectada");
             break;
-        case DUMP_MEMORIA:
-        msg_process msg_dump;
-        recibir_estructura(&msg_dump,deserialize_msg_process,socket_escucha);
-            pcb= tgp_buscar_pcb_por_pid(tabla_global_procesos,msg_dump.PID);
-            log_info(logger,"## (%u) - Bloqueado por DUMP-MEMORY",msg_dump.PID);
-            log_info(logger,"## (%u) Pasa del estado %s al estado BLOCKED",msg_dump.PID,cast_estado_proceso(pcb->estado));
-            pcb->estado=BLOCKED;
-            pcb->pc=msg_dump.PC;
-            status status=ejecutar_syscall_dump_memory(msg_dump);
-            if(status=OK){
-                log_info(logger,"## (%u) Pasa del estado %s al estado READY",msg_dump.PID,cast_estado_proceso(pcb->estado));
-                pcb->estado=READY;
-                }
-                else{
-                ejecutar_syscall_exit(msg_dump.PID);
-                }
-            /* code */
-            break;
-        case INICIALIZAR_PROCESO:
-            /* code */
-            break;
-        case FINALIZAR_PROCESO:
-            /* code */
-            break;
-        case INTERRUPTION:
-            /* code */
-            break;
-        
         }
-   
+
+        switch (code) {
+            case PETICION_IO: {
+                msg_syscall_io msg_io;
+                recibir_estructura(&msg_io, deserialize_msg_syscall_io, socket_escucha);
+                ejecutar_syscall_io(msg_io);
+                pcb = tgp_buscar_pcb_por_pid(tabla_global_procesos, msg_io.pid);
+                char* estado_anterior = cast_estado_proceso(pcb->estado);
+                log_info(logger, "## (%u) - Bloqueado por IO: %s", msg_io.pid, msg_io.modulo);
+                pcb->estado = BLOCKED;
+                log_info(logger, "## (%u) Pasa del estado %s al estado BLOCKED", msg_io.pid, estado_anterior);
+                pcb->pc = msg_io.pc;
+                free(msg_io.modulo);
+                break;
+            }
+
+            case DUMP_MEMORIA: {
+                msg_process msg_dump;
+                recibir_estructura(&msg_dump, deserialize_msg_process, socket_escucha);
+                pcb = tgp_buscar_pcb_por_pid(tabla_global_procesos, msg_dump.PID);
+                char* estado_anterior = cast_estado_proceso(pcb->estado);
+                log_info(logger, "## (%u) - Bloqueado por DUMP-MEMORY", msg_dump.PID);
+                pcb->estado = BLOCKED;
+                log_info(logger, "## (%u) Pasa del estado %s al estado BLOCKED", msg_dump.PID, estado_anterior);
+                pcb->pc = msg_dump.PC;
+                status status = ejecutar_syscall_dump_memory(msg_dump);
+                if (status == OK) {
+                    log_info(logger, "## (%u) Pasa del estado BLOCKED al estado READY", msg_dump.PID);
+                    pcb->estado = READY;
+                    pthread_mutex_lock(&cola_ready->mx_cola);
+                    queue_push(cola_ready->cola,pcb);
+                    pthread_mutex_unlock(&cola_ready->mx_cola);
+                    sem_post(&sem_hay_procesos_ready);
+                } else {
+                    ejecutar_syscall_exit(msg_dump.PID);
+                }
+                break;
+            }
+
+            case INICIALIZAR_PROCESO:
+                // implementar si es necesario
+                break;
+
+            case FINALIZAR_PROCESO:
+                // implementar si es necesario
+                break;
+
+            case INTERRUPTION:
+                // implementar si es necesario
+                break;
+
+            default:
+                log_warning(logger, "Código de operación desconocido: %d", code);
+                break;
+        }
     }
 }
+
 
 
 
