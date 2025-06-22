@@ -445,8 +445,6 @@ void deserializar_msg_write_mem(void* buffer, void* estructura) {
     offset += sizeof(uint32_t);
     msg->valor = malloc(field_size);
     memcpy(msg->valor, buffer + offset, field_size);
-    printf("[DEBUG] write_mem: dir=%u, tamanio=%u, valor='%s'\n",
-       msg->direccion_fisica, msg->tamanio, msg->valor);
 
 }
 
@@ -618,6 +616,7 @@ void deserialize_res_hsk_cpu_memoria(void* buffer,res_hsk_cpu_memoria* res){
 void serializar_msg_entrada_a_tabla(void* estructura, t_paquete* paquete){
     msg_entrada_a_tabla* msg = (msg_entrada_a_tabla*)estructura;
     
+    agregar_a_paquete(paquete, &msg->pid,             sizeof(msg->pid));
     agregar_a_paquete(paquete, &msg->desplazamiento, sizeof(msg->desplazamiento));
     agregar_a_paquete(paquete, &msg->cantidad_entradas, sizeof(msg->cantidad_entradas));
     agregar_a_paquete(paquete, &msg->pid, sizeof(msg->pid));
@@ -628,6 +627,11 @@ void deserializar_msg_entrada_a_tabla(void* buffer, void* estructura){
     msg_entrada_a_tabla* msg=(msg_entrada_a_tabla*)estructura;
     int32_t desplazamiento = 0;
     uint32_t tamanio;
+
+    // PID
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t)); desplazamiento += sizeof(uint32_t);
+    memcpy(&msg->pid, buffer + desplazamiento, tamanio);         
+    desplazamiento += tamanio;
 
     memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
     desplazamiento += sizeof(uint32_t);
@@ -651,3 +655,23 @@ void deserializar_msg_entrada_a_tabla(void* buffer, void* estructura){
 };
 
 
+
+
+
+void serializar_msg_frame(void* e, t_paquete* paquete) {
+    msg_frame* m = (msg_frame*) e;
+    crear_buffer(paquete);
+    agregar_a_paquete(paquete, &m->frame, sizeof(m->frame));
+}
+
+void deserializar_msg_frame(void* buffer, void* e) {
+    msg_frame* m = (msg_frame*) e;
+    uint32_t desplazamiento = 0, tamanio;
+
+    // Leer el prefijo de tamaño
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+
+    // Leer el valor del frame
+    memcpy(&m->frame, buffer + desplazamiento, tamanio);
+}

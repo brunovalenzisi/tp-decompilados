@@ -24,18 +24,38 @@ t_config* cargar_configuracion(char* path) {
 
 
 t_memoria* memoria_crear(t_config* config){
-t_memoria* memoria=malloc(sizeof(t_memoria));
-memoria->entradas_tabla=config_get_int_value(config,"ENTRADAS_POR_TABLA");
-memoria->niveles_memoria=config_get_int_value(config,"CANTIDAD_NIVELES");
-memoria->tamanio_pagina=config_get_int_value(config,"TAM_PAGINA");
-//seguir completando aca todos los campos que se agreguen a t_memoria(tablas de paginas, heap, etc)
+    t_memoria* memoria=malloc(sizeof(t_memoria));
+    if (!memoria) return NULL;
 
-memoria->tabla_raiz = crear_tabla_niveles(memoria->niveles_memoria,memoria->entradas_tabla);
-memoria->scripts    = dictionary_create();
-memoria->path_instrucciones = config_get_string_value(config, "PATH_INSTRUCCIONES");
+    memoria->entradas_tabla=config_get_int_value(config,"ENTRADAS_POR_TABLA");
+    memoria->niveles_memoria=config_get_int_value(config,"CANTIDAD_NIVELES");
+    memoria->tamanio_pagina=config_get_int_value(config,"TAM_PAGINA");
+
+    memoria->path_instrucciones = config_get_string_value(config, "PATH_INSTRUCCIONES");
+
+
+    //seguir completando aca todos los campos que se agreguen a t_memoria(tablas de paginas, heap, etc)
+
+    memoria->tablas_por_pid = dictionary_create();   // PID > tabla_paginas_t*
+    memoria->scripts        = dictionary_create();   // PID > t_list* (instrucciones)
+
+    size_t bits  = MARCOS_TOTAL;
+    size_t bytes = (bits / 8) + 1;
+    void*  buf   = calloc(bytes, 1);                 // memoria inicializada a 0
+
+    memoria->tabla_raiz = crear_tabla_niveles(memoria->niveles_memoria,memoria->entradas_tabla);
+    memoria->scripts    = dictionary_create();
+    
+    t_bitarray* ba = bitarray_create_with_mode(buf, bits, LSB_FIRST);
+    for (size_t i = 0; i < bits; i++) {
+        bitarray_set_bit(ba, i);  // marca cada marco como libre
+    }
+    memoria->marcos_libres = ba;
+    memoria_global = memoria;
    
 return memoria;
 }
+
 
 
 void manejar_comunicacion_kernel(t_clienteArgs* args) {
@@ -46,7 +66,7 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
         if (codigo_operacion == -1) break;
 
         switch (codigo_operacion) { //modifique estas lineas para que reciba el nombre del programa por mensaje(al comienzo memoria no sabe que pid le corresponde a cada programa)
-            case INICIALIZAR_PROCESO: {
+           /* case INICIALIZAR_PROCESO: {
                 msg_init_proc init_msg;
                 response res;
                 char* ruta;
@@ -73,7 +93,26 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
                 free(ruta);
                 free(init_msg.nombre);
                 break;
+            }*/
+
+            case INICIALIZAR_PROCESO: {
+                msg_init_proc init_msg;
+                recibir_payload(&init_msg, deserializar_msg_init_proc, args->cliente_fd);
+                if (!check_space(init_msg.tamanio_proceso)) {
+                    response res = { .status = ERROR, .msj = "Lugar insuficiente" };
+                    enviar_estructura(&res, INICIALIZAR_PROCESO, serializar_response, args->cliente_fd);
+                    break;
+                }
+                inicializar_estructuras_memoria(init_msg.pid,init_msg.tamanio_proceso,init_msg.nombre);
+                char* ruta = string_from_format("%s/%s",args->memoria->path_instrucciones,init_msg.nombre);
+                status code = cargar_pseudocodigo(args->memoria, init_msg.pid, ruta);
+                free(ruta);
+                response res = {.status = (code == OK ? OK : ERROR),.msj    = (code == OK ? "OK" : "No pude abrir el script")};
+                enviar_estructura(&res, INICIALIZAR_PROCESO, serializar_response, args->cliente_fd);
+                free(init_msg.nombre);
+                break;
             }
+
 
             case SUSPENDER_PROCESO:
             case FINALIZAR_PROCESO:
@@ -112,18 +151,37 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
         // 2) Despachamos y, para cada caso, llamamos a recibir_payload
         switch (codigo) {
 
-            case OBTENER_MARCO: {
+            /*case OBTENER_MARCO: {
                 msg_entrada_a_tabla entrada_a_tabla_msg;
                 
                 recibir_estructura(&entrada_a_tabla_msg,deserializar_msg_entrada_a_tabla,args->cliente_fd);
                 uint32_t numero_marco= obtener_marco(entrada_a_tabla_msg);
-                enviar_marco(numero_marco);
+                enviar_marco(numero_marco,args->cliente_fd);
                 free(entrada_a_tabla_msg.entradas); // corregir para que libere todas las posiciones del array
                 break;
-            }
+            }*/
+            case OBTENER_MARCO: {
+    // 1) Deserializo solo el payload (size + datos)
+    msg_entrada_a_tabla entrada_a_tabla_msg;
+    if (recibir_payload(&entrada_a_tabla_msg,
+                        deserializar_msg_entrada_a_tabla,
+                        args->cliente_fd) < 0) {
+        log_error(logger, "Error al recibir msg_entrada_a_tabla");
+        break;
+    }
+
+    // 2) Calculo el número de marco
+    uint32_t numero_marco = obtener_marco(entrada_a_tabla_msg);
+
+    // 3) Lo envío de vuelta
+    enviar_marco(numero_marco, args->cliente_fd);
+
+    // 4) Limpio el array de índices
+    free(entrada_a_tabla_msg.entradas);
+    break;
+}
             case OBTENER_INSTRUCCION: {
                 msg_process process_msg;
-                
 
                 recibir_payload(&process_msg,deserialize_msg_process,args->cliente_fd);
                 printf(" PID recibido: %u\n", process_msg.PID);
@@ -324,22 +382,25 @@ void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio) 
 void inicializar_estructuras_memoria(uint32_t pid, uint32_t tamanio,char* nombre) {
     log_info(logger, "Inicializando estructuras para PID %d (tamanio %d)", pid, tamanio);
     log_info(logger, nombre);
-    // tabla_raiz_global ya creada
+    tabla_paginas_t* tabla = crear_tabla_niveles(memoria_global->niveles_memoria,memoria_global->entradas_tabla);
+    char* key = string_itoa(pid);
+    dictionary_put(memoria_global->tablas_por_pid, key, tabla);
+    free(key);
 }
 
-uint32_t obtener_marco(msg_entrada_a_tabla entrada){
+/*uint32_t obtener_marco(msg_entrada_a_tabla entrada){
 uint32_t numero_marco=0;
 return numero_marco;
 
-};
-
-
-void enviar_marco( uint32_t numero_marco){
+};*/
 
 
 
 
-};
+
+
+
+//};
 status cargar_pseudocodigo(t_memoria* memoria, uint32_t pid, const char* path) {
     FILE* f = fopen(path, "r");
     if (!f) {
@@ -372,4 +433,45 @@ check_space(uint32_t tamanio){
 //implementar la logica para que devuelva false en el caso de que el proceso no entre en la memoria disponible
 return true;
 
+}
+
+// reserva el primer bit=1 y lo marca a 0; retorna índice o -1
+static int reservar_marco_libre(t_memoria* m) {
+    for (size_t i = 0; i < MARCOS_TOTAL; i++) {
+        if (bitarray_test_bit(m->marcos_libres, i)) {
+            bitarray_clean_bit(m->marcos_libres, i);
+            return i;
+        }
+    }
+    return -1;
+}
+
+uint32_t obtener_marco(msg_entrada_a_tabla entrada) {
+    uint32_t E = memoria_global->entradas_tabla;
+    uint32_t nro_pagina = 0;
+
+    for (uint32_t i = 0; i < entrada.cantidad_entradas; i++) {
+        nro_pagina = nro_pagina * E + entrada.entradas[i];
+    }
+    char* key = string_itoa(entrada.pid);
+    tabla_paginas_t* tabla = dictionary_get(memoria_global->tablas_por_pid, key);
+    free(key);
+
+    uint32_t marco = obtener_marco_pagina(tabla,memoria_global->niveles_memoria,memoria_global->entradas_tabla,nro_pagina);
+    if (marco == UINT32_MAX) {
+        int libre = reservar_marco_libre(memoria_global);
+        if (libre < 0) {
+            log_error(logger, "No hay marcos libres para PID %u", entrada.pid);
+            return 0;
+        }
+        marco = libre;
+        asignar_marco_pagina(tabla,memoria_global->niveles_memoria,memoria_global->entradas_tabla,nro_pagina,marco);
+        log_info(logger, "Asignado marco %u a pagina %u (PID %u)",marco, nro_pagina, entrada.pid);
+    }
+
+    return marco;
+}
+void enviar_marco(uint32_t numero_marco, int cliente_fd) {
+    msg_frame m = { .frame = numero_marco };
+    enviar_estructura(&m,OBTENER_MARCO,serializar_msg_frame,cliente_fd);
 }
