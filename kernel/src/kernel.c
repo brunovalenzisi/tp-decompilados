@@ -1,4 +1,5 @@
 #include "../include/kernel.h"
+
 /*Defino valores iniciales de variables globales*/
 t_kernel_config * k_config = NULL;
 t_log* logger = NULL; 
@@ -11,9 +12,9 @@ t_cola *cola_ready = NULL;
 t_cola *cola_exec = NULL;
 t_cola *cola_susp_ready = NULL;
 t_cola *cola_blocked = NULL; 
-t_cola *cola_procesos_devueltos = NULL;
 
 t_lista* lista_cpus=NULL;
+t_tgp* tabla_global_procesos=NULL;
 
 
 sem_t sem_iniciar_planificador_largo_plazo; 
@@ -22,7 +23,6 @@ sem_t sem_hay_procesos_ready;
 sem_t sem_hay_procesos_exec; 
 sem_t sem_hay_procesos_suspended_ready; 
 sem_t sem_cola_vacia_sr; 
-sem_t sem_hay_procesos_devueltos; 
 sem_t sem_hay_cpu_disponible; 
 
 
@@ -62,7 +62,55 @@ t_pcb * crear_pcb () {
     pid_contador++;
     pthread_mutex_unlock(&mx_pid_contador);
     pcb->pc=0; 
+    pcb->estado=NEW;
     return pcb;
+}
+
+
+t_tgp* tgp_crear(){
+    t_tgp* tgp=malloc(sizeof(t_tgp));
+    t_lista* lista=malloc(sizeof(t_lista));
+    lista->lista=list_create();
+    pthread_mutex_init(&lista->mx_lista,NULL);
+    tgp->lista=lista;
+    tgp->size=0;
+    return tgp;
+}
+
+
+void tgp_agregar_pcb(t_tgp* tgp,t_pcb* pcb){
+    pthread_mutex_lock(&tgp->lista->mx_lista);
+    list_add(tgp->lista->lista,pcb);
+    pthread_mutex_unlock(&tgp->lista->mx_lista);
+    tgp->size++; 
+}
+
+
+
+
+bool comparar_pid(void* parametro1,void* parametro2){
+     t_pcb* pcb  = (t_pcb*) parametro1; 
+     uint32_t* pid = (uint32_t*) parametro2; 
+     return pcb->pid==*pid;
+}
+
+
+
+t_pcb* tgp_buscar_pcb_por_pid(t_tgp* tgp,uint32_t pid){
+
+    pthread_mutex_lock(&tgp->lista->mx_lista);
+    t_pcb* pcb=lista_buscar(tgp->lista->lista,&pid,comparar_pid);
+    pthread_mutex_unlock(&tgp->lista->mx_lista);
+    return pcb;
+}
+
+void tgp_eliminar_pcb(t_tgp* tgp,uint32_t pid){
+    pthread_mutex_lock(&tgp->lista->mx_lista);
+    t_pcb* pcb=lista_buscar(tgp->lista->lista,&pid,comparar_pid);
+    list_remove_element(tgp->lista->lista,pcb);
+    pthread_mutex_unlock(&tgp->lista->mx_lista);
+    free(pcb);
+
 }
 
 t_proceso * crear_proceso(char *nombre_archivo, char* tamanio_archivo){
@@ -110,7 +158,6 @@ void inicializar_colas_estado (void){
     cola_new = malloc(sizeof(t_cola));
     cola_ready = malloc(sizeof(t_cola));
     cola_susp_ready = malloc(sizeof(t_cola));
-    cola_procesos_devueltos=malloc(sizeof(t_cola));
 
 
     cola_new->cola = queue_create(); 
@@ -122,31 +169,26 @@ void inicializar_colas_estado (void){
     cola_susp_ready->cola = queue_create(); 
     pthread_mutex_init(&cola_susp_ready->mx_cola, NULL);
 
-    cola_procesos_devueltos->cola = queue_create(); 
-    pthread_mutex_init(&cola_procesos_devueltos->mx_cola, NULL);
 }
 
 void inicializar_listas(){
     lista_cpus=malloc(sizeof(t_lista));
-    
     lista_cpus->lista=list_create();
     pthread_mutex_init(&lista_cpus->mx_lista,NULL);
-
-
-
+    
+    tabla_global_procesos=tgp_crear();
 }
 
 
 void inicializar_estructuras () {
     inicializar_colas_estado();
     inicializar_listas();
-   
+    
     sem_init(&sem_hay_procesos_new, 0, 0); 
     sem_init(&sem_hay_procesos_ready, 0, 0);
     sem_init(&sem_hay_procesos_exec, 0, 0); 
     sem_init(&sem_hay_procesos_suspended_ready, 0, 0); 
     sem_init(&sem_cola_vacia_sr, 0, 1);
-    sem_init(&sem_hay_procesos_devueltos, 0, 0);
     sem_init(&sem_iniciar_planificador_largo_plazo, 0, 0);
     sem_init(&sem_hay_cpu_disponible, 0, 0);
 
@@ -166,6 +208,7 @@ void agregar_pcb_cola_ready(void *pcb) {
     queue_push(cola_ready->cola, (void*) pcb);
     pthread_mutex_unlock(&cola_ready->mx_cola);
     sem_post(&sem_hay_procesos_ready);
+    
 }
 
 /*Funciones relacionadas a planificadores*/
@@ -201,22 +244,41 @@ void queue_push_front(t_queue* queue, void* element) {
 
 /*Funciones de conexión*/
 
+
+
+
+
 void escuchar_devoluciones_cpu(void* arg){
     int socket_escucha = *(int*)arg;
     msg_process process;
     op_code code;
     while(1){
-        code=recibir_estructura(&process,deserialize_msg_process,socket_escucha);
-        t_proceso_devuelto devuelto;
-        devuelto.pc=process.PC;
-        devuelto.pid=process.PID;
-        devuelto.motivo_devolucion=code;
-        sem_wait(&cola_procesos_devueltos->mx_cola);
-        queue_push(cola_procesos_devueltos->cola, &devuelto); //esta cola debe revisarse en el algoritmo de corto plazo
-        sem_post(&cola_procesos_devueltos->mx_cola);
-        sem_post(&sem_hay_procesos_devueltos);
+        code=inspeccionar_operacion(socket_escucha);
+        switch (code)
+        {
+        case PETICION_IO:
+            /* code */
+            break;
+        case DUMP_MEMORIA:
+            /* code */
+            break;
+        case INICIALIZAR_PROCESO:
+            /* code */
+            break;
+        case FINALIZAR_PROCESO:
+            /* code */
+            break;
+        case INTERRUPTION:
+            /* code */
+            break;
+        
+        }
+   
     }
 }
+
+
+
 
 bool comparar_id_cpu(void* parametro1,void* parametro2){
      cpu* nuevo_cpu = (cpu*) parametro1; 
@@ -325,6 +387,7 @@ void *escuchar_cnxs_cpu_interrupt()
 
 void inicializar_proceso_main(char * archivo_pseudo, char * tamanio_proceso) {
     t_proceso *proceso_cero = crear_proceso(archivo_pseudo, tamanio_proceso);
+    tgp_agregar_pcb(tabla_global_procesos,proceso_cero->un_pcb);
     agregar_proceso_cola_new (proceso_cero); 
 }
 

@@ -177,7 +177,7 @@ void ejecutar(msg_process* process){
     //clear_instruction
 
     }
-    //devolver_proceso()
+    //devolver_proceso()  //devolver el proceso usando un cod op que identifique syscall (en el caso de que sea syscall) o desalojo
 }
 
 

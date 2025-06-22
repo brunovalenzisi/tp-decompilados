@@ -3,10 +3,24 @@
 #include <utils/gutils.h>
 #include <commons/collections/list.h>
 #include <commons/collections/queue.h>
+
+
 #include <readline/readline.h>
 #include <readline/history.h>
 
 /*Respetar orden: 1-Estructuras, 2-Extern, 3..*/
+
+
+typedef enum{
+NEW,
+READY,
+EXECUTE,
+BLOCKED,
+SUSP_BLOCKED,
+SUSP_READY
+}estado_proceso;
+
+
 
 typedef struct
 {
@@ -15,6 +29,7 @@ typedef struct
     t_list *me;
     t_list *mt;
     uint8_t id_cpu; /*variable que me indica en que cpu está el pcb*/
+    estado_proceso estado;
 } t_pcb;
 
 typedef struct
@@ -23,6 +38,9 @@ typedef struct
     uint32_t size_archivo;
     t_pcb *un_pcb;
 } t_proceso;
+
+
+
 
 
 typedef void *(*rutina_algoritmo_t)(void *arg);
@@ -103,6 +121,14 @@ typedef struct
     pthread_mutex_t mx_lista;
 } t_lista;
 
+
+
+typedef struct{
+t_lista* lista;
+uint32_t size;
+}t_tgp;
+
+
 typedef struct
 {
     uint32_t id_cpu;
@@ -127,16 +153,16 @@ extern t_cola *cola_ready;
 extern t_cola *cola_blocked; 
 extern t_cola *cola_exec; 
 extern t_cola *cola_susp_ready;
-extern t_cola* cola_procesos_devueltos; //cola de procesos que volvieron de execute
 
 extern t_lista *procesos;
 extern t_lista *lista_cpus;
+extern t_tgp *tabla_global_procesos;
+
 
 extern sem_t sem_hay_procesos_new;
 extern sem_t sem_hay_procesos_ready;
 extern sem_t sem_hay_procesos_exec; 
 extern sem_t sem_hay_procesos_suspended_ready;
-extern sem_t sem_hay_procesos_devueltos;
 extern sem_t sem_iniciar_planificador_largo_plazo;
 extern sem_t sem_hay_cpu_disponible;
 /*Semáforo binario de Suspended Ready
@@ -187,5 +213,11 @@ bool comparar_id_cpu(void* parametro1,void* parametro2);
 void agregar_cpu(uint32_t id_cpu,int socket,int type);
 void *escuchar_cnxs_cpu_dispatch(); 
 void *escuchar_cnxs_cpu_interrupt(); 
+
+
+t_tgp* tgp_crear();
+void tgp_agregar_pcb(t_tgp* tgp,t_pcb* pcb);
+t_pcb* tgp_buscar_pcb_por_pid(t_tgp* tgp,uint32_t pid);
+void tgp_eliminar_pcb(t_tgp* tgp,uint32_t pid);
 
 #endif /* KERNEL_H_ */

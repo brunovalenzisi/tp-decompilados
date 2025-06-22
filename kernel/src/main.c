@@ -36,8 +36,6 @@ int main(int argc, char* argv[]) {
     //estructuras hilo
     pthread_t hilo_escuchar_cnxs_cpu_dispatch;
     pthread_t hilo_escuchar_cnxs_cpu_interrupt;
-    pthread_t hilo_manejar_devoluciones;
-    pthread_t hilo_manejar_syscall;
     pthread_t hilo_planificador_largo_plazo;
     pthread_t hilo_planificador_corto_plazo;
     pthread_t hilo_planificador_mediano_plazo;

@@ -40,14 +40,14 @@ static t_proceso  * sacar_ultimo_proceso_new(void) {
 static t_proceso * sacar_y_comparar_proceso (void)  {
     t_proceso * proceso = NULL;
     pthread_mutex_lock(&cola_new->mx_cola);
-    sem_wait(&sem_hay_procesos_new);  
+    //sem_wait(&sem_hay_procesos_new);  comente esta linea por que haces el mismo wait antes de entrar a esta funcion (estaria repetido)
 
     if (queue_size(cola_new->cola) == 1) {
         proceso = queue_pop(cola_new->cola);
         pthread_mutex_unlock(&cola_new->mx_cola); 
         return proceso; 
     }    
-
+    
     proceso = sacar_ultimo_proceso_new();    
     /*acá solamente debo comparar este tamanio con el resto de los procesos en new
     si es el menor de todos, retorno el proceso, sino NULL*/
@@ -167,6 +167,7 @@ static void iniciar_proceso (void (*puntero_funcion) (void *), void * proceso_pa
         {
             case OK:
                 t_pcb * pcb_a_ready =  extraer_pcb_y_destruir_proceso(proceso);
+                pcb_a_ready->estado=READY;
                 agregar_pcb_cola_ready((void*) pcb_a_ready);
                 break;
             
@@ -223,6 +224,7 @@ void* rutina_fifo(void *arg) {
         {
             case OK:
                 t_pcb * pcb_a_ready =  extraer_pcb_y_destruir_proceso(proceso);
+                pcb_a_ready->estado=READY;
                 agregar_pcb_cola_ready((void*) pcb_a_ready);
                 break;
             

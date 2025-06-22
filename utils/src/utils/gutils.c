@@ -164,6 +164,22 @@ int recibir_operacion(int socket_cliente) {
         return -1;
     }
 }
+
+int inspeccionar_operacion(int socket_cliente) {
+    op_code op_code;
+
+    if (recv(socket_cliente, &op_code, sizeof(op_code), MSG_PEEK) > 0)
+        return op_code;
+    else {
+        close(socket_cliente);
+        return -1;
+    }
+}
+
+           
+
+
+
 void* recibir_buffer(uint32_t* size, int socket_cliente) {
     void* buffer;
 

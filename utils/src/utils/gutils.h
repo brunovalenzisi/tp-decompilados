@@ -38,7 +38,9 @@ typedef enum {
     DUMP_MEMORIA,
     PROCESS_ID,
     INTERRUPTION,
-    PROCESO
+    PROCESO,
+    PETICION_IO
+    
 } op_code;
 
 
@@ -120,6 +122,7 @@ t_log_level cast_log_level(char* nivel);
 int iniciar_servidor(char* puerto);
 int iniciar_cliente(char* ip, char* puerto);
 int recibir_operacion(int socket_cliente);
+int inspeccionar_operacion(int socket_cliente);
 
 int enviar_estructura(void* estructura, op_code code, serializador_t serializador, int socket);
 op_code recibir_estructura(void* estructura, deserializador_t deserializador, int socket);
