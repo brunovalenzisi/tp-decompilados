@@ -17,10 +17,8 @@ log_info(logger,"## (%d) Se crea el proceso - Estado: NEW",pid_new_process);
 }
 
 void ejecutar_syscall_exit(uint32_t pid){
-
-
-
-
+log_info(logger,"Syscall recibida:## (%d) - Solicitó syscall: EXIT",pid);
+bus_enviar_msg_exit(pid);
 }
 
 status ejecutar_syscall_dump_memory(uint32_t pid){

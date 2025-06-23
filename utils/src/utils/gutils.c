@@ -498,6 +498,37 @@ void deserialize_msg_syscall_dump_memory(void *buffer, void *estructura){
     memcpy(&msg->stat, buffer + desplazamiento, tamanio);
 }
 
+void serializar_proceso_devuelto(void* estructura, t_paquete* paquete){
+
+    t_proceso_devuelto* proceso = (t_proceso_devuelto*)estructura;
+    crear_buffer(paquete);
+    agregar_a_paquete(paquete, &(proceso->pid), sizeof(uint32_t));
+    agregar_a_paquete(paquete, &(proceso->pc), sizeof(uint32_t));
+    agregar_a_paquete(paquete, &(proceso->motivo_devolucion), sizeof(proceso->motivo_devolucion));
+
+}
+
+void deserialize_proceso_devuelto(void *buffer, void *estructura){
+    t_proceso_devuelto* proceso = (t_proceso_devuelto*) estructura;    
+    uint32_t desplazamiento = 0;
+    uint32_t tamanio;
+
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&proceso->pid, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
+
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&proceso->pc, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
+
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&proceso->motivo_devolucion, buffer + desplazamiento, tamanio);
+        
+}
+
 
 
 //-----------------Escritura de memoria de memoria-----------------------

@@ -290,12 +290,13 @@ cpu* buscar_cpu_por_socket(int socket){
 
 
 void escuchar_devoluciones_cpu(void* arg){
+    
     int socket_escucha = *(int*)arg;
     cpu* cpu_asignado=buscar_cpu_por_socket(socket_escucha); 
-    uint32_t pid; 
+    t_pcb* pcb=NULL;
+    uint32_t pid;
     op_code code;
-    t_pcb* pcb = NULL;
-    char* estado_anterior;
+    char* estado_anterior; 
 
     while (1) {
         code = inspeccionar_operacion(socket_escucha);
@@ -309,24 +310,22 @@ void escuchar_devoluciones_cpu(void* arg){
                 msg_syscall_io msg_io;
                 pcb=tgp_buscar_pcb_por_id_cpu(tabla_global_procesos,cpu_asignado->id_cpu);
                 pid=pcb->pid;
+                estado_anterior=cast_estado_proceso(pcb->estado);
                 recibir_estructura(&msg_io, deserialize_msg_syscall_io, socket_escucha);
                 ejecutar_syscall_io(msg_io.modulo,msg_io.tiempo,pid);
-                estado_anterior = cast_estado_proceso(pcb->estado);
                 log_info(logger, "## (%d) - Bloqueado por IO: %s", pid, msg_io.modulo);
                 pcb->estado = BLOCKED;
                 log_info(logger, "## (%d) Pasa del estado %s al estado BLOCKED", pid, estado_anterior);
-                cpu_asignado->disponible=true;
-                sem_post(&sem_hay_cpu_disponible);
                 free(msg_io.modulo);
                 break;
             }
 
             case DUMP_MEMORIA: {
                 msg_syscall_dump_memory msg_dump;
-                recibir_estructura(&msg_dump, deserialize_msg_process, socket_escucha);
-                pcb = tgp_buscar_pcb_por_id_cpu(tabla_global_procesos, cpu_asignado->id_cpu);
+                pcb=tgp_buscar_pcb_por_id_cpu(tabla_global_procesos,cpu_asignado->id_cpu);
                 pid=pcb->pid;
-                estado_anterior = cast_estado_proceso(pcb->estado);
+                estado_anterior=cast_estado_proceso(pcb->estado);
+                recibir_estructura(&msg_dump, deserialize_msg_syscall_dump_memory, socket_escucha);
                 log_info(logger, "## (%d) - Bloqueado por DUMP-MEMORY", pid);
                 pcb->estado = BLOCKED;
                 log_info(logger, "## (%d) Pasa del estado %s al estado BLOCKED", pid, estado_anterior);
@@ -337,27 +336,39 @@ void escuchar_devoluciones_cpu(void* arg){
                     agregar_pcb_cola_ready(pcb);
                 } else {
                     ejecutar_syscall_exit(pid);
+                    pcb->estado=FINISH;
+                    log_info(logger, "## (%d) Pasa del estado BLOCKED al estado EXIT", pid);
                 }
-                cpu_asignado->disponible=true;
-                sem_post(&sem_hay_cpu_disponible);
+             
                 break;
             }
 
             case INICIALIZAR_PROCESO:
             msg_syscall_init_proc msg_init_proc;
-            recibir_estructura(&msg_init_proc,deserialize_msg_syscall_init_proc,socket_escucha);
-            pcb = tgp_buscar_pcb_por_id_cpu(tabla_global_procesos, cpu_asignado->id_cpu);
+            pcb=tgp_buscar_pcb_por_id_cpu(tabla_global_procesos,cpu_asignado->id_cpu);
             pid=pcb->pid;
-            estado_anterior = cast_estado_proceso(pcb->estado);
+            estado_anterior=cast_estado_proceso(pcb->estado);
+            recibir_estructura(&msg_init_proc,deserialize_msg_syscall_init_proc,socket_escucha);
             ejecutar_syscall_init_proc(msg_init_proc.nombre_archivo,msg_init_proc.tamanio,pid);
+            free(msg_init_proc.nombre_archivo);
                 break;
 
             case FINALIZAR_PROCESO:
-                // implementar si es necesario
+                msg_syscall_exit msg_exit;
+                pcb=tgp_buscar_pcb_por_id_cpu(tabla_global_procesos,cpu_asignado->id_cpu);
+                pid=pcb->pid;
+                estado_anterior=cast_estado_proceso(pcb->estado);
+                recibir_estructura(&msg_exit,deserialize_msg_syscall_exit,socket_escucha);
+                ejecutar_syscall_exit(pid);
+                pcb->estado=FINISH;
+                log_info(logger, "## (%d) Pasa del estado %s al estado EXIT", pid, estado_anterior);
                 break;
 
-            case INTERRUPTION:
-                // implementar si es necesario
+            case DEVOLUCION_PROCESO:
+            t_proceso_devuelto proceso; 
+            recibir_estructura(&proceso,deserialize_proceso_devuelto,socket_escucha);
+                /*cpu_asignado->disponible=true;
+                sem_post(&sem_hay_cpu_disponible);*/
                 break;
 
             default:

@@ -6,5 +6,7 @@
 status bus_hsk_kernel_memoria(int socket);
 status bus_enviar_msg_iniciar_proceso(uint32_t pid,uint32_t tamanio,char* nombre);
 status bus_enviar_msg_dump_memory(uint32_t pid);
+status bus_enviar_msg_exit(uint32_t pid);
+void bus_suspender_proceso_en_ejecucion(uint32_t pid,op_code motivo);
 
 #endif

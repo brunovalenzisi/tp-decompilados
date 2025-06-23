@@ -128,7 +128,7 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
                 else
                     dump_memoria(pid_msg.pid);
                     res.status=OK;
-                    res.msj="Dump realizado con exito";
+                    res.msj="Dump realizado con exito en memoria";
                 break;
             }
 

@@ -87,12 +87,7 @@ typedef enum
     OK_HANDHSAKE, 
     NO_OK_HANDSHAKE
 } op_code_kernel;
-typedef struct
-{
-    uint32_t pid;
-    uint32_t pc;
-    op_code motivo_devolucion;
-} t_proceso_devuelto;
+
 
 /*op_code_kernel funciona de manera que las primeras 3
 enum son para operaciones de tipo handshake, al ser
@@ -215,6 +210,7 @@ void agregar_cpu(uint32_t id_cpu,int socket,int type);
 void *escuchar_cnxs_cpu_dispatch(); 
 void *escuchar_cnxs_cpu_interrupt(); 
 cpu* buscar_cpu_por_socket(int socket);
+bool comparar_id_cpu(void* parametro1,void* parametro2);
 
 
 t_tgp* tgp_crear();

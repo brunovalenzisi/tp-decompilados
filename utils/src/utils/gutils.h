@@ -39,8 +39,8 @@ typedef enum {
     PROCESS_ID,
     INTERRUPTION,
     PROCESO,
-    PETICION_IO
-    
+    PETICION_IO,
+    DEVOLUCION_PROCESO
 } op_code;
 
 
@@ -67,6 +67,13 @@ typedef enum {
     SWITCH_PROCESS_INTERRUPT,
     KILL_PROCESS_INTERRUPT
 } interruption_code;
+
+typedef struct
+{
+    uint32_t pid;
+    uint32_t pc;
+    op_code motivo_devolucion;
+} t_proceso_devuelto;
 
 
 
@@ -168,9 +175,11 @@ void deserialize_msg_syscall_io(void *buffer, void *estructura);
 void serializar_msg_syscall_init_proc(void* estructura, t_paquete* paquete);
 void deserialize_msg_syscall_init_proc(void *buffer, void *estructura);
 void serializar_msg_syscall_exit(void* estructura, t_paquete* paquete);
-void deserialize_msg_syscall_init_proc(void *buffer, void *estructura);
-void serializar_msg_syscall_exit(void* estructura, t_paquete* paquete);
 void deserialize_msg_syscall_exit(void *buffer, void *estructura);
+void serializar_msg_syscall_dump_memory(void* estructura, t_paquete* paquete);
+void deserialize_msg_syscall_dump_memory(void *buffer, void *estructura);
+void serializar_proceso_devuelto(void* estructura, t_paquete* paquete);
+void deserialize_proceso_devuelto(void *buffer, void *estructura);
 
 char* castear_interruption_code(interruption_code ic);
 

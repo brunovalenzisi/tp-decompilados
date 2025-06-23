@@ -95,3 +95,47 @@ status bus_enviar_msg_dump_memory(uint32_t pid)
     return res.status;
 }
 
+status bus_enviar_msg_exit(uint32_t pid)
+{   int socket= bus_iniciar_cliente();
+    response res;
+    status status = bus_hsk_kernel_memoria(socket);
+    if (status == OK)
+    {
+
+        msg_pid msg = {
+            .pid=pid
+            };
+
+        enviar_estructura(&msg,FINALIZAR_PROCESO, serializar_msg_pid, socket);
+        recibir_estructura(&res, deserialize_response, socket);
+        if (res.status == OK)
+        {
+            log_info(logger, res.msj);
+        }
+        else
+        {
+
+            log_error(logger,res.msj);
+        }
+    }
+    else
+    {
+
+        log_error(logger, "Hubo un error al conectar con memoria");
+    }
+    close(socket);
+    free(res.msj);
+    return res.status;
+}
+
+void bus_suspender_proceso_en_ejecucion(uint32_t pid,op_code motivo){
+
+     t_pcb* pcb=tgp_buscar_pcb_por_pid(tabla_global_procesos,pid);
+     pthread_mutex_lock(&lista_cpus->mx_lista);
+     cpu* cpu_encontrado=lista_buscar(lista_cpus->lista,&pcb->id_cpu,comparar_id_cpu);
+     pthread_mutex_unlock(&lista_cpus->mx_lista);
+     int socket=cpu_encontrado->socket_interrupt;
+     msg_pid msg;
+     msg.pid=pid;
+     enviar_estructura(&msg,motivo,serializar_msg_pid,socket);
+}
