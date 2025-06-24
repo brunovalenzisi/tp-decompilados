@@ -1,5 +1,8 @@
 #include "../include/plani_medio_plazo.h"
 
+int * sock_escucha_io;
+t_lista* lista_io = NULL; 
+
 /*esto vendría por algún puerto de cpu a kernel
 cambiarle el nombre una vez reubicada y terminada en otro archivo
 */
@@ -10,7 +13,7 @@ static void trancisionar_a_exit (t_pcb * pcb);
 static void  trancisionar_a_blocked (t_pcb * pcb );
 /*esta función va a ir a en otro archivo, seguramente alguno en el que se junten todas las funciones de syscalls */
 static t_pcb * determinar_pcb_syscall (uint8_t id_cpu); 
-
+static void descerializar_string (void *, void *);
 /*rutina */
 
 
@@ -50,7 +53,80 @@ static bool existencia_io (char * nombre) {
     /*hay que crear una variable, que almacaene las 
     IO que se van conectando al Sistema, algo parecido como 
     con CPU*/
-
     return true; 
 }
 
+
+
+int* crear_socket_io () {
+    int * sock = malloc (sizeof(int));
+    *sock  = iniciar_servidor(k_config->puerto_esc_io);
+    return sock; 
+}
+
+void cerrar_server_io (int  * sock) {
+    close(*sock);
+    free(sock); 
+}
+
+
+/*recibo conexiones de clientes io y los agrego a una lista */
+void *servidor_io (void * arg) {
+    /*recibo el socket como *arg*/
+    int socket_servidor = *((int*)arg); 
+    while (1) {
+        pthread_t hilo_io;
+        t_connection_io *connection = (t_connection_io*) malloc(sizeof(t_connection_io));
+        
+        /*esperamos clientes con ese socket...*/
+        connection->socket = aceptar_cliente(socket_servidor);  
+        if (pthread_create(&hilo_io, 0, handshake_io, (void*)connection ) !=0)
+        {
+            perror("Error al crear hilo de socket");
+        }
+    }
+
+}
+
+/*quiero que esta rutina, con el cliente que se intente conectar, lo identifique y lo 
+agregue a una lista de conecciones io*/
+void *handshake_io (void *ptr) {
+    /*casteo a t_connection_io*/
+    t_connection_io * connection = (t_connection_io*) ptr;
+
+    /*espero la identificación*/
+    char * nombre_io;
+    
+    op_code code =  recibir_estructura(nombre_io, descerializar_string, connection->socket);
+    switch (code)
+    {
+        case HANDSHAKE:
+            /*respondo por el socket que esta ok y después agrego los datos a connection*/
+            connection->nombre_io = string_duplicate(nombre_io);
+            list_add(&lista_io->lista, (void*) connection);
+
+            break;
+        
+        default: /*ERROR DE HANDSHAKE -> elimino todo lo relacionado al cliente*/
+
+            break;
+    }    
+
+
+
+    return NULL;
+}
+
+
+
+static void descerializar_string (void * buffer, void *estructura) {
+    char * string  = (char *) estructura; 
+    uint32_t desplazamiento = 0;
+    uint32_t tamanio; 
+
+    memcpy(&tamanio, buffer +desplazamiento,sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+
+
+
+}

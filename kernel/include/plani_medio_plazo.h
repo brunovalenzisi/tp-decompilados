@@ -4,6 +4,26 @@
 #include "bus.h"
 
 
+typedef struct {
+    int socket;
+    char *nombre_io; 
+
+}t_connection_io;
+
+
+extern int* sock_escucha_io; 
+extern t_lista* lista_io; 
+
+
+void *servidor_io (void * arg);
+
+int * crear_socket_io ();
+void cerrar_server_io(int * sock);
+
+void * handshake_io(void *arg);
+
+
+
 /*seguramente manejemos mensaajes con memoria
 cuándo llegue un proceso a suspended ready 
 */
