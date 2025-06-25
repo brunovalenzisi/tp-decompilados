@@ -470,7 +470,7 @@ void serializar_msg_syscall_exit(void* estructura, t_paquete* paquete){
 }
 
 void deserialize_msg_syscall_exit(void *buffer, void *estructura){
-     msg_syscall_exit* msg = (msg_syscall_exit*) estructura;    
+    msg_syscall_exit* msg = (msg_syscall_exit*) estructura;    
     uint32_t desplazamiento = 0;
     uint32_t tamanio;
 

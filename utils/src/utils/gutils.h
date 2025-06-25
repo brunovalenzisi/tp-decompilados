@@ -39,8 +39,9 @@ typedef enum {
     PROCESS_ID,
     INTERRUPTION,
     PROCESO,
+    MODULO_IO, //mandado desde io a kernel
     PETICION_IO,
-    DEVOLUCION_PROCESO
+    DEVOLUCION_PROCESO, 
 } op_code;
 
 
