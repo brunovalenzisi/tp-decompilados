@@ -14,7 +14,7 @@ static void  trancisionar_a_blocked (t_pcb * pcb );
 /*esta función va a ir a en otro archivo, seguramente alguno en el que se junten todas las funciones de syscalls */
 static t_pcb * determinar_pcb_syscall (uint8_t id_cpu); 
 static void descerializar_string (void *, void *);
-/*rutina */
+static void destruir_connection (t_connection_io *conn); 
 
 
 
@@ -84,6 +84,9 @@ void *servidor_io (void * arg) {
         {
             perror("Error al crear hilo de socket");
         }
+        if (pthread_detach(hilo_io) != 0) {
+            perror("error en detach de hilo_io");
+        }
     }
 
 }
@@ -95,38 +98,50 @@ void *handshake_io (void *ptr) {
     t_connection_io * connection = (t_connection_io*) ptr;
 
     /*espero la identificación*/
-    char * nombre_io;
+    char * nombre_io = NULL;
     
-    op_code code =  recibir_estructura(nombre_io, descerializar_string, connection->socket);
+    op_code code =  recibir_estructura(&nombre_io, descerializar_string, connection->socket);
     switch (code)
     {
-        case HANDSHAKE:
+        case MODULO_IO:
+            send(connection->socket, OK, sizeof(status), 0);
             /*respondo por el socket que esta ok y después agrego los datos a connection*/
             connection->nombre_io = string_duplicate(nombre_io);
+            pthread_mutex_lock(&lista_io->mx_lista);
             list_add(&lista_io->lista, (void*) connection);
-
+            pthread_mutex_unlock(&lista_io->mx_lista);
+            free(nombre_io);
+            /*quedaría hacer una función que destruya las connection y ahí hacer
+            free (connection->nombre_io)*/
             break;
         
         default: /*ERROR DE HANDSHAKE -> elimino todo lo relacionado al cliente*/
-
+            free(nombre_io);
+            destruir_connection(connection); 
             break;
     }    
-
-
-
     return NULL;
 }
 
 
 
 static void descerializar_string (void * buffer, void *estructura) {
-    char * string  = (char *) estructura; 
+    char **string_ptr = (char **)estructura; 
     uint32_t desplazamiento = 0;
-    uint32_t tamanio; 
+    uint32_t tamanio;
 
-    memcpy(&tamanio, buffer +desplazamiento,sizeof(uint32_t));
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
     desplazamiento += sizeof(uint32_t);
 
+    *string_ptr = malloc(tamanio);
+    memcpy(*string_ptr, buffer + desplazamiento, tamanio);
 
+}
 
+static void destruir_connection(t_connection_io *conn) {
+    if (conn == NULL) return;
+
+    free(conn->nombre_io);  // Liberar el nombre
+    close(conn->socket);    // Cerrar el socket (solo una vez aquí)
+    free(conn);             // Liberar la estructura de la conexión
 }
