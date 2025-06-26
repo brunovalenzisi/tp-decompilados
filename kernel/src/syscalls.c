@@ -41,6 +41,7 @@ void ejecutar_syscall_exit(uint32_t pid,uint32_t pc){
                 tgp_loguear_metricas(tabla_global_procesos,pid);
                 cpu_liberar(pcb->id_cpu);
                 sem_post(&sem_memoria_liberada);
+                sem_post(&sem_memoria_liberada);//x2 por que consumen el largo y mediano plazo
                 tgp_eliminar_pcb(tabla_global_procesos,pid);
 
 }
