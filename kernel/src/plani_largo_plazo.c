@@ -243,22 +243,7 @@ void* rutina_fifo(void *arg) {
             6-incremento semaforo binario para que otro hilo
             pueda seguir trabajando 
         */
-        status cod = bus_enviar_msg_iniciar_proceso(proceso->un_pcb->pid,proceso->size_archivo,proceso->nombre_archivo);
-        
-        switch (cod)
-        {
-            case OK:
-                t_pcb * pcb_a_ready =  extraer_pcb_y_destruir_proceso(proceso);
-                pcb_a_ready->estado=READY;
-                agregar_pcb_cola_ready((void*) pcb_a_ready);
-                break;
-            
-            default: /*no se aceptó el proceso...*/
-                agregar_proceso_cola_new_en_head(proceso);
-                sem_post(&sem_hay_procesos_new);
-                sem_wait(&sem_memoria_liberada); 
-                break;
-        }
+       iniciar_proceso(agregar_proceso_cola_new_en_head,proceso);
 
     }
     return NULL; 
