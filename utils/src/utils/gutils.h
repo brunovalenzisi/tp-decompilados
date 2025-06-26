@@ -102,18 +102,26 @@ typedef struct {
 
 
 typedef struct{
+    uint32_t pid;
+    uint32_t pc;
     uint32_t tiempo;
     char* modulo;
 }msg_syscall_io;
 
 typedef struct{
+    uint32_t pid;
+    uint32_t pc;
     uint32_t tamanio;
     char* nombre_archivo;
 }msg_syscall_init_proc;
 typedef struct{
+    uint32_t pid;
+    uint32_t pc;
     status stat;
 }msg_syscall_dump_memory;
 typedef struct{
+    uint32_t pid;
+    uint32_t pc;
     status stat;
 }msg_syscall_exit;
 

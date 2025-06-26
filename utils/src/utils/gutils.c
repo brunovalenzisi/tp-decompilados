@@ -408,6 +408,8 @@ void serializar_msg_syscall_io(void* estructura, t_paquete* paquete){
 
     msg_syscall_io* msg = (msg_syscall_io*)estructura;
     crear_buffer(paquete);
+    agregar_a_paquete(paquete, &(msg->pid), sizeof(uint32_t));
+    agregar_a_paquete(paquete, &(msg->pc), sizeof(uint32_t));
     agregar_a_paquete(paquete, &(msg->tiempo), sizeof(uint32_t));
     agregar_a_paquete(paquete, msg->modulo, strlen(msg->modulo) + 1);
 
@@ -416,14 +418,25 @@ void deserialize_msg_syscall_io(void *buffer, void *estructura){
      msg_syscall_io* msg = (msg_syscall_io*) estructura;    
     uint32_t desplazamiento = 0;
     uint32_t tamanio;
+    
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&msg->pid, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
+    
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&msg->pc, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
+    
     memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
     desplazamiento += sizeof(uint32_t);
     memcpy(&msg->tiempo, buffer + desplazamiento, tamanio);
     desplazamiento += tamanio;
 
+
     memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
     desplazamiento += sizeof(uint32_t);
-
     msg->modulo = malloc(tamanio);  
     memcpy(msg->modulo, buffer + desplazamiento, tamanio);
 
@@ -436,6 +449,8 @@ void serializar_msg_syscall_init_proc(void* estructura, t_paquete* paquete){
 
     msg_syscall_init_proc* msg = (msg_syscall_init_proc*)estructura;
     crear_buffer(paquete);
+    agregar_a_paquete(paquete, &(msg->pid), sizeof(uint32_t));
+    agregar_a_paquete(paquete, &(msg->pc), sizeof(uint32_t));
     agregar_a_paquete(paquete, &(msg->tamanio), sizeof(uint32_t));
     agregar_a_paquete(paquete, msg->nombre_archivo, strlen(msg->nombre_archivo) + 1);
 
@@ -445,6 +460,16 @@ void deserialize_msg_syscall_init_proc(void *buffer, void *estructura){
      msg_syscall_init_proc* msg = (msg_syscall_init_proc*) estructura;    
     uint32_t desplazamiento = 0;
     uint32_t tamanio;
+    
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&msg->pid, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
+    
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&msg->pc, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
 
     memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
     desplazamiento += sizeof(uint32_t);
@@ -465,6 +490,8 @@ void serializar_msg_syscall_exit(void* estructura, t_paquete* paquete){
 
     msg_syscall_exit* msg = (msg_syscall_exit*)estructura;
     crear_buffer(paquete);
+    agregar_a_paquete(paquete, &(msg->pid), sizeof(uint32_t));
+    agregar_a_paquete(paquete, &(msg->pc), sizeof(uint32_t));
     agregar_a_paquete(paquete, &(msg->stat), sizeof(uint32_t));
 
 }
@@ -473,6 +500,15 @@ void deserialize_msg_syscall_exit(void *buffer, void *estructura){
     msg_syscall_exit* msg = (msg_syscall_exit*) estructura;    
     uint32_t desplazamiento = 0;
     uint32_t tamanio;
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&msg->pid, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
+    
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&msg->pc, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
 
     memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
     desplazamiento += sizeof(uint32_t);
@@ -484,6 +520,8 @@ void serializar_msg_syscall_dump_memory(void* estructura, t_paquete* paquete){
 
     msg_syscall_dump_memory* msg = (msg_syscall_dump_memory*)estructura;
     crear_buffer(paquete);
+    agregar_a_paquete(paquete, &(msg->pid), sizeof(uint32_t));
+    agregar_a_paquete(paquete, &(msg->pc), sizeof(uint32_t));
     agregar_a_paquete(paquete, &(msg->stat), sizeof(uint32_t));
 
 }
@@ -492,6 +530,16 @@ void deserialize_msg_syscall_dump_memory(void *buffer, void *estructura){
      msg_syscall_dump_memory* msg = (msg_syscall_dump_memory*) estructura;    
     uint32_t desplazamiento = 0;
     uint32_t tamanio;
+
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&msg->pid, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
+    
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&msg->pc, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
 
     memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
     desplazamiento += sizeof(uint32_t);

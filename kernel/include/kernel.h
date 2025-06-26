@@ -161,6 +161,8 @@ extern sem_t sem_hay_procesos_exec;
 extern sem_t sem_hay_procesos_suspended_ready;
 extern sem_t sem_iniciar_planificador_largo_plazo;
 extern sem_t sem_hay_cpu_disponible;
+extern sem_t sem_memoria_liberada;
+
 /*Semáforo binario de Suspended Ready
 1-- Si la cola está vacía
 0 -- si al menos tiene un proceso*/
@@ -209,14 +211,18 @@ bool comparar_id_cpu(void* parametro1,void* parametro2);
 void agregar_cpu(uint32_t id_cpu,int socket,int type);
 void *escuchar_cnxs_cpu_dispatch(); 
 void *escuchar_cnxs_cpu_interrupt(); 
-cpu* buscar_cpu_por_socket(int socket);
+cpu* cpu_buscar_por_socket(int socket);
+cpu* cpu_buscar_por_id(uint32_t pid);
+cpu_liberar(uint32_t id);
 bool comparar_id_cpu(void* parametro1,void* parametro2);
 
 
 t_tgp* tgp_crear();
 void tgp_agregar_pcb(t_tgp* tgp,t_pcb* pcb);
 t_pcb* tgp_buscar_pcb_por_pid(t_tgp* tgp,uint32_t pid);
+t_pcb* tgp_buscar_pcb_por_id_cpu(t_tgp* tgp,uint32_t id_cpu);
 void tgp_eliminar_pcb(t_tgp* tgp,uint32_t pid);
+void tgp_loguear_metricas(t_tgp* tgp,uint32_t pid);
 char* cast_estado_proceso(estado_proceso estado);
 
 #endif /* KERNEL_H_ */

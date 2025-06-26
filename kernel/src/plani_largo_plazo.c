@@ -157,6 +157,18 @@ bool cola_new_vacia () {
     }
 }
 
+bool cola_sr_vacia () {
+    pthread_mutex_lock(&cola_susp_ready->mx_cola);
+    if (queue_size(cola_susp_ready->cola) == 0) {
+        pthread_mutex_unlock(&cola_new->mx_cola);
+        return true;
+    }
+    else {
+        pthread_mutex_unlock(&cola_new->mx_cola);
+        return false;
+    }
+}
+
 
 /*hace el proceso de iniciar proceso dentro de memoria, solo pasandole el proceso*/
 static void iniciar_proceso (void (*puntero_funcion) (void *), void * proceso_parametro) {
@@ -173,6 +185,8 @@ static void iniciar_proceso (void (*puntero_funcion) (void *), void * proceso_pa
             
             default: /*no se aceptó el proceso...*/
                 puntero_funcion(proceso); 
+                sem_post(&sem_hay_procesos_new);
+                sem_wait(&sem_memoria_liberada);
                 break;
         }
 
@@ -180,11 +194,17 @@ static void iniciar_proceso (void (*puntero_funcion) (void *), void * proceso_pa
 
 
 
+
+
 void* rutina_pmcp(void *arg){
     sem_wait (&sem_iniciar_planificador_largo_plazo);
     while (1) {
-        sem_wait(&sem_cola_vacia_sr); 
         sem_wait(&sem_hay_procesos_new); 
+        if(cola_sr_vacia()){
+        sem_post(&sem_cola_vacia_sr);
+        }
+        sem_wait(&sem_cola_vacia_sr);
+        
         /*sacó el último que llego y me fijo si es de menor tamaño que el resto*/
         t_proceso * proceso = sacar_y_comparar_proceso(); 
 
@@ -192,17 +212,22 @@ void* rutina_pmcp(void *arg){
         if( proceso != NULL) {
             iniciar_proceso(agregar_proceso_cola_new, proceso); 
         }
-        sem_post(&sem_cola_vacia_sr);
+       
     
     }
     return NULL; 
 }
 
 void* rutina_fifo(void *arg) {
+        sem_wait(&sem_iniciar_planificador_largo_plazo);
     while (1)
-    {   sem_wait(&sem_iniciar_planificador_largo_plazo);
+    {   
         sem_wait(&sem_hay_procesos_new); 
         /*Con el semáforo binario me fijo que la cola de suspended esté vacía*/
+        //agregar funcion para postear sem_cola_vacia_sr chequeando la cola
+        if(cola_sr_vacia()){
+        sem_post(&sem_cola_vacia_sr);
+        }
         sem_wait(&sem_cola_vacia_sr);
   
  
@@ -229,20 +254,21 @@ void* rutina_fifo(void *arg) {
                 break;
             
             default: /*no se aceptó el proceso...*/
-                agregar_proceso_cola_new_en_head(proceso); 
+                agregar_proceso_cola_new_en_head(proceso);
+                sem_post(&sem_hay_procesos_new);
+                sem_wait(&sem_memoria_liberada); 
                 break;
         }
-        sem_post(&sem_cola_vacia_sr);
 
     }
     return NULL; 
 }
 
 
-void iniciar_proceso_memoria (char *archivo, uint32_t pid_proceso, int fd_socket) {
-    /*envio archivo, pid, espero que recibir PROCESO_INICIALIZADO_EN_MEMORIA*/
+/*void iniciar_proceso_memoria (char *archivo, uint32_t pid_proceso, int fd_socket) {
+    /*envio archivo, pid, espero que recibir PROCESO_INICIALIZADO_EN_MEMORIA
 
-} 
+} */
 
 static void  agregar_proceso_cola_new_en_head(void *proceso_parametro) {
     t_proceso * proceso = (t_proceso *) proceso_parametro; 

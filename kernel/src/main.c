@@ -20,7 +20,7 @@ static void *espera_por_consola_enter (void *arg) {
         log_info(logger, "YA INGRESARON ENTER!");  
         sem_post(&sem_iniciar_planificador_largo_plazo);
     
-        ejecutar_syscall_init_proc(nombre,tamanio,0);
+        ejecutar_syscall_init_proc(0,nombre,tamanio);
         break; //rompó el bucle infinito
     }
     return NULL;   
