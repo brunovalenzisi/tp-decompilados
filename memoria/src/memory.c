@@ -433,13 +433,24 @@ status cargar_pseudocodigo(t_memoria* memoria, uint32_t pid, const char* path) {
 }
 
 
-check_space(uint32_t tamanio){
+bool check_space(uint32_t tamanio){
 
+ uint32_t paginas_necesarias =
+        (tamanio + memoria_global->tamanio_pagina - 1)/ memoria_global->tamanio_pagina;
+uint32_t libres = 0;
+        t_bitarray *ba = memoria_global->marcos_libres;
+        for (uint32_t i = 0; i < ba->size; i++) {
+            if (bitarray_test_bit(ba, i)) {
+            libres++;
+            if (libres >= paginas_necesarias) {
+                return true;  // ya alcanza
+            }
+        }
+    }
 
-//implementar la logica para que devuelva false en el caso de que el proceso no entre en la memoria disponible
-return true;
-
+    return false;  // no hay suficientes
 }
+
 
 // reserva el primer bit=1 y lo marca a 0; retorna índice o -1
 static int reservar_marco_libre(t_memoria* m) {
