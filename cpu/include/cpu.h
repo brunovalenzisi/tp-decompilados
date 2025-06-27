@@ -97,7 +97,7 @@ void handshakeMemoria();
  * @return NULL.
  */
 void* escuchar_interrupt(void* arg);
-void ejecutar(msg_process* process);
+void ejecutar(msg_process* process,int socket_dispatch);
 int iniciar_comunicacion_memoria();
 
 /**

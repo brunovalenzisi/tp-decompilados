@@ -140,6 +140,8 @@ extern t_log *logger;
 
 extern uint32_t pid_contador;
 extern pthread_mutex_t mx_pid_contador;
+extern pthread_mutex_t mx_check_memoria;
+extern bool memoria_disponible;
 
 extern sem_t nuevo_en_cola_devuletos;
 
@@ -161,7 +163,7 @@ extern sem_t sem_hay_procesos_exec;
 extern sem_t sem_hay_procesos_suspended_ready;
 extern sem_t sem_iniciar_planificador_largo_plazo;
 extern sem_t sem_hay_cpu_disponible;
-extern sem_t sem_memoria_liberada;
+extern pthread_cond_t signal_memoria_liberada;
 
 /*Semáforo binario de Suspended Ready
 1-- Si la cola está vacía
@@ -224,5 +226,6 @@ t_pcb* tgp_buscar_pcb_por_id_cpu(t_tgp* tgp,uint32_t id_cpu);
 void tgp_eliminar_pcb(t_tgp* tgp,uint32_t pid);
 void tgp_loguear_metricas(t_tgp* tgp,uint32_t pid);
 char* cast_estado_proceso(estado_proceso estado);
+void pcb_cambiar_estado(t_pcb* pcb,estado_proceso nuevo_estado);
 
 #endif /* KERNEL_H_ */

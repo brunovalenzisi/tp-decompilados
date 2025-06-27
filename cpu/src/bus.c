@@ -162,3 +162,7 @@ int socket= bus_iniciar_cliente();
 
 
 }
+void bus_devolver_proceso_a_kernel(instruction_code code,void* msg,int socket_dispatch){
+
+
+}

@@ -1,5 +1,6 @@
 #include "../include/plani_largo_plazo.h"
 #include "../include/bus.h"
+#include "../include/kernel.h"
 
 /*funciones que solo el planificador largo plazo tiene permitido hacer*/
 static void  agregar_proceso_cola_new_en_head(void *proceso_parametro);
@@ -184,9 +185,16 @@ static void iniciar_proceso (void (*puntero_funcion) (void *), void * proceso_pa
                 break;
             
             default: /*no se aceptó el proceso...*/
+
+                pthread_mutex_lock(&mx_check_memoria);
                 puntero_funcion(proceso); 
+                memoria_disponible=false;
+                    while(!memoria_disponible){
+                        pthread_cond_wait(&signal_memoria_liberada,&mx_check_memoria);
+                        memoria_disponible=true;
+                    }
+                pthread_mutex_unlock(&mx_check_memoria);
                 sem_post(&sem_hay_procesos_new);
-                sem_wait(&sem_memoria_liberada);
                 break;
         }
 

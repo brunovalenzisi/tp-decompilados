@@ -209,11 +209,7 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
                         
    } 
 
-   void  ejecutar_syscall(void* instruction){
 
-
-
-   }
 
 
 
@@ -254,22 +250,27 @@ status ejecutar_noop(void* decoded_instruction){
     return OK;
 }
 status ejecutar_dump_memory(void* decoded_instruction){
-     ejecutar_syscall(decoded_instruction);
     return INTERRUPTED;
 
 }
 status ejecutar_exit(void* decoded_instruction){
     
-    ejecutar_syscall(decoded_instruction);
       return INTERRUPTED;
 }
-status ejecutar_init_proc(void* decoded_instruction){
-    ejecutar_syscall(decoded_instruction);
-    return INTERRUPTED; // esto hay que revisarlo. segun enunciado init proc no bloquea;
+status ejecutar_init_proc(void* decoded_instruction,void* mensaje_devolucion){
+    Init_proc_instruction* ins=(Init_proc_instruction*)decoded_instruction;
+    msg_syscall_init_proc* msg=(msg_syscall_init_proc*) mensaje_devolucion;
+    msg=malloc(sizeof(msg_syscall_init_proc));
+    msg->nombre_archivo=strdup(ins->archivo);
+    msg->tamanio=ins->tamanio;
+    return OK ; 
 }
-status ejecutar_io(void* decoded_instruction){
-   
-    ejecutar_syscall(decoded_instruction);
+status ejecutar_io(void* decoded_instruction,void* mensaje_devolucion){
+    IO_instruction* ins=(IO_instruction*)decoded_instruction;
+    msg_syscall_io* msg=(msg_syscall_io*)mensaje_devolucion;
+    msg=malloc(sizeof(msg_syscall_io));
+    msg->modulo=strdup(ins->dispositivo);
+    msg->tiempo=ins->tiempo;
     return INTERRUPTED;
 }
 

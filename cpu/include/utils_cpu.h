@@ -8,9 +8,10 @@ instruction_code castear_instruction_code(char* splited);
 status ejecutar_read(void* decoded_instruction, msg_process* process);
 status ejecutar_write(void* decoded_instruction,msg_process* process);
 status ejecutar_goto(void* decoded_instruction,msg_process* process);
-void ejecutar_syscall(void* instruction);
-
-
+status ejecutar_dump_memory(void* decoded_instruction);
+status ejecutar_exit(void* decoded_instruction);
+status ejecutar_init_proc(void* decoded_instruction,void* mensaje_devolucion);
+status ejecutar_io(void* decoded_instruction,void* mensaje_devolucion);
 
 
 

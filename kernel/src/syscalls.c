@@ -20,6 +20,7 @@ log_info(logger,"Syscall recibida:## (%d) - Solicitó syscall: IO",pid);
 }
 
 
+
 void ejecutar_syscall_init_proc(uint32_t pid,char* nombre,uint32_t tamanio){
 
 log_info(logger,"Syscall recibida:## (%d) - Solicitó syscall: INIT_PROC",pid);
@@ -32,41 +33,32 @@ log_info(logger,"## (%d) Se crea el proceso - Estado: NEW",pid_new_process);
 void ejecutar_syscall_exit(uint32_t pid,uint32_t pc){
                log_info(logger,"Syscall recibida:## (%d) - Solicitó syscall: EXIT",pid);
                 bus_enviar_msg_exit(pid);
-
- 
                 t_pcb* pcb=tgp_buscar_pcb_por_pid(tabla_global_procesos,pid);
-                char* estado_anterior=cast_estado_proceso(pcb->estado);
-                pcb->estado=FINISH;
-                log_info(logger, "## (%d) Pasa del estado %s al estado EXIT", pid, estado_anterior);
+                pcb->pc=pc;
+                pcb_cambiar_estado(pcb,FINISH);
                 tgp_loguear_metricas(tabla_global_procesos,pid);
                 cpu_liberar(pcb->id_cpu);
-                sem_post(&sem_memoria_liberada);
-                sem_post(&sem_memoria_liberada);//x2 por que consumen el largo y mediano plazo
+                pthread_mutex_lock(&mx_check_memoria);
+                memoria_disponible=true;
+                pthread_cond_broadcast(&signal_memoria_liberada);//señal a todos los proceso que esperen memoria(largo y mediano plazo) 
+                pthread_mutex_unlock(&mx_check_memoria);
                 tgp_eliminar_pcb(tabla_global_procesos,pid);
 
 }
 
 status ejecutar_syscall_dump_memory(uint32_t pid,uint32_t pc){
+ t_pcb* pcb=tgp_buscar_pcb_por_pid(tabla_global_procesos,pid);
+ pcb->pc=pc;
 log_info(logger,"Syscall recibida:## (%d) - Solicitó syscall: DUMP-MEMORY",pid);
-return bus_enviar_msg_dump_memory(pid);
+log_info(logger, "## (%d) - Bloqueado por DUMP-MEMORY", pid);
+pcb_cambiar_estado(pcb,BLOCKED);
 
-
-/*msg_syscall_dump_memory msg_dump;
-                pcb=tgp_buscar_pcb_por_id_cpu(tabla_global_procesos,cpu_asignado->id_cpu);
-                pid=pcb->pid;
-                estado_anterior=cast_estado_proceso(pcb->estado);
-                recibir_estructura(&msg_dump, deserialize_msg_syscall_dump_memory, socket_escucha);
-                log_info(logger, "## (%d) - Bloqueado por DUMP-MEMORY", pid);
-                pcb->estado = BLOCKED;
-                log_info(logger, "## (%d) Pasa del estado %s al estado BLOCKED", pid, estado_anterior);
-                status status = ejecutar_syscall_dump_memory(pid);
-                if (status == OK) {
-                    log_info(logger, "## (%d) Pasa del estado BLOCKED al estado READY", pid);
-                    pcb->estado = READY;
+status stat=bus_enviar_msg_dump_memory(pid);
+                if (stat == OK) {
+                    pcb_cambiar_estado(pcb,READY);
                     agregar_pcb_cola_ready(pcb);
+                    sem_post(&sem_hay_procesos_ready);
                 } else {
-                    ejecutar_syscall_exit(pid);
-                    pcb->estado=FINISH;
-                    log_info(logger, "## (%d) Pasa del estado BLOCKED al estado EXIT", pid);
-                }*/
+                    ejecutar_syscall_exit(pid,pc);
+                }
 }

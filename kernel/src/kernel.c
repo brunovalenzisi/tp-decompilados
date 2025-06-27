@@ -5,8 +5,10 @@
 t_kernel_config * k_config = NULL;
 t_log* logger = NULL; 
 
+bool memoria_disponible=true;
 uint32_t pid_contador  = 0;  
 pthread_mutex_t mx_pid_contador;
+pthread_mutex_t mx_check_memoria;
 
 t_cola *cola_new = NULL;
 t_cola *cola_ready = NULL;
@@ -25,7 +27,7 @@ sem_t sem_hay_procesos_exec;
 sem_t sem_hay_procesos_suspended_ready; 
 sem_t sem_cola_vacia_sr; 
 sem_t sem_hay_cpu_disponible; 
-sem_t sem_memoria_liberada; 
+pthread_cond_t signal_memoria_liberada; 
 
 
 /*--------------------*/
@@ -221,6 +223,7 @@ void inicializar_estructuras () {
     inicializar_colas_estado();
     inicializar_listas();
     
+    
     sem_init(&sem_hay_procesos_new, 0, 0); 
     sem_init(&sem_hay_procesos_ready, 0, 0);
     sem_init(&sem_hay_procesos_exec, 0, 0); 
@@ -228,7 +231,8 @@ void inicializar_estructuras () {
     sem_init(&sem_cola_vacia_sr, 0, 0);
     sem_init(&sem_iniciar_planificador_largo_plazo, 0, 0);
     sem_init(&sem_hay_cpu_disponible, 0, 0);
-    sem_init(&sem_memoria_liberada, 0, 0);
+    pthread_cond_init (&signal_memoria_liberada,NULL);
+    pthread_mutex_init(&mx_check_memoria,NULL);
 
 }
 
@@ -365,8 +369,8 @@ void escuchar_devoluciones_cpu(void* arg){
                 break;
 
             case DEVOLUCION_PROCESO:
-            t_proceso_devuelto proceso; 
-            recibir_estructura(&proceso,deserialize_proceso_devuelto,socket_escucha);
+            msg_process proceso; 
+            recibir_estructura(&proceso,deserialize_msg_process,socket_escucha);
                 /*cpu_asignado->disponible=true;
                 sem_post(&sem_hay_cpu_disponible);*/
                 break;
@@ -434,23 +438,23 @@ void *escuchar_cnxs_cpu_dispatch()
 
     while (1)
     {  
-        int socket_cliente;
-        socket_cliente = accept(socket_nvas_cxns, NULL, NULL);
+        int* socket_cliente=malloc(sizeof(int));
+        *socket_cliente = accept(socket_nvas_cxns, NULL, NULL);
         log_info(logger, "Se conecto un cliente!");
 
         handshake_cpu_kernel hsk;
-        op_code code = recibir_estructura(&hsk, deserialize_handshake_cpu_kernel, socket_cliente);
+        op_code code = recibir_estructura(&hsk, deserialize_handshake_cpu_kernel, *socket_cliente);
 
         if (code == HANDSHAKE)
         {   
             log_info(logger, "NUEVO CPU DISPATCH");
-            agregar_cpu(hsk.id_cpu,socket_cliente,0);   
+            agregar_cpu(hsk.id_cpu,*socket_cliente,0);   
             response res;
             res.msj = "CPU-DISPATCH agregado con exito";
             res.status = OK;
-            enviar_estructura(&res, HANDSHAKE, serializar_response, socket_cliente);
+            enviar_estructura(&res, HANDSHAKE, serializar_response, *socket_cliente);
             pthread_t hilo_escucha_devoluciones_cpu;
-            pthread_create(&hilo_escucha_devoluciones_cpu, NULL,escuchar_devoluciones_cpu,&socket_cliente);
+            pthread_create(&hilo_escucha_devoluciones_cpu, NULL,escuchar_devoluciones_cpu,socket_cliente);
             // este hilo se abre  PARA ESCUCHAR EN EL SOCKET CREADO  (socket_cliente)EN BUCLE LAS RESPUESTAS DE LAS INTERRUPCIONES (LA DEVOLUCION DE LOS PID + PC + motivo)
             // Y ENCOLARLOS EN UNA COLA GLOBAL (LAS RESPUESTAS DE TODOS LOS CPU VAN A LA MISMA COLA) DE RESPUESTAS PARA IR ATENDIENDOLAS EN ORDEN
         }
@@ -469,20 +473,21 @@ void *escuchar_cnxs_cpu_interrupt()
 
     while (1)
     {
-        int socket_cliente;
-        socket_cliente = accept(socket_nvas_cxns, NULL, NULL);
+        int* socket_cliente=malloc(sizeof(int));
+        
+       *socket_cliente = accept(socket_nvas_cxns, NULL, NULL);
         log_info(logger, "Se conecto un cliente!");
 
         handshake_cpu_kernel hsk;
-        op_code code = recibir_estructura(&hsk, deserialize_handshake_cpu_kernel, socket_cliente);
+        op_code code = recibir_estructura(&hsk, deserialize_handshake_cpu_kernel, *socket_cliente);
         if (code == HANDSHAKE)
         {
             log_info(logger, "NUEVO CPU INTERRUPT");
-            agregar_cpu(hsk.id_cpu,socket_cliente,1);
+            agregar_cpu(hsk.id_cpu,*socket_cliente,1);
             response res;
             res.msj = "CPU-INTERRUPT agregado con exito";
             res.status = OK;
-            enviar_estructura(&res, HANDSHAKE, serializar_response, socket_cliente);
+            enviar_estructura(&res, HANDSHAKE, serializar_response, *socket_cliente);
         }
     }
 }
@@ -511,8 +516,6 @@ int32_t handshake_kernel_memoria (int fd_conexion, op_code_kernel codigo_op) {
 
 }   
 
-
-
 int cargar_hilos_planificador (pthread_t* hilo, t_planificador* planificador) {
  if (pthread_create(hilo, NULL, planificador->rutina, NULL) != 0) {
         perror("Error al crear hilo");
@@ -521,5 +524,11 @@ int cargar_hilos_planificador (pthread_t* hilo, t_planificador* planificador) {
     return 0; //caso exito
 }
 
+void pcb_cambiar_estado(t_pcb* pcb,estado_proceso nuevo_estado){
+     char* char_estado_anterior=cast_estado_proceso(pcb->estado);
+     char* char_nuevo_estado=cast_estado_proceso(nuevo_estado);
+     log_info(logger, "## (%d) Pasa del estado %s al estado %s",pcb->pid,char_estado_anterior,char_nuevo_estado);
+     pcb->estado=nuevo_estado;
 
+}
 
