@@ -294,7 +294,7 @@ static void* _return_pid_higher_than (void *a, void *b) {
 t_planificador* cargar_planificador_largo_plazo () {
     t_planificador * planificador = malloc(sizeof(t_planificador));
     planificador->algoritmo = string_duplicate(k_config->algoritmo_ingreso_ready);
-    if (string_equals_ignore_case((char*)planificador->algoritmo, "FIFO") == 0) {
+    if (string_equals_ignore_case((char*)planificador->algoritmo, "FIFO")) {
         planificador->rutina = rutina_fifo;
     } else {
         planificador->rutina = rutina_pmcp;

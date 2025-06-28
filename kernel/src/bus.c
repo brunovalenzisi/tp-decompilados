@@ -139,3 +139,10 @@ void bus_suspender_proceso_en_ejecucion(uint32_t pid,op_code motivo){
      msg.pid=pid;
      enviar_estructura(&msg,motivo,serializar_msg_pid,socket);
 }
+
+void bus_enviar_proceso_a_cpu(t_pcb* pcb,int socket_dispatch){
+    msg_process msg;
+    msg.PID=pcb->pid;
+    msg.PC=pcb->pc;
+    enviar_estructura(&msg,PROCESS_ID,serializar_msg_process,socket_dispatch);
+}

@@ -299,6 +299,13 @@ bool cpu_comparar_id(void* parametro1,void* parametro2){
      return nuevo_cpu->id_cpu==*id;
 }
 
+bool cpu_esta_disponible(void* elemento, void* dato) {
+    cpu* cpu_encontrado = (cpu*)elemento;
+    bool* disponible = (bool*)dato;
+    return cpu_encontrado->disponible == *disponible;
+}
+
+
 
 cpu* cpu_buscar_por_socket(int socket){
     pthread_mutex_lock(&lista_cpus->mx_lista);
@@ -313,14 +320,21 @@ cpu* cpu_buscar_por_id(uint32_t pid){
     cpu* encontrado=lista_buscar(lista_cpus->lista,&pid,cpu_comparar_id);
     pthread_mutex_unlock(&lista_cpus->mx_lista);
     return encontrado;
-
 }
 
-cpu_liberar(t_pcb* pcb){
+void cpu_liberar(t_pcb* pcb){
 cpu* cpu=cpu_buscar_por_id(pcb->id_cpu);
 cpu->disponible=true;
 pcb->id_cpu=NULL;
 sem_post(&sem_hay_cpu_disponible);
+}
+
+cpu* cpu_obtener_libre(){
+    bool estado_buscado = true;
+    pthread_mutex_lock(&lista_cpus->mx_lista);
+    cpu* cpu_libre = (cpu*)lista_buscar(lista_cpus->lista, &estado_buscado, cpu_esta_disponible);
+    pthread_mutex_unlock(&lista_cpus->mx_lista);
+    return cpu_libre;
 }
 
 
@@ -531,4 +545,5 @@ void pcb_cambiar_estado(t_pcb* pcb,estado_proceso nuevo_estado){
      pcb->estado=nuevo_estado;
 
 }
+
 

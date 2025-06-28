@@ -26,22 +26,96 @@ uint32_t castear_char_uint32t (char* str) {
     return num;
 }
 
+char** tokenizar(const char* texto, char separador) {
+    if (texto == NULL) return NULL;
+
+    char* copia = strdup(texto);  // Duplicamos para no modificar el original
+    if (copia == NULL) return NULL;
+
+    int capacidad = 4;
+    int cantidad = 0;
+    char** tokens = malloc(sizeof(char*) * capacidad);
+    if (tokens == NULL) {
+        free(copia);
+        return NULL;
+    }
+
+    // Convertimos el char separador a string para strtok
+    char delim[2] = {separador, '\0'};
+
+    char* token = strtok(copia, delim);
+    while (token != NULL) {
+        if (cantidad >= capacidad) {
+            capacidad *= 2;
+            char** nuevo = realloc(tokens, sizeof(char*) * capacidad);
+            if (nuevo == NULL) {
+                // Liberamos en caso de error
+                for (int i = 0; i < cantidad; i++) free(tokens[i]);
+                free(tokens);
+                free(copia);
+                return NULL;
+            }
+            tokens = nuevo;
+        }
+
+        tokens[cantidad++] = strdup(token);
+        token = strtok(NULL, delim);
+    }
+
+    // Finalizamos con NULL
+    tokens = realloc(tokens, sizeof(char*) * (cantidad + 1));
+    tokens[cantidad] = NULL;
+
+    free(copia);
+    return tokens;
+}
 
 
 
 char** split_instruction(instruction* ins){
+char separador=' ';
+char* texto=ins->data;
+       if (texto == NULL) return NULL;
 
+    char* copia = strdup(texto);  // Duplicamos para no modificar el original
+    if (copia == NULL) return NULL;
 
-    char** splited_instruction = string_array_new();
-    char* nuevo_split = strtok(ins->data, " ");
-     
-    while (nuevo_split!=NULL) {
-        string_array_push(splited_instruction, strdup(nuevo_split));
-        nuevo_split = strtok(NULL, " ");
+    int capacidad = 4;
+    int cantidad = 0;
+    char** tokens = malloc(sizeof(char*) * capacidad);
+    if (tokens == NULL) {
+        free(copia);
+        return NULL;
     }
 
-    
-return splited_instruction;
+    // Convertimos el char separador a string para strtok
+    char delim[2] = {separador, '\0'};
+
+    char* token = strtok(copia, delim);
+    while (token != NULL) {
+        if (cantidad >= capacidad) {
+            capacidad *= 2;
+            char** nuevo = realloc(tokens, sizeof(char*) * capacidad);
+            if (nuevo == NULL) {
+                // Liberamos en caso de error
+                for (int i = 0; i < cantidad; i++) free(tokens[i]);
+                free(tokens);
+                free(copia);
+                return NULL;
+            }
+            tokens = nuevo;
+        }
+
+        tokens[cantidad++] = strdup(token);
+        token = strtok(NULL, delim);
+    }
+
+    // Finalizamos con NULL
+    tokens = realloc(tokens, sizeof(char*) * (cantidad + 1));
+    tokens[cantidad] = NULL;
+
+    free(copia);
+    return tokens;
 }
 
 void* decode_instruction(instruction* ins,char** splited_instruction,instruction_code* code){

@@ -32,6 +32,7 @@ int main(int argc, char* argv[]) {
     if(op_code==PROCESS_ID){
 
      ejecutar(&process,socketKD);
+  
 
     }
 

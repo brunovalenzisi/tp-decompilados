@@ -199,6 +199,7 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                     instruccion = strdup(list_get(insts, process_msg.PC));
                 }
                 response res = { .status = OK, .msj = instruccion };
+                log_info(logger,"instruccion que va a enviar memoria: %s",instruccion);
                 enviar_estructura(&res,OBTENER_INSTRUCCION,serializar_response,args->cliente_fd);
                 free(instruccion);
                 break;
