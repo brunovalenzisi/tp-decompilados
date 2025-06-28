@@ -51,7 +51,12 @@ typedef struct {
     rutina_algoritmo_t rutina;
 }t_planificador;
 
+typedef struct {
+    // nombre_io -> t_queue *
+    t_dictionary * dic; 
+    pthread_mutex_t mx_dic; 
 
+}t_diccionario;
 
 typedef struct
 {

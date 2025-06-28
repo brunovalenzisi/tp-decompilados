@@ -3,11 +3,11 @@
 int * sock_escucha_io;
 t_lista* lista_io = NULL; 
 
+t_diccionario * diccionario_io = NULL; 
+
 /*esto vendría por algún puerto de cpu a kernel
 cambiarle el nombre una vez reubicada y terminada en otro archivo
 */
-static void simulacion_syscall_io (char * nombre_io, uint32_t milisegundos, uint8_t id_cpu); 
-static bool  existencia_io  (char *nombre );
 /*estas funciones no van ir en este archivo, ya que va a ser utilizada en muchos contextos*/
 static void trancisionar_a_exit (t_pcb * pcb);
 static void  trancisionar_a_blocked (t_pcb * pcb );
@@ -15,6 +15,18 @@ static void  trancisionar_a_blocked (t_pcb * pcb );
 static t_pcb * determinar_pcb_syscall (uint8_t id_cpu); 
 static void descerializar_string (void *, void *);
 static void destruir_connection (t_connection_io *conn); 
+
+static void remover_pcb_exec_por_parametro (t_pcb * pcb ); 
+
+static void simulacion_syscall_io (char * nombre_io, uint32_t milisegundos, uint32_t pid); 
+
+static void remover_pcb_exec_por_parametro (t_pcb * pcb ) {
+    pthread_mutex_lock (&cola_exec->mx_cola);
+    list_remove_element(cola_exec->cola->elements, (void*) pcb); 
+    sem_wait(&sem_hay_procesos_exec); 
+    pthread_mutex_unlock (&cola_exec->mx_cola);
+}
+
 
 
 
@@ -26,16 +38,20 @@ static  void trancisionar_a_blocked (t_pcb *pcb ) {
 static  void trancisionar_a_exit (t_pcb *pcb ) {
 }
 
-static void simulacion_syscall_io (char *nombre_io, uint32_t milisegundos, uint8_t id_cpu) {
-    t_pcb * pcb_determinado = determinar_pcb_syscall (id_cpu); 
-    if (!existencia_io(nombre_io)){
-        trancisionar_a_exit (pcb_determinado); 
-    }    
-    trancisionar_a_blocked (pcb_determinado);
+static void simulacion_syscall_io (char *nombre_io, uint32_t milisegundos, uint32_t pid) {
+    t_pcb * pcb_determinado = tgp_buscar_pcb_por_pid(tabla_global_procesos, &pid);
+    pthread_mutex_lock(&diccionario_io->mx_dic);
+    //esto hacerlo todo en el mismo algoritmo que decide que hacer una vez que tenga los datos....    
+    remover_pcb_exec_por_parametro(pcb_determinado);   
+    
+
+    pthread_mutex_unlock(&diccionario_io->mx_dic);
+    //
 
 }
 
 
+//esto lo tiene que hacer el corto plazo, lo mismo con incrementar el semáforo de blocked 
 
 static t_pcb * determinar_pcb_syscall (uint8_t id_cpu) {
     t_pcb * pcb_determinado = NULL; 
@@ -47,14 +63,6 @@ static t_pcb * determinar_pcb_syscall (uint8_t id_cpu) {
     return pcb_determinado; 
 } 
 
-
-
-static bool existencia_io (char * nombre) {
-    /*hay que crear una variable, que almacaene las 
-    IO que se van conectando al Sistema, algo parecido como 
-    con CPU*/
-    return true; 
-}
 
 
 
@@ -145,3 +153,5 @@ static void destruir_connection(t_connection_io *conn) {
     close(conn->socket);    // Cerrar el socket (solo una vez aquí)
     free(conn);             // Liberar la estructura de la conexión
 }
+
+

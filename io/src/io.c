@@ -79,7 +79,7 @@ static void * rutina_peticion (void *sock ) {
     usleep(tiempo_bloqueado);
     op_code code= FIN_IO;
     send(socket, &code, sizeof(op_code), 0);
-    //porque podríamos responder DESCONEXIÓN IO?
+        //porque podríamos responder DESCONEXIÓN IO?
 
     /*FIN IO: ## PID: <PID> - Fin de IO */
     return NULL;  

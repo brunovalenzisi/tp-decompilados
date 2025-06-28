@@ -12,7 +12,10 @@ typedef struct {
 
 
 extern int* sock_escucha_io; 
+/*ver si conviene reemplazar lista_io por el diccionario*/
 extern t_lista* lista_io; 
+
+extern t_diccionario * diccionario_io;
 
 
 void *servidor_io (void * arg);
