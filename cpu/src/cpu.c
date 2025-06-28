@@ -147,7 +147,6 @@ void *escuchar_interrupt(void *arg)
 
 void fetch(msg_process *process, instruction *instruccion)
 {
-
     char *buffer = bus_enviar_msg_solicitar_instruccion(process);
     if (instruccion->data != NULL)
     {
@@ -159,12 +158,18 @@ void fetch(msg_process *process, instruction *instruccion)
 
 void *decode(instruction *ins, instruction_code *code)
 {
-
     char **splited_instruction = split_instruction(ins);
+ 
     void *decoded_instruction = decode_instruction(ins, splited_instruction, code);
+
+    for (int i = 0; splited_instruction[i] != NULL; i++) {
+        free(splited_instruction[i]);
+    }
     free(splited_instruction);
+
     return decoded_instruction;
 }
+
 
 status execute(msg_process *process, void *decoded_instruction, instruction_code code, void *mensaje_devolucion)
 {
@@ -280,7 +285,6 @@ void ejecutar(msg_process *process,int socket_dispatch)
         fetch(process, instruction); // aca obtengo la instruccion en el campo instruction->data
         decoded_instruction = decode(instruction, &code);
         status = execute(process, decoded_instruction, code, mensaje_devolucion);
-        iniciar_estructuras();
         if (code != IC_GOTO)
         {
             process->PC++;
@@ -292,6 +296,9 @@ void ejecutar(msg_process *process,int socket_dispatch)
         if (status == INTERRUPTED || check_interrumpido()){
             break;
         }
+        sleep(5);
+           saludar("-----------------------------------------------------------------");
+     saludar("-----------------------------------------------------------------");
     }
     if(status==INTERRUPTED){
     devolver_proceso(castear_ic_oc(code),mensaje_devolucion,process,socket_dispatch);

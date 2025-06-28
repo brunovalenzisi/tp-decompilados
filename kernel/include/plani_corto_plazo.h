@@ -15,7 +15,9 @@ extern pthread_t routine_sjf_sd;
 
 
 /*Funciones*/
-void *rutina_planificar_corto_plazo(char* mode);
+void *rutina_planificar_corto_plazo_fifo();
+void *rutina_planificar_corto_plazo_sjf();
+void *rutina_planificar_corto_plazo_srt();
 t_planificador* cargar_planificador_corto_plazo ();
 
 #endif
