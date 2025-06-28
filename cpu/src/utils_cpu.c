@@ -13,9 +13,6 @@ instruction_code castear_instruction_code(char* splited) {
     if (strcmp(splited, "INIT_PROC") == 0) return IC_INIT_PROC;
     if (strcmp(splited, "DUMP_MEMORY") == 0) return IC_DUMP_MEMORY;
     if (strcmp(splited, "EXIT") == 0) return IC_EXIT;
-
-    // Si no coincide con ninguna instrucción conocida
-    return IC_INVALIDO; // Asegurate de tener un enum o valor por defecto
 }
 
 #include <stdio.h>
@@ -48,7 +45,6 @@ return splited_instruction;
 }
 
 void* decode_instruction(instruction* ins,char** splited_instruction,instruction_code* code){
-int lineas=string_array_size(splited_instruction);
 
 
 ins->code=castear_instruction_code(splited_instruction[0]);
@@ -222,6 +218,7 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
     else{
         manejar_read_en_memoria(ins,process);
     }
+    free(ins);
     return OK;
    
     }
@@ -234,6 +231,8 @@ status ejecutar_write(void* decoded_instruction,msg_process* process){
     else{
         manejar_write_en_memoria(ins,process);
     }
+    free(ins->datos);
+    free(ins);
     return OK;
 }
 
@@ -241,36 +240,44 @@ status ejecutar_write(void* decoded_instruction,msg_process* process){
 status ejecutar_goto(void* decoded_instruction,msg_process* process){
         Goto_instruction* ins=(Goto_instruction*)decoded_instruction;
         process->PC=ins->valor;
+        free(ins);
         return OK;
         
 }
 status ejecutar_noop(void* decoded_instruction){
+    Noop_instruction* ins=(Noop_instruction*)decoded_instruction;
     log_info(logger, "Ejecutando NOOP: sleep 500ms");
     usleep(500);
+    free(ins);
     return OK;
 }
 status ejecutar_dump_memory(void* decoded_instruction){
+    Dump_memory_instruction* ins=(Dump_memory_instruction*)decoded_instruction;
+    free(ins);
     return INTERRUPTED;
 
 }
 status ejecutar_exit(void* decoded_instruction){
-    
+    Exit_instruction* ins=(Exit_instruction*)decoded_instruction;
+    free(ins);
       return INTERRUPTED;
 }
 status ejecutar_init_proc(void* decoded_instruction,void* mensaje_devolucion){
     Init_proc_instruction* ins=(Init_proc_instruction*)decoded_instruction;
     msg_syscall_init_proc* msg=(msg_syscall_init_proc*) mensaje_devolucion;
-    msg=malloc(sizeof(msg_syscall_init_proc));
     msg->nombre_archivo=strdup(ins->archivo);
     msg->tamanio=ins->tamanio;
+    free(ins->archivo);
+    free(ins);
     return OK ; 
 }
 status ejecutar_io(void* decoded_instruction,void* mensaje_devolucion){
     IO_instruction* ins=(IO_instruction*)decoded_instruction;
     msg_syscall_io* msg=(msg_syscall_io*)mensaje_devolucion;
-    msg=malloc(sizeof(msg_syscall_io));
     msg->modulo=strdup(ins->dispositivo);
     msg->tiempo=ins->tiempo;
+    free(ins->dispositivo);
+    free(ins);
     return INTERRUPTED;
 }
 

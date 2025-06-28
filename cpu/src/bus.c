@@ -165,4 +165,28 @@ int socket= bus_iniciar_cliente();
 void bus_devolver_proceso_a_kernel(instruction_code code,void* msg,int socket_dispatch){
 
 
+    switch (code)
+    {
+    case PETICION_IO:
+            msg_syscall_io* msg_io=(msg_syscall_io*)msg;
+            enviar_estructura(msg_io,code,serializar_msg_syscall_io,socket_dispatch);
+        break;
+    case FINALIZAR_PROCESO:
+            msg_syscall_exit* msg_exit=(msg_syscall_exit*)msg;
+            enviar_estructura(msg_exit,code,serializar_msg_syscall_exit,socket_dispatch);
+        break;
+    case INICIALIZAR_PROCESO:
+            msg_syscall_init_proc* msg_init_proc=(msg_syscall_init_proc*)msg;
+            enviar_estructura(msg_init_proc,code,serializar_msg_syscall_init_proc,socket_dispatch);
+
+        break;
+    case DUMP_MEMORIA:
+            msg_syscall_dump_memory* msg_dump=(msg_syscall_dump_memory*)msg;
+            enviar_estructura(msg_dump,code,serializar_msg_syscall_dump_memory,socket_dispatch);
+        break;
+    case DEVOLUCION_PROCESO:
+        msg_process* msg_proc=(msg_process*)msg;
+            enviar_estructura(msg_proc,code,serializar_msg_process,socket_dispatch);
+        break;
+    }
 }

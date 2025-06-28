@@ -6,6 +6,8 @@
 #include "../include/utils_cpu.h"
 
 bool interrumpido = false;
+pthread_mutex_t mx_interrumpido;
+
 int niveles_memoria = 0; // esto deberia salir del hanshake con memoria
 int tamanio_pagina = 0;  // esto deberia salir del hanshake con memoria
 int entradas_tabla = 0;  // esto deberia salir del hanshake con memoria
@@ -14,6 +16,34 @@ t_log *logger;
 t_cache *cache;
 t_mmu *mmu;
 t_tlb *tlb;
+
+
+
+void iniciar_estructuras(){
+    tlb=tlb_crear();
+    mmu=mmu_crear();
+    cache=cache_crear();
+    pthread_mutex_init(&mx_interrumpido,NULL);
+}
+
+bool check_interrumpido(){
+    bool retorno;
+pthread_mutex_lock(&mx_interrumpido);
+retorno=interrumpido;
+pthread_mutex_unlock(&mx_interrumpido);
+return retorno;
+}
+
+
+void switch_interrumpido(){
+pthread_mutex_lock(&mx_interrumpido);
+if(interrumpido){interrumpido=false;}
+else{
+    interrumpido=true;
+    }
+pthread_mutex_unlock(&mx_interrumpido);
+}
+
 
 void handshakeKernel(char *id_cpu, int socketKI, int socketKD)
 {
@@ -28,7 +58,7 @@ void handshakeKernel(char *id_cpu, int socketKI, int socketKD)
     hsk_interrupt.module = CPU_INTERRUPT;
 
     response res;
-    int paquete_hsk_dispatch = enviar_estructura(&hsk_dipsatch, HANDSHAKE, serializar_handshake_cpu_kernel, socketKD);
+    enviar_estructura(&hsk_dipsatch, HANDSHAKE, serializar_handshake_cpu_kernel, socketKD);
 
     op_code code = recibir_estructura(&res, deserialize_response, socketKD);
     if (code == HANDSHAKE && res.status == OK)
@@ -109,8 +139,8 @@ void *escuchar_interrupt(void *arg)
         code = recibir_estructura(&interrupcion, deserialize_interruption, socketKI);
         if (code == INTERRUPTION)
         {
-            log_info(logger, "Ejecucion interrumpida por: %s", castear_interruption_code(interrupcion.code));
-            interrumpido = true;
+            log_info(logger, "Ejecucion interrumpida por planificador.");
+            switch_interrumpido();
         }
     }
 }
@@ -132,6 +162,7 @@ void *decode(instruction *ins, instruction_code *code)
 
     char **splited_instruction = split_instruction(ins);
     void *decoded_instruction = decode_instruction(ins, splited_instruction, code);
+    free(splited_instruction);
     return decoded_instruction;
 }
 
@@ -141,15 +172,19 @@ status execute(msg_process *process, void *decoded_instruction, instruction_code
     switch (code)
     {
     case IC_DUMP_MEMORY:
+        mensaje_devolucion=malloc(sizeof(msg_syscall_dump_memory));
         return ejecutar_dump_memory(decoded_instruction);
         break;
     case IC_EXIT:
+        mensaje_devolucion=malloc(sizeof(msg_syscall_exit));
         return ejecutar_exit(decoded_instruction);
         break;
     case IC_INIT_PROC:
+        mensaje_devolucion=malloc(sizeof(msg_syscall_init_proc));
         return ejecutar_init_proc(decoded_instruction, mensaje_devolucion);
         break;
     case IC_IO:
+        mensaje_devolucion=malloc(sizeof(msg_syscall_io));
         return ejecutar_io(decoded_instruction, mensaje_devolucion);
         break;
     case IC_GOTO:
@@ -165,6 +200,7 @@ status execute(msg_process *process, void *decoded_instruction, instruction_code
         return ejecutar_write(decoded_instruction, process);
         break;
     }
+   
 }
 
 void devolver_proceso(op_code oc, void *mensaje_devolucion, msg_process *process, int socket_dispatch)
@@ -177,16 +213,23 @@ void devolver_proceso(op_code oc, void *mensaje_devolucion, msg_process *process
             msg_dump->pc=process->PC;
             msg_dump->pid=process->PID;
             bus_devolver_proceso_a_kernel(oc,msg_dump,socket_dispatch);
+            free(msg_dump);
+
 
         break;
     case FINALIZAR_PROCESO:
-            bus_devolver_proceso_a_kernel(oc,process,socket_dispatch);
+            msg_syscall_exit* msg_exit=(msg_syscall_exit*)mensaje_devolucion;
+            bus_devolver_proceso_a_kernel(oc,msg_exit,socket_dispatch);
+            free(msg_exit);
+
         break;
     case INICIALIZAR_PROCESO:
     msg_syscall_init_proc*msg_init_proc=(msg_syscall_init_proc*)mensaje_devolucion;
     msg_init_proc->pid=process->PID;
     msg_init_proc->pc =process->PC;
     bus_devolver_proceso_a_kernel(oc,msg_init_proc,socket_dispatch);
+    free(msg_init_proc->nombre_archivo);
+    free(msg_init_proc);
 
         break;
   
@@ -195,7 +238,8 @@ void devolver_proceso(op_code oc, void *mensaje_devolucion, msg_process *process
     msg_io->pid=process->PID;
     msg_io->pc=process->PC;
     bus_devolver_proceso_a_kernel(oc,msg_io,socket_dispatch);
-
+    free(msg_io->modulo);
+    free(msg_io);
         break;
 
 
@@ -205,18 +249,38 @@ void devolver_proceso(op_code oc, void *mensaje_devolucion, msg_process *process
     }
 }
 
+op_code castear_ic_oc(instruction_code ic){
+    switch (ic)
+    {
+    case IC_INIT_PROC :return INICIALIZAR_PROCESO;
+        break;
+    case IC_DUMP_MEMORY :return DUMP_MEMORIA;
+        break;
+    case IC_EXIT :return FINALIZAR_PROCESO;
+        break;
+    case IC_IO :return PETICION_IO;
+        break;
+    default:
+        return DEVOLUCION_PROCESO;
+    }
+
+
+}
+
 void ejecutar(msg_process *process,int socket_dispatch)
 {
 
-    instruction instruction;
-
+        instruction* instruction=malloc(sizeof(instruction));
+        void *decoded_instruction=NULL; //liberado en execute
+        void *mensaje_devolucion=NULL; //liberado en devolver_proceso
+        status status;
+        instruction_code code;
     while (1)
     {
-        instruction_code code;
-        void *mensaje_devolucion;
-        fetch(process, &instruction); // aca obtengo la instruccion en el campo instruction->data
-        void *decoded_instruction = decode(&instruction, &code);
-        status status = execute(process, decoded_instruction, code, mensaje_devolucion);
+        fetch(process, instruction); // aca obtengo la instruccion en el campo instruction->data
+        decoded_instruction = decode(instruction, &code);
+        status = execute(process, decoded_instruction, code, mensaje_devolucion);
+        iniciar_estructuras();
         if (code != IC_GOTO)
         {
             process->PC++;
@@ -225,13 +289,17 @@ void ejecutar(msg_process *process,int socket_dispatch)
         {
             devolver_proceso(INICIALIZAR_PROCESO,mensaje_devolucion,process,socket_dispatch);
         }
-        if (status == INTERRUPTED)
-        {
+        if (status == INTERRUPTED || check_interrumpido()){
             break;
         }
-        // check_interrupt(); // aca va el break
-        // liberar_estructuras
-        // clear_instruction
     }
-    //devolver_proceso()
+    if(status==INTERRUPTED){
+    devolver_proceso(castear_ic_oc(code),mensaje_devolucion,process,socket_dispatch);
+    }
+    else{
+    devolver_proceso(DEVOLUCION_PROCESO,mensaje_devolucion,process,socket_dispatch);
+    switch_interrumpido();
+    }
+       free(instruction->data); 
+       free(instruction); 
 }

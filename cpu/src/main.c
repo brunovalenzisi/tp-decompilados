@@ -14,10 +14,8 @@ int main(int argc, char* argv[]) {
     handshakeKernel(idCPU, socketKI, socketKD);  
     log_info(logger, "CPU iniciada con exito.id: %s", idCPU);
 
-
-    tlb=tlb_crear();
-    mmu=mmu_crear();
-    cache=cache_crear();
+    iniciar_estructuras();
+   
     
     pthread_mutex_t mutex_interrupcion;
     pthread_mutex_init(&mutex_interrupcion, NULL);
@@ -30,19 +28,12 @@ int main(int argc, char* argv[]) {
     
     op_code op_code;
     while (1) {
-        
-
-
-    op_code=recibir_estructura(&process,deserialize_msg_process,socketKI);
+    op_code=recibir_estructura(&process,deserialize_msg_process,socketKD);
     if(op_code==PROCESS_ID){
 
      ejecutar(&process,socketKD);
 
-
-
     }
-        
-
 
     }
 

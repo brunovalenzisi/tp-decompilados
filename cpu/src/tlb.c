@@ -100,13 +100,13 @@ bool tlb_comparar_pagina_virtual(void *elemento, void *contexto)
     return entrada->pagina_virtual == *pagina_buscada;
 }
 
-t_entrada_tlb* tlb_buscar_entrada(t_tlb* tlb, uint32_t* direccion) {
+t_entrada_tlb* tlb_buscar_entrada(t_tlb* tlb, uint32_t direccion) {
     if(tlb->cantidad_entradas==0){return NULL;}
     t_entrada_tlb* encontrada = NULL;
 
     for (int i = 0; i < tlb->cantidad_entradas; i++) {
         if (tlb->bitmap_entradas[i]) {
-            if (tlb_comparar_pagina_virtual(&tlb->entradas[i], direccion)) {
+            if (tlb_comparar_pagina_virtual(&tlb->entradas[i], &direccion)) {
                 encontrada = &tlb->entradas[i];
                 encontrada->contador_hit++;
                 tlb->contador_hit_total++;

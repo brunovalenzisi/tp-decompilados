@@ -30,7 +30,7 @@ t_entrada_tlb entrada_tlb_crear(uint32_t direccion, uint32_t marco);
 void tlb_reemplazar_entrada(t_tlb* tlb,t_entrada_tlb* entrada);
 void tlb_eliminar(t_tlb* tlb);
 void tlb_vaciar(t_tlb* tlb);
-t_entrada_tlb* tlb_buscar_entrada(t_tlb* tlb, uint32_t* direccion);
+t_entrada_tlb* tlb_buscar_entrada(t_tlb* tlb, uint32_t direccion);
 void tlb_agregar_entrada(t_tlb *tlb, uint32_t numero_pagina,uint32_t numero_marco);
 
 #endif

@@ -16,6 +16,7 @@ extern t_log* logger;
 extern t_mmu* mmu;
 extern t_tlb* tlb;
 extern t_cache* cache;
+extern pthread_mutex_t mx_interrumpido;
 
 typedef enum{
 IC_NOOP,
@@ -25,8 +26,7 @@ IC_GOTO,
 IC_IO,
 IC_INIT_PROC,
 IC_DUMP_MEMORY,
-IC_EXIT,
-IC_INVALIDO
+IC_EXIT
 }instruction_code;
 
 typedef struct {
@@ -99,6 +99,7 @@ void handshakeMemoria();
 void* escuchar_interrupt(void* arg);
 void ejecutar(msg_process* process,int socket_dispatch);
 int iniciar_comunicacion_memoria();
+void iniciar_estructuras();
 
 /**
  * @brief Función principal que inicializa la configuración, los logs y los sockets para la CPU.

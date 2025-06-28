@@ -316,9 +316,10 @@ cpu* cpu_buscar_por_id(uint32_t pid){
 
 }
 
-cpu_liberar(uint32_t id){
-cpu* cpu=cpu_buscar_por_id(id);
+cpu_liberar(t_pcb* pcb){
+cpu* cpu=cpu_buscar_por_id(pcb->id_cpu);
 cpu->disponible=true;
+pcb->id_cpu=NULL;
 sem_post(&sem_hay_cpu_disponible);
 }
 
@@ -371,9 +372,8 @@ void escuchar_devoluciones_cpu(void* arg){
             case DEVOLUCION_PROCESO:
             msg_process proceso; 
             recibir_estructura(&proceso,deserialize_msg_process,socket_escucha);
-                /*cpu_asignado->disponible=true;
-                sem_post(&sem_hay_cpu_disponible);*/
-                break;
+            ejecutar_syscall_actualizar_pcb(proceso.PID,proceso.PC);  
+            break;
 
             default:
                 log_warning(logger, "Código de operación desconocido: %d", code);

@@ -215,7 +215,7 @@ void *escuchar_cnxs_cpu_dispatch();
 void *escuchar_cnxs_cpu_interrupt(); 
 cpu* cpu_buscar_por_socket(int socket);
 cpu* cpu_buscar_por_id(uint32_t pid);
-cpu_liberar(uint32_t id);
+cpu_liberar(t_pcb* pcb);
 bool comparar_id_cpu(void* parametro1,void* parametro2);
 
 
