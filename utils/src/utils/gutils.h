@@ -41,6 +41,7 @@ typedef enum {
     PROCESO,
     MODULO_IO, //mandado desde io a kernel
     PETICION_IO,
+    FIN_IO, 
     DEVOLUCION_PROCESO, 
 } op_code;
 
