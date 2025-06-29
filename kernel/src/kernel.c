@@ -18,6 +18,7 @@ t_cola *cola_blocked = NULL;
 
 t_lista* lista_cpus=NULL;
 t_tgp* tabla_global_procesos=NULL;
+t_diccionario * diccionario_io = NULL; 
 
 
 sem_t sem_iniciar_planificador_largo_plazo; 
@@ -218,11 +219,17 @@ void inicializar_listas(){
     tabla_global_procesos=tgp_crear();
 }
 
+void inicializar_diccionarios () {
+    diccionario_io = (t_diccionario *) malloc (sizeof(t_diccionario));
+    diccionario_io->dic = dictionary_create(); 
+    pthread_mutex_init(&diccionario_io->mx_dic, NULL);
+}      
+
 
 void inicializar_estructuras () {
     inicializar_colas_estado();
     inicializar_listas();
-    
+    inicializar_diccionarios();
     
     sem_init(&sem_hay_procesos_new, 0, 0); 
     sem_init(&sem_hay_procesos_ready, 0, 0);
