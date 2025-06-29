@@ -25,6 +25,7 @@ sem_t sem_iniciar_planificador_largo_plazo;
 sem_t sem_hay_procesos_new; 
 sem_t sem_hay_procesos_ready;
 sem_t sem_hay_procesos_exec; 
+sem_t sem_hay_procesos_blocked; 
 sem_t sem_hay_procesos_suspended_ready; 
 sem_t sem_cola_vacia_sr; 
 sem_t sem_hay_cpu_disponible; 

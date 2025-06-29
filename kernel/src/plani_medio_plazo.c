@@ -17,6 +17,13 @@ static void remover_pcb_exec_por_parametro (t_pcb * pcb );
 
 static void simulacion_syscall_io (char * nombre_io, uint32_t milisegundos, uint32_t pid); 
 
+//simulación para la rutina de mediano plazo, llega proceso a blocked
+static void * simulacion_rutina (void*);
+
+static t_pcb * desencolar_cola_blocked(void);
+static void * _usleep_cola_blocked (void * arg);
+
+
 static void remover_pcb_exec_por_parametro (t_pcb * pcb ) {
     pthread_mutex_lock (&cola_exec->mx_cola);
     list_remove_element(cola_exec->cola->elements, (void*) pcb); 
@@ -47,11 +54,38 @@ static void simulacion_syscall_io (char *nombre_io, uint32_t milisegundos, uint3
         }
     trancisionar_a_blocked(pcb_determinado); 
     pthread_mutex_unlock(&diccionario_io->mx_dic);
-    //acá debería usar milisegundos... 
+    //acá debería usar milisegundos...
 }
 
 
-//esto lo tiene que hacer el corto plazo, lo mismo con incrementar el semáforo de blocked 
+
+//habría que ver bien como sincronizar el evento de llegada a blocked de un proceso
+// con el proceso mismo esperando en la cola de IO para ingresar a su operación 
+
+
+
+static void * _usleep_cola_blocked (void * arg) {
+    int tiempo = atoi(k_config->tiempo_susp);
+    usleep((unsigned int) tiempo);
+    //se desbloquea, si ese pcb sigue bloqueado por IO lo meto en suspended block
+
+
+}
+
+static void * simulacion_rutina (void*) {
+    while(1) {  
+        sem_wait(&sem_hay_procesos_blocked);
+        pthread_t hilo_usleep;
+        if(pthread_create(&hilo_usleep, 0, _usleep_cola_blocked, NULL)!=0){
+            break; 
+        }
+        if(pthread_detach(hilo_usleep)!=0){
+            break; 
+        }
+    }
+
+}
+
 
 
 
@@ -89,8 +123,6 @@ void *servidor_io (void * arg) {
 
 }
 
-/*quiero que esta rutina, con el cliente que se intente conectar, lo identifique y lo 
-agregue a una lista de conecciones io*/
 void *handshake_io (void *ptr) {
     /*casteo a t_connection_io*/
     t_connection_io * connection = (t_connection_io*) ptr;

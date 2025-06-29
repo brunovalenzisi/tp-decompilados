@@ -167,6 +167,7 @@ extern t_diccionario * diccionario_io;
 extern sem_t sem_hay_procesos_new;
 extern sem_t sem_hay_procesos_ready;
 extern sem_t sem_hay_procesos_exec; 
+extern sem_t sem_hay_procesos_blocked; 
 extern sem_t sem_hay_procesos_suspended_ready;
 extern sem_t sem_iniciar_planificador_largo_plazo;
 extern sem_t sem_hay_cpu_disponible;
