@@ -829,7 +829,7 @@ void serializar_msg_pid_io(void* estructura, t_paquete* paquete) {
 }
 
 
-void descerializar_pid_io(void* buffer, void* estructura) {
+void descerializar_msg_pid_io(void* buffer, void* estructura) {
     msg_pid_io* msg = (msg_pid_io*)estructura;
 
     int offset = 0;

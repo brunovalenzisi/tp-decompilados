@@ -15,11 +15,6 @@ typedef struct {
 }t_io_args;
 
 
-typedef struct {
-    uint32_t tiempo_peticion; 
-    uint32_t pid;
-} t_recv_peticion; 
-
 t_io_args* crear_socket_conn (int argc, char *argv[]); 
 
 

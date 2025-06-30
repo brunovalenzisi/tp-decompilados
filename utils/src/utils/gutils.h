@@ -276,7 +276,7 @@ void serializar_msg_frame(void* e, t_paquete* paquete);
 void deserializar_msg_frame(void* buffer, void* e);
 
 void serializar_msg_pid_io (void  *estructura, t_paquete *paquete);
-void deserializar_msg_pid_io(void * buffer, void *estructura);
+void descerializar_msg_pid_io(void * buffer, void *estructura);
 
 
 //Funciones dump para que compile 

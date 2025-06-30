@@ -10,7 +10,6 @@ static uint32_t obtener_tiempo();
 static uint32_t obtener_pid (); 
 
 static void * rutina_peticion(void *sock);
-static void descerializar_recv_peticion (void * buffer, t_recv_peticion * p);
 
 
  t_io_args* crear_socket_conn (int argc, char *argv []) {
@@ -64,16 +63,13 @@ static void serializar_string(void *estructura, t_paquete *paquete) {
     agregar_a_paquete(paquete, *string, tamanio);           // luego el contenido
 }
 
-static void descerializar_recv_peticion (void * buffer, t_recv_peticion * p) {
-
-
-}
 
 static void * rutina_peticion (void *sock ) {
     //casteo inicial....
     int socket = *((int*)sock);
     pthread_mutex_lock(&mx_global);
     unsigned int tiempo_bloqueado = (unsigned int)obtener_tiempo();
+    uint32_t pid = obtener_pid();
     pthread_mutex_unlock(&mx_global);
     /*Inicio de IO: “## PID: <PID> - Inicio de IO - Tiempo: <TIEMPO_IO>”. */
     usleep(tiempo_bloqueado);
@@ -90,10 +86,10 @@ void espera_peticiones(int socket) {
         pthread_t hilo_peticion;
         op_code peticion_desde_kernel;
         //reservo memoria para una variable 
-        t_recv_peticion * p = malloc (sizeof(t_recv_peticion));
+        msg_pid_io * p = malloc (sizeof(msg_pid_io));
 
 
-        recibir_estructura((void *) p, descerializar_recv_peticion, socket);
+        recibir_estructura((void *) p, descerializar_msg_pid_io, socket);
         // el tiempo se debe ir pisando con los nuevos valores que llegan 
         set_variables (p->tiempo_peticion, p->pid);
         free(p); 

@@ -12,7 +12,6 @@ static void  trancisionar_a_blocked (t_pcb * pcb );
 /*esta función va a ir a en otro archivo, seguramente alguno en el que se junten todas las funciones de syscalls */
 static void descerializar_string (void *, void *);
 static void destruir_connection (t_connection_io *conn); 
-
 static void remover_pcb_exec_por_parametro (t_pcb * pcb ); 
 
 static void simulacion_syscall_io (char * nombre_io, uint32_t milisegundos, uint32_t pid); 
