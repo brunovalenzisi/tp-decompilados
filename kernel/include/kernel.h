@@ -51,7 +51,12 @@ typedef struct {
     rutina_algoritmo_t rutina;
 }t_planificador;
 
+typedef struct {
+    // nombre_io -> t_queue *
+    t_dictionary * dic; 
+    pthread_mutex_t mx_dic; 
 
+}t_diccionario;
 
 typedef struct
 {
@@ -155,11 +160,14 @@ extern t_cola *cola_susp_ready;
 extern t_lista *procesos;
 extern t_lista *lista_cpus;
 extern t_tgp *tabla_global_procesos;
+extern t_diccionario * diccionario_io;
+
 
 
 extern sem_t sem_hay_procesos_new;
 extern sem_t sem_hay_procesos_ready;
 extern sem_t sem_hay_procesos_exec; 
+extern sem_t sem_hay_procesos_blocked; 
 extern sem_t sem_hay_procesos_suspended_ready;
 extern sem_t sem_iniciar_planificador_largo_plazo;
 extern sem_t sem_hay_cpu_disponible;
@@ -175,6 +183,7 @@ void incrementar_pid_contador();
 /*Colas de estado*/
 void inicializar_colas_estado();
 void inicializar_listas();
+void inicializar_diccionarios ();
 void inicializar_estructuras(); 
 void agregar_proceso_cola_new(void *proceso);
 

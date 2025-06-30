@@ -6,13 +6,12 @@
 
 typedef struct {
     int socket;
-    char *nombre_io; 
-
+    t_queue * cola_espera_pid;
 }t_connection_io;
 
 
 extern int* sock_escucha_io; 
-extern t_lista* lista_io; 
+
 
 
 void *servidor_io (void * arg);

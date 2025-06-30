@@ -52,7 +52,8 @@ int iniciar_cliente(char* ip, char* puerto) {
     return socket_cliente;
 }
 
-void* lista_buscar(t_list* lista, void* dato, bool (*comparador)(void*, void*)) {  // esta funcion reemplaza a list_find de las commons que esta mas definida y no sirve para pasarle parametros de busqueda
+// esta funcion reemplaza a list_find de las commons que esta mas definida y no sirve para pasarle parametros de busqueda
+void* lista_buscar(t_list* lista, void* dato, bool (*comparador)(void*, void*)) {  
     t_list_iterator* iterador = list_iterator_create(lista);
     void* resultado = NULL;
 

@@ -112,8 +112,7 @@ void enviar_valor(int fd, char* valor);
 uint32_t obtener_marco(msg_entrada_a_tabla entrada);
 void enviar_marco( uint32_t numero_marco,int cliente_fd);
 status cargar_pseudocodigo(t_memoria* memoria, uint32_t pid, const char* path);
-
-check_space(uint32_t tamanio);
+bool check_space(uint32_t tamanio);
 
 
 

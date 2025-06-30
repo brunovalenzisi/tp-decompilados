@@ -1,20 +1,36 @@
 #include "../include/plani_medio_plazo.h"
 
 int * sock_escucha_io;
-t_lista* lista_io = NULL; 
+
 
 /*esto vendría por algún puerto de cpu a kernel
 cambiarle el nombre una vez reubicada y terminada en otro archivo
 */
-static void simulacion_syscall_io (char * nombre_io, uint32_t milisegundos, uint8_t id_cpu); 
-static bool  existencia_io  (char *nombre );
 /*estas funciones no van ir en este archivo, ya que va a ser utilizada en muchos contextos*/
 static void trancisionar_a_exit (t_pcb * pcb);
 static void  trancisionar_a_blocked (t_pcb * pcb );
 /*esta función va a ir a en otro archivo, seguramente alguno en el que se junten todas las funciones de syscalls */
-static t_pcb * determinar_pcb_syscall (uint8_t id_cpu); 
 static void descerializar_string (void *, void *);
 static void destruir_connection (t_connection_io *conn); 
+
+static void remover_pcb_exec_por_parametro (t_pcb * pcb ); 
+
+static void simulacion_syscall_io (char * nombre_io, uint32_t milisegundos, uint32_t pid); 
+
+//simulación para la rutina de mediano plazo, llega proceso a blocked
+static void * simulacion_rutina (void*);
+
+static t_pcb * desencolar_cola_blocked(void);
+static void * _usleep_cola_blocked (void * arg);
+
+
+static void remover_pcb_exec_por_parametro (t_pcb * pcb ) {
+    pthread_mutex_lock (&cola_exec->mx_cola);
+    list_remove_element(cola_exec->cola->elements, (void*) pcb); 
+    sem_wait(&sem_hay_procesos_exec); 
+    pthread_mutex_unlock (&cola_exec->mx_cola);
+}
+
 
 
 
@@ -26,35 +42,51 @@ static  void trancisionar_a_blocked (t_pcb *pcb ) {
 static  void trancisionar_a_exit (t_pcb *pcb ) {
 }
 
-static void simulacion_syscall_io (char *nombre_io, uint32_t milisegundos, uint8_t id_cpu) {
-    t_pcb * pcb_determinado = determinar_pcb_syscall (id_cpu); 
-    if (!existencia_io(nombre_io)){
-        trancisionar_a_exit (pcb_determinado); 
-    }    
-    trancisionar_a_blocked (pcb_determinado);
-
+static void simulacion_syscall_io (char *nombre_io, uint32_t milisegundos, uint32_t pid) {
+    t_pcb * pcb_determinado = tgp_buscar_pcb_por_pid(tabla_global_procesos, pid);
+    //en cualquier caso si no se encuentra el io en diccionario, se debe remover el pcb de exec y pasar a exit
+    remover_pcb_exec_por_parametro(pcb_determinado);
+    pthread_mutex_lock(&diccionario_io->mx_dic);
+        if  (!dictionary_has_key(diccionario_io->dic, nombre_io)) {
+            trancisionar_a_exit(pcb_determinado);
+            pthread_mutex_unlock(&diccionario_io->mx_dic);
+            return;
+        }
+    trancisionar_a_blocked(pcb_determinado); 
+    pthread_mutex_unlock(&diccionario_io->mx_dic);
+    //acá debería usar milisegundos...
 }
 
 
 
-static t_pcb * determinar_pcb_syscall (uint8_t id_cpu) {
-    t_pcb * pcb_determinado = NULL; 
-    /*bloqueamos la cola de exec*/
-    pthread_mutex_lock(&cola_exec->mx_cola);
-    /*una vez sacado el proceso de exec, se decrementa el semáforoc contador y el mutex */
-    sem_wait(&sem_hay_procesos_exec);
-    pthread_mutex_unlock(&cola_exec->mx_cola);
-    return pcb_determinado; 
-} 
+//habría que ver bien como sincronizar el evento de llegada a blocked de un proceso
+// con el proceso mismo esperando en la cola de IO para ingresar a su operación 
 
 
 
-static bool existencia_io (char * nombre) {
-    /*hay que crear una variable, que almacaene las 
-    IO que se van conectando al Sistema, algo parecido como 
-    con CPU*/
-    return true; 
+static void * _usleep_cola_blocked (void * arg) {
+    int tiempo = atoi(k_config->tiempo_susp);
+    usleep((unsigned int) tiempo);
+    //se desbloquea, si ese pcb sigue bloqueado por IO lo meto en suspended block
+
+
 }
+
+static void * simulacion_rutina (void*) {
+    while(1) {  
+        sem_wait(&sem_hay_procesos_blocked);
+        pthread_t hilo_usleep;
+        if(pthread_create(&hilo_usleep, 0, _usleep_cola_blocked, NULL)!=0){
+            break; 
+        }
+        if(pthread_detach(hilo_usleep)!=0){
+            break; 
+        }
+    }
+
+}
+
+
 
 
 
@@ -77,22 +109,20 @@ void *servidor_io (void * arg) {
     while (1) {
         pthread_t hilo_io;
         t_connection_io *connection = (t_connection_io*) malloc(sizeof(t_connection_io));
-        
+        connection->cola_espera_pid = queue_create();
         /*esperamos clientes con ese socket...*/
         connection->socket = aceptar_cliente(socket_servidor);  
         if (pthread_create(&hilo_io, 0, handshake_io, (void*)connection ) !=0)
         {
-            perror("Error al crear hilo de socket");
+            break;
         }
         if (pthread_detach(hilo_io) != 0) {
-            perror("error en detach de hilo_io");
+            break;
         }
     }
 
 }
 
-/*quiero que esta rutina, con el cliente que se intente conectar, lo identifique y lo 
-agregue a una lista de conecciones io*/
 void *handshake_io (void *ptr) {
     /*casteo a t_connection_io*/
     t_connection_io * connection = (t_connection_io*) ptr;
@@ -106,13 +136,10 @@ void *handshake_io (void *ptr) {
         case MODULO_IO:
             send(connection->socket, OK, sizeof(status), 0);
             /*respondo por el socket que esta ok y después agrego los datos a connection*/
-            connection->nombre_io = string_duplicate(nombre_io);
-            pthread_mutex_lock(&lista_io->mx_lista);
-            list_add(&lista_io->lista, (void*) connection);
-            pthread_mutex_unlock(&lista_io->mx_lista);
+            pthread_mutex_lock(&diccionario_io->mx_dic);
+            dictionary_put(diccionario_io->dic, nombre_io, (void*) connection);
+            pthread_mutex_unlock(&diccionario_io->mx_dic);
             free(nombre_io);
-            /*quedaría hacer una función que destruya las connection y ahí hacer
-            free (connection->nombre_io)*/
             break;
         
         default: /*ERROR DE HANDSHAKE -> elimino todo lo relacionado al cliente*/
@@ -138,10 +165,13 @@ static void descerializar_string (void * buffer, void *estructura) {
 
 }
 
+
+/*llamar a esta función solo cuándo eliminemos una entrada del diccionario_io*/
 static void destruir_connection(t_connection_io *conn) {
     if (conn == NULL) return;
-
-    free(conn->nombre_io);  // Liberar el nombre
+    queue_destroy(conn->cola_espera_pid);
     close(conn->socket);    // Cerrar el socket (solo una vez aquí)
     free(conn);             // Liberar la estructura de la conexión
 }
+
+
