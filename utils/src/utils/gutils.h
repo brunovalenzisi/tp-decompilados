@@ -245,8 +245,11 @@ typedef struct {
 
 
 
-
-
+//datos para realizar la operación IO
+typedef struct {
+    uint32_t tiempo_peticion; 
+    uint32_t pid;
+} msg_pid_io; 
 
 
 
@@ -272,6 +275,8 @@ void deserializar_msg_write_mem(void* buffer, void* estructura);
 void serializar_msg_frame(void* e, t_paquete* paquete);
 void deserializar_msg_frame(void* buffer, void* e);
 
+void serializar_msg_pid_io (void  *estructura, t_paquete *paquete);
+void deserializar_msg_pid_io(void * buffer, void *estructura);
 
 
 //Funciones dump para que compile 
