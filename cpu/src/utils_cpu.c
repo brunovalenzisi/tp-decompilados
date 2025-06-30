@@ -199,7 +199,6 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
             }else{
                 t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
                 numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla,process->PID);
-                mmu_eliminar_entrada_a_tabla(entrada_a_tabla);
             }
                 char* buffer=bus_enviar_msg_leer_memoria(numero_marco,cache->tamanio_de_pagina);
                 tlb_agregar_entrada(tlb,ins->direccion,numero_marco);
@@ -222,7 +221,6 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
                         t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
                         numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla,process->PID);
                         tlb_agregar_entrada(tlb,ins->direccion,numero_marco);
-                mmu_eliminar_entrada_a_tabla(entrada_a_tabla);
                         }
                         else{
                             numero_marco=entrada_tlb->marco;
@@ -244,7 +242,6 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
             }else{
                 t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
                 numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla,process->PID);
-                mmu_eliminar_entrada_a_tabla(entrada_a_tabla);
             }
                 char* buffer=bus_enviar_msg_leer_memoria(numero_marco,cache->tamanio_de_pagina);
                 tlb_agregar_entrada(tlb,ins->direccion,numero_marco);
@@ -269,7 +266,6 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
                         t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
                         numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla,process->PID);
                         tlb_agregar_entrada(tlb,ins->direccion,numero_marco);
-                mmu_eliminar_entrada_a_tabla(entrada_a_tabla);
                         }
                         else{
                             numero_marco=entrada_tlb->marco;
@@ -341,6 +337,7 @@ status ejecutar_init_proc(void* decoded_instruction,void* mensaje_devolucion){
     msg_syscall_init_proc* msg=(msg_syscall_init_proc*) mensaje_devolucion;
     msg->nombre_archivo=strdup(ins->archivo);
     msg->tamanio=ins->tamanio;
+    log_info(logger,"Iniciando proceso: %s",ins->archivo);
     free(ins->archivo);
     free(ins);
     return OK ; 

@@ -327,6 +327,7 @@ cpu* cpu=cpu_buscar_por_id(pcb->id_cpu);
 cpu->disponible=true;
 pcb->id_cpu=NULL;
 sem_post(&sem_hay_cpu_disponible);
+log_info(logger,"libero un cpu");
 }
 
 cpu* cpu_obtener_libre(){

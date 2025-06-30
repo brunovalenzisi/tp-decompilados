@@ -1,5 +1,6 @@
 NOOP
 WRITE 0 Hola
 NOOP
+INIT_PROC test1.pc 20
 READ 0 4
 EXIT

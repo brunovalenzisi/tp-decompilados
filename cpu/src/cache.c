@@ -221,8 +221,6 @@ void cache_actualizar_memoria(t_cache* cache, t_entrada_cache* entrada) {
         log_error(logger, "Proceso finalizado por error conectando con memoria");
         exit(ERROR);
     }
-
-    printf("Mensaje de escritura enviado.\n");
 }
 
 void cache_eliminar_entrada(t_cache* cache, int pos) {

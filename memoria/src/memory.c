@@ -123,12 +123,20 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
                 //recibir_estructura(&pid_msg, deserializar_msg_pid, args->cliente_fd);
                 if (codigo_operacion == SUSPENDER_PROCESO)
                     suspender_proceso(pid_msg.pid);
-                else if (codigo_operacion == FINALIZAR_PROCESO)
+                else if (codigo_operacion == FINALIZAR_PROCESO){
+
                     finalizar_proceso(pid_msg.pid);
-                else
+                    response res;
+                    res.msj="Proceso finalizado en memoria";
+                    res.status=OK;
+                    enviar_estructura(&res,FINALIZAR_PROCESO,serializar_response,args->cliente_fd);
+                }
+                else{
                     dump_memoria(pid_msg.pid);
                     res.status=OK;
                     res.msj="Dump realizado con exito en memoria";
+                    enviar_estructura(&res,DUMP_MEMORIA,serializar_response,args->cliente_fd);
+                }
                 break;
             }
 
@@ -214,14 +222,14 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                 break;
             }
             case ESCRIBIR_MEMORIA: {
-                response* res;
+                response res;
                 msg_write_mem wm;
                 recibir_payload(&wm,deserializar_msg_write_mem,args->cliente_fd);
                 printf("Escribir memoria: dir=%u, size=%u, val='%s'\n",wm.direccion_fisica, wm.tamanio, wm.valor);
                 escribir_memoria(wm.direccion_fisica, wm.valor, wm.tamanio);
-                res->status=OK;
-                res->msj="OK";
-                enviar_estructura(res,ESCRIBIR_MEMORIA,serializar_response,args->cliente_fd);
+                res.status=OK;
+                res.msj="OK";
+                enviar_estructura(&res,ESCRIBIR_MEMORIA,serializar_response,args->cliente_fd);
 
                 free(wm.valor);
                 break;

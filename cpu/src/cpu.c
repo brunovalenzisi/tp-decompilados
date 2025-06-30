@@ -171,25 +171,24 @@ void *decode(instruction *ins, instruction_code *code)
 }
 
 
-status execute(msg_process *process, void *decoded_instruction, instruction_code code, void *mensaje_devolucion)
+status execute(msg_process *process, void *decoded_instruction, instruction_code code, void **mensaje_devolucion)
 {
-
     switch (code)
     {
     case IC_DUMP_MEMORY:
-        mensaje_devolucion=malloc(sizeof(msg_syscall_dump_memory));
+        *mensaje_devolucion=malloc(sizeof(msg_syscall_dump_memory));
         return ejecutar_dump_memory(decoded_instruction);
         break;
     case IC_EXIT:
-        mensaje_devolucion=malloc(sizeof(msg_syscall_exit));
+        *mensaje_devolucion=malloc(sizeof(msg_syscall_exit));
         return ejecutar_exit(decoded_instruction);
         break;
     case IC_INIT_PROC:
-        mensaje_devolucion=malloc(sizeof(msg_syscall_init_proc));
-        return ejecutar_init_proc(decoded_instruction, mensaje_devolucion);
+        *mensaje_devolucion=malloc(sizeof(msg_syscall_init_proc));
+        return ejecutar_init_proc(decoded_instruction, *mensaje_devolucion);
         break;
     case IC_IO:
-        mensaje_devolucion=malloc(sizeof(msg_syscall_io));
+        *mensaje_devolucion=malloc(sizeof(msg_syscall_io));
         return ejecutar_io(decoded_instruction, mensaje_devolucion);
         break;
     case IC_GOTO:
@@ -224,6 +223,9 @@ void devolver_proceso(op_code oc, void *mensaje_devolucion, msg_process *process
         break;
     case FINALIZAR_PROCESO:
             msg_syscall_exit* msg_exit=(msg_syscall_exit*)mensaje_devolucion;
+            log_info(logger,"pid exit: %d",process->PID);
+            msg_exit->pid=process->PID;
+            msg_exit->pc=process->PC;
             bus_devolver_proceso_a_kernel(oc,msg_exit,socket_dispatch);
             free(msg_exit);
 
@@ -284,7 +286,7 @@ void ejecutar(msg_process *process,int socket_dispatch)
     {
         fetch(process, instruction); // aca obtengo la instruccion en el campo instruction->data
         decoded_instruction = decode(instruction, &code);
-        status = execute(process, decoded_instruction, code, mensaje_devolucion);
+        status = execute(process, decoded_instruction, code, &mensaje_devolucion);
         if (code != IC_GOTO)
         {
             process->PC++;
@@ -296,7 +298,7 @@ void ejecutar(msg_process *process,int socket_dispatch)
         if (status == INTERRUPTED || check_interrumpido()){
             break;
         }
-        sleep(5);
+       
            saludar("-----------------------------------------------------------------");
      saludar("-----------------------------------------------------------------");
     }
@@ -307,6 +309,8 @@ void ejecutar(msg_process *process,int socket_dispatch)
     devolver_proceso(DEVOLUCION_PROCESO,mensaje_devolucion,process,socket_dispatch);
     switch_interrumpido();
     }
+       cache_desalojar_proceso(cache,process->PID);
+       tlb_vaciar(tlb);
        free(instruction->data); 
        free(instruction); 
 }

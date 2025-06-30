@@ -159,15 +159,13 @@ bool cola_new_vacia () {
 }
 
 bool cola_sr_vacia () {
+    bool check=true;
     pthread_mutex_lock(&cola_susp_ready->mx_cola);
-    if (queue_size(cola_susp_ready->cola) == 0) {
-        pthread_mutex_unlock(&cola_new->mx_cola);
-        return true;
+    if (queue_size(cola_susp_ready->cola) > 0) {
+         check=false;
     }
-    else {
-        pthread_mutex_unlock(&cola_new->mx_cola);
-        return false;
-    }
+    pthread_mutex_unlock(&cola_susp_ready->mx_cola);
+    return check;
 }
 
 
@@ -207,6 +205,7 @@ static void iniciar_proceso (void (*puntero_funcion) (void *), void * proceso_pa
 void* rutina_pmcp(void *arg){
     sem_wait (&sem_iniciar_planificador_largo_plazo);
     while (1) {
+        log_info(logger,"Nuevo ciclo de planificacion LP PCMP");
         sem_wait(&sem_hay_procesos_new); 
         if(cola_sr_vacia()){
         sem_post(&sem_cola_vacia_sr);
@@ -229,15 +228,15 @@ void* rutina_pmcp(void *arg){
 void* rutina_fifo(void *arg) {
         sem_wait(&sem_iniciar_planificador_largo_plazo);
     while (1)
-    {   
+    {   log_info(logger,"Esperando proceso en NEW...");
         sem_wait(&sem_hay_procesos_new); 
+        log_info(logger,"Nuevo ciclo de planificacion LP FIFO");
         /*Con el semáforo binario me fijo que la cola de suspended esté vacía*/
         //agregar funcion para postear sem_cola_vacia_sr chequeando la cola
         if(cola_sr_vacia()){
         sem_post(&sem_cola_vacia_sr);
         }
         sem_wait(&sem_cola_vacia_sr);
-  
  
         t_proceso *proceso = desencolar_cola_new(); 
         /*Ya tengo el proceso debo intentar inicializarlo*/

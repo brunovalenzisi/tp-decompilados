@@ -40,8 +40,8 @@ void ejecutar_syscall_exit(uint32_t pid,uint32_t pc){
                 cpu_liberar(pcb);
                 pthread_mutex_lock(&mx_check_memoria);
                 memoria_disponible=true;
-                pthread_cond_broadcast(&signal_memoria_liberada);//señal a todos los proceso que esperen memoria(largo y mediano plazo) 
                 pthread_mutex_unlock(&mx_check_memoria);
+                pthread_cond_broadcast(&signal_memoria_liberada);//señal a todos los proceso que esperen memoria(largo y mediano plazo) 
                 tgp_eliminar_pcb(tabla_global_procesos,pid);
 
 }
