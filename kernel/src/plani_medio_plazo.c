@@ -12,7 +12,6 @@ static void  trancisionar_a_blocked (t_pcb * pcb );
 /*esta función va a ir a en otro archivo, seguramente alguno en el que se junten todas las funciones de syscalls */
 static void descerializar_string (void *, void *);
 static void destruir_connection (t_connection_io *conn); 
-
 static void remover_pcb_exec_por_parametro (t_pcb * pcb ); 
 
 static void simulacion_syscall_io (char * nombre_io, uint32_t milisegundos, uint32_t pid); 
@@ -21,7 +20,7 @@ static void simulacion_syscall_io (char * nombre_io, uint32_t milisegundos, uint
 static void * simulacion_rutina (void*);
 
 static t_pcb * desencolar_cola_blocked(void);
-static void * _usleep_cola_blocked (void * arg);
+static void * _usleep_cola_blocked (void * ptr);
 
 
 static void remover_pcb_exec_por_parametro (t_pcb * pcb ) {
@@ -63,20 +62,28 @@ static void simulacion_syscall_io (char *nombre_io, uint32_t milisegundos, uint3
 // con el proceso mismo esperando en la cola de IO para ingresar a su operación 
 
 
-
-static void * _usleep_cola_blocked (void * arg) {
+static void * _usleep_cola_blocked (void * ptr) {
+    t_pcb * pcb = (t_pcb*) ptr; 
+    
     int tiempo = atoi(k_config->tiempo_susp);
     usleep((unsigned int) tiempo);
     //se desbloquea, si ese pcb sigue bloqueado por IO lo meto en suspended block
+    
 
-
+    return NULL; 
 }
 
 static void * simulacion_rutina (void*) {
     while(1) {  
+        
         sem_wait(&sem_hay_procesos_blocked);
+
+        pthread_mutex_lock(&cola_blocked->mx_cola);
+        t_pcb * pcb_copia = list_get(cola_blocked->cola->elements, 0); 
+        pthread_mutex_lock(&cola_blocked->mx_cola);
+
         pthread_t hilo_usleep;
-        if(pthread_create(&hilo_usleep, 0, _usleep_cola_blocked, NULL)!=0){
+        if(pthread_create(&hilo_usleep, 0, _usleep_cola_blocked, (void*)pcb_copia )!=0){
             break; 
         }
         if(pthread_detach(hilo_usleep)!=0){

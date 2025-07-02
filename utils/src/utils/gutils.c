@@ -817,3 +817,30 @@ void deserializar_msg_frame(void* buffer, void* e) {
     // Leer el valor del frame
     memcpy(&m->frame, buffer + desplazamiento, tamanio);
 }
+
+
+/*KERNEL --- IO*/
+
+void serializar_msg_pid_io(void* estructura, t_paquete* paquete) {
+    msg_pid_io* msg = (msg_pid_io*)estructura;
+    crear_buffer(paquete);
+    agregar_a_paquete(paquete, &(msg->tiempo_peticion), sizeof(uint32_t));
+    agregar_a_paquete(paquete, &(msg->pid), sizeof(uint32_t));
+}
+
+
+void descerializar_msg_pid_io(void* buffer, void* estructura) {
+    msg_pid_io* msg = (msg_pid_io*)estructura;
+
+    int offset = 0;
+    uint32_t tamanio;
+
+    memcpy(&tamanio, buffer + offset, sizeof(uint32_t));
+    offset += sizeof(uint32_t);
+    memcpy(&(msg->tiempo_peticion), buffer + offset, tamanio);
+    offset += tamanio;
+
+    memcpy(&tamanio, buffer + offset, sizeof(uint32_t));
+    offset += sizeof(uint32_t);
+    memcpy(&(msg->pid), buffer + offset, tamanio);
+}
