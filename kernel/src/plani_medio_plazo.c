@@ -8,7 +8,9 @@ cambiarle el nombre una vez reubicada y terminada en otro archivo
 */
 /*estas funciones no van ir en este archivo, ya que va a ser utilizada en muchos contextos*/
 static void trancisionar_a_exit (t_pcb * pcb);
-static void  trancisionar_a_blocked (t_pcb * pcb );
+static void trancisionar_a_blocked (t_pcb * pcb );
+static void  trancisionar_a_suspended_blocked(t_pcb * pcb);
+
 /*esta función va a ir a en otro archivo, seguramente alguno en el que se junten todas las funciones de syscalls */
 static void descerializar_string (void *, void *);
 static void destruir_connection (t_connection_io *conn); 
@@ -16,8 +18,6 @@ static void remover_pcb_exec_por_parametro (t_pcb * pcb );
 
 static void simulacion_syscall_io (char * nombre_io, uint32_t milisegundos, uint32_t pid); 
 
-//simulación para la rutina de mediano plazo, llega proceso a blocked
-static void * simulacion_rutina (void*);
 
 static t_pcb * desencolar_cola_blocked(void);
 static void * _usleep_cola_blocked (void * ptr);
@@ -32,18 +32,25 @@ static void remover_pcb_exec_por_parametro (t_pcb * pcb ) {
 
 
 
-
-
 static  void trancisionar_a_blocked (t_pcb *pcb ) {
 
 }
 
 static  void trancisionar_a_exit (t_pcb *pcb ) {
+}   
+
+static void trancisionar_a_suspended_blocked (t_pcb* pcb ) {
+
 }
 
-static void simulacion_syscall_io (char *nombre_io, uint32_t milisegundos, uint32_t pid) {
-    t_pcb * pcb_determinado = tgp_buscar_pcb_por_pid(tabla_global_procesos, pid);
-    //en cualquier caso si no se encuentra el io en diccionario, se debe remover el pcb de exec y pasar a exit
+static void simulacion_syscall_io (char *nombre_io, uint32_t milisegundos, uint32_t pid_syscall) {
+
+    
+
+    t_pcb * pcb_determinado = tgp_buscar_pcb_por_pid(tabla_global_procesos, pid_syscall);
+    /*
+        En cualquier caso, el pcb va a salir de la cola de exec
+    */
     remover_pcb_exec_por_parametro(pcb_determinado);
     pthread_mutex_lock(&diccionario_io->mx_dic);
         if  (!dictionary_has_key(diccionario_io->dic, nombre_io)) {
@@ -51,16 +58,26 @@ static void simulacion_syscall_io (char *nombre_io, uint32_t milisegundos, uint3
             pthread_mutex_unlock(&diccionario_io->mx_dic);
             return;
         }
+    t_connection_io * conn = dictionary_get(diccionario_io->dic, nombre_io); 
+        if (conn->ocupado){
+            
+        }   
+        else {
+            
+        }
+
+    pthread_mutex_unlock(&diccionario_io->mx_dic);        
     trancisionar_a_blocked(pcb_determinado); 
-    pthread_mutex_unlock(&diccionario_io->mx_dic);
-    //acá debería usar milisegundos...
+
 }
-
-
 
 //habría que ver bien como sincronizar el evento de llegada a blocked de un proceso
 // con el proceso mismo esperando en la cola de IO para ingresar a su operación 
 
+
+static bool _encontrar_pcb (void * pcb) {
+    return true; 
+}
 
 static void * _usleep_cola_blocked (void * ptr) {
     t_pcb * pcb = (t_pcb*) ptr; 
@@ -68,16 +85,25 @@ static void * _usleep_cola_blocked (void * ptr) {
     int tiempo = atoi(k_config->tiempo_susp);
     usleep((unsigned int) tiempo);
     //se desbloquea, si ese pcb sigue bloqueado por IO lo meto en suspended block
-    
+    pthread_mutex_lock(&cola_blocked->mx_cola);
+        if (list_find(cola_blocked->cola->elements, _encontrar_pcb)!= NULL ) {
+            list_remove_element(cola_blocked->cola->elements, (void*)pcb); 
+            pthread_mutex_unlock(&cola_blocked->mx_cola);
+            trancisionar_a_suspended_blocked(pcb);
+        }else {
+            pthread_mutex_unlock(&cola_blocked->mx_cola); 
+        }
+
+ 
+
 
     return NULL; 
 }
 
-static void * simulacion_rutina (void*) {
+ void * simulacion_rutina (void*) {
     while(1) {  
         
         sem_wait(&sem_hay_procesos_blocked);
-
         pthread_mutex_lock(&cola_blocked->mx_cola);
         t_pcb * pcb_copia = list_get(cola_blocked->cola->elements, 0); 
         pthread_mutex_lock(&cola_blocked->mx_cola);
@@ -116,7 +142,7 @@ void *servidor_io (void * arg) {
     while (1) {
         pthread_t hilo_io;
         t_connection_io *connection = (t_connection_io*) malloc(sizeof(t_connection_io));
-        connection->cola_espera_pid = queue_create();
+        connection->ocupado= false; 
         /*esperamos clientes con ese socket...*/
         connection->socket = aceptar_cliente(socket_servidor);  
         if (pthread_create(&hilo_io, 0, handshake_io, (void*)connection ) !=0)
@@ -127,6 +153,7 @@ void *servidor_io (void * arg) {
             break;
         }
     }
+   return NULL;  
 
 }
 
@@ -158,6 +185,11 @@ void *handshake_io (void *ptr) {
 }
 
 
+void * peticion_io (void * arg) {
+    return NULL; 
+}
+
+
 
 static void descerializar_string (void * buffer, void *estructura) {
     char **string_ptr = (char **)estructura; 
@@ -176,8 +208,8 @@ static void descerializar_string (void * buffer, void *estructura) {
 /*llamar a esta función solo cuándo eliminemos una entrada del diccionario_io*/
 static void destruir_connection(t_connection_io *conn) {
     if (conn == NULL) return;
-    queue_destroy(conn->cola_espera_pid);
     close(conn->socket);    // Cerrar el socket (solo una vez aquí)
+
     free(conn);             // Liberar la estructura de la conexión
 }
 
