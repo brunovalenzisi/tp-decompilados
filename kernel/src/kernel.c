@@ -16,6 +16,7 @@ t_cola *cola_ready = NULL;
 t_cola *cola_exec = NULL;
 t_cola *cola_susp_ready = NULL;
 t_cola *cola_blocked = NULL; 
+t_cola* cola_desalojos_fallidos=NULL;
 
 t_lista* lista_cpus=NULL;
 t_tgp* tabla_global_procesos=NULL;
@@ -62,12 +63,22 @@ void incrementar_pid_contador () {
     pthread_mutex_unlock(&mx_pid_contador);
 }
 
+t_metricas* metricas_crear(){
+t_metricas* metricas=malloc(sizeof(t_metricas));
+metricas->tiempo_total_bloqueado=0;
+metricas->tiempo_total_en_ejecucion=0;
+metricas->tiempo_total_ready=0;
+metricas->tiempo_total_suspendido=0;
+}
+
 t_pcb * crear_pcb () {
     t_pcb *pcb = (t_pcb*) malloc (sizeof(t_pcb));
+    pcb->metricas=metricas_crear();
     pthread_mutex_lock(&mx_pid_contador);
     pcb->pid=pid_contador;
     pid_contador++;
     pthread_mutex_unlock(&mx_pid_contador);
+    pcb->metricas;
     pcb->pc=0; 
     pcb->rafaga_estimada=k_config->est_inicial; 
     pcb->tiempo_ejecucion_actual=0;
@@ -93,8 +104,6 @@ void tgp_agregar_pcb(t_tgp* tgp,t_pcb* pcb){
     pthread_mutex_unlock(&tgp->lista->mx_lista);
     tgp->size++; 
 }
-
-
 
 
 bool tgp_comparar_pid(void* parametro1,void* parametro2){
@@ -132,17 +141,16 @@ void tgp_eliminar_pcb(t_tgp* tgp,uint32_t pid){
     pthread_mutex_lock(&tgp->lista->mx_lista);
     t_pcb* pcb=lista_buscar(tgp->lista->lista,&pid,tgp_comparar_pid);
     list_remove_element(tgp->lista->lista,pcb);
+    tgp->size--;
     pthread_mutex_unlock(&tgp->lista->mx_lista);
-    free(pcb);
+    destruir_pcb(pcb);
 
 }
 void tgp_loguear_metricas(t_tgp* tgp,uint32_t pid){
     pthread_mutex_lock(&tgp->lista->mx_lista);
     t_pcb* pcb=lista_buscar(tgp->lista->lista,&pid,tgp_comparar_pid);
     pthread_mutex_unlock(&tgp->lista->mx_lista);
-    //codigo para loguear metricas
-    
-
+    log_info(logger,"# (%d) Tiempo total en ejecucion: %d", pcb->pid,pcb->metricas->tiempo_total_en_ejecucion);    
 }
 
 t_proceso * crear_proceso(char *nombre_archivo, uint32_t tamanio_archivo){
@@ -184,15 +192,7 @@ static void _destroy_list_mt (void *ptr) {
 
 void destruir_pcb (t_pcb * pcb) {
     if (pcb == NULL) return;
-
-    if (pcb->me != NULL) {
-        list_destroy_and_destroy_elements(pcb->me, _destroy_list_me);  // Libera elementos y luego la lista
-    }
-
-    if (pcb->mt != NULL) {
-        list_destroy_and_destroy_elements(pcb->mt, _destroy_list_mt);
-    }
-
+    free(pcb->metricas);
     free(pcb);
 }
 
@@ -202,6 +202,7 @@ void inicializar_colas_estado (void){
     cola_new = malloc(sizeof(t_cola));
     cola_ready = malloc(sizeof(t_cola));
     cola_susp_ready = malloc(sizeof(t_cola));
+    cola_desalojos_fallidos = malloc(sizeof(t_cola));
 
 
     cola_new->cola = queue_create(); 
@@ -212,6 +213,9 @@ void inicializar_colas_estado (void){
 
     cola_susp_ready->cola = queue_create(); 
     pthread_mutex_init(&cola_susp_ready->mx_cola, NULL);
+    
+    cola_desalojos_fallidos->cola = queue_create(); 
+    pthread_mutex_init(&cola_desalojos_fallidos->mx_cola, NULL);
 
 }
 
@@ -337,6 +341,7 @@ void cpu_liberar(t_pcb* pcb){
 cpu* cpu=cpu_buscar_por_id(pcb->id_cpu);
 cpu->disponible=true;
 pcb->id_cpu=NULL;
+reintentar_procesos_en_cola_desalojos_fallidos();
 sem_post(&sem_hay_cpu_disponible);
 log_info(logger,"libero un cpu");
 }
@@ -558,6 +563,10 @@ void pcb_cambiar_estado(t_pcb* pcb,estado_proceso nuevo_estado){
 
 }
 
+void pcb_time_stamp(t_pcb* pcb){
+pcb->time_stamp_inicio_ejecucion=clock_get_time_stamp();
+}
+
 
 
 
@@ -566,8 +575,29 @@ void pcb_recalcular_rafaga(t_pcb* pcb) {
     double nueva_rafaga_estimada = alfa * pcb->tiempo_ejecucion_actual+(1 - alfa) * pcb->rafaga_estimada;
 
     pcb->rafaga_estimada = (uint32_t) round(nueva_rafaga_estimada);
+
     pcb->tiempo_ejecucion_actual = 0;
+    log_info(logger,"# (%d) Nueva rafaga estimada: %d",pcb->pid,pcb->rafaga_estimada);
 }
+
+void encolar_desalojo_fallido(t_pcb* pcb){
+pthread_mutex_lock(&cola_desalojos_fallidos->mx_cola);
+queue_push(cola_desalojos_fallidos->cola,pcb);
+pthread_mutex_unlock(&cola_desalojos_fallidos->mx_cola);
+}
+
+
+void reintentar_procesos_en_cola_desalojos_fallidos(){
+    pthread_mutex_lock(&cola_desalojos_fallidos->mx_cola);
+
+    while (!queue_is_empty(cola_desalojos_fallidos->cola)) {
+        t_pcb* extraido = (t_pcb*)queue_pop(cola_desalojos_fallidos->cola);
+        agregar_pcb_cola_ready(extraido); 
+    }
+
+    pthread_mutex_unlock(&cola_desalojos_fallidos->mx_cola);
+}
+
 
 
 

@@ -21,6 +21,13 @@ SUSP_READY,
 FINISH
 }estado_proceso;
 
+typedef struct{
+uint32_t tiempo_total_en_ejecucion;
+uint32_t tiempo_total_bloqueado;
+uint32_t tiempo_total_suspendido;
+uint32_t tiempo_total_ready;
+
+}t_metricas;
 
 
 typedef struct
@@ -29,10 +36,9 @@ typedef struct
     uint32_t pc;
     uint32_t rafaga_estimada;
     uint32_t tiempo_ejecucion_actual;
-
-    t_list *me;
-    t_list *mt;
-    uint8_t id_cpu; /*variable que me indica en que cpu está el pcb*/
+    uint32_t time_stamp_inicio_ejecucion;
+    t_metricas* metricas;
+    uint8_t id_cpu; 
     estado_proceso estado;
 } t_pcb;
 
@@ -159,6 +165,7 @@ extern t_cola *cola_ready;
 extern t_cola *cola_blocked; 
 extern t_cola *cola_exec; 
 extern t_cola *cola_susp_ready;
+extern t_cola *cola_desalojos_fallidos;
 
 extern t_lista *procesos;
 extern t_lista *lista_cpus;
@@ -242,6 +249,9 @@ void tgp_loguear_metricas(t_tgp* tgp,uint32_t pid);
 char* cast_estado_proceso(estado_proceso estado);
 void pcb_cambiar_estado(t_pcb* pcb,estado_proceso nuevo_estado);
 void pcb_recalcular_rafaga(t_pcb* pcb);
+void pcb_time_stamp(t_pcb* pcb);
+void encolar_desalojo_fallido(t_pcb* pcb);
+void reintentar_procesos_en_cola_desalojos_fallidos();
 
 
 

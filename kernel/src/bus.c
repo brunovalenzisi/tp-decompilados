@@ -128,7 +128,7 @@ status bus_enviar_msg_exit(uint32_t pid)
     return res.status;
 }
 
-void bus_suspender_proceso_en_ejecucion(uint32_t pid,op_code motivo){
+void bus_suspender_proceso_en_ejecucion(uint32_t pid){
 
      t_pcb* pcb=tgp_buscar_pcb_por_pid(tabla_global_procesos,pid);
      pthread_mutex_lock(&lista_cpus->mx_lista);
@@ -137,7 +137,7 @@ void bus_suspender_proceso_en_ejecucion(uint32_t pid,op_code motivo){
      int socket=cpu_encontrado->socket_interrupt;
      msg_pid msg;
      msg.pid=pid;
-     enviar_estructura(&msg,motivo,serializar_msg_pid,socket);
+     enviar_estructura(&msg,INTERRUPTION,serializar_msg_pid,socket);
 }
 
 void bus_enviar_proceso_a_cpu(t_pcb* pcb,int socket_dispatch){
