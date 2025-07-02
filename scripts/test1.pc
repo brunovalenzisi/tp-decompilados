@@ -1,5 +1,7 @@
 NOOP
 WRITE 10 Hola
 NOOP
+INIT_PROC maschico.pc 50
+INIT_PROC masgrande.pc 60
 READ 10 4
 EXIT

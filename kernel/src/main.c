@@ -29,9 +29,9 @@ static void *espera_por_consola_enter (void *arg) {
 
 int main(int argc, char* argv[]) {
 
-    cargar_config("./kernel.config");
+    cargar_config_kernel("./kernel.config");
+
     logger=log_create("./logs/kernel_logs.log","Kernel",true,k_config->log_level);
-    
     inicializar_estructuras(); 
      
 

@@ -58,7 +58,6 @@ status stat=bus_enviar_msg_dump_memory(pid);
                 if (stat == OK) {
                     pcb_cambiar_estado(pcb,READY);
                     agregar_pcb_cola_ready(pcb);
-                    sem_post(&sem_hay_procesos_ready);
                 } else {
                     ejecutar_syscall_exit(pid,pc);
                 }
@@ -69,6 +68,6 @@ void ejecutar_syscall_actualizar_pcb(uint32_t pid,uint32_t pc){
 t_pcb* pcb=tgp_buscar_pcb_por_pid(tabla_global_procesos,pid);
 pcb->pc=pc;
 pcb_cambiar_estado(pcb,READY);
-sem_post(&sem_hay_procesos_ready);
+agregar_pcb_cola_ready(pcb);
 cpu_liberar(pcb);
 }

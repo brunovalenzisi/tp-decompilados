@@ -50,16 +50,24 @@ bus_enviar_proceso_a_cpu(pcb,socket_cpu);
 
 void *rutina_planificar_corto_plazo_sjf(){
 log_info(logger,"Planificador corto plazo sjf iniciado con exito");
+while (1)
+{
 sem_wait(&sem_hay_procesos_ready);
 sem_wait(&sem_hay_cpu_disponible);
 t_pcb* pcb=cola_ready_desencolar_sjf();
 int socket_cpu=asignar_proceso_a_cpu(pcb);
 pcb_cambiar_estado(pcb,EXECUTE);    
 bus_enviar_proceso_a_cpu(pcb,socket_cpu);
+}
 };
 
 void *rutina_planificar_corto_plazo_srt(){
 log_info(logger,"Planificador corto plazo srt iniciado con exito");
+while (1)
+{
+    
+}
+
 };
 
 

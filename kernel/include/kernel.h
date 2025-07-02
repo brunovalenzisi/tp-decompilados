@@ -230,6 +230,7 @@ cpu* cpu_buscar_por_id(uint32_t pid);
 cpu* cpu_obtener_libre();
 void cpu_liberar(t_pcb* pcb);
 bool comparar_id_cpu(void* parametro1,void* parametro2);
+void cargar_config_kernel(char *path_config);
 
 
 t_tgp* tgp_crear();

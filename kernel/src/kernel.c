@@ -34,10 +34,10 @@ pthread_cond_t signal_memoria_liberada;
 
 
 /*--------------------*/
-void cargar_config(char *path_config) {
+void cargar_config_kernel(char *path_config) {
     t_config* config = config_create(path_config);
     k_config = (t_kernel_config*) malloc(sizeof(t_kernel_config));
-
+    k_config->log_level=cast_log_level(config_get_string_value(config, "LOG_LEVEL"));
     k_config->ip_memoria = strdup(config_get_string_value(config, "IP_MEMORIA"));
     k_config->puerto_memoria = strdup(config_get_string_value(config, "PUERTO_MEMORIA"));
     k_config->puerto_esc_dispatch = strdup(config_get_string_value(config, "PUERTO_ESCUCHA_DISPATCH"));
