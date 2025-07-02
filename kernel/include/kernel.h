@@ -27,6 +27,9 @@ typedef struct
 {
     uint32_t pid;
     uint32_t pc;
+    uint32_t rafaga_estimada;
+    uint32_t tiempo_ejecucion_actual;
+
     t_list *me;
     t_list *mt;
     uint8_t id_cpu; /*variable que me indica en que cpu está el pcb*/
@@ -67,9 +70,9 @@ typedef struct
     char *puerto_esc_io;
     char *algoritmo_pcp;
     char *algoritmo_ingreso_ready;
-    char *alfa;
-    char *est_inicial;
-    char *tiempo_susp;
+    double alfa;
+    uint32_t est_inicial;
+    uint32_t tiempo_susp;
     t_log_level log_level;
 } t_kernel_config;
 
@@ -237,5 +240,9 @@ void tgp_eliminar_pcb(t_tgp* tgp,uint32_t pid);
 void tgp_loguear_metricas(t_tgp* tgp,uint32_t pid);
 char* cast_estado_proceso(estado_proceso estado);
 void pcb_cambiar_estado(t_pcb* pcb,estado_proceso nuevo_estado);
+void pcb_recalcular_rafaga(t_pcb* pcb);
+
+
+
 
 #endif /* KERNEL_H_ */

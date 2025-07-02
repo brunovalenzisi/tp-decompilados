@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <pthread.h>         // Posix threads
+#include <math.h>         // Posix threads
 #include <stdint.h>
 #include <semaphore.h>
 #include <commons/log.h>
@@ -15,6 +16,7 @@
 #include <netdb.h>
 #include <unistd.h>
 #include <errno.h>
+#include <sys/time.h>
 /**
  * @brief Imprime un saludo por consola
  * @param quien Módulo desde donde se llama a la función

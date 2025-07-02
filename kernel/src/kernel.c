@@ -1,5 +1,6 @@
 #include "../include/kernel.h"
 #include "../include/syscalls.h"
+#include "../include/clock.h"
 
 /*Defino valores iniciales de variables globales*/
 t_kernel_config * k_config = NULL;
@@ -44,9 +45,9 @@ void cargar_config(char *path_config) {
     k_config->puerto_esc_io = strdup(config_get_string_value(config, "PUERTO_ESCUCHA_IO"));
     k_config->algoritmo_pcp = strdup(config_get_string_value(config, "ALGORITMO_CORTO_PLAZO"));
     k_config->algoritmo_ingreso_ready = strdup(config_get_string_value(config, "ALGORITMO_INGRESO_A_READY"));
-    k_config->alfa = strdup(config_get_string_value(config, "ALFA"));
-    k_config->est_inicial = strdup(config_get_string_value(config, "ESTIMACION_INICIAL"));
-    k_config->tiempo_susp = strdup(config_get_string_value(config, "TIEMPO_SUSPENSION"));
+    k_config->alfa = atof(config_get_string_value(config, "ALFA")); 
+    k_config->est_inicial = (uint32_t) atoi(config_get_string_value(config, "ESTIMACION_INICIAL")); 
+    k_config->tiempo_susp = (uint32_t) atoi(config_get_string_value(config, "TIEMPO_SUSPENSION"));   
     config_destroy(config);
 }
 
@@ -68,6 +69,8 @@ t_pcb * crear_pcb () {
     pid_contador++;
     pthread_mutex_unlock(&mx_pid_contador);
     pcb->pc=0; 
+    pcb->rafaga_estimada=k_config->est_inicial; 
+    pcb->tiempo_ejecucion_actual=0;
     pcb->estado=NEW;
     return pcb;
 }
@@ -554,5 +557,17 @@ void pcb_cambiar_estado(t_pcb* pcb,estado_proceso nuevo_estado){
      pcb->estado=nuevo_estado;
 
 }
+
+
+
+
+void pcb_recalcular_rafaga(t_pcb* pcb) {
+    double alfa = k_config->alfa;
+    double nueva_rafaga_estimada = alfa * pcb->tiempo_ejecucion_actual+(1 - alfa) * pcb->rafaga_estimada;
+
+    pcb->rafaga_estimada = (uint32_t) round(nueva_rafaga_estimada);
+    pcb->tiempo_ejecucion_actual = 0;
+}
+
 
 

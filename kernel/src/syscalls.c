@@ -3,7 +3,7 @@
 
 void ejecutar_syscall_io(uint32_t pid,uint32_t pc,char* modulo,uint32_t tiempo){
 log_info(logger,"Syscall recibida:## (%d) - Solicitó syscall: IO",pid);
-
+t_pcb* pcb;
 
 
  /*pcb=tgp_buscar_pcb_por_id_cpu(tabla_global_procesos,cpu_asignado->id_cpu);
@@ -15,7 +15,7 @@ log_info(logger,"Syscall recibida:## (%d) - Solicitó syscall: IO",pid);
                 pcb->estado = BLOCKED;
                 log_info(logger, "## (%d) Pasa del estado %s al estado BLOCKED", pid, estado_anterior);*/
 
-
+pcb_recalcular_rafaga(pcb); //tener en cuenta cuando se implemente esta syscall
 
 }
 
@@ -52,6 +52,7 @@ status ejecutar_syscall_dump_memory(uint32_t pid,uint32_t pc){
 log_info(logger,"Syscall recibida:## (%d) - Solicitó syscall: DUMP-MEMORY",pid);
 log_info(logger, "## (%d) - Bloqueado por DUMP-MEMORY", pid);
 pcb_cambiar_estado(pcb,BLOCKED);
+pcb_recalcular_rafaga(pcb); //implementar
 cpu_liberar(pcb);
 status stat=bus_enviar_msg_dump_memory(pid);
                 if (stat == OK) {
