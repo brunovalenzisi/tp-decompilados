@@ -30,6 +30,9 @@ t_memoria* memoria_crear(t_config* config){
     memoria->entradas_tabla=config_get_int_value(config,"ENTRADAS_POR_TABLA");
     memoria->niveles_memoria=config_get_int_value(config,"CANTIDAD_NIVELES");
     memoria->tamanio_pagina=config_get_int_value(config,"TAM_PAGINA");
+    memoria->retardo_memoria=config_get_int_value(config,"RETARDO_MEMORIA");
+    memoria->retardo_swap=config_get_int_value(config,"RETARDO_SWAP");
+
 
     memoria->path_instrucciones = config_get_string_value(config, "PATH_INSTRUCCIONES");
 
@@ -64,6 +67,7 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
         op_code codigo_operacion = recibir_operacion(args->cliente_fd);
         printf("Memoria recibió op_code: %d\n", codigo_operacion);
         if (codigo_operacion == -1) break;
+        usleep(args->memoria->retardo_memoria*1000);
 
         switch (codigo_operacion) { //modifique estas lineas para que reciba el nombre del programa por mensaje(al comienzo memoria no sabe que pid le corresponde a cada programa)
            /* case INICIALIZAR_PROCESO: {
@@ -157,7 +161,9 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
         // 1) Leemos SOLO el op_code
         op_code codigo = recibir_operacion_seria(args->cliente_fd);
         if (codigo == -1) break;
+        usleep(args->memoria->retardo_memoria*1000);
         printf("Memoria recibió op_code: %d\n", codigo);
+
 
         // 2) Despachamos y, para cada caso, llamamos a recibir_payload
         switch (codigo) {

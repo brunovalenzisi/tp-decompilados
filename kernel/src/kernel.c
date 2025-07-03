@@ -69,6 +69,7 @@ metricas->tiempo_total_bloqueado=0;
 metricas->tiempo_total_en_ejecucion=0;
 metricas->tiempo_total_ready=0;
 metricas->tiempo_total_suspendido=0;
+return metricas;
 }
 
 t_pcb * crear_pcb () {
@@ -78,7 +79,6 @@ t_pcb * crear_pcb () {
     pcb->pid=pid_contador;
     pid_contador++;
     pthread_mutex_unlock(&mx_pid_contador);
-    pcb->metricas;
     pcb->pc=0; 
     pcb->rafaga_estimada=k_config->est_inicial; 
     pcb->tiempo_ejecucion_actual=0;
@@ -322,37 +322,40 @@ bool cpu_esta_disponible(void* elemento, void* dato) {
 
 
 
-cpu* cpu_buscar_por_socket(int socket){
+cpu* cpu_buscar_por_socket(int socket) {
     pthread_mutex_lock(&lista_cpus->mx_lista);
-    cpu* encontrado=lista_buscar(lista_cpus->lista,&socket,cpu_comparar_socket);
-    pthread_mutex_unlock(&lista_cpus->mx_lista);
-    return encontrado;
-
-}
-
-cpu* cpu_buscar_por_id(uint32_t pid){
-    pthread_mutex_lock(&lista_cpus->mx_lista);
-    cpu* encontrado=lista_buscar(lista_cpus->lista,&pid,cpu_comparar_id);
+    cpu* encontrado = lista_buscar(lista_cpus->lista, &socket, cpu_comparar_socket);
     pthread_mutex_unlock(&lista_cpus->mx_lista);
     return encontrado;
 }
+
+
+cpu* cpu_buscar_por_id(uint32_t pid) {
+    pthread_mutex_lock(&lista_cpus->mx_lista);
+    cpu* encontrado = lista_buscar(lista_cpus->lista, &pid, cpu_comparar_id);
+    pthread_mutex_unlock(&lista_cpus->mx_lista);
+    return encontrado;
+}
+
 
 void cpu_liberar(t_pcb* pcb){
 cpu* cpu=cpu_buscar_por_id(pcb->id_cpu);
+pcb->id_cpu=1000;
 cpu->disponible=true;
-pcb->id_cpu=NULL;
+    
 reintentar_procesos_en_cola_desalojos_fallidos();
 sem_post(&sem_hay_cpu_disponible);
-log_info(logger,"libero un cpu");
+log_info(logger,"# (%d) Libero cpu id: %d",pcb->pid,cpu->id_cpu);
 }
 
-cpu* cpu_obtener_libre(){
-    bool estado_buscado = true;
+cpu* cpu_obtener_libre() {
     pthread_mutex_lock(&lista_cpus->mx_lista);
+    bool estado_buscado = true;
     cpu* cpu_libre = (cpu*)lista_buscar(lista_cpus->lista, &estado_buscado, cpu_esta_disponible);
     pthread_mutex_unlock(&lista_cpus->mx_lista);
     return cpu_libre;
 }
+
 
 
 
@@ -419,40 +422,41 @@ void escuchar_devoluciones_cpu(void* arg){
 
 bool comparar_id_cpu(void* parametro1,void* parametro2){
      cpu* nuevo_cpu = (cpu*) parametro1; 
-     uint32_t* id = (uint32_t*) parametro2; 
+     uint32_t* id = (uint8_t*) parametro2; 
      return nuevo_cpu->id_cpu==*id;
 }
 
 
-void agregar_cpu(uint32_t id_cpu,int socket,int type){
+void agregar_cpu(uint32_t id_cpu, int socket, int type) {
     pthread_mutex_lock(&lista_cpus->mx_lista);
-cpu* nuevo_cpu=lista_buscar(lista_cpus->lista,&id_cpu,comparar_id_cpu);
-if(nuevo_cpu==NULL){
-    nuevo_cpu=malloc(sizeof(cpu));
-    nuevo_cpu->disponible=true;
-    nuevo_cpu->id_cpu=id_cpu;
-    if(type==0){
-        nuevo_cpu->socket_dispath=socket;
+    cpu* nuevo_cpu = lista_buscar(lista_cpus->lista, &id_cpu, comparar_id_cpu);
+
+    if (nuevo_cpu == NULL) {
+        nuevo_cpu = malloc(sizeof(cpu));
+        nuevo_cpu->disponible = true;
+        nuevo_cpu->id_cpu = id_cpu;
+        if (type == 0) {
+            nuevo_cpu->socket_dispath = socket;
+        } else if (type == 1) {
+            nuevo_cpu->socket_interrupt = socket;
+        }
+        list_add(lista_cpus->lista, nuevo_cpu);
+    } else {
+        if (type == 0) {
+            nuevo_cpu->socket_dispath = socket;
+        } else if (type == 1) {
+            nuevo_cpu->socket_interrupt = socket;
+        }
     }
-    else if(type==1){
-        nuevo_cpu->socket_interrupt=socket;
-    }
-    list_add(lista_cpus->lista,nuevo_cpu);
-}
-else{
-    if(type==0){
-        nuevo_cpu->socket_dispath=socket;
-    }
-    else if(type==1){
-        nuevo_cpu->socket_interrupt=socket;
-    }
-}
 
     pthread_mutex_unlock(&lista_cpus->mx_lista);
-    if(type==0){
+
+    if (type == 0) {
+        log_info(logger, "Cpu disponible id: %d", nuevo_cpu->id_cpu);
         sem_post(&sem_hay_cpu_disponible);
     }
 }
+
 
 
 
@@ -581,6 +585,7 @@ void pcb_recalcular_rafaga(t_pcb* pcb) {
 }
 
 void encolar_desalojo_fallido(t_pcb* pcb){
+log_info(logger,"# (%d) A cola desalojos fallidos",pcb->pid);
 pthread_mutex_lock(&cola_desalojos_fallidos->mx_cola);
 queue_push(cola_desalojos_fallidos->cola,pcb);
 pthread_mutex_unlock(&cola_desalojos_fallidos->mx_cola);

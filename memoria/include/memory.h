@@ -22,6 +22,8 @@ typedef struct {
 
  t_dictionary*   scripts; //Connjunto donde se almacenan las instrucciones por PID
   char*           path_instrucciones;
+  int retardo_memoria;
+  int retardo_swap;
 }t_memoria;
 typedef struct {
     int cliente_fd;

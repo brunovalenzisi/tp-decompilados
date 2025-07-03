@@ -283,8 +283,9 @@ void ejecutar(msg_process *process,int socket_dispatch)
         status status;
         instruction_code code;
     while (1)
-    {
+    {   
         fetch(process, instruction); // aca obtengo la instruccion en el campo instruction->data
+        
         decoded_instruction = decode(instruction, &code);
         status = execute(process, decoded_instruction, code, &mensaje_devolucion);
         if (code != IC_GOTO)
@@ -299,8 +300,6 @@ void ejecutar(msg_process *process,int socket_dispatch)
             break;
         }
        
-           saludar("-----------------------------------------------------------------");
-     saludar("-----------------------------------------------------------------");
     }
     if(status==INTERRUPTED){
     devolver_proceso(castear_ic_oc(code),mensaje_devolucion,process,socket_dispatch);

@@ -131,9 +131,7 @@ status bus_enviar_msg_exit(uint32_t pid)
 void bus_suspender_proceso_en_ejecucion(uint32_t pid){
 
      t_pcb* pcb=tgp_buscar_pcb_por_pid(tabla_global_procesos,pid);
-     pthread_mutex_lock(&lista_cpus->mx_lista);
-     cpu* cpu_encontrado=lista_buscar(lista_cpus->lista,&pcb->id_cpu,comparar_id_cpu);
-     pthread_mutex_unlock(&lista_cpus->mx_lista);
+     cpu* cpu_encontrado=cpu_buscar_por_id(pcb->id_cpu);
      int socket=cpu_encontrado->socket_interrupt;
      msg_pid msg;
      msg.pid=pid;

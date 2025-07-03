@@ -92,12 +92,14 @@ char* bus_enviar_msg_solicitar_instruccion(msg_process* process){
     int socket= bus_iniciar_cliente();
     response res;
     status status = bus_hsk_cpu_memoria(socket);
+
     if (status == OK)
     {
 
         enviar_estructura(process, OBTENER_INSTRUCCION, serializar_msg_process, socket);
 
         recibir_estructura(&res, deserialize_response, socket);
+        saludar("buscando instruccion"); 
         if (res.status == OK)
         {
             log_info(logger, "Intruccion obtenida por bus: %s",res.msj);
