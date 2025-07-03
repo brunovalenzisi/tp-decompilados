@@ -261,21 +261,12 @@ void agregar_proceso_cola_new(void *proceso)
     sem_post(&sem_hay_procesos_new);
 }
 void agregar_pcb_cola_ready(void *pcb) {
-    pthread_mutex_lock(&cola_ready->mx_cola);
-    queue_push(cola_ready->cola, (void*) pcb);
-    pthread_mutex_unlock(&cola_ready->mx_cola);
+    encolar_pcb_cola(cola_ready, (t_pcb*) pcb); 
     sem_post(&sem_hay_procesos_ready);
-    
 }
 
+
 /*Funciones relacionadas a planificadores*/
-int size_cola(t_cola * cola_estado)
-{
-    pthread_mutex_lock(&cola_estado->mx_cola);
-    int size = queue_size(cola_estado->cola);
-    pthread_mutex_unlock(&cola_estado->mx_cola);
-    return size; 
-}
 
 
 bool comparador_tamanio_proceso (void *a, void *b) {
