@@ -255,9 +255,7 @@ void inicializar_estructuras () {
 
 void agregar_proceso_cola_new(void *proceso)
 {
-    pthread_mutex_lock(&cola_new->mx_cola);
-    queue_push(cola_new->cola, (void*) proceso);
-    pthread_mutex_unlock(&cola_new->mx_cola);
+    encolar_proceso_cola(cola_new, (t_proceso*) proceso); 
     sem_post(&sem_hay_procesos_new);
 }
 void agregar_pcb_cola_ready(void *pcb) {
@@ -275,6 +273,8 @@ bool comparador_tamanio_proceso (void *a, void *b) {
 
     return un_pcb->size_archivo < otro_pcb->size_archivo;
 }
+
+
 
 void *_min_proceso_size_cola_new (void *a, void *b) 
 {
@@ -571,10 +571,9 @@ void pcb_recalcular_rafaga(t_pcb* pcb) {
     log_info(logger,"# (%d) Nueva rafaga estimada: %d",pcb->pid,pcb->rafaga_estimada);
 }
 
+
 void encolar_desalojo_fallido(t_pcb* pcb){
-pthread_mutex_lock(&cola_desalojos_fallidos->mx_cola);
-queue_push(cola_desalojos_fallidos->cola,pcb);
-pthread_mutex_unlock(&cola_desalojos_fallidos->mx_cola);
+    encolar_pcb_cola(cola_desalojos_fallidos, pcb);
 }
 
 

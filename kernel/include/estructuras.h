@@ -104,6 +104,21 @@ typedef bool (*puntero_funcion_bool)(t_list* l, bool (*)(void*));
         void encolar_proceso_cola(t_cola *cola, t_proceso *proceso);
         t_pcb *obtener_pcb_copia(t_cola *cola, int pos);
 
+
+        /// @brief Extrae un pcb de la cola dado algún criterio de comparación. 
+        /// @param cola 
+        /// @param criterio 
+        /// @return t_pcb *. No pertenecerá a la lista una vez utilizada esta función
         t_pcb * determinar_pcb_bajo_criterio (t_cola * cola, bool (*criterio) (void*, void *));
+        void agregar_proceso_cola_bajo_criterio (t_cola * cola, t_proceso * proceso, bool (*criterio)(void*, void *)); 
+        t_proceso * determinar_proceso_bajo_operacion(t_cola * cola, void* (*operacion)(void*, void*));
+
+        /// @brief Devuelve una copia del proceso perteneciente a la cola que contiene el dato a buscar. 
+        /// @param cola 
+        /// @param dato 
+        /// @param comparador función que comprueba si el dato pertenece al proceso. 
+        /// @return 
+        t_proceso * buscar_proceso_cola_contiene_dato (t_cola * cola, void * dato, bool (*comparador)(void *, void *) );
+
 
 #endif
