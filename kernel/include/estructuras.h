@@ -1,0 +1,109 @@
+#ifndef ESTRUCTURAS_H
+#define ESTRUCTURAS_H
+
+#include <utils/gutils.h>
+#include <commons/collections/list.h>
+#include <commons/collections/queue.h>
+
+typedef enum{
+    NEW,
+    READY,
+    EXECUTE,
+    BLOCKED,
+    SUSP_BLOCKED,
+    SUSP_READY,
+    FINISH
+}estado_proceso;
+
+typedef struct{
+    uint32_t tiempo_total_en_ejecucion;
+    uint32_t tiempo_total_bloqueado;
+    uint32_t tiempo_total_suspendido;
+    uint32_t tiempo_total_ready;
+
+}t_metricas;
+
+
+typedef struct
+{
+    uint32_t pid;
+    uint32_t pc;
+    uint32_t rafaga_estimada;
+    uint32_t tiempo_ejecucion_actual;
+    uint32_t time_stamp_inicio_ejecucion;
+    t_metricas* metricas;
+    uint8_t id_cpu; 
+    estado_proceso estado;
+} t_pcb;
+
+
+
+typedef struct
+{
+    char *nombre_archivo;
+    uint32_t size_archivo;
+    t_pcb *un_pcb;
+} t_proceso;
+
+
+typedef struct
+{
+    t_queue *cola;
+    pthread_mutex_t mx_cola;
+
+} t_cola;
+
+
+typedef struct
+{
+    t_list *lista;
+    pthread_mutex_t mx_lista;
+} t_lista;
+
+extern t_cola * cola_pruebas;
+
+typedef bool (*puntero_funcion_bool)(t_list* l, bool (*)(void*));
+
+        
+        /// @brief Evalúa si la cola está vacía.
+        /// @param cola 
+        bool cola_es_vacia(t_cola *cola);
+
+       /// @brief Remueve el pcb pasado por parámetro de la cola. 
+        // ES NECESARIO DECREMENTAR EL SEMÁFORO CONTADOR DE LA COLA DESPUÉS 
+        //     DE UTILIZAR ESTA FUNCIÓN
+        /// @param cola 
+        /// @param pcb 
+        void remover_pcb_cola_por_parametro(t_cola *cola, t_pcb *pcb);
+
+        /// @brief Evalúa si algún elemento de la cola cumple condition. 
+        /// @param cola 
+        /// @param condition 
+        bool cola_alguno_satisface(t_cola* cola, bool (*condition)(void*));
+
+        /// @brief Evalúa si TODOS los elementos de la cola cumplen condition.
+        /// @param cola 
+        /// @param condition 
+        bool cola_todos_satisfacen(t_cola* cola, bool (*condition)(void*));
+
+        /// @brief Evalúa el tamaño de la cola.
+        /// @param cola 
+        int size_cola(t_cola *cola);
+
+        // Funciones para PCB y Proceso
+
+        /// @brief saca el primer pcb que ingreso a la cola.
+        /// @brief ES NECESARIO DECREMENTAR EL SEMÁFORO CONTADOR UNA VEZ UTILIZADA LA FUNCIÓN 
+        /// @param cola 
+        /// @return el primer pcb que ingreso a la cola. 
+        t_pcb *desencolar_pcb_cola(t_cola *cola);
+
+
+        void encolar_pcb_cola(t_cola *cola, t_pcb *pcb);
+        t_proceso *desencolar_proceso_cola(t_cola *cola);
+        void encolar_proceso_cola(t_cola *cola, t_proceso *proceso);
+        t_pcb *obtener_pcb_copia(t_cola *cola, int pos);
+
+        t_pcb * determinar_pcb_bajo_criterio (t_cola * cola, bool (*criterio) (void*, void *));
+
+#endif

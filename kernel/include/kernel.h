@@ -1,6 +1,7 @@
 #ifndef KERNEL_H_
 #define KERNEL_H_
 #include <utils/gutils.h>
+#include "estructuras.h"
 #include <commons/collections/list.h>
 #include <commons/collections/queue.h>
 
@@ -10,49 +11,6 @@
 
 /*Respetar orden: 1-Estructuras, 2-Extern, 3..*/
 
-
-typedef enum{
-NEW,
-READY,
-EXECUTE,
-BLOCKED,
-SUSP_BLOCKED,
-SUSP_READY,
-FINISH
-}estado_proceso;
-
-typedef struct{
-uint32_t tiempo_total_en_ejecucion;
-uint32_t tiempo_total_bloqueado;
-uint32_t tiempo_total_suspendido;
-uint32_t tiempo_total_ready;
-
-}t_metricas;
-
-
-typedef struct
-{
-    uint32_t pid;
-    uint32_t pc;
-    uint32_t rafaga_estimada;
-    uint32_t tiempo_ejecucion_actual;
-    uint32_t time_stamp_inicio_ejecucion;
-    t_metricas* metricas;
-    uint8_t id_cpu; 
-    estado_proceso estado;
-} t_pcb;
-
-typedef struct
-{
-    char *nombre_archivo;
-    uint32_t size_archivo;
-    t_pcb *un_pcb;
-} t_proceso;
-
-
-
-
-
 typedef void *(*rutina_algoritmo_t)(void *arg);
 
 typedef struct {
@@ -61,7 +19,6 @@ typedef struct {
 }t_planificador;
 
 typedef struct {
-    // nombre_io -> t_queue *
     t_dictionary * dic; 
     pthread_mutex_t mx_dic; 
 
@@ -116,20 +73,6 @@ typedef struct
     uint32_t estado;
 
 } t_metricasEstadoCpu;
-
-typedef struct
-{
-    t_queue *cola;
-    pthread_mutex_t mx_cola;
-
-} t_cola;
-
-
-typedef struct
-{
-    t_list *lista;
-    pthread_mutex_t mx_lista;
-} t_lista;
 
 
 
@@ -200,7 +143,7 @@ void agregar_proceso_cola_new(void *proceso);
 
 
 /*Funciones relacionadas a planificadores*/
-int size_cola(t_cola *cola_estado);
+
 
 /*Funciones del largo plazo*/
 void agregar_pcb_cola_ready(void *pcb);
