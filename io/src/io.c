@@ -4,7 +4,7 @@ uint32_t tiempo_peticion_global;
 uint32_t pid_global; 
 pthread_mutex_t mx_global;
 
-static void serializar_string (void *estructura, t_paquete *paquete); 
+extern t_log* logger=NULL;
 static void set_variables(uint32_t tiempo, uint32_t pid);
 static uint32_t obtener_tiempo();
 static uint32_t obtener_pid (); 
@@ -31,18 +31,20 @@ static void * rutina_peticion(void *sock);
 }
 
 void handshake_kernel (t_io_args * args){
+    response enviado;
+    response recibido;
+    enviado.msj=args->nombre;
+    enviado.status=OK;
     
-    enviar_estructura((void*)args->nombre, MODULO_IO, serializar_string, args->socket);
-    status respuesta_kernel; 
-    recv(args->socket, &respuesta_kernel, sizeof(status), MSG_WAITALL);
-
+    enviar_estructura(&enviado, MODULO_IO, serializar_response, args->socket);
+    op_code respuesta_kernel=recibir_estructura(&recibido,deserialize_response,args->socket);
     switch (respuesta_kernel)
     {
-    case OK:
-        /* code */
+    case MODULO_IO:
+    log_info(logger,"Handshake realizado con éxito");
         break;
     
-    default: // fallo de conexión... elimino todo
+    default: 
         break;
     }
 
@@ -50,59 +52,29 @@ void handshake_kernel (t_io_args * args){
 }
 
 
-void cargar_estructuras() {
+void cargar_estructuras(char* nombre_io) {
     cargar_config(); 
+    logger=log_create("./logs/io_logs.log",nombre_io,true,io_config->log_level);
 }
 
 
-static void serializar_string(void *estructura, t_paquete *paquete) {
-    char **string = (char **)estructura;
-    uint32_t tamanio = strlen(*string) + 1;  // incluye el '\0'
 
-    agregar_a_paquete(paquete, &tamanio, sizeof(uint32_t)); // primero el tamaño
-    agregar_a_paquete(paquete, *string, tamanio);           // luego el contenido
-}
-
-
-static void * rutina_peticion (void *sock ) {
-    //casteo inicial....
-    int socket = *((int*)sock);
-    pthread_mutex_lock(&mx_global);
-    unsigned int tiempo_bloqueado = (unsigned int)obtener_tiempo();
-    uint32_t pid = obtener_pid();
-    pthread_mutex_unlock(&mx_global);
-    /*Inicio de IO: “## PID: <PID> - Inicio de IO - Tiempo: <TIEMPO_IO>”. */
-    usleep(tiempo_bloqueado);
-    op_code code= FIN_IO;
-    send(socket, &code, sizeof(op_code), 0);
-        //porque podríamos responder DESCONEXIÓN IO?
-
-    /*FIN IO: ## PID: <PID> - Fin de IO */
-    return NULL;  
-}
-
-void espera_peticiones(int socket) {
+void rutina_peticiones(int socket) {
+        msg_pid_io msg;
+        response res;
+        op_code code;
     while (1) {
-        pthread_t hilo_peticion;
-        op_code peticion_desde_kernel;
-        //reservo memoria para una variable 
-        msg_pid_io * p = malloc (sizeof(msg_pid_io));
-
-
-        recibir_estructura((void *) p, descerializar_msg_pid_io, socket);
-        // el tiempo se debe ir pisando con los nuevos valores que llegan 
-        set_variables (p->tiempo_peticion, p->pid);
-        free(p); 
-
-        if (pthread_create(&hilo_peticion, 0, rutina_peticion, (void*) &socket ) != 0) {
-            return; 
-        }   
-        if (pthread_join(hilo_peticion, NULL)!=0) {
-            return;
+        log_info(logger,"Esperando peticion");
+        code=recibir_estructura(&msg,descerializar_msg_pid_io,socket);
+        if(code==PETICION_IO){
+        log_info(logger,"## PID: (%d)  - Inicio de IO - Tiempo: %d",msg.pid,msg.tiempo_peticion);
+        usleep(msg.tiempo_peticion);
+        log_info(logger,"## PID: (%d)  - Fin de IO",msg.pid);
+        res.msj="IO realizado con exito";
+        res.status=OK;
+        enviar_estructura(&res,FIN_IO,serializar_response,socket);
         }
-
     }
-
 }
 
 static void set_variables (uint32_t tiempo, uint32_t pid){
@@ -126,4 +98,3 @@ static uint32_t obtener_tiempo() {
     uint32_t tiempo = tiempo_peticion_global;
     return tiempo;
 }
-

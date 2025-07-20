@@ -1,6 +1,7 @@
 #include "../include/kernel.h"
 #include "../include/plani_largo_plazo.h"
 #include "../include/plani_corto_plazo.h"
+#include "../include/plani_medio_plazo.h"
 #include "../include/syscalls.h"
 
 static pthread_t hilo_espera_por_consola_enter; 
@@ -45,10 +46,12 @@ int main(int argc, char* argv[]) {
     pthread_t hilo_planificador_largo_plazo;
     pthread_t hilo_planificador_corto_plazo;
     pthread_t hilo_planificador_mediano_plazo;
+    pthread_t hilo_servidor_io;
 
     //hilos de escucha nuevos cpu
     pthread_create(&hilo_escuchar_cnxs_cpu_dispatch, NULL,escuchar_cnxs_cpu_dispatch,NULL);   //hilo escuchar conexiones cpu_DISPATCH
     pthread_create(&hilo_escuchar_cnxs_cpu_interrupt, NULL,escuchar_cnxs_cpu_interrupt,NULL); //hilo escuchar conexiones cpu_INTERRUPT
+    pthread_create(&hilo_servidor_io, NULL,servidor_io,NULL); //hilo escuchar conexiones cpu_INTERRUPT
     //hilos de planificacion
     cargar_hilos_planificador(&hilo_planificador_corto_plazo,planificador_corto_plazo);
     cargar_hilos_planificador(&hilo_planificador_largo_plazo,planificador_largo_plazo);
@@ -78,5 +81,4 @@ int main(int argc, char* argv[]) {
 
     return 0;
 }
-
 

@@ -78,6 +78,7 @@ t_pcb * crear_pcb () {
     pthread_mutex_lock(&mx_pid_contador);
     pcb->pid=pid_contador;
     pid_contador++;
+    pcb->id_io=NULL;
     pthread_mutex_unlock(&mx_pid_contador);
     pcb->pc=0; 
     pcb->rafaga_estimada=k_config->est_inicial; 
@@ -131,6 +132,20 @@ t_pcb* tgp_buscar_pcb_por_id_cpu(t_tgp* tgp,uint32_t id_cpu){
 
     pthread_mutex_lock(&tgp->lista->mx_lista);
     t_pcb* pcb=lista_buscar(tgp->lista->lista,&id_cpu,tgp_comparar_id_cpu);
+    pthread_mutex_unlock(&tgp->lista->mx_lista);
+    return pcb;
+}
+
+bool tgp_comparar_io(void* parametro1,void* parametro2){
+     t_pcb* pcb  = (t_pcb*) parametro1; 
+     char* modulo = (char*) parametro2; 
+     return pcb->id_io==modulo;
+}
+
+t_pcb* tgp_buscar_pcb_por_io(t_tgp* tgp,char* modulo){
+
+    pthread_mutex_lock(&tgp->lista->mx_lista);
+    t_pcb* pcb=lista_buscar(tgp->lista->lista,modulo,tgp_comparar_io);
     pthread_mutex_unlock(&tgp->lista->mx_lista);
     return pcb;
 }
@@ -192,6 +207,9 @@ static void _destroy_list_mt (void *ptr) {
 
 void destruir_pcb (t_pcb * pcb) {
     if (pcb == NULL) return;
+    if(pcb->id_io!=NULL){
+        free(pcb->id_io);
+    }
     free(pcb->metricas);
     free(pcb);
 }
@@ -227,7 +245,7 @@ void inicializar_listas(){
     tabla_global_procesos=tgp_crear();
 }
 
-void inicializar_diccionarios () {
+void inicializar_diccionarios() {
     diccionario_io = (t_diccionario *) malloc (sizeof(t_diccionario));
     diccionario_io->dic = dictionary_create(); 
     pthread_mutex_init(&diccionario_io->mx_dic, NULL);
@@ -398,8 +416,15 @@ void escuchar_devoluciones_cpu(void* arg){
                 break;
 
             case FINALIZAR_PROCESO:
+                uint32_t time_stamp=clock_get_time_stamp();
                 msg_syscall_exit msg_exit;
                 recibir_estructura(&msg_exit,deserialize_msg_syscall_exit,socket_escucha);
+                t_pcb* pcb=tgp_buscar_pcb_por_pid(tabla_global_procesos,msg_exit.pid);
+                pcb->pc=msg_exit.pc;
+                uint64_t tiempo_ejecutado = clock_get_elapsed_time(time_stamp, pcb->time_stamp_inicio_ejecucion);
+                pcb->metricas->tiempo_total_en_ejecucion += tiempo_ejecutado;
+                pcb->tiempo_ejecucion_actual += tiempo_ejecutado;
+                cpu_liberar(pcb);
                 ejecutar_syscall_exit(msg_exit.pid,msg_exit.pc);
                 break;
 

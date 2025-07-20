@@ -309,6 +309,7 @@ void deserialize_interruption(void* buffer, interruption* interrupcion) {
 
     memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
     desplazamiento += sizeof(uint32_t);
+
     memcpy(&interrupcion->code, buffer + desplazamiento, tamanio);
     desplazamiento += tamanio;
 }

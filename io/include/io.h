@@ -18,7 +18,7 @@ typedef struct {
 t_io_args* crear_socket_conn (int argc, char *argv[]); 
 
 
-void cargar_estructuras(); 
-void espera_peticiones(int socket); 
+void cargar_estructuras(char* nombre_io); 
+void rutina_peticiones(int socket); 
 
 #endif

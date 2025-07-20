@@ -6,7 +6,7 @@ void cargar_config() {
     t_config * config = config_create("./io.config");
     io_config =(t_io_config*) malloc(sizeof(t_io_config));
     io_config->ip_kernel = string_duplicate(config_get_string_value(config, "IP_KERNEL"));
-    io_config->puerto_kernel = string_itoa(config_get_int_value(config, "PUERTO_KERNEL"));
+    io_config->puerto_kernel = string_duplicate(config_get_string_value(config, "PUERTO_KERNEL"));
     io_config->log_level = obtener_log_level(config_get_string_value(config, "LOG_LEVEL"));
     config_destroy(config);
 }

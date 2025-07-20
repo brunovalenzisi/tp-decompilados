@@ -39,6 +39,7 @@ typedef struct
     uint32_t time_stamp_inicio_ejecucion;
     t_metricas* metricas;
     uint8_t id_cpu; 
+    char*  id_io;
     estado_proceso estado;
 } t_pcb;
 
@@ -246,6 +247,7 @@ t_pcb* tgp_buscar_pcb_por_pid(t_tgp* tgp,uint32_t pid);
 t_pcb* tgp_buscar_pcb_por_id_cpu(t_tgp* tgp,uint32_t id_cpu);
 void tgp_eliminar_pcb(t_tgp* tgp,uint32_t pid);
 void tgp_loguear_metricas(t_tgp* tgp,uint32_t pid);
+t_pcb* tgp_buscar_pcb_por_io(t_tgp* tgp,char* modulo);
 char* cast_estado_proceso(estado_proceso estado);
 void pcb_cambiar_estado(t_pcb* pcb,estado_proceso nuevo_estado);
 void pcb_recalcular_rafaga(t_pcb* pcb);

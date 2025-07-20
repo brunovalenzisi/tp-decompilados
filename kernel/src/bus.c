@@ -27,6 +27,85 @@ status bus_hsk_kernel_memoria(int socket)
      }
 }
 
+status bus_enviar_proceso_a_io(uint32_t pid,uint32_t tiempo,int socket){
+   status code;
+          msg_pid_io msg = {
+            .pid=pid,
+            .tiempo_peticion=tiempo
+            };
+        
+        code=enviar_estructura(&msg,PETICION_IO, serializar_msg_pid_io, socket);
+    
+    return code;
+}
+
+status bus_enviar_msg_suspender_proceso(uint32_t pid)
+{   int socket= bus_iniciar_cliente();
+    response res;
+    status status = bus_hsk_kernel_memoria(socket);
+    if (status == OK)
+    {
+
+        msg_pid msg = {
+            .pid=pid
+            };
+
+        enviar_estructura(&msg,SUSPENDER_PROCESO, serializar_msg_pid, socket);
+        recibir_estructura(&res, deserialize_response, socket);
+        if (res.status == OK)
+        {
+            log_info(logger, "Proceso suspendido con exito en memoria");
+        }
+        else
+        {
+
+            log_error(logger,res.msj);
+        }
+    }
+    else
+    {
+
+        log_error(logger, "Hubo un error al conectar con memoria");
+    }
+    close(socket);
+    free(res.msj);
+    return res.status;
+}
+
+status bus_enviar_msg_reiniciar_proceso(uint32_t pid){
+
+   int socket= bus_iniciar_cliente();
+   response res;
+    status status = bus_hsk_kernel_memoria(socket);
+    if (status == OK)
+    {
+
+        msg_pid msg = {
+            .pid=pid
+            };
+
+        enviar_estructura(&msg,DESUSPENDER_PROCESO, serializar_msg_pid, socket);
+        recibir_estructura(&res, deserialize_response, socket);
+        if (res.status == OK)
+        {
+            log_info(logger, "Proceso reiniciado con exito en memoria");
+        }
+        else
+        {
+
+            log_error(logger,res.msj);
+        }
+    }
+    else
+    {
+
+        log_error(logger, "Hubo un error al conectar con memoria");
+    }
+    close(socket);
+    free(res.msj);
+    return res.status;
+}
+
 
 status bus_enviar_msg_iniciar_proceso(uint32_t pid,uint32_t tamanio,char* nombre)
 {   int socket= bus_iniciar_cliente();

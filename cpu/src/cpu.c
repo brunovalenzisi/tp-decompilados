@@ -189,7 +189,7 @@ status execute(msg_process *process, void *decoded_instruction, instruction_code
         break;
     case IC_IO:
         *mensaje_devolucion=malloc(sizeof(msg_syscall_io));
-        return ejecutar_io(decoded_instruction, mensaje_devolucion);
+        return ejecutar_io(decoded_instruction, *mensaje_devolucion);
         break;
     case IC_GOTO:
         return ejecutar_goto(decoded_instruction, process);
@@ -244,6 +244,7 @@ void devolver_proceso(op_code oc, void *mensaje_devolucion, msg_process *process
     msg_syscall_io* msg_io=(msg_syscall_io*)mensaje_devolucion;
     msg_io->pid=process->PID;
     msg_io->pc=process->PC;
+    log_info(logger,"pid: %d pc: %d modulo: %s tiempo: %d",msg_io->pid,msg_io->pc,msg_io->modulo,msg_io->tiempo);
     bus_devolver_proceso_a_kernel(oc,msg_io,socket_dispatch);
     free(msg_io->modulo);
     free(msg_io);

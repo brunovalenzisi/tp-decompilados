@@ -5,32 +5,42 @@
 
 
 typedef struct {
-    int socket;
-    bool ocupado;
-}t_connection_io;
+    char* nombre_io;
+    t_lista* instancias; // Lista de t_instancia_io*
+    t_cola* cola_procesos; // Cola común
+    int cantidad_instancias;
+    sem_t signal_hay_procesos_en_cola;
+    sem_t signal_hay_io_libre;
+    pthread_mutex_t mx_instancias;
+} t_io;
 
-//datos a almacenar en la cola_espera_pid, dentro del t_connection_io
+
 typedef struct {
-    char *nombre; //nombre_del io que estaba ocupado
-    bool *ocupado_socket; 
-    msg_pid_io *msg;
-    int *sock;
-}t_datos_queue_io; 
+    t_io* io_padre;
+    t_pcb* pcb_running;
+    int* socket;
+    bool is_running;
+    pthread_mutex_t mx_instancia;
+    sem_t signal_ejecutar_io;
+} t_instancia_io;
 
 
-extern int* sock_escucha_io; 
 
-void *servidor_io (void * arg);
-int * crear_socket_io ();
-void cerrar_server_io(int * sock);
-void * handshake_io(void *arg);
+typedef struct{
+    t_pcb* pcb;
+    uint32_t tiempo;
+}t_entrada_cola_io;
 
-void * simulacion_rutina (void *);
-//Rutina utilizada en algún hilo para main, el cuál va a entrar al diccioanrio
-//e intentar mandar a iniciar_io cada vez que llegue un proceso a la 
-//t_queue * 
-void * peticion_io (void *);
 
+
+
+void * handshake_io(int* socket_cliente);
+void *servidor_io ();
+void lanzar_timmer_suspension(t_pcb* pcb);
+void manejar_io(void* arg);
+void manejar_instancia_io(void* arg);
+void agregar_pcb_cola_susp_ready(void *pcb,bool in_head);
+void io_encolar_proceso(t_pcb* pcb, char* modulo, uint32_t tiempo);
 
 
 #endif

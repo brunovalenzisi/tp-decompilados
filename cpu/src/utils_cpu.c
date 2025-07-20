@@ -345,7 +345,9 @@ status ejecutar_init_proc(void* decoded_instruction,void* mensaje_devolucion){
 status ejecutar_io(void* decoded_instruction,void* mensaje_devolucion){
     IO_instruction* ins=(IO_instruction*)decoded_instruction;
     msg_syscall_io* msg=(msg_syscall_io*)mensaje_devolucion;
+    saludar(ins->dispositivo);
     msg->modulo=strdup(ins->dispositivo);
+    saludar(msg->modulo);
     msg->tiempo=ins->tiempo;
     free(ins->dispositivo);
     free(ins);
