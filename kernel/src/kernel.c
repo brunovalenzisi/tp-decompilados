@@ -139,7 +139,7 @@ t_pcb* tgp_buscar_pcb_por_id_cpu(t_tgp* tgp,uint32_t id_cpu){
 bool tgp_comparar_io(void* parametro1,void* parametro2){
      t_pcb* pcb  = (t_pcb*) parametro1; 
      char* modulo = (char*) parametro2; 
-     return pcb->id_io==modulo;
+     return strcmp(pcb->id_io, modulo) == 0;
 }
 
 t_pcb* tgp_buscar_pcb_por_io(t_tgp* tgp,char* modulo){

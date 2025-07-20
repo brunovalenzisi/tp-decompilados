@@ -63,7 +63,6 @@ void io_eliminar_instancia(t_io* io,t_instancia_io* instancia){
     io->cantidad_instancias--;
     }
    
-    saludar("aca");
     close(*instancia->socket);
     free(instancia->socket);
     sem_destroy(&instancia->signal_ejecutar_io);
@@ -270,8 +269,8 @@ void agregar_pcb_cola_susp_ready(void *pcb,bool in_head) {
 
 
 void terminar_procesos_asociados(t_io* io){
+
   t_pcb* pcb= tgp_buscar_pcb_por_io(tabla_global_procesos,io->nombre_io);
- 
     while(pcb!=NULL){
         ejecutar_syscall_exit(pcb->pid,pcb->pc);
         pcb=tgp_buscar_pcb_por_io(tabla_global_procesos,io->nombre_io);
@@ -358,6 +357,7 @@ void manejar_instancia_io(void* arg){
         sem_wait(&instancia->signal_ejecutar_io);
         t_entrada_cola_io* entrada= io_desencolar_proceso(instancia->io_padre);
         bus_enviar_proceso_a_io(entrada->pcb->pid,entrada->tiempo,*instancia->socket);
+        log_info(logger,"la pcb esta asociada a: %s",entrada->pcb->id_io);
         response res;
         op_code code=recibir_estructura(&res,deserialize_response,*instancia->socket);
         if(code==FIN_IO){
@@ -377,17 +377,8 @@ void manejar_instancia_io(void* arg){
             free(res.msj);
         }
         else{
-           saludar("entro por aca"); 
            io_reencolar_proceso(instancia->io_padre,entrada);
-           if(instancia->io_padre->cantidad_instancias<=1){ //no quedan instancias disponibles
-                terminar_procesos_asociados(instancia->io_padre);
-                io_eliminar(instancia->io_padre);
-           }
-          
-           io_eliminar_instancia(instancia->io_padre,instancia);
-           break;
         }
-            
         }
         else{
             pthread_mutex_lock(&instancia->io_padre->mx_instancias);
