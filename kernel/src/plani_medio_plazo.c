@@ -137,8 +137,9 @@ void pcb_suspender_proceso(t_pcb* pcb){
 
 void* rutina_hilo_timmer_suspension(void* arg){
      t_pcb* pcb = (t_pcb*) arg;
+     uint64_t snapshot=pcb->blocked_counter;
     usleep(k_config->tiempo_susp * 1000);
-    if(pcb->estado==BLOCKED){
+    if(pcb->estado==BLOCKED && pcb->blocked_counter==snapshot){
         pcb_suspender_proceso(pcb);
         sem_post(&signal_memoria_liberada);
     }
@@ -149,7 +150,7 @@ void* rutina_hilo_timmer_suspension(void* arg){
 
  void lanzar_timmer_suspension(t_pcb* pcb){
     pthread_t hilo_timmer;
-    pthread_create(&hilo_timmer, NULL,rutina_hilo_timmer_suspension,pcb);
+     pthread_create(&hilo_timmer, NULL,rutina_hilo_timmer_suspension,pcb);
      pthread_detach(hilo_timmer);
  }
 
@@ -263,7 +264,7 @@ void agregar_pcb_cola_susp_ready(void *pcb,bool in_head) {
     queue_push(cola_susp_ready->cola, (void*) pcb);
     }
     pthread_mutex_unlock(&cola_susp_ready->mx_cola);
-    sem_post(&sem_hay_procesos_new);
+    sem_post(&sem_activar_rutina_lp);
     
 }
 

@@ -40,6 +40,7 @@ typedef struct
     t_metricas* metricas;
     uint8_t id_cpu; 
     char*  id_io;
+    uint64_t blocked_counter;
     estado_proceso estado;
 } t_pcb;
 
@@ -175,7 +176,7 @@ extern t_diccionario * diccionario_io;
 
 
 
-extern sem_t sem_hay_procesos_new;
+extern sem_t sem_activar_rutina_lp;
 extern sem_t sem_hay_procesos_ready;
 extern sem_t sem_hay_procesos_exec; 
 extern sem_t sem_hay_procesos_blocked; 

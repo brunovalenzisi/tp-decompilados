@@ -41,7 +41,7 @@ static t_proceso  * sacar_ultimo_proceso_new(void) {
 static t_proceso * sacar_y_comparar_proceso (void)  {
     t_proceso * proceso = NULL;
     pthread_mutex_lock(&cola_new->mx_cola);
-    //sem_wait(&sem_hay_procesos_new);  comente esta linea por que haces el mismo wait antes de entrar a esta funcion (estaria repetido)
+    //sem_wait(&sem_activar_rutina_lp);  comente esta linea por que haces el mismo wait antes de entrar a esta funcion (estaria repetido)
 
     if (queue_size(cola_new->cola) == 1) {
         proceso = queue_pop(cola_new->cola);
@@ -85,7 +85,7 @@ static bool es_menor_en_cola_new(t_proceso *proceso_referencia) {
         if (otro_proceso->size_archivo < proceso_referencia->size_archivo) {
             queue_push(cola_new->cola, (void*) proceso_referencia);
             pthread_mutex_unlock(&cola_new->mx_cola);
-            sem_post(&sem_hay_procesos_new);
+            sem_post(&sem_activar_rutina_lp);
             return false;  // Hay uno más chico, no es el menor. Encoló en la cola devuelta 
         }
     }
@@ -192,7 +192,7 @@ static void iniciar_proceso (void (*puntero_funcion) (void *), void * proceso_pa
                         memoria_disponible=true;
                     }
                 pthread_mutex_unlock(&mx_check_memoria);
-                sem_post(&sem_hay_procesos_new);
+                sem_post(&sem_activar_rutina_lp);
                 break;
         }
 
@@ -206,7 +206,7 @@ void* rutina_pmcp(void *arg){
     sem_wait (&sem_iniciar_planificador_largo_plazo);
     while (1) {
         log_info(logger,"Nuevo ciclo de planificacion LP PCMP");
-        sem_wait(&sem_hay_procesos_new); 
+        sem_wait(&sem_activar_rutina_lp); 
         if(cola_sr_vacia()){
         sem_post(&sem_cola_vacia_sr);
         }
@@ -229,7 +229,7 @@ void* rutina_fifo(void *arg) {
         sem_wait(&sem_iniciar_planificador_largo_plazo);
     while (1)
     {   log_info(logger,"Esperando proceso en NEW...");
-        sem_wait(&sem_hay_procesos_new); 
+        sem_wait(&sem_activar_rutina_lp); 
         log_info(logger,"Nuevo ciclo de planificacion LP FIFO");
         /*Con el semáforo binario me fijo que la cola de suspended esté vacía*/
         //agregar funcion para postear sem_cola_vacia_sr chequeando la cola
@@ -267,11 +267,11 @@ static void  agregar_proceso_cola_new_en_head(void *proceso_parametro) {
     pthread_mutex_lock(&cola_new->mx_cola);
     if (queue_is_empty(cola_new->cola)) {
         queue_push(cola_new->cola, (void *)proceso);
-        sem_post(&sem_hay_procesos_new);
+        sem_post(&sem_activar_rutina_lp);
         pthread_mutex_unlock(&cola_new->mx_cola);
     }else {
         list_add_sorted(cola_new->cola->elements, (void *) proceso, _has_pid_smaller_than);
-        sem_post(&sem_hay_procesos_new);
+        sem_post(&sem_activar_rutina_lp);
         pthread_mutex_unlock(&cola_new->mx_cola);
     }
 

@@ -1,6 +1,7 @@
 #include "../include/kernel.h"
 #include "../include/syscalls.h"
 #include "../include/clock.h"
+#include "../include/plani_medio_plazo.h"
 
 /*Defino valores iniciales de variables globales*/
 t_kernel_config * k_config = NULL;
@@ -24,7 +25,7 @@ t_diccionario * diccionario_io = NULL;
 
 
 sem_t sem_iniciar_planificador_largo_plazo; 
-sem_t sem_hay_procesos_new; 
+sem_t sem_activar_rutina_lp; 
 sem_t sem_hay_procesos_ready;
 sem_t sem_hay_procesos_exec; 
 sem_t sem_hay_procesos_blocked; 
@@ -79,6 +80,7 @@ t_pcb * crear_pcb () {
     pcb->pid=pid_contador;
     pid_contador++;
     pcb->id_io=NULL;
+    pcb->blocked_counter=0;
     pthread_mutex_unlock(&mx_pid_contador);
     pcb->pc=0; 
     pcb->rafaga_estimada=k_config->est_inicial; 
@@ -138,8 +140,13 @@ t_pcb* tgp_buscar_pcb_por_id_cpu(t_tgp* tgp,uint32_t id_cpu){
 
 bool tgp_comparar_io(void* parametro1,void* parametro2){
      t_pcb* pcb  = (t_pcb*) parametro1; 
-     char* modulo = (char*) parametro2; 
-     return strcmp(pcb->id_io, modulo) == 0;
+     char* modulo = (char*) parametro2;
+        if(pcb->id_io!=NULL && modulo != NULL){
+     return  strcmp(pcb->id_io, modulo) == 0;
+        }
+        else {
+            return false;
+        }
 }
 
 t_pcb* tgp_buscar_pcb_por_io(t_tgp* tgp,char* modulo){
@@ -257,7 +264,7 @@ void inicializar_estructuras () {
     inicializar_listas();
     inicializar_diccionarios();
     
-    sem_init(&sem_hay_procesos_new, 0, 0); 
+    sem_init(&sem_activar_rutina_lp, 0, 0); 
     sem_init(&sem_hay_procesos_ready, 0, 0);
     sem_init(&sem_hay_procesos_exec, 0, 0); 
     sem_init(&sem_hay_procesos_suspended_ready, 0, 0); 
@@ -276,7 +283,7 @@ void agregar_proceso_cola_new(void *proceso)
     pthread_mutex_lock(&cola_new->mx_cola);
     queue_push(cola_new->cola, (void*) proceso);
     pthread_mutex_unlock(&cola_new->mx_cola);
-    sem_post(&sem_hay_procesos_new);
+    sem_post(&sem_activar_rutina_lp);
 }
 void agregar_pcb_cola_ready(void *pcb) {
     pthread_mutex_lock(&cola_ready->mx_cola);
@@ -589,6 +596,10 @@ void pcb_cambiar_estado(t_pcb* pcb,estado_proceso nuevo_estado){
      char* char_nuevo_estado=cast_estado_proceso(nuevo_estado);
      log_info(logger, "## (%d) Pasa del estado %s al estado %s",pcb->pid,char_estado_anterior,char_nuevo_estado);
      pcb->estado=nuevo_estado;
+     if(nuevo_estado==BLOCKED){
+        pcb->blocked_counter++;
+        lanzar_timmer_suspension(pcb);
+     }
 
 }
 

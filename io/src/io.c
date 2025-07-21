@@ -68,7 +68,7 @@ void rutina_peticiones(int socket) {
         code=recibir_estructura(&msg,descerializar_msg_pid_io,socket);
         if(code==PETICION_IO){
         log_info(logger,"## PID: (%d)  - Inicio de IO - Tiempo: %d",msg.pid,msg.tiempo_peticion);
-        usleep(msg.tiempo_peticion);
+        usleep(msg.tiempo_peticion*1000);
         log_info(logger,"## PID: (%d)  - Fin de IO",msg.pid);
         res.msj="IO realizado con exito";
         res.status=OK;
