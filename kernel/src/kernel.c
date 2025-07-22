@@ -26,12 +26,11 @@ t_diccionario * diccionario_io = NULL;
 
 sem_t sem_iniciar_planificador_largo_plazo; 
 sem_t sem_activar_rutina_lp; 
+sem_t sem_hay_cpu_disponible; 
 sem_t sem_hay_procesos_ready;
 sem_t sem_hay_procesos_exec; 
 sem_t sem_hay_procesos_blocked; 
 sem_t sem_hay_procesos_suspended_ready; 
-sem_t sem_cola_vacia_sr; 
-sem_t sem_hay_cpu_disponible; 
 pthread_cond_t signal_memoria_liberada; 
 
 
@@ -73,12 +72,13 @@ metricas->tiempo_total_suspendido=0;
 return metricas;
 }
 
-t_pcb * crear_pcb () {
+t_pcb * crear_pcb (uint32_t tamanio_proceso) {
     t_pcb *pcb = (t_pcb*) malloc (sizeof(t_pcb));
     pcb->metricas=metricas_crear();
     pthread_mutex_lock(&mx_pid_contador);
     pcb->pid=pid_contador;
     pid_contador++;
+    pcb->tamanio_proceso=tamanio_proceso;
     pcb->id_io=NULL;
     pcb->blocked_counter=0;
     pthread_mutex_unlock(&mx_pid_contador);
@@ -180,7 +180,7 @@ t_proceso * crear_proceso(char *nombre_archivo, uint32_t tamanio_archivo){
     t_proceso * proceso = malloc(sizeof(t_proceso));
     proceso->nombre_archivo= strdup(nombre_archivo); 
     proceso->size_archivo = tamanio_archivo; 
-    proceso->un_pcb = crear_pcb();
+    proceso->un_pcb = crear_pcb(tamanio_archivo);
     return proceso;
 } 
 
@@ -268,7 +268,6 @@ void inicializar_estructuras () {
     sem_init(&sem_hay_procesos_ready, 0, 0);
     sem_init(&sem_hay_procesos_exec, 0, 0); 
     sem_init(&sem_hay_procesos_suspended_ready, 0, 0); 
-    sem_init(&sem_cola_vacia_sr, 0, 0);
     sem_init(&sem_iniciar_planificador_largo_plazo, 0, 0);
     sem_init(&sem_hay_cpu_disponible, 0, 0);
     pthread_cond_init (&signal_memoria_liberada,NULL);

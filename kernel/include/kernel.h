@@ -31,7 +31,7 @@ uint32_t tiempo_total_ready;
 
 
 typedef struct
-{
+{   uint32_t tamanio_proceso;
     uint32_t pid;
     uint32_t pc;
     uint32_t rafaga_estimada;
@@ -188,7 +188,6 @@ extern pthread_cond_t signal_memoria_liberada;
 /*Semáforo binario de Suspended Ready
 1-- Si la cola está vacía
 0 -- si al menos tiene un proceso*/
-extern sem_t sem_cola_vacia_sr; 
 
 void incrementar_pid_contador(); 
 
@@ -222,7 +221,7 @@ int cargar_hilos_planificador (pthread_t* hilo, t_planificador* planificador) ;
 
 /* declaraciones funciones de proceso -- pcb */
 t_proceso * crear_proceso(char *nombre_archivo, uint32_t tamanio_archivo); 
-t_pcb * crear_pcb(); 
+t_pcb * crear_pcb(uint32_t tamanio_proceso); 
 t_pcb* extraer_pcb_y_destruir_proceso(t_proceso* proceso);
 /*Solo puede ser utilizada una vez terminado todo el procedimiento de finalizar proceso*/
 void destruir_pcb(t_pcb *pcb);

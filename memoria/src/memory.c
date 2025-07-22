@@ -120,13 +120,25 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
 
             case SUSPENDER_PROCESO:
             case FINALIZAR_PROCESO:
+            case DESUSPENDER_PROCESO:
             case DUMP_MEMORIA: {
                 msg_pid pid_msg;
                 response res;
                 recibir_payload(&pid_msg,deserializar_msg_pid,args->cliente_fd);
                 //recibir_estructura(&pid_msg, deserializar_msg_pid, args->cliente_fd);
-                if (codigo_operacion == SUSPENDER_PROCESO)
+                if (codigo_operacion == SUSPENDER_PROCESO){
                     suspender_proceso(pid_msg.pid);
+                    res.msj="Proceso suspendido con exito";
+                    res.status=OK;
+                    enviar_estructura(&res,SUSPENDER_PROCESO, serializar_response,args->cliente_fd);
+                }
+                else if (codigo_operacion == DESUSPENDER_PROCESO){
+                    // implementar desuspender_proceso 
+                    res.msj="Proceso reiniciado con exito en memoria";
+                    res.status=OK;
+                    enviar_estructura(&res,DESUSPENDER_PROCESO, serializar_response,args->cliente_fd);
+                }
+                
                 else if (codigo_operacion == FINALIZAR_PROCESO){
 
                     finalizar_proceso(pid_msg.pid);

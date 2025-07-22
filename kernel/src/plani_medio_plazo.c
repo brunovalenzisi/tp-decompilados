@@ -256,6 +256,7 @@ void *handshake_io (int* socket_cliente) {
 }
 
 void agregar_pcb_cola_susp_ready(void *pcb,bool in_head) {
+    saludar("agregando a cola susp ready");
     pthread_mutex_lock(&cola_susp_ready->mx_cola);
     if(in_head){
         list_add_in_index(cola_susp_ready->cola->elements, 0, pcb);

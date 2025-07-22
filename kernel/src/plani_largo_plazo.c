@@ -1,4 +1,5 @@
 #include "../include/plani_largo_plazo.h"
+#include "../include/plani_medio_plazo.h"
 #include "../include/bus.h"
 #include "../include/kernel.h"
 
@@ -29,6 +30,32 @@ static t_proceso * desencolar_cola_new (void){
     /*log_info solo esta de prueba... después eliinarlo  (ya esta resuelto en los logs obligatorios)*/
     return proceso;
 }
+
+
+bool es_proceso_mas_chico(void* a,void* b){
+t_pcb* pcb_a=(t_pcb*)a;
+t_pcb* pcb_b=(t_pcb*)b;
+return pcb_a->tamanio_proceso < pcb_b->tamanio_proceso;
+}
+
+t_pcb*  desencolar_cola_susp_ready(char* mode){
+    t_pcb* pcb=NULL;
+    if(strcmp(mode,"FIFO")==0){
+    pthread_mutex_lock(&cola_susp_ready->mx_cola);
+    pcb=queue_pop(cola_susp_ready->cola);
+    pthread_mutex_unlock(&cola_susp_ready->mx_cola);
+    }
+    else {
+           pthread_mutex_lock(&cola_susp_ready->mx_cola);
+           list_sort(cola_susp_ready->cola->elements,es_proceso_mas_chico);
+           pcb=queue_pop(cola_susp_ready->cola);
+           pthread_mutex_unlock(&cola_susp_ready->mx_cola);
+
+    }
+
+return pcb;
+}
+
 
 /*La cola ya está protegida por mutex desde la función que lo utiliza*/
 static t_proceso  * sacar_ultimo_proceso_new(void) {
@@ -199,6 +226,33 @@ static void iniciar_proceso (void (*puntero_funcion) (void *), void * proceso_pa
 }
 
 
+static void reiniciar_proceso (t_pcb* pcb_suspendida) {
+    status cod = bus_enviar_msg_reiniciar_proceso(pcb_suspendida->pid);
+        
+        switch (cod)
+        {
+            case OK:
+                pcb_cambiar_estado(pcb_suspendida,READY);
+                agregar_pcb_cola_ready(pcb_suspendida);
+                break;
+            
+            default: /*no se aceptó el proceso...*/
+
+                pthread_mutex_lock(&mx_check_memoria);
+                agregar_pcb_cola_susp_ready(pcb_suspendida,true);
+                memoria_disponible=false;
+                    while(!memoria_disponible){
+                        pthread_cond_wait(&signal_memoria_liberada,&mx_check_memoria);
+                        memoria_disponible=true;
+                    }
+                pthread_mutex_unlock(&mx_check_memoria);
+                sem_post(&sem_activar_rutina_lp);
+                break;
+        }
+
+}
+
+
 
 
 
@@ -207,11 +261,7 @@ void* rutina_pmcp(void *arg){
     while (1) {
         log_info(logger,"Nuevo ciclo de planificacion LP PCMP");
         sem_wait(&sem_activar_rutina_lp); 
-        if(cola_sr_vacia()){
-        sem_post(&sem_cola_vacia_sr);
-        }
-        sem_wait(&sem_cola_vacia_sr);
-        
+       if(cola_sr_vacia()){
         /*sacó el último que llego y me fijo si es de menor tamaño que el resto*/
         t_proceso * proceso = sacar_y_comparar_proceso(); 
 
@@ -219,7 +269,11 @@ void* rutina_pmcp(void *arg){
         if( proceso != NULL) {
             iniciar_proceso(agregar_proceso_cola_new, proceso); 
         }
-       
+       }
+       else{
+         t_pcb* pcb_suspendida=desencolar_cola_susp_ready("PCMP");
+         reiniciar_proceso(pcb_suspendida);
+       }
     
     }
     return NULL; 
@@ -234,24 +288,14 @@ void* rutina_fifo(void *arg) {
         /*Con el semáforo binario me fijo que la cola de suspended esté vacía*/
         //agregar funcion para postear sem_cola_vacia_sr chequeando la cola
         if(cola_sr_vacia()){
-        sem_post(&sem_cola_vacia_sr);
-        }
-        sem_wait(&sem_cola_vacia_sr);
- 
         t_proceso *proceso = desencolar_cola_new(); 
-        /*Ya tengo el proceso debo intentar inicializarlo*/
-        /*
-            1- agrego a paquete y mando solo un uint32_t -> tamanio_archivo
-            2- me quedo esperando la respuesta
-            3- si ok, agrego los otros dos datos a paquete y 
-            finalizo conexión
-            4-saco el pcb del proceso, destruyo proceso en kernel
-            5-agrego pcb a cola ready
-            6-incremento semaforo binario para que otro hilo
-            pueda seguir trabajando 
-        */
-       iniciar_proceso(agregar_proceso_cola_new_en_head,proceso);
+        iniciar_proceso(agregar_proceso_cola_new_en_head,proceso);
+        }
+        else{
+            t_pcb* pcb_suspendida=desencolar_cola_susp_ready("FIFO");
+            reiniciar_proceso(pcb_suspendida);
 
+        }
     }
     return NULL; 
 }
