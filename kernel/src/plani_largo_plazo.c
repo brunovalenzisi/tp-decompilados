@@ -7,7 +7,6 @@ static void  agregar_proceso_cola_new_en_head(void *proceso_parametro);
 static bool _has_pid_smaller_than(void *a, void *b);
 static void* _return_pid_higher_than (void *a, void *b); 
 static bool es_menor_en_cola_new(t_proceso *proceso_referencia); 
-static t_proceso * desencolar_cola_new (void); 
 static t_proceso * sacar_y_comparar_proceso(void); 
 static t_proceso * sacar_ultimo_proceso_new(void);
 static void iniciar_proceso (void (*puntero_funcion) (void *), void * proceso_parametro);
@@ -151,12 +150,13 @@ void* rutina_fifo(void *arg) {
             log_info(logger,"Nuevo ciclo de planificacion LP FIFO");
             /*Con el semáforo binario me fijo que la cola de suspended esté vacía*/
             //agregar funcion para postear sem_cola_vacia_sr chequeando la cola
+            t_proceso *proceso = desencolar_proceso_cola(cola_new); 
+   
             if(cola_sr_vacia()){
                 sem_post(&sem_cola_vacia_sr);
             }
             sem_wait(&sem_cola_vacia_sr);
     
-            t_proceso *proceso = desencolar_proceso_cola(cola_new); 
             /*Ya tengo el proceso debo intentar inicializarlo*/
             /*
                 1- agrego a paquete y mando solo un uint32_t -> tamanio_archivo

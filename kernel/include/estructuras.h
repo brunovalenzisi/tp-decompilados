@@ -88,7 +88,11 @@ typedef bool (*puntero_funcion_bool)(t_list* l, bool (*)(void*));
 
         /// @brief Evalúa el tamaño de la cola.
         /// @param cola 
-        int size_cola(t_cola *cola);
+        int size_cola(t_cola *cola);    
+
+        /// @brief Destruye la cola y libera el mutex de la estructura t_cola *
+        /// @param cola 
+        void destruir_cola (t_cola * cola);
 
         // Funciones para PCB y Proceso
 

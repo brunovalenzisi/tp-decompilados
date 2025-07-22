@@ -42,6 +42,13 @@ int size_cola(t_cola * cola)
     return size; 
 }
 
+void destruir_cola (t_cola * cola) {
+    pthread_mutex_lock(&cola->mx_cola);
+    queue_destroy(cola->cola); 
+    pthread_mutex_unlock(&cola->mx_cola);
+    pthread_mutex_destroy(&cola->mx_cola);
+    free(cola); 
+}
 
 /*----------------------------- FUNCIONES ESTRUCTURAS ---------------------------------*/
 
