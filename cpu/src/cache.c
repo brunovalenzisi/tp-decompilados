@@ -67,18 +67,29 @@ uint32_t cache_devolver_numero_marco(t_cache* cache, uint32_t numero_pagina, uin
 }
 
 t_entrada_cache* cache_buscar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t pid) {
-    if(cache->cantidad_entradas==0){return NULL;}
+    t_entrada_cache* entrada=NULL;
+    if(cache->cantidad_entradas!=0){
     for (int i = 0; i < cache->cantidad_entradas; i++) {
         if (cache->bitmap[i]) {
             if (cache->entradas[i].numero_pagina == numero_pagina && cache->entradas[i].pid == pid) {
                 cache->counter_hit_total++;
                 cache->entradas[i].counter_hit++;
                 cache->entradas[i].accedido = true;
-                return &cache->entradas[i];
+                entrada = &cache->entradas[i];
             }
         }
     }
-    return NULL;
+    }
+    if(entrada!=NULL){
+        log_info(logger,"## PID: (%d) - CACHE HIT - pagina: %d",pid,numero_pagina);
+    }
+    else{
+
+        log_info(logger,"## PID: (%d) - CACHE MISS - pagina: %d",pid,numero_pagina);
+
+    }
+
+    return entrada;
 }
 
 char* cache_copiar_bytes(t_cache* cache, uint32_t numero_pagina, uint32_t pid, uint32_t byte_inicio, uint32_t offset) {
@@ -187,7 +198,7 @@ void cache_reemplazar_pagina(t_cache* cache, t_entrada_cache* nueva_entrada) {
 
 void cache_agregar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t numero_marco, char* buffer, uint32_t pid) {
 
-   
+    log_info(logger,"## PID: (%d) - CACHE ADD - Pagina: %d",pid,numero_pagina);
     t_entrada_cache nueva_entrada;
     nueva_entrada.numero_pagina = numero_pagina;
     nueva_entrada.numero_marco = numero_marco;
@@ -235,7 +246,9 @@ void cache_desalojar_proceso(t_cache* cache, uint32_t pid) {
         if (cache->bitmap[i] && cache->entradas[i].pid == pid) {
             t_entrada_cache* entrada = &cache->entradas[i];
             if (entrada->dirty) {
+                log_info(logger,"## PID: (%d) - Memory Update - Pagina: %d - Frame: %d ",pid,entrada->numero_pagina,entrada->numero_marco);
                 cache_actualizar_memoria(cache, entrada);
+
             }
             cache_eliminar_entrada(cache, i);
         }

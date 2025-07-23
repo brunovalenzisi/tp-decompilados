@@ -100,7 +100,7 @@ bool tlb_comparar_pagina_virtual(void *elemento, void *contexto)
     return entrada->pagina_virtual == *pagina_buscada;
 }
 
-t_entrada_tlb* tlb_buscar_entrada(t_tlb* tlb, uint32_t direccion) {
+t_entrada_tlb* tlb_buscar_entrada(t_tlb* tlb, uint32_t direccion,uint32_t pid) {
     if(tlb->cantidad_entradas==0){return NULL;}
     t_entrada_tlb* encontrada = NULL;
 
@@ -113,6 +113,11 @@ t_entrada_tlb* tlb_buscar_entrada(t_tlb* tlb, uint32_t direccion) {
                 break;  
             }
         }
+    }
+    if(encontrada!=NULL){
+        log_info(logger,"## PID: (%d) - TLB HIT - Pagina: %d",pid,direccion);
+    }else{
+        log_info(logger,"## PID: (%d) - TLB MISS - Pagina: %d",pid,direccion);
     }
 
     return encontrada;

@@ -73,6 +73,9 @@ t_pcb* check_desalojo(t_pcb* pcb_nuevo) {
 
     list_iterator_destroy(iterador);
     pthread_mutex_unlock(&tabla_global_procesos->lista->mx_lista);
+    if(candidato!=NULL){
+        log_info(logger,"## (%d) - Desalojado por SRT",candidato->pid);
+    }
 
     return candidato;
 }

@@ -1,6 +1,7 @@
 #include "../include/plani_largo_plazo.h"
 #include "../include/plani_medio_plazo.h"
 #include "../include/bus.h"
+#include "../include/clock.h"
 #include "../include/kernel.h"
 
 /*funciones que solo el planificador largo plazo tiene permitido hacer*/
@@ -205,7 +206,8 @@ static void iniciar_proceso (void (*puntero_funcion) (void *), void * proceso_pa
         {
             case OK:
                 t_pcb * pcb_a_ready =  extraer_pcb_y_destruir_proceso(proceso);
-                pcb_a_ready->estado=READY;
+                pcb_a_ready->metricas->tiempo_total_new=clock_get_elapsed_time(clock_get_time_stamp(),pcb_a_ready->metricas->timestamp_inicio_new);
+                pcb_cambiar_estado(pcb_a_ready,READY);
                 agregar_pcb_cola_ready((void*) pcb_a_ready);
                 break;
             
@@ -288,7 +290,7 @@ void* rutina_fifo(void *arg) {
         /*Con el semáforo binario me fijo que la cola de suspended esté vacía*/
         //agregar funcion para postear sem_cola_vacia_sr chequeando la cola
         if(cola_sr_vacia()){
-        t_proceso *proceso = desencolar_cola_new(); 
+        t_proceso *proceso = desencolar_cola_new();
         iniciar_proceso(agregar_proceso_cola_new_en_head,proceso);
         }
         else{

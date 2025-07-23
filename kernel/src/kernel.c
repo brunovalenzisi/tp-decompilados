@@ -67,8 +67,16 @@ t_metricas* metricas_crear(){
 t_metricas* metricas=malloc(sizeof(t_metricas));
 metricas->tiempo_total_bloqueado=0;
 metricas->tiempo_total_en_ejecucion=0;
+metricas->tiempo_total_sb=0;
+metricas->tiempo_total_new=0;
+metricas->tiempo_total_sr=0;
 metricas->tiempo_total_ready=0;
 metricas->tiempo_total_suspendido=0;
+metricas->timestamp_inicio_blocked=0;
+metricas->timestamp_inicio_ready=0;
+metricas->timestamp_inicio_sb=0;
+metricas->timestamp_inicio_sr=0;
+metricas->timestamp_inicio_new=0;
 return metricas;
 }
 
@@ -172,7 +180,15 @@ void tgp_loguear_metricas(t_tgp* tgp,uint32_t pid){
     pthread_mutex_lock(&tgp->lista->mx_lista);
     t_pcb* pcb=lista_buscar(tgp->lista->lista,&pid,tgp_comparar_pid);
     pthread_mutex_unlock(&tgp->lista->mx_lista);
-    log_info(logger,"# (%d) Tiempo total en ejecucion: %d", pcb->pid,pcb->metricas->tiempo_total_en_ejecucion);    
+    log_info(logger,"-----------------------------Metricas proceso (%d)-----------------------------",pcb->pid);
+    log_info(logger,"# (%d) Tiempo total en EXECUTE: %d", pcb->pid,pcb->metricas->tiempo_total_en_ejecucion);    
+    log_info(logger,"# (%d) Tiempo total en NEW: %d", pcb->pid,pcb->metricas->tiempo_total_new);    
+    log_info(logger,"# (%d) Tiempo total en READY: %d", pcb->pid,pcb->metricas->tiempo_total_ready);    
+    log_info(logger,"# (%d) Tiempo total en BLOCKED: %d", pcb->pid,pcb->metricas->tiempo_total_bloqueado);    
+    log_info(logger,"# (%d) Tiempo total en SUSPENDIDO-READY: %d", pcb->pid,pcb->metricas->tiempo_total_sr);    
+    log_info(logger,"# (%d) Tiempo total en SUSPENDIDO-BLOCKED: %d", pcb->pid,pcb->metricas->tiempo_total_sb);    
+    log_info(logger,"# (%d) Tiempo total en SUSPENDIDO: %d", pcb->pid,pcb->metricas->tiempo_total_suspendido);    
+    log_info(logger,"-------------------------------------------------------------------------------");
 }
 
 t_proceso * crear_proceso(char *nombre_archivo, uint32_t tamanio_archivo){
@@ -561,7 +577,8 @@ void *escuchar_cnxs_cpu_interrupt()
 uint32_t inicializar_proceso(char * archivo_pseudo, uint32_t tamanio_proceso) {
     t_proceso *proceso = crear_proceso(archivo_pseudo, tamanio_proceso);
     tgp_agregar_pcb(tabla_global_procesos,proceso->un_pcb);
-    agregar_proceso_cola_new (proceso); 
+    proceso->un_pcb->metricas->timestamp_inicio_new=clock_get_time_stamp();
+    agregar_proceso_cola_new (proceso);
     return proceso->un_pcb->pid;
 }
 
@@ -590,9 +607,57 @@ int cargar_hilos_planificador (pthread_t* hilo, t_planificador* planificador) {
     return 0; //caso exito
 }
 
+
+void actualizar_metricas(t_pcb* pcb,estado_proceso nuevo_estado){
+    uint64_t timestamp=clock_get_time_stamp();
+    switch (nuevo_estado)
+    {
+    case BLOCKED:
+        pcb->metricas->timestamp_inicio_blocked=timestamp;
+        break;
+    case READY:
+        pcb->metricas->timestamp_inicio_ready=timestamp;
+        if(pcb->estado==SUSP_READY){
+            pcb->metricas->tiempo_total_sr+=clock_get_elapsed_time(timestamp,pcb->metricas->timestamp_inicio_sr);
+            pcb->metricas->tiempo_total_suspendido+=clock_get_elapsed_time(timestamp,pcb->metricas->timestamp_inicio_sr);
+        }
+        else if(pcb->estado==BLOCKED){
+            pcb->metricas->tiempo_total_bloqueado+=clock_get_elapsed_time(timestamp,pcb->metricas->timestamp_inicio_blocked);
+        }
+        break;
+        
+    case SUSP_BLOCKED:
+        pcb->metricas->timestamp_inicio_sb=timestamp;
+        pcb->metricas->tiempo_total_bloqueado+=clock_get_elapsed_time(timestamp,pcb->metricas->timestamp_inicio_blocked);
+        break;
+    case SUSP_READY:
+        pcb->metricas->timestamp_inicio_sr=timestamp;
+        pcb->metricas->tiempo_total_sb+=clock_get_elapsed_time(timestamp,pcb->metricas->timestamp_inicio_sb);
+        pcb->metricas->tiempo_total_suspendido+=clock_get_elapsed_time(timestamp,pcb->metricas->timestamp_inicio_sb);
+        break;
+    case EXECUTE:
+        pcb->metricas->tiempo_total_ready+=clock_get_elapsed_time(timestamp,pcb->metricas->timestamp_inicio_ready);
+        break;
+    case FINISH:
+        if(pcb->estado==BLOCKED  ){
+         pcb->metricas->tiempo_total_bloqueado+=clock_get_elapsed_time(timestamp,pcb->metricas->timestamp_inicio_blocked);
+
+        }
+        else if(pcb->estado==SUSP_BLOCKED){
+         pcb->metricas->tiempo_total_sb+=clock_get_elapsed_time(timestamp,pcb->metricas->timestamp_inicio_sb);
+         pcb->metricas->tiempo_total_bloqueado+=clock_get_elapsed_time(timestamp,pcb->metricas->timestamp_inicio_sb);
+        }
+        
+        break;
+   
+    }
+}
+
+
 void pcb_cambiar_estado(t_pcb* pcb,estado_proceso nuevo_estado){
      char* char_estado_anterior=cast_estado_proceso(pcb->estado);
      char* char_nuevo_estado=cast_estado_proceso(nuevo_estado);
+     actualizar_metricas(pcb,nuevo_estado);
      log_info(logger, "## (%d) Pasa del estado %s al estado %s",pcb->pid,char_estado_anterior,char_nuevo_estado);
      pcb->estado=nuevo_estado;
      if(nuevo_estado==BLOCKED){

@@ -31,6 +31,9 @@ bool check_interrumpido(){
 pthread_mutex_lock(&mx_interrumpido);
 retorno=interrumpido;
 pthread_mutex_unlock(&mx_interrumpido);
+if(retorno){
+    log_info(logger,"Llega interrupcion al puerto interrupt");
+}
 return retorno;
 }
 
@@ -63,7 +66,7 @@ void handshakeKernel(char *id_cpu, int socketKI, int socketKD)
     op_code code = recibir_estructura(&res, deserialize_response, socketKD);
     if (code == HANDSHAKE && res.status == OK)
     {
-        log_info(logger, res.msj);
+        log_debug(logger, res.msj);
     }
     else
     {
@@ -75,7 +78,7 @@ void handshakeKernel(char *id_cpu, int socketKI, int socketKD)
     code = recibir_estructura(&res, deserialize_response, socketKI);
     if (code == HANDSHAKE && res.status == OK)
     {
-        log_info(logger, res.msj);
+        log_debug(logger, res.msj);
     }
     else
     {
@@ -139,14 +142,14 @@ void *escuchar_interrupt(void *arg)
         code = recibir_estructura(&interrupcion, deserialize_interruption, socketKI);
         if (code == INTERRUPTION)
         {
-            log_info(logger, "Ejecucion interrumpida por planificador.");
+            log_debug(logger, "Ejecucion interrumpida por planificador.");
             switch_interrumpido();
         }
     }
 }
 
 void fetch(msg_process *process, instruction *instruccion)
-{
+{   log_info(logger,"## PID: (%d) - FETCH - program Counter: %d",process->PID,process->PC);
     char *buffer = bus_enviar_msg_solicitar_instruccion(process);
     if (instruccion->data != NULL)
     {
@@ -173,6 +176,7 @@ void *decode(instruction *ins, instruction_code *code)
 
 status execute(msg_process *process, void *decoded_instruction, instruction_code code, void **mensaje_devolucion)
 {
+    
     switch (code)
     {
     case IC_DUMP_MEMORY:
@@ -223,7 +227,7 @@ void devolver_proceso(op_code oc, void *mensaje_devolucion, msg_process *process
         break;
     case FINALIZAR_PROCESO:
             msg_syscall_exit* msg_exit=(msg_syscall_exit*)mensaje_devolucion;
-            log_info(logger,"pid exit: %d",process->PID);
+            log_debug(logger,"pid exit: %d",process->PID);
             msg_exit->pid=process->PID;
             msg_exit->pc=process->PC;
             bus_devolver_proceso_a_kernel(oc,msg_exit,socket_dispatch);
@@ -244,7 +248,7 @@ void devolver_proceso(op_code oc, void *mensaje_devolucion, msg_process *process
     msg_syscall_io* msg_io=(msg_syscall_io*)mensaje_devolucion;
     msg_io->pid=process->PID;
     msg_io->pc=process->PC;
-    log_info(logger,"pid: %d pc: %d modulo: %s tiempo: %d",msg_io->pid,msg_io->pc,msg_io->modulo,msg_io->tiempo);
+    log_debug(logger,"pid: %d pc: %d modulo: %s tiempo: %d",msg_io->pid,msg_io->pc,msg_io->modulo,msg_io->tiempo);
     bus_devolver_proceso_a_kernel(oc,msg_io,socket_dispatch);
     free(msg_io->modulo);
     free(msg_io);
@@ -288,7 +292,9 @@ void ejecutar(msg_process *process,int socket_dispatch)
         fetch(process, instruction); // aca obtengo la instruccion en el campo instruction->data
         
         decoded_instruction = decode(instruction, &code);
+        log_info(logger,"PID: (%d) - Ejecutando: %s",process->PID,instruction->data);
         status = execute(process, decoded_instruction, code, &mensaje_devolucion);
+       
         if (code != IC_GOTO)
         {
             process->PC++;

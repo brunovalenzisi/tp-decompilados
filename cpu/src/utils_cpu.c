@@ -193,12 +193,13 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
 
         bool is_in_cache=cache_contiene_pagina(cache,ins->direccion,process->PID);
         if(!is_in_cache){
-            t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion);
+            t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion,process->PID);
             if(entrada_tlb!=NULL){
                 numero_marco=entrada_tlb->marco;
             }else{
                 t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
                 numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla,process->PID);
+                log_info(logger,"## PID: (%d) - OBTENER MARCO - Pagina: %d - Marco: %d",process->PID,ins->direccion,numero_marco);
             }
                 char* buffer=bus_enviar_msg_leer_memoria(numero_marco,cache->tamanio_de_pagina);
                 tlb_agregar_entrada(tlb,ins->direccion,numero_marco);
@@ -215,11 +216,13 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
    }
 
    void manejar_read_en_memoria(Read_instruction* ins,msg_process* process){
+                        saludar("ejecutando read en memoria");
                      uint32_t numero_marco;
-                     t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion);
+                     t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion,process->PID);
                      if(entrada_tlb==NULL){
                         t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
                         numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla,process->PID);
+                        log_info(logger,"## PID: (%d) - OBTENER MARCO - Pagina: %d - Marco: %d",process->PID,ins->direccion,numero_marco);
                         tlb_agregar_entrada(tlb,ins->direccion,numero_marco);
                         }
                         else{
@@ -236,12 +239,13 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
 
         bool is_in_cache=cache_contiene_pagina(cache,ins->direccion,process->PID);
         if(!is_in_cache){
-            t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion);
+            t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion,process->PID);
             if(entrada_tlb!=NULL){
                 numero_marco=entrada_tlb->marco;
             }else{
                 t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
                 numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla,process->PID);
+                log_info(logger,"## PID: (%d) - OBTENER MARCO - Pagina: %d - Marco: %d",process->PID,ins->direccion,numero_marco);
             }
                 char* buffer=bus_enviar_msg_leer_memoria(numero_marco,cache->tamanio_de_pagina);
                 tlb_agregar_entrada(tlb,ins->direccion,numero_marco);
@@ -261,13 +265,14 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
    }
    void manejar_write_en_memoria(Write_instruction* ins,msg_process* process){
                      uint32_t numero_marco;
-                     t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion);
+                     t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion,process->PID);
                      if(entrada_tlb==NULL){
                         t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
                         numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla,process->PID);
                         tlb_agregar_entrada(tlb,ins->direccion,numero_marco);
                         }
                         else{
+                            
                             numero_marco=entrada_tlb->marco;
                             }
                         bus_enviar_msg_escribir_memoria(numero_marco,strlen(ins->datos)+1,ins->datos);
@@ -282,6 +287,7 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
 
     status ejecutar_read(void* decoded_instruction, msg_process* process){
     Read_instruction* ins = (Read_instruction*)decoded_instruction;
+    
     if(cache->cantidad_entradas>0){
         manejar_read_en_cache(ins,process);
     }
@@ -345,9 +351,7 @@ status ejecutar_init_proc(void* decoded_instruction,void* mensaje_devolucion){
 status ejecutar_io(void* decoded_instruction,void* mensaje_devolucion){
     IO_instruction* ins=(IO_instruction*)decoded_instruction;
     msg_syscall_io* msg=(msg_syscall_io*)mensaje_devolucion;
-    saludar(ins->dispositivo);
     msg->modulo=strdup(ins->dispositivo);
-    saludar(msg->modulo);
     msg->tiempo=ins->tiempo;
     free(ins->dispositivo);
     free(ins);

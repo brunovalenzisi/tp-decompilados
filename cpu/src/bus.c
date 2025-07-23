@@ -34,7 +34,7 @@ status bus_enviar_msg_escribir_memoria(uint32_t marco, uint32_t tamanio, void *c
         recibir_estructura(&res, deserialize_response, socket);
         if (res.status == OK)
         {
-            log_info(logger, "Memoria actualizada con exito");
+            log_debug(logger, "Memoria actualizada con exito");
         }
         else
         {
@@ -69,7 +69,7 @@ int socket= bus_iniciar_cliente();
         recibir_estructura(&res, deserialize_response, socket);
         if (res.status == OK)
         {
-            log_info(logger, "Memoria leida con exito");
+            log_debug(logger, "Memoria leida con exito");
             return res.msj;
         }
         else
@@ -101,7 +101,7 @@ char* bus_enviar_msg_solicitar_instruccion(msg_process* process){
         recibir_estructura(&res, deserialize_response, socket);
         if (res.status == OK)
         {
-            log_info(logger, "Intruccion obtenida por bus: %s",res.msj);
+            log_debug(logger, "Intruccion obtenida por bus: %s",res.msj);
             return res.msj;
         }
         else
@@ -142,7 +142,7 @@ int socket= bus_iniciar_cliente();
         if (code=OBTENER_MARCO)
         {
             numero_marco = res.frame;
-            log_info(logger, "Numero de marco: %d obtenido con exito",res.frame);
+            log_debug(logger, "Numero de marco: %d obtenido con exito",res.frame);
         }
         else
         {
@@ -165,9 +165,6 @@ void bus_devolver_proceso_a_kernel(instruction_code code,void* msg,int socket_di
     {
     case PETICION_IO:
             msg_syscall_io* msg_io=(msg_syscall_io*)msg;
-            log_info(logger,"pid: %d pc: %d modulo: %s tiempo: %d",msg_io->pid,msg_io->pc,msg_io->modulo,msg_io->tiempo);
-   
-
             enviar_estructura(msg_io,code,serializar_msg_syscall_io,socket_dispatch);
         break;
     case FINALIZAR_PROCESO:

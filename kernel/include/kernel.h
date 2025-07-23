@@ -22,10 +22,18 @@ FINISH
 }estado_proceso;
 
 typedef struct{
-uint32_t tiempo_total_en_ejecucion;
-uint32_t tiempo_total_bloqueado;
-uint32_t tiempo_total_suspendido;
-uint32_t tiempo_total_ready;
+uint64_t tiempo_total_en_ejecucion;
+uint64_t tiempo_total_bloqueado;
+uint64_t tiempo_total_new;
+uint64_t tiempo_total_suspendido;
+uint64_t tiempo_total_sr;
+uint64_t tiempo_total_sb;
+uint64_t tiempo_total_ready;
+uint64_t timestamp_inicio_new;
+uint64_t timestamp_inicio_ready;
+uint64_t timestamp_inicio_blocked;
+uint64_t timestamp_inicio_sr;
+uint64_t timestamp_inicio_sb;
 
 }t_metricas;
 
@@ -35,8 +43,8 @@ typedef struct
     uint32_t pid;
     uint32_t pc;
     uint32_t rafaga_estimada;
-    uint32_t tiempo_ejecucion_actual;
-    uint32_t time_stamp_inicio_ejecucion;
+    uint64_t tiempo_ejecucion_actual;
+    uint64_t time_stamp_inicio_ejecucion;
     t_metricas* metricas;
     uint8_t id_cpu; 
     char*  id_io;
@@ -254,6 +262,7 @@ void pcb_recalcular_rafaga(t_pcb* pcb);
 void pcb_time_stamp(t_pcb* pcb);
 void encolar_desalojo_fallido(t_pcb* pcb);
 void reintentar_procesos_en_cola_desalojos_fallidos();
+void actualizar_metricas(t_pcb* pcb,estado_proceso estado);
 
 
 
