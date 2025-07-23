@@ -269,6 +269,7 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
                      if(entrada_tlb==NULL){
                         t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
                         numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla,process->PID);
+                        log_info(logger,"## PID: (%d) - OBTENER MARCO - Pagina: %d - Marco: %d",process->PID,ins->direccion,numero_marco);
                         tlb_agregar_entrada(tlb,ins->direccion,numero_marco);
                         }
                         else{
