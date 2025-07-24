@@ -46,7 +46,7 @@ void cache_actualizar_memoria(t_cache* cache,t_entrada_cache* entrada);
 void cache_eliminar_entrada(t_cache* cache, int pos);
 void cache_desalojar_proceso(t_cache* cache,uint32_t pid);
 bool cache_contiene_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t pid);
-uint32_t cache_devolver_numero_marco(t_cache* cache, uint32_t numero_pagina, uint32_t pid);
+
 
 
 

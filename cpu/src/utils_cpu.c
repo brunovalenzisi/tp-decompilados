@@ -192,16 +192,20 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
         
         t_direccion_fisica* direccion=mmu_traducir(mmu,ins->direccion,process->PID);
         bool is_in_cache=cache_contiene_pagina(cache,direccion->numero_pagina,process->PID);
+        char* lectura=NULL;
         if(!is_in_cache){
 
-                char* buffer=bus_enviar_msg_leer_memoria(direccion->direccion_fisica,cache->tamanio_de_pagina);
+                char* buffer=bus_enviar_msg_leer_memoria(direccion->numero_marco*cache->tamanio_de_pagina,cache->tamanio_de_pagina);
                 cache_agregar_pagina(cache,direccion->numero_pagina,direccion->numero_marco,buffer,process->PID);  
-                imprimir_valor(logger,process->PID,"LEER",direccion->direccion_fisica,buffer,ins->tamanio);
+                lectura=cache_copiar_bytes(cache,direccion->numero_pagina,process->PID,direccion->desplazamiento,ins->tamanio);
+                imprimir_valor(logger,process->PID,"LEER",direccion->direccion_fisica,lectura,ins->tamanio);
+                free(lectura);
                 free(buffer);
         }
             else{
-                char* buffer=cache_copiar_bytes(cache,direccion->numero_pagina,process->PID,direccion->desplazamiento,ins->tamanio);
-                imprimir_valor(logger,process->PID,"LEER",direccion->direccion_fisica,buffer,ins->tamanio);
+                lectura=cache_copiar_bytes(cache,direccion->numero_pagina,process->PID,direccion->desplazamiento,ins->tamanio);
+                free(lectura);
+                imprimir_valor(logger,process->PID,"LEER",direccion->direccion_fisica,lectura,ins->tamanio);
             }
 
    }
@@ -219,9 +223,9 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
         bool is_in_cache=cache_contiene_pagina(cache,direccion->numero_pagina,process->PID);
         if(!is_in_cache){
 
-                char* buffer=bus_enviar_msg_leer_memoria(direccion->direccion_fisica,cache->tamanio_de_pagina);
+                char* buffer=bus_enviar_msg_leer_memoria(direccion->numero_marco*cache->tamanio_de_pagina,cache->tamanio_de_pagina);
                 cache_agregar_pagina(cache,direccion->numero_pagina,direccion->numero_marco,buffer,process->PID);  
-                cache_modificar_pagina(cache,direccion->numero_pagina,process->PID,direccion->desplazamiento,strlen(ins->datos)+1,ins->datos); 
+                cache_modificar_pagina(cache,direccion->numero_pagina,process->PID,direccion->desplazamiento,strlen(ins->datos),ins->datos); 
                 imprimir_valor(logger,process->PID,"ESCRIBIR",direccion->direccion_fisica,ins->datos,strlen(ins->datos));
                 free(buffer);
 

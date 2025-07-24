@@ -43,7 +43,7 @@ void cache_eliminar(t_cache* cache) {
 
 
 bool cache_contiene_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t pid) {
-    if(cache->cantidad_entradas==0){return NULL;}
+    if(cache->cantidad_entradas == 0) return false;
     for (int i = 0; i < cache->cantidad_entradas; i++) {
         if (cache->bitmap[i]) {
             if (cache->entradas[i].numero_pagina == numero_pagina && cache->entradas[i].pid == pid) {
@@ -54,17 +54,8 @@ bool cache_contiene_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t pid)
     return false;
 }
 
-uint32_t cache_devolver_numero_marco(t_cache* cache, uint32_t numero_pagina, uint32_t pid) {
-    if(cache->cantidad_entradas==0){return NULL;}
-    for (int i = 0; i < cache->cantidad_entradas; i++) {
-        if (cache->bitmap[i]) {
-            if (cache->entradas[i].numero_pagina == numero_pagina && cache->entradas[i].pid == pid) {
-                return cache->entradas[i].numero_marco;
-            }
-        }
-    }
-    return false;
-}
+
+
 
 t_entrada_cache* cache_buscar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t pid) {
     t_entrada_cache* entrada=NULL;
@@ -138,7 +129,7 @@ void entrada_cache_copiar(t_entrada_cache* destino, t_entrada_cache* origen, uin
     memcpy(destino->contenido_pagina, origen->contenido_pagina, tamanio);
 }
 
-void cache_reemplazar_pagina(t_cache* cache, t_entrada_cache* nueva_entrada) {
+cache_reemplazar_pagina(t_cache* cache, t_entrada_cache* nueva_entrada) {
     char* algoritmo = config_get_string_value(config, "REEMPLAZO_CACHE");
     bool reemplazado = false;
 
@@ -196,9 +187,10 @@ void cache_reemplazar_pagina(t_cache* cache, t_entrada_cache* nueva_entrada) {
     }
 }
 
-void cache_agregar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t numero_marco, char* buffer, uint32_t pid) {
+cache_agregar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t numero_marco, char* buffer, uint32_t pid) {
+    
+    log_info(logger, "## PID: (%d) - CACHE ADD - Pagina: %d", pid, numero_pagina);
 
-    log_info(logger,"## PID: (%d) - CACHE ADD - Pagina: %d",pid,numero_pagina);
     t_entrada_cache nueva_entrada;
     nueva_entrada.numero_pagina = numero_pagina;
     nueva_entrada.numero_marco = numero_marco;
@@ -206,17 +198,22 @@ void cache_agregar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t numer
     nueva_entrada.dirty = false;
     nueva_entrada.accedido = false;
     nueva_entrada.counter_hit = 0;
-    nueva_entrada.contenido_pagina = buffer;
+
+    nueva_entrada.contenido_pagina = malloc(cache->tamanio_de_pagina);
+    memcpy(nueva_entrada.contenido_pagina, buffer, cache->tamanio_de_pagina);
 
     int pos_entrada = cache_buscar_posicion_libre(cache);
     if (pos_entrada == -1) {
         cache_reemplazar_pagina(cache, &nueva_entrada);
+        free(nueva_entrada.contenido_pagina);  
     } else {
-      entrada_cache_copiar(&cache->entradas[pos_entrada],&nueva_entrada,cache->tamanio_de_pagina);
-      cache->bitmap[pos_entrada] = true;
+        entrada_cache_copiar(&cache->entradas[pos_entrada], &nueva_entrada, cache->tamanio_de_pagina);
+        cache->bitmap[pos_entrada] = true;
+        free(nueva_entrada.contenido_pagina);  
     }
     
 }
+
 
 void cache_modificar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t pid, uint32_t byte_inicio, uint32_t offset, void* data) {
     t_entrada_cache* entrada = cache_buscar_pagina(cache, numero_pagina, pid);
@@ -232,6 +229,8 @@ void cache_actualizar_memoria(t_cache* cache, t_entrada_cache* entrada) {
         log_error(logger, "Proceso finalizado por error conectando con memoria");
         exit(ERROR);
     }
+    log_info(logger,"## PID: (%d) - Memory Update - Pagina: %d - Frame: %d ",entrada->pid,entrada->numero_pagina,entrada->numero_marco);
+    log_info(logger,"Memory Update - Contenido Pagina: %s",entrada->contenido_pagina);
 }
 
 void cache_eliminar_entrada(t_cache* cache, int pos) {
@@ -246,7 +245,7 @@ void cache_desalojar_proceso(t_cache* cache, uint32_t pid) {
         if (cache->bitmap[i] && cache->entradas[i].pid == pid) {
             t_entrada_cache* entrada = &cache->entradas[i];
             if (entrada->dirty) {
-                log_info(logger,"## PID: (%d) - Memory Update - Pagina: %d - Frame: %d ",pid,entrada->numero_pagina,entrada->numero_marco);
+                
                 cache_actualizar_memoria(cache, entrada);
 
             }

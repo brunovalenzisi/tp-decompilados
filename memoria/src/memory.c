@@ -434,15 +434,13 @@ char* leer_memoria(uint32_t direccion_fisica, uint32_t tamanio) {
     }
 
     // Reservar buffer con espacio para \0 extra
-    char* buffer = malloc(tamanio + 1);
+    char* buffer = malloc(tamanio);
     if (!buffer) {
         log_error(logger, "Fallo al reservar memoria para lectura");
         return NULL;
     }
 
     memcpy(buffer, memoria_fisica[marco] + desplazamiento, tamanio);
-    buffer[tamanio] = '\0'; // TERMINADOR para usarlo seguro como string
-    log_info(logger,"@@@@leyendo: %s",buffer);
     return buffer;
 }
 
