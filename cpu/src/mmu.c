@@ -1,5 +1,6 @@
 #include "../include/mmu.h"
 #include "../include/cpu.h"
+#include "../include/bus.h"
 
 
 
@@ -32,7 +33,7 @@ uint32_t pow_uint(uint32_t base, uint32_t exp) {
 }
 
 
-t_direccion_logica *mmu_traducir(t_mmu *mmu, uint32_t direccion)
+t_direccion_fisica *mmu_traducir(t_mmu *mmu, uint32_t direccion_logica,uint32_t pid)
 {
    
     uint32_t numero_de_pagina;
@@ -40,17 +41,30 @@ t_direccion_logica *mmu_traducir(t_mmu *mmu, uint32_t direccion)
     uint32_t entrada;
     int cantidad_entradas = mmu->entradas_tabla;
     int niveles = mmu->cantidad_niveles;
-    numero_de_pagina = direccion / mmu->tamanio_pagina;
-    desplazamiento = direccion % mmu->tamanio_pagina;
+    numero_de_pagina = direccion_logica / mmu->tamanio_pagina;
+    desplazamiento = direccion_logica % mmu->tamanio_pagina;
     mmu->direccion.desplazamiento = desplazamiento;
     mmu->direccion.cantidad_entradas=mmu->cantidad_niveles;
+    mmu->direccion.numero_pagina=numero_de_pagina;
 
-    for (int i = 0; i < niveles; i++)
+    t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,numero_de_pagina,pid);
+    if(entrada_tlb==NULL){
+          for (int i = 0; i < niveles; i++)
     {
         entrada = (numero_de_pagina / (pow_uint(cantidad_entradas, niveles - i - 1))) % cantidad_entradas;
         mmu->direccion.entradas[i] = entrada;
-        // entrada_nivel_X = floor(nro_página  / cant_entradas_tabla ^ (N - X)) % cant_entradas_tabla
     }
+        uint32_t numero_marco=bus_enviar_msg_solicitar_marco(&mmu->direccion,pid);
+        tlb_agregar_entrada(tlb,numero_de_pagina,numero_marco);
+        mmu->direccion.numero_marco=numero_marco;
+
+    }
+    else{
+        mmu->direccion.numero_marco=entrada_tlb->marco;
+    }
+        mmu->direccion.direccion_fisica=mmu->direccion.numero_marco*tamanio_pagina+desplazamiento;
+
+
    
     return  &mmu->direccion;
 }
@@ -63,7 +77,7 @@ void mmu_destruir(t_mmu* mmu) {
     }
 }
 
-void mmu_eliminar_entrada_a_tabla(t_direccion_logica* direccion) {
+void mmu_eliminar_entrada_a_tabla(t_direccion_fisica* direccion) {
     if (direccion == NULL) return;
 
     if (direccion->entradas != NULL) {

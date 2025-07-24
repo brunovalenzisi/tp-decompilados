@@ -234,7 +234,7 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                 msg_leer_mem lm;
                 recibir_payload(&lm,deserializar_msg_leer_mem,args->cliente_fd);
                 printf("Leer memoria: dir=%u, size=%u\n",lm.direccion_fisica, lm.tamanio);
-                char* val = leer_memoria(lm.direccion_fisica);
+                char* val = leer_memoria(lm.direccion_fisica,lm.tamanio);
                 enviar_valor(args->cliente_fd, val);
                 free(val);
                 break;
@@ -381,25 +381,16 @@ void enviar_instruccion(int fd, char* instruccion) {
 }
 
 
-char* leer_memoria(uint32_t direccion_fisica) {
+/*char* leer_memoria(uint32_t direccion_fisica) {
     if (direccion_fisica >= MARCOS_TOTAL) {
         log_warning(logger, "Intento de lectura fuera de rango");
         return strdup("<INVALID>");
     }
     printf("📖 DEBUG: lectura de marco %d = '%s'\n", direccion_fisica, memoria_fisica[direccion_fisica]);
     return strdup(memoria_fisica[direccion_fisica]);
-}
+}*/
 
-
-void enviar_valor(int fd, char* valor) {
-    response res;
-    res.status=OK;
-    res.msj=valor;
-    enviar_estructura(&res,LEER_MEMORIA,serializar_msg_leer_mem,fd);
-       
-}
-
-void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio) {
+/*void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio) {
     printf(" DEBUG: escritura en marco %d -> '%s' (%d bytes)\n", direccion_fisica, valor, tamanio);
     if (direccion_fisica >= MARCOS_TOTAL) {
         log_warning(logger, "Intento de escritura fuera de rango");
@@ -409,7 +400,67 @@ void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio) 
     strncpy(memoria_fisica[direccion_fisica], valor, TAM_PALABRA);
     memoria_fisica[direccion_fisica][TAM_PALABRA - 1] = '\0'; // seguridad
     log_info(logger, "Escribiendo en marco %d: '%s'", direccion_fisica, memoria_fisica[direccion_fisica]);
+}*/
+
+void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio) {
+    uint32_t nro_marco = direccion_fisica / TAM_PALABRA;
+    uint32_t offset = direccion_fisica % TAM_PALABRA;
+
+    if (nro_marco >= MARCOS_TOTAL) {
+        log_warning(logger, "Dirección fuera del rango de memoria");
+        return;
+    }
+
+    if (offset + tamanio > TAM_PALABRA) {
+        log_warning(logger, "Escritura se pasa del marco %u (offset %u + %u bytes > %u)",
+                    nro_marco, offset, tamanio, TAM_PALABRA);
+        return;
+    }
+
+    memcpy(memoria_fisica[nro_marco] + offset, valor, tamanio);
+
+    log_debug(logger, "Escritura OK: marco %u, offset %u, %u bytes -> '%.*s'",
+              nro_marco, offset, tamanio, tamanio, valor);
 }
+
+char* leer_memoria(uint32_t direccion_fisica, uint32_t tamanio) {
+    
+    uint32_t marco = direccion_fisica / TAM_PALABRA;
+    uint32_t desplazamiento = direccion_fisica % TAM_PALABRA;
+
+    if (marco >= MARCOS_TOTAL || desplazamiento + tamanio > TAM_PALABRA) {
+        log_warning(logger, "Lectura fuera de rango");
+        return NULL;
+    }
+
+    // Reservar buffer con espacio para \0 extra
+    char* buffer = malloc(tamanio + 1);
+    if (!buffer) {
+        log_error(logger, "Fallo al reservar memoria para lectura");
+        return NULL;
+    }
+
+    memcpy(buffer, memoria_fisica[marco] + desplazamiento, tamanio);
+    buffer[tamanio] = '\0'; // TERMINADOR para usarlo seguro como string
+    log_info(logger,"@@@@leyendo: %s",buffer);
+    return buffer;
+}
+
+
+
+
+
+
+
+
+void enviar_valor(int fd, char* valor) {
+    response res;
+    res.status=OK;
+    res.msj=valor;
+    enviar_estructura(&res,LEER_MEMORIA,serializar_response,fd);
+       
+}
+
 
 void inicializar_estructuras_memoria(uint32_t pid, uint32_t tamanio,char* nombre) {
     log_info(logger, "Inicializando estructuras para PID %d (tamanio %d)", pid, tamanio);

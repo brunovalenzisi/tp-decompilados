@@ -287,7 +287,7 @@ void finalizar_proceso(uint32_t pid);
 void dump_memoria(uint32_t pid);
 char* obtener_instruccion(uint32_t pid, uint32_t pc);
 void enviar_instruccion(int fd, char* instruccion);
-char* leer_memoria(uint32_t direccion_fisica);
+char* leer_memoria(uint32_t direccion_fisica,uint32_t tamanio);
 void enviar_valor(int fd, char* valor);
 void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio);
 

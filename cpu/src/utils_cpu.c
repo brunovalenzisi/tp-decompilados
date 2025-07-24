@@ -180,105 +180,63 @@ if(ins->code==IC_EXIT){
 }
 
 
-void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion,char* valor) {
-   
-       
-    log_info(logger, "PID: %u, Accion: %s, Direccion fisica: %u, Valor: %s", pid, accion,direccion,valor);
-        
-    
+void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion,char* valor,uint32_t tamanio_buffer) {
+    char* salida=malloc(tamanio_buffer+1);
+    memcpy(salida,valor,tamanio_buffer);
+    salida[tamanio_buffer]='\0';
+    log_info(logger, "PID: %u, Accion: %s, Direccion fisica: %u, Valor: %s", pid, accion,direccion,salida);
+    free(salida);
 }
 
    void manejar_read_en_cache(Read_instruction* ins,msg_process* process){
-            uint32_t numero_marco;
-
-        bool is_in_cache=cache_contiene_pagina(cache,ins->direccion,process->PID);
+        
+        t_direccion_fisica* direccion=mmu_traducir(mmu,ins->direccion,process->PID);
+        bool is_in_cache=cache_contiene_pagina(cache,direccion->numero_pagina,process->PID);
         if(!is_in_cache){
-            t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion,process->PID);
-            if(entrada_tlb!=NULL){
-                numero_marco=entrada_tlb->marco;
-            }else{
-                t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
-                numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla,process->PID);
-                log_info(logger,"## PID: (%d) - OBTENER MARCO - Pagina: %d - Marco: %d",process->PID,ins->direccion,numero_marco);
-            }
-                char* buffer=bus_enviar_msg_leer_memoria(numero_marco,cache->tamanio_de_pagina);
-                tlb_agregar_entrada(tlb,ins->direccion,numero_marco);
-                cache_agregar_pagina(cache,ins->direccion,numero_marco,buffer,process->PID);  
-                imprimir_valor(logger,process->PID,"LEER",numero_marco,buffer);
-                free(buffer);
 
+                char* buffer=bus_enviar_msg_leer_memoria(direccion->direccion_fisica,cache->tamanio_de_pagina);
+                cache_agregar_pagina(cache,direccion->numero_pagina,direccion->numero_marco,buffer,process->PID);  
+                imprimir_valor(logger,process->PID,"LEER",direccion->direccion_fisica,buffer,ins->tamanio);
+                free(buffer);
         }
             else{
-                t_entrada_cache* entrada=cache_buscar_pagina(cache,ins->direccion,process->PID);
-                imprimir_valor(logger,process->PID,"LEER",entrada->numero_marco,entrada->contenido_pagina);
+                char* buffer=cache_copiar_bytes(cache,direccion->numero_pagina,process->PID,direccion->desplazamiento,ins->tamanio);
+                imprimir_valor(logger,process->PID,"LEER",direccion->direccion_fisica,buffer,ins->tamanio);
             }
 
    }
 
    void manejar_read_en_memoria(Read_instruction* ins,msg_process* process){
-                        saludar("ejecutando read en memoria");
-                     uint32_t numero_marco;
-                     t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion,process->PID);
-                     if(entrada_tlb==NULL){
-                        t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
-                        numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla,process->PID);
-                        log_info(logger,"## PID: (%d) - OBTENER MARCO - Pagina: %d - Marco: %d",process->PID,ins->direccion,numero_marco);
-                        tlb_agregar_entrada(tlb,ins->direccion,numero_marco);
-                        }
-                        else{
-                            numero_marco=entrada_tlb->marco;
-                            }
-                        char* buffer=bus_enviar_msg_leer_memoria(numero_marco,cache->tamanio_de_pagina);
-                        imprimir_valor(logger,process->PID,"LEER",numero_marco,buffer);
+                    t_direccion_fisica* direccion=mmu_traducir(mmu,ins->direccion,process->PID);
+                        char* buffer=bus_enviar_msg_leer_memoria(direccion->direccion_fisica,ins->tamanio);
+                        imprimir_valor(logger,process->PID,"LEER",direccion->direccion_fisica,buffer,ins->tamanio);
                         free(buffer);
    } 
 
 
    void manejar_write_en_cache(Write_instruction* ins,msg_process* process){
-    uint32_t numero_marco;
-
-        bool is_in_cache=cache_contiene_pagina(cache,ins->direccion,process->PID);
+        t_direccion_fisica* direccion=mmu_traducir(mmu,ins->direccion,process->PID);
+        bool is_in_cache=cache_contiene_pagina(cache,direccion->numero_pagina,process->PID);
         if(!is_in_cache){
-            t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion,process->PID);
-            if(entrada_tlb!=NULL){
-                numero_marco=entrada_tlb->marco;
-            }else{
-                t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
-                numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla,process->PID);
-                log_info(logger,"## PID: (%d) - OBTENER MARCO - Pagina: %d - Marco: %d",process->PID,ins->direccion,numero_marco);
-            }
-                char* buffer=bus_enviar_msg_leer_memoria(numero_marco,cache->tamanio_de_pagina);
-                tlb_agregar_entrada(tlb,ins->direccion,numero_marco);
-                cache_agregar_pagina(cache,ins->direccion,numero_marco,buffer,process->PID);  
-                cache_modificar_pagina(cache,ins->direccion,process->PID,0,strlen(ins->datos)+1,ins->datos); 
-                imprimir_valor(logger,process->PID,"ESCRIBIR",numero_marco,ins->datos);
+
+                char* buffer=bus_enviar_msg_leer_memoria(direccion->direccion_fisica,cache->tamanio_de_pagina);
+                cache_agregar_pagina(cache,direccion->numero_pagina,direccion->numero_marco,buffer,process->PID);  
+                cache_modificar_pagina(cache,direccion->numero_pagina,process->PID,direccion->desplazamiento,strlen(ins->datos)+1,ins->datos); 
+                imprimir_valor(logger,process->PID,"ESCRIBIR",direccion->direccion_fisica,ins->datos,strlen(ins->datos));
                 free(buffer);
 
         }
             else{
-                numero_marco=cache_devolver_numero_marco(cache,ins->direccion,process->PID);
-                cache_modificar_pagina(cache,ins->direccion,process->PID,0,strlen(ins->datos)+1,ins->datos); 
-                imprimir_valor(logger,process->PID,"ESCRIBIR",numero_marco,ins->datos);
-                
+                cache_modificar_pagina(cache,direccion->numero_pagina,process->PID,direccion->desplazamiento,strlen(ins->datos)+1,ins->datos); 
+                imprimir_valor(logger,process->PID,"ESCRIBIR",direccion->direccion_fisica,ins->datos,strlen(ins->datos));
             }
 
    }
    void manejar_write_en_memoria(Write_instruction* ins,msg_process* process){
-                     uint32_t numero_marco;
-                     t_entrada_tlb* entrada_tlb=tlb_buscar_entrada(tlb,ins->direccion,process->PID);
-                     if(entrada_tlb==NULL){
-                        t_direccion_logica* entrada_a_tabla= mmu_traducir(mmu,ins->direccion);
-                        numero_marco= bus_enviar_msg_solicitar_marco(entrada_a_tabla,process->PID);
-                        log_info(logger,"## PID: (%d) - OBTENER MARCO - Pagina: %d - Marco: %d",process->PID,ins->direccion,numero_marco);
-                        tlb_agregar_entrada(tlb,ins->direccion,numero_marco);
-                        }
-                        else{
-                            
-                            numero_marco=entrada_tlb->marco;
-                            }
-                        bus_enviar_msg_escribir_memoria(numero_marco,strlen(ins->datos)+1,ins->datos);
-                        imprimir_valor(logger,process->PID,"ESCRIBIR",numero_marco,ins->datos);
+                        t_direccion_fisica* direccion=mmu_traducir(mmu,ins->direccion,process->PID);                 
                         
+                        bus_enviar_msg_escribir_memoria(direccion->direccion_fisica,strlen(ins->datos),ins->datos);
+                        imprimir_valor(logger,process->PID,"ESCRIBIR",direccion->direccion_fisica,ins->datos,strlen(ins->datos));
    } 
 
 
