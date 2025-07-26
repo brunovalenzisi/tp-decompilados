@@ -121,6 +121,13 @@ typedef struct{
     uint32_t pc;
     
 }msg_syscall_exit;
+typedef struct{
+    status status;
+    void* buffer;
+    uint32_t tamanio;
+}msg_buffer;
+
+
 
 
 
@@ -163,6 +170,7 @@ void serializar_handshake_cpu_kernel(handshake_cpu_kernel* hsk, t_paquete* paque
 
 // void serializar_response(response* res, t_paquete* paquete);
 void serializar_response(void *resp, t_paquete * paquete );
+void serializar_msg_buffer(void *resp, t_paquete * paquete );
 
 
 void serializar_interruption(interruption* interrupcion, t_paquete* paquete);
@@ -184,6 +192,7 @@ void serializar_msg_syscall_exit(void* estructura, t_paquete* paquete);
 void deserialize_msg_syscall_exit(void *buffer, void *estructura);
 void serializar_msg_syscall_dump_memory(void* estructura, t_paquete* paquete);
 void deserialize_msg_syscall_dump_memory(void *buffer, void *estructura);
+void deserialize_msg_buffer(void* buffer, msg_buffer* res);
 
 
 char* castear_interruption_code(interruption_code ic);
@@ -287,8 +296,8 @@ void finalizar_proceso(uint32_t pid);
 void dump_memoria(uint32_t pid);
 char* obtener_instruccion(uint32_t pid, uint32_t pc);
 void enviar_instruccion(int fd, char* instruccion);
-char* leer_memoria(uint32_t direccion_fisica,uint32_t tamanio);
-void enviar_valor(int fd, char* valor);
+void* leer_memoria(uint32_t direccion_fisica,uint32_t tamanio);
+void enviar_valor(int fd, msg_buffer msg);
 void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio);
 
 op_code recibir_operacion_seria(int socket);

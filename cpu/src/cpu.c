@@ -85,6 +85,7 @@ void handshakeKernel(char *id_cpu, int socketKI, int socketKD)
         log_error(logger, res.msj);
         exit(EXIT_FAILURE);
     }
+    free(res.msj);
 }
 
 void handshakeMemoria()

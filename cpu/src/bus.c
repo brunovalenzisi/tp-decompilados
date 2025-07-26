@@ -21,6 +21,7 @@ status bus_hsk_cpu_memoria(int socket)
 status bus_enviar_msg_escribir_memoria(uint32_t direccion_fisica, uint32_t tamanio, void *contenido_pagina)
 {   int socket= bus_iniciar_cliente();
     response res;
+    
     status status = bus_hsk_cpu_memoria(socket);
     if (status == OK)
     {
@@ -52,10 +53,11 @@ status bus_enviar_msg_escribir_memoria(uint32_t direccion_fisica, uint32_t taman
     return res.status;
 }
 
-char * bus_enviar_msg_leer_memoria(uint32_t direccion_fisica, uint32_t tamanio_pagina)
+void * bus_enviar_msg_leer_memoria(uint32_t direccion_fisica, uint32_t tamanio_pagina)
 {
 int socket= bus_iniciar_cliente();
     response res;
+    msg_buffer buffer;
     status status = bus_hsk_cpu_memoria(socket);
     if (status == OK)
     {
@@ -66,16 +68,17 @@ int socket= bus_iniciar_cliente();
 
         enviar_estructura(&leer, LEER_MEMORIA, serializar_msg_leer_mem, socket);
 
-        recibir_estructura(&res, deserialize_response, socket);
-        if (res.status == OK)
+        recibir_estructura(&buffer, deserialize_msg_buffer, socket);
+        if (buffer.status == OK)
         {
             log_debug(logger, "Memoria leida con exito");
-            return res.msj;
+            return buffer.buffer;
         }
         else
         {
 
             log_error(logger, "Hubo un error al leer memoria");
+            
         }
     }
     else
@@ -83,6 +86,7 @@ int socket= bus_iniciar_cliente();
 
         log_error(logger, "Hubo un error al conectar con memoria");
     }
+    free(res.msj);
     close(socket);
     return res.msj;
 }

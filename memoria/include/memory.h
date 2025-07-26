@@ -106,11 +106,11 @@ void finalizar_proceso(uint32_t pid);
 void dump_memoria(uint32_t pid);
 
 char* obtener_instruccion(uint32_t pid, uint32_t program_counter);
-char* leer_memoria(uint32_t direccion_fisica, uint32_t tamanio);
+void* leer_memoria(uint32_t direccion_fisica, uint32_t tamanio);
 void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio);
 
 void enviar_instruccion(int fd, char* instruccion);
-void enviar_valor(int fd, char* valor);
+void enviar_valor(int fd, msg_buffer msg);
 uint32_t obtener_marco(msg_entrada_a_tabla entrada);
 void enviar_marco( uint32_t numero_marco,int cliente_fd);
 status cargar_pseudocodigo(t_memoria* memoria, uint32_t pid, const char* path);

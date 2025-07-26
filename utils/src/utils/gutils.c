@@ -140,6 +140,7 @@ void* serializar_paquete(t_paquete* paquete, int* tamanio) {
     *tamanio = tamanioTotal;
 
     void* paqueteSerializado = malloc(tamanioTotal);
+    memset(paqueteSerializado,0,tamanioTotal);
     int desplazamiento = 0;
 
     memcpy(paqueteSerializado + desplazamiento, &(paquete->codigo_operacion), sizeof(paquete->codigo_operacion));
@@ -186,6 +187,7 @@ void* recibir_buffer(uint32_t* size, int socket_cliente) {
 
     recv(socket_cliente, size, sizeof(uint32_t), MSG_WAITALL);
     buffer = malloc(*size);
+    memset(buffer,0,*size);
     recv(socket_cliente, buffer, *size, MSG_WAITALL);
 
     return buffer;
@@ -205,6 +207,19 @@ void serializar_response(void *resp, t_paquete * paquete ){
     agregar_a_paquete(paquete, &res->status, sizeof(res->status));
     agregar_a_paquete(paquete, res->msj, strlen(res->msj) + 1);
 }
+
+
+void serializar_msg_buffer(void *resp, t_paquete * paquete ){
+    msg_buffer* res = (msg_buffer *) resp; 
+
+    agregar_a_paquete(paquete, &res->status, sizeof(res->status));
+    agregar_a_paquete(paquete, &res->tamanio, sizeof(res->tamanio));
+    agregar_a_paquete(paquete, res->buffer, res->tamanio);
+}
+
+
+
+
 
 void serializar_handshake_cpu_kernel(handshake_cpu_kernel* hsk, t_paquete* paquete) {
     agregar_a_paquete(paquete, &hsk->id_cpu, sizeof(hsk->id_cpu));
@@ -238,52 +253,34 @@ void deserialize_response(void* buffer, response* res) {
     memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
     desplazamiento += sizeof(uint32_t);
 
-    res->msj = malloc(tamanio);  
+    res->msj = malloc(tamanio); 
+    memset(res->msj,0,tamanio); 
     memcpy(res->msj, buffer + desplazamiento, tamanio);
 }
 
 
-// void serializar_proceso(void *estructura, t_paquete* paquete){
-//     t_proceso* proceso = (t_proceso*) estructura;
+void deserialize_msg_buffer(void* buffer, msg_buffer* res) {
+    uint32_t desplazamiento = 0;
+    uint32_t tamanio;
 
-//     agregar_a_paquete(paquete, &(proceso->tamanio), sizeof(uint32_t));
+    // Leer tamaño y status
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&res->status, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
 
-//     uint32_t tamanio_archivo = strlen(proceso->archivo) + 1;  // Para incluir '\0'
-//     agregar_a_paquete(paquete, &tamanio_archivo, sizeof(uint32_t));
-//     agregar_a_paquete(paquete, proceso->archivo, tamanio_archivo);
-// }
-// void descerializar_proceso(void *buffer, t_proceso *proceso){
-//     uint32_t desplazamiento = 0;
-//     uint32_t tamanio_campo = 0;
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
+    memcpy(&res->tamanio, buffer + desplazamiento, tamanio);
+    desplazamiento += tamanio;
 
-//     // 1. Deserializar 'tamanio'
-//     memcpy(&tamanio_campo, buffer + desplazamiento, sizeof(uint32_t));
-//     desplazamiento += sizeof(uint32_t);
+    memcpy(&tamanio, buffer + desplazamiento, sizeof(uint32_t));
+    desplazamiento += sizeof(uint32_t);
 
-//     // if (tamanio_campo != sizeof(uint32_t)) {
-//     //     printf("Error: tamanio_campo inesperado para campo 'tamanio': %u\n", tamanio_campo);
-//     //     return;
-//     // }
-
-//     memcpy(&proceso->tamanio, buffer + desplazamiento, tamanio_campo);
-//     desplazamiento += tamanio_campo;
-
-//     // 2. Deserializar tamanio_archivo
-//     memcpy(&tamanio_campo, buffer + desplazamiento, sizeof(uint32_t));
-//     desplazamiento += sizeof(uint32_t);
-
-//     uint32_t tamanio_archivo = 0;
-//     memcpy(&tamanio_archivo, buffer + desplazamiento, tamanio_campo);
-//     desplazamiento += tamanio_campo;
-
-//     // 3. Deserializar archivo
-//     memcpy(&tamanio_campo, buffer + desplazamiento, sizeof(uint32_t));
-//     desplazamiento += sizeof(uint32_t);
-
-//     proceso->archivo = malloc(tamanio_campo);
-//     memcpy(proceso->archivo, buffer + desplazamiento, tamanio_campo);
-
-// }
+    res->buffer = malloc(tamanio); 
+    memset(res->buffer,0,tamanio); 
+    memcpy(res->buffer, buffer + desplazamiento, tamanio);
+}
 
 
 void deserialize_handshake_cpu_kernel (void *buffer, void *hsk) {
@@ -332,6 +329,10 @@ void deserialize_msg_process(void* buffer,msg_process* msg){
 
 }
 
+
+
+
+
 //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 int enviar_estructura(void* estructura, op_code code, serializador_t serializador, int socket) {
@@ -341,6 +342,8 @@ int enviar_estructura(void* estructura, op_code code, serializador_t serializado
     serializador(estructura, paquete);  // puntero a la funcion de serializacion
     void* buffer = serializar_paquete(paquete, &tamanio_paquete);
     enviados = send(socket, buffer, tamanio_paquete, 0);
+    
+
 
     free(paquete->buffer->stream);
     free(paquete->buffer);
@@ -557,8 +560,8 @@ void serializar_msg_write_mem(void* e, t_paquete* p) {
   msg_write_mem* m = e;
   // Asumimos paquete creado y buffer vacío:
   agregar_a_paquete(p, &m->direccion_fisica, sizeof(uint32_t));
-  agregar_a_paquete(p, &m->tamanio,           sizeof(uint32_t));
-  agregar_a_paquete(p,  m->valor,             m->tamanio);
+  agregar_a_paquete(p, &m->tamanio, sizeof(uint32_t));
+  agregar_a_paquete(p,  m->valor, m->tamanio);
 }
 
 // Deserializar

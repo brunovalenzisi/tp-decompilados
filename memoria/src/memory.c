@@ -9,6 +9,7 @@ void inicializar_estructuras(uint32_t pid, uint32_t tamanio);
 // Simulación de marcos físicos reales
 char memoria_fisica[MARCOS_TOTAL][TAM_PALABRA];
 
+
 // Tabla raíz para el sistema de páginas
 tabla_paginas_t* tabla_raiz_global = NULL;
 
@@ -24,6 +25,7 @@ t_config* cargar_configuracion(char* path) {
 
 
 t_memoria* memoria_crear(t_config* config){
+    memset(memoria_fisica, 0, MARCOS_TOTAL*TAM_PALABRA);
     t_memoria* memoria=malloc(sizeof(t_memoria));
     if (!memoria) return NULL;
 
@@ -234,8 +236,12 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                 msg_leer_mem lm;
                 recibir_payload(&lm,deserializar_msg_leer_mem,args->cliente_fd);
                 printf("Leer memoria: dir=%u, size=%u\n",lm.direccion_fisica, lm.tamanio);
-                char* val = leer_memoria(lm.direccion_fisica,lm.tamanio);
-                enviar_valor(args->cliente_fd, val);
+                void* val = leer_memoria(lm.direccion_fisica,lm.tamanio);
+                msg_buffer res;
+                res.tamanio=lm.tamanio;
+                res.buffer=val;
+                res.status=OK;
+                enviar_valor(args->cliente_fd, res);
                 free(val);
                 break;
             }
@@ -423,7 +429,17 @@ void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio) 
               nro_marco, offset, tamanio, tamanio, valor);
 }
 
-char* leer_memoria(uint32_t direccion_fisica, uint32_t tamanio) {
+
+void mostrar_posiciones_null(char* buffer, size_t tamanio) {
+    printf("Posiciones de '\\0' en el buffer:\n");
+    for (size_t i = 0; i < tamanio; i++) {
+        if (buffer[i] == '\0') {
+            printf(" - Posición %zu\n", i);
+        }
+    }
+}
+
+void* leer_memoria(uint32_t direccion_fisica, uint32_t tamanio) {
     
     uint32_t marco = direccion_fisica / TAM_PALABRA;
     uint32_t desplazamiento = direccion_fisica % TAM_PALABRA;
@@ -434,7 +450,8 @@ char* leer_memoria(uint32_t direccion_fisica, uint32_t tamanio) {
     }
 
     // Reservar buffer con espacio para \0 extra
-    char* buffer = malloc(tamanio);
+    void* buffer = malloc(tamanio);
+    memset(buffer,0,tamanio);
     if (!buffer) {
         log_error(logger, "Fallo al reservar memoria para lectura");
         return NULL;
@@ -451,12 +468,8 @@ char* leer_memoria(uint32_t direccion_fisica, uint32_t tamanio) {
 
 
 
-void enviar_valor(int fd, char* valor) {
-    response res;
-    res.status=OK;
-    res.msj=valor;
-    enviar_estructura(&res,LEER_MEMORIA,serializar_response,fd);
-       
+void enviar_valor(int fd, msg_buffer msg) {
+    enviar_estructura(&msg,LEER_MEMORIA,serializar_msg_buffer,fd);
 }
 
 

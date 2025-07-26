@@ -12,7 +12,7 @@ int main(int argc, char* argv[]) {
  
     handshakeMemoria(); 
     handshakeKernel(idCPU, socketKI, socketKD);  
-    log_info(logger, "CPU iniciada con exito.id: %s", idCPU);
+   // log_info(logger, "CPU iniciada con exito.id: %s", idCPU);
 
     iniciar_estructuras();
    
