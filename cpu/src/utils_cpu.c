@@ -300,8 +300,7 @@ status ejecutar_goto(void* decoded_instruction,msg_process* process){
 }
 status ejecutar_noop(void* decoded_instruction){
     Noop_instruction* ins=(Noop_instruction*)decoded_instruction;
-    log_info(logger, "Ejecutando NOOP: sleep 500ms");
-    usleep(500);
+    log_info(logger, "Ejecutando NOOP");
     free(ins);
     return OK;
 }

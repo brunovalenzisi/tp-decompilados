@@ -259,7 +259,7 @@ t_pcb* tgp_buscar_pcb_por_io(t_tgp* tgp,char* modulo);
 char* cast_estado_proceso(estado_proceso estado);
 void pcb_cambiar_estado(t_pcb* pcb,estado_proceso nuevo_estado);
 void pcb_recalcular_rafaga(t_pcb* pcb);
-void pcb_time_stamp(t_pcb* pcb);
+void pcb_time_stamp(t_pcb* pcb, uint64_t time_stamp);
 void encolar_desalojo_fallido(t_pcb* pcb);
 void reintentar_procesos_en_cola_desalojos_fallidos();
 void actualizar_metricas(t_pcb* pcb,estado_proceso estado);

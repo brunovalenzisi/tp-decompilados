@@ -68,10 +68,16 @@ void io_eliminar_instancia(t_io* io,t_instancia_io* instancia){
     sem_destroy(&instancia->signal_ejecutar_io);
     pthread_mutex_destroy(&instancia->mx_instancia); 
     free(instancia);
+    if(io->cantidad_instancias==0){
+        io_eliminar(io);
+    }
 }
 
 void io_eliminar(t_io* io) {
     if (!io) return;
+    pthread_mutex_lock(&diccionario_io->mx_dic);
+    dictionary_remove(diccionario_io->dic,io->nombre_io);
+    pthread_mutex_unlock(&diccionario_io->mx_dic);
     if (io->cola_procesos) {
         while (!queue_is_empty(io->cola_procesos->cola)) {
             t_entrada_cola_io* entrada = queue_pop(io->cola_procesos->cola);
@@ -124,6 +130,11 @@ t_instancia_io* io_obtener_instancia(t_io* io) {
         pthread_mutex_unlock(&io->instancias->mx_lista);
     }
     pthread_mutex_unlock(&io->mx_instancias);
+    if(instancia!=NULL){
+        pthread_mutex_lock(&instancia->mx_instancia);
+        instancia->is_running=true;
+        pthread_mutex_unlock(&instancia->mx_instancia);
+    }
     return instancia;
 }
 
@@ -139,6 +150,7 @@ void* rutina_hilo_timmer_suspension(void* arg){
      t_pcb* pcb = (t_pcb*) arg;
      uint64_t snapshot=pcb->blocked_counter;
     usleep(k_config->tiempo_susp * 1000);
+    
     if(pcb->estado==BLOCKED && pcb->blocked_counter==snapshot){
         pcb_suspender_proceso(pcb);
         sem_post(&signal_memoria_liberada);
@@ -162,6 +174,10 @@ void* rutina_hilo_timmer_suspension(void* arg){
 void io_encolar_proceso(t_pcb* pcb, char* modulo, uint32_t tiempo) {
     pthread_mutex_lock(&diccionario_io->mx_dic);
     t_io* io = dictionary_get(diccionario_io->dic, modulo);
+    pthread_mutex_unlock(&diccionario_io->mx_dic);
+    if(io==NULL){
+        saludar("IO NULL");
+    }
 
 
     if (io!=NULL && io->instancias>0) {
@@ -175,11 +191,10 @@ void io_encolar_proceso(t_pcb* pcb, char* modulo, uint32_t tiempo) {
         }
     
     else{      
-        ejecutar_syscall_exit(pcb->pid,pcb->pc);                                 //el diccionario no tiene el io=>se termina el proceso
         log_info(logger,"#(%d) El dispositivo io solicitado no existe",pcb->pid);
+        ejecutar_syscall_exit(pcb->pid,pcb->pc);                                 //el diccionario no tiene el io=>se termina el proceso
 
     }
-    pthread_mutex_unlock(&diccionario_io->mx_dic);
 }
 
 void io_reencolar_proceso(t_io* io,t_entrada_cola_io* entrada){
@@ -289,7 +304,18 @@ void io_liberar_instancia(t_instancia_io* instancia){
 
 
 
-
+/*mostrar_estado_io(t_io* io){
+    pthread_mutex_lock(&io->mx_instancias);
+    pthread_mutex_lock(&io->instancias->mx_lista);
+    t_list_iterator* iterator= list_iterator_create(io->instancias->lista);
+    while(list_iterator_has_next(iterator)){
+        t_instancia_io* instancia=list_iterator_next(iterator);
+        log_info(logger,"estado instancia: %d = %d",*instancia->socket,instancia->is_running);
+    }
+        list_iterator_destroy(iterator);
+    pthread_mutex_unlock(&io->instancias->mx_lista);
+    pthread_mutex_unlock(&io->mx_instancias);
+}*/
 
 
 
@@ -302,6 +328,7 @@ void manejar_io(void* arg){
     while(1){
         sem_wait(&io->signal_hay_procesos_en_cola);
         sem_wait(&io->signal_hay_io_libre);
+        //mostrar_estado_io(io);
         t_instancia_io* instancia= io_obtener_instancia(io);
         sem_post(&instancia->signal_ejecutar_io);
     }
@@ -351,7 +378,7 @@ bool coneccion_activa(int socket) {
 
 void manejar_instancia_io(void* arg){
     t_instancia_io* instancia = (t_instancia_io*)arg;
-    log_info(logger,"Manejando nueva instancia de %s",instancia->io_padre->nombre_io);
+    log_info(logger,"Manejando nueva instancia de %s, socket: %d",instancia->io_padre->nombre_io,*instancia->socket);
     
     while(1){
           if(coneccion_activa(*instancia->socket)){

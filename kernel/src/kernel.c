@@ -667,7 +667,7 @@ void pcb_cambiar_estado(t_pcb* pcb,estado_proceso nuevo_estado){
 
 }
 
-void pcb_time_stamp(t_pcb* pcb){
+void pcb_time_stamp(t_pcb* pcb, uint64_t time_stamp){
 pcb->time_stamp_inicio_ejecucion=clock_get_time_stamp();
 }
 
@@ -677,10 +677,12 @@ pcb->time_stamp_inicio_ejecucion=clock_get_time_stamp();
 void pcb_recalcular_rafaga(t_pcb* pcb) {
     double alfa = k_config->alfa;
     double nueva_rafaga_estimada = alfa * pcb->tiempo_ejecucion_actual+(1 - alfa) * pcb->rafaga_estimada;
+    log_info(logger,"---calcular rafaga proceso (%d)  tiempo de ultima ejecucion: %d",pcb->pid,pcb->tiempo_ejecucion_actual);
 
     pcb->rafaga_estimada = (uint32_t) round(nueva_rafaga_estimada);
 
     pcb->tiempo_ejecucion_actual = 0;
+    pcb->time_stamp_inicio_ejecucion=0;
     log_info(logger,"# (%d) Nueva rafaga estimada: %d",pcb->pid,pcb->rafaga_estimada);
 }
 
