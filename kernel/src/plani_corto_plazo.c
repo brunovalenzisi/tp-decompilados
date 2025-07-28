@@ -105,7 +105,6 @@ sem_wait(&sem_hay_cpu_disponible);
 t_pcb* pcb=cola_ready_desencolar_fifo();
 int socket_cpu=asignar_proceso_a_cpu(pcb);
 pcb_cambiar_estado(pcb,EXECUTE);
-pcb_time_stamp(pcb,clock_get_time_stamp());    
 bus_enviar_proceso_a_cpu(pcb,socket_cpu);
 }
 
@@ -120,7 +119,6 @@ sem_wait(&sem_hay_cpu_disponible);
 t_pcb* pcb=cola_ready_desencolar_sjf();
 int socket_cpu=asignar_proceso_a_cpu(pcb);
 pcb_cambiar_estado(pcb,EXECUTE);
-pcb_time_stamp(pcb,clock_get_time_stamp());    
 bus_enviar_proceso_a_cpu(pcb,socket_cpu);
 }
 };
@@ -138,7 +136,6 @@ int socket_cpu=asignar_proceso_a_cpu(pcb);
 if(socket_cpu>=0){
 sem_wait(&sem_hay_cpu_disponible);
 pcb_cambiar_estado(pcb,EXECUTE);    
-pcb_time_stamp(pcb,timestamp);    
 bus_enviar_proceso_a_cpu(pcb,socket_cpu);
 }
 else{
@@ -148,7 +145,6 @@ desalojar_proceso(proceso_a_desalojo);
 sem_wait(&sem_hay_cpu_disponible);
 socket_cpu=asignar_proceso_a_cpu(pcb);
 pcb_cambiar_estado(pcb,EXECUTE);    
-pcb_time_stamp(pcb,timestamp);    
 bus_enviar_proceso_a_cpu(pcb,socket_cpu);
 }
 else{

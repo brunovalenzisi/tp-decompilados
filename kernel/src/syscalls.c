@@ -6,14 +6,10 @@
 
 void ejecutar_syscall_io(uint32_t pid,uint32_t pc,char* modulo,uint32_t tiempo){
 log_info(logger,"Syscall recibida:## (%d) - Solicitó syscall: IO",pid);
-uint32_t time_stamp=clock_get_time_stamp();
  t_pcb* pcb=tgp_buscar_pcb_por_pid(tabla_global_procesos,pid);
 pcb_cambiar_estado(pcb,BLOCKED);
 log_info(logger, "## (%d) - Bloqueado por IO: %s", pid,modulo);
  pcb->pc=pc;
-uint64_t tiempo_ejecutado = clock_get_elapsed_time(time_stamp, pcb->time_stamp_inicio_ejecucion);
-pcb->metricas->tiempo_total_en_ejecucion += tiempo_ejecutado;
-pcb->tiempo_ejecucion_actual += tiempo_ejecutado;
 pcb_recalcular_rafaga(pcb); 
 cpu_liberar(pcb);
 io_encolar_proceso(pcb,modulo,tiempo);
@@ -71,9 +67,6 @@ void ejecutar_syscall_actualizar_pcb(uint32_t pid,uint32_t pc){
     uint32_t time_stamp=clock_get_time_stamp();
 t_pcb* pcb=tgp_buscar_pcb_por_pid(tabla_global_procesos,pid);
 pcb->pc=pc;
-uint64_t tiempo_ejecutado = clock_get_elapsed_time(time_stamp, pcb->time_stamp_inicio_ejecucion);
-pcb->metricas->tiempo_total_en_ejecucion += tiempo_ejecutado;
-pcb->tiempo_ejecucion_actual += tiempo_ejecutado;
 pcb_cambiar_estado(pcb,READY);
 agregar_pcb_cola_ready(pcb);
 cpu_liberar(pcb);

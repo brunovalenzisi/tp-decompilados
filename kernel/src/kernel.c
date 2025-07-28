@@ -610,10 +610,13 @@ int cargar_hilos_planificador (pthread_t* hilo, t_planificador* planificador) {
 
 void actualizar_metricas(t_pcb* pcb,estado_proceso nuevo_estado){
     uint64_t timestamp=clock_get_time_stamp();
+    uint64_t tiempo_ejecutado=clock_get_elapsed_time(timestamp,pcb->time_stamp_inicio_ejecucion);
     switch (nuevo_estado)
     {
     case BLOCKED:
         pcb->metricas->timestamp_inicio_blocked=timestamp;
+        pcb->tiempo_ejecucion_actual+=tiempo_ejecutado;
+        pcb->metricas->tiempo_total_en_ejecucion+=tiempo_ejecutado;
         break;
     case READY:
         pcb->metricas->timestamp_inicio_ready=timestamp;
@@ -623,6 +626,11 @@ void actualizar_metricas(t_pcb* pcb,estado_proceso nuevo_estado){
         }
         else if(pcb->estado==BLOCKED){
             pcb->metricas->tiempo_total_bloqueado+=clock_get_elapsed_time(timestamp,pcb->metricas->timestamp_inicio_blocked);
+        }
+        else if(pcb->estado==EXECUTE){
+            pcb->tiempo_ejecucion_actual+=tiempo_ejecutado;
+            pcb->metricas->tiempo_total_en_ejecucion+=tiempo_ejecutado;
+
         }
         break;
         
@@ -637,9 +645,13 @@ void actualizar_metricas(t_pcb* pcb,estado_proceso nuevo_estado){
         break;
     case EXECUTE:
         pcb->metricas->tiempo_total_ready+=clock_get_elapsed_time(timestamp,pcb->metricas->timestamp_inicio_ready);
+        pcb->time_stamp_inicio_ejecucion=timestamp;
         break;
     case FINISH:
-        if(pcb->estado==BLOCKED  ){
+        if(pcb->estado==EXECUTE){
+            pcb->metricas->tiempo_total_en_ejecucion+=tiempo_ejecutado;
+        }
+       else if(pcb->estado==BLOCKED  ){
          pcb->metricas->tiempo_total_bloqueado+=clock_get_elapsed_time(timestamp,pcb->metricas->timestamp_inicio_blocked);
 
         }
@@ -665,6 +677,7 @@ void pcb_cambiar_estado(t_pcb* pcb,estado_proceso nuevo_estado){
         lanzar_timmer_suspension(pcb);
      }
 
+
 }
 
 void pcb_time_stamp(t_pcb* pcb, uint64_t time_stamp){
@@ -678,11 +691,8 @@ void pcb_recalcular_rafaga(t_pcb* pcb) {
     double alfa = k_config->alfa;
     double nueva_rafaga_estimada = alfa * pcb->tiempo_ejecucion_actual+(1 - alfa) * pcb->rafaga_estimada;
     log_info(logger,"---calcular rafaga proceso (%d)  tiempo de ultima ejecucion: %d",pcb->pid,pcb->tiempo_ejecucion_actual);
-
     pcb->rafaga_estimada = (uint32_t) round(nueva_rafaga_estimada);
-
     pcb->tiempo_ejecucion_actual = 0;
-    pcb->time_stamp_inicio_ejecucion=0;
     log_info(logger,"# (%d) Nueva rafaga estimada: %d",pcb->pid,pcb->rafaga_estimada);
 }
 
