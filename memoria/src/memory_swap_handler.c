@@ -104,6 +104,18 @@ void swap_resume(uint32_t pid) {
 
 }
 
+
+void swap_clean(uint32_t pid) {
+    // Recorro g_tabla_swap de atrás hacia adelante para eliminar las entradas de este pid
+    for (int i = list_size(g_tabla_swap) - 1; i >= 0; --i) {
+        entrada_swap_t* e = list_get(g_tabla_swap, i);
+        if (e->pid == pid) {
+            free(list_remove(g_tabla_swap, i));
+        }
+    }
+}
+
+
 // Callback que enviará OK o ERROR al Kernel
 void swap_send_ok(uint32_t pid) {
     response res = { .status = OK, .msj = "OK" };

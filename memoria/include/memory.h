@@ -27,6 +27,7 @@ typedef struct {
   tabla_paginas_t* tabla_raiz;
   t_dictionary*   tablas_por_pid;    // clave = string PID, valor = tabla_paginas_t*
   t_bitarray*     marcos_libres;
+  t_dictionary*   metrics_por_pid;
 
  t_dictionary*   scripts; //Connjunto donde se almacenan las instrucciones por PID
  t_dictionary*   tamanios_por_pid; 
@@ -58,6 +59,14 @@ typedef struct {
 
 // Operaciones recibidas desde el KERNEL
 
+typedef struct {
+    uint32_t accesos_tablas;     // accesos a tablas de páginas
+    uint32_t instr_solicitadas;  // instrucciones pedidas
+    uint32_t swap_downs;         // páginas bajadas a swap
+    uint32_t swap_ups;           // páginas subidas desde swap
+    uint32_t lecturas;           // lecturas de memoria
+    uint32_t escrituras;         // escrituras de memoria
+} metrics_t;
 
 typedef enum {
     INIT_PROC, 

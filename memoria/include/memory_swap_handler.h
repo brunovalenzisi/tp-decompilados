@@ -35,6 +35,8 @@ void swap_destroy(void);
 void swap_suspend(uint32_t pid);
 void swap_resume(uint32_t pid);
 
+void swap_clean(uint32_t pid);
+
 // Para integración: asignar callbacks e información externa
 typedef t_list* (*fn_paginas_por_pid)(uint32_t pid);
 typedef void (*fn_liberar_marcos)(uint32_t pid);

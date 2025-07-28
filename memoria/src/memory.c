@@ -58,6 +58,7 @@ t_memoria* memoria_crear(t_config* config){
     memoria->path_instrucciones = strdup(config_get_string_value(config, "PATH_INSTRUCCIONES"));
     memoria->marcos_total=marcos_total;
     memoria->tamanios_por_pid = dictionary_create();
+    memoria->metrics_por_pid  = dictionary_create();
 
 
     //seguir completando aca todos los campos que se agreguen a t_memoria(tablas de paginas, heap, etc)
@@ -103,6 +104,7 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
                     enviar_estructura(&res, INICIALIZAR_PROCESO, serializar_response, args->cliente_fd);
                     break;
                 }
+                 log_info(logger,"## PID: %u - Proceso Creado - Tamaño: %u",init_msg.pid, init_msg.tamanio_proceso);
                 inicializar_estructuras_memoria(init_msg.pid,init_msg.tamanio_proceso,init_msg.nombre);
                 char* ruta = string_from_format("%s/%s",args->memoria->path_instrucciones,init_msg.nombre);
                 status code = cargar_pseudocodigo(args->memoria, init_msg.pid, ruta);
@@ -136,7 +138,9 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
                 break;
             }
             case FINALIZAR_PROCESO: {
+
                 msg_pid pid_msg;
+                recibir_payload(&pid_msg, deserializar_msg_pid, args->cliente_fd);
                 finalizar_proceso(pid_msg.pid);
                 response res;
                 res.msj="Proceso finalizado en memoria";
@@ -224,7 +228,7 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                     instruccion = strdup(list_get(insts, process_msg.PC));
                 }
                 response res = { .status = OK, .msj = instruccion };
-                log_info(logger,"instruccion que va a enviar memoria: %s",instruccion);
+                log_info(logger,"## PID: %u - Obtener instrucción: %u - Instrucción: %s",process_msg.PID,process_msg.PC,instruccion);
                 enviar_estructura(&res,OBTENER_INSTRUCCION,serializar_response,args->cliente_fd);
                 free(instruccion);
                 break;
@@ -233,6 +237,7 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                 msg_leer_mem lm;
                 recibir_payload(&lm,deserializar_msg_leer_mem,args->cliente_fd);
                 printf("Leer memoria: dir=%u, size=%u\n",lm.direccion_fisica, lm.tamanio);
+                //log_info(logger,"## PID: %u - Lectura - Dir. Física: %u - Tamaño: %u",pid, lm.direccion_fisica, lm.tamanio);
                 void* val = leer_memoria(lm.direccion_fisica,lm.tamanio);
                 msg_buffer res;
                 res.tamanio=lm.tamanio;
@@ -247,6 +252,7 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                 msg_write_mem wm;
                 recibir_payload(&wm,deserializar_msg_write_mem,args->cliente_fd);
                 printf("Escribir memoria: dir=%u, size=%u, val='%s'\n",wm.direccion_fisica, wm.tamanio, wm.valor);
+                //log_info(logger,"## PID: %u - Escritura - Dir. Física: %u - Tamaño: %u",pid, wm.direccion_fisica, wm.tamanio);
                 escribir_memoria(wm.direccion_fisica, wm.valor, wm.tamanio);
                 res.status=OK;
                 res.msj="OK";
@@ -296,6 +302,7 @@ void manejar_cliente(t_clienteArgs* args) {
         res.status=OK;
         enviar_estructura(&res,HANDSHAKE,serializar_response,args->cliente_fd);
         printf(" Conexión aceptada del Kernel\n");
+        log_info(logger, "## Kernel Conectado - FD del socket: %d", args->cliente_fd);
         manejar_comunicacion_kernel(args);
     } else if (strcmp(tipo_cliente, "CPU") == 0) {
         res_hsk_cpu_memoria res;
@@ -305,6 +312,7 @@ void manejar_cliente(t_clienteArgs* args) {
         res.tamanio_pagina=memoria->tamanio_pagina;
         enviar_estructura(&res,HANDSHAKE,(serializador_t)serializar_res_hsk_cpu_memoria,args->cliente_fd);
         printf(" Conexión aceptada de una CPU\n");
+        log_info(logger, "## CPU Conectada - FD del socket: %d", args->cliente_fd);
         manejar_comunicacion_cpu(args);
     } else {
         printf("Tipo de cliente no reconocido: '%s'\n", tipo_cliente);
@@ -395,7 +403,28 @@ void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger_ext, char* puert
 }*/
 
 void finalizar_proceso(uint32_t pid) {
-    log_info(logger, "Finalizando proceso %d", pid);
+    log_info(logger, "## (%u) - Solicitó syscall: FINALIZAR_PROCESO", pid);
+    log_info(logger,
+         "## PID: %u - Proceso Destruido - Métricas - "
+         "Acc.T.Pag: %u; Inst.Sol.: %u; "
+         "SWAP: %u; Mem.Prin.: %u; Lec.Mem.: %u; Esc.Mem.: %u",
+         pid,
+         memoria_global->metrics[pid].accesos_tablas,
+         memoria_global->metrics[pid].instr_solicitadas,
+         memoria_global->metrics[pid].swap_downs,
+         memoria_global->metrics[pid].swap_ups,
+         memoria_global->metrics[pid].lecturas,
+         memoria_global->metrics[pid].escrituras);
+    liberar_marcos(pid);
+    char* key = string_itoa(pid);
+    t_list* scripts = dictionary_remove(memoria_global->scripts, key);
+    if (scripts) {
+        list_destroy_and_destroy_elements(scripts, free);
+    }
+    free(key);
+    swap_clean(pid);
+    log_info(logger, "## (%u) - Finaliza el proceso", pid);
+
 }
 
 void dump_memoria(uint32_t pid) {
