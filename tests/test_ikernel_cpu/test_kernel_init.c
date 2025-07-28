@@ -1,4 +1,5 @@
-// test_kernel_init.c
+// test_swap_kernel_raw.c
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -7,10 +8,11 @@
 #include <arpa/inet.h>
 #include <netdb.h>
 
-#define OP_INICIALIZAR 6  // INICIALIZAR_PROCESO
+#include "memory.h"                // para los op_codes SUSPENDER_PROCESO, DESUSPENDER_PROCESO
+                                   // y la definición de msg_pid, response, etc.
 
 // Conecta y devuelve socket fd
-int connect_to(const char* host, const char* port) {
+static int connect_to(const char* host, const char* port) {
     struct addrinfo hints = {0}, *res, *p;
     hints.ai_family   = AF_INET;
     hints.ai_socktype = SOCK_STREAM;
@@ -33,55 +35,72 @@ int connect_to(const char* host, const char* port) {
     return sock;
 }
 
-int main(int argc, char** argv) {
-    if (argc != 5) {
-        fprintf(stderr, "Uso: %s <host> <puerto> <PID> <TAMANIO>\n", argv[0]);
-        return 1;
-    }
-    const char* host = argv[1];
-    const char* port = argv[2];
-    uint32_t pid      = (uint32_t)atoi(argv[3]);
-    uint32_t tam      = (uint32_t)atoi(argv[4]);
-
-    int sock = connect_to(host, port);
-
-    // 1) Handshake "KERNEL"
-    char tipo[8] = "KERNEL";
-    send(sock, tipo, strlen(tipo) + 1, 0);
-    char ok[4] = {0};
-    recv(sock, ok, sizeof(ok), 0);
-    printf("Handshake KERNEL → %s\n", ok);
-
-    // 2) Enviar INICIALIZAR_PROCESO
-    uint32_t code         = OP_INICIALIZAR;
-    uint32_t payload_size = sizeof(pid) + sizeof(tam);
-    send(sock, &code, sizeof(code), 0);
+// Envía un paquete de syscall con un único uint32_t (el PID)
+static void send_syscall(int sock, op_code code, uint32_t pid) {
+    uint32_t c = code;
+    uint32_t payload_size = sizeof(pid);
+    send(sock, &c, sizeof(c), 0);
     send(sock, &payload_size, sizeof(payload_size), 0);
     send(sock, &pid, sizeof(pid), 0);
-    send(sock, &tam, sizeof(tam), 0);
+}
 
-    // 3) Leer respuesta
-    uint32_t resp_code, resp_size;
+// Lee un response completo (op_code + payload)
+static void recv_response(int sock, response* res_out) {
+    op_code resp_code;
+    uint32_t resp_size;
     recv(sock, &resp_code, sizeof(resp_code), MSG_WAITALL);
     recv(sock, &resp_size, sizeof(resp_size), MSG_WAITALL);
 
     void* buf = malloc(resp_size);
     recv(sock, buf, resp_size, MSG_WAITALL);
 
-    // formatear response: [4 bytes len_status][status][4 bytes len_msg][msg]
-    uint32_t off = 0, len;
-    memcpy(&len, buf + off, 4); off += 4;
-    uint32_t status; memcpy(&status, buf + off, len); off += len;
-    memcpy(&len, buf + off, 4); off += 4;
-    char* msg = malloc(len+1);
-    memcpy(msg, buf + off, len);
-    msg[len] = '\0';
+    // Deserialize response = [len_status][status][len_msg][msg]
+    uint32_t offset = 0, len;
+    memcpy(&len, (char*)buf + offset, 4); offset += 4;
+    memcpy(&res_out->status, (char*)buf + offset, len); offset += len;
 
-    printf("INIT_RESP → code=%u status=%u msg=%s\n",
-           resp_code, status, msg);
+    memcpy(&len, (char*)buf + offset, 4); offset += 4;
+    res_out->msj = malloc(len+1);
+    memcpy(res_out->msj, (char*)buf + offset, len);
+    res_out->msj[len] = '\0';
 
-    free(msg);
     free(buf);
+}
+
+int main(int argc, char** argv) {
+    if (argc != 4) {
+        fprintf(stderr, "Uso: %s <host> <puerto> <PID>\n", argv[0]);
+        return 1;
+    }
+    const char* host = argv[1];
+    const char* port = argv[2];
+    uint32_t pid     = (uint32_t)atoi(argv[3]);
+
+    int sock = connect_to(host, port);
+
+    // 1) Handshake
+    const char* handshake = "KERNEL";
+    send(sock, handshake, strlen(handshake)+1, 0);
+    char ok[8];
+    recv(sock, ok, sizeof(ok), 0);
+    printf("Handshake KERNEL → %s\n", ok);
+
+    response resp;
+
+    // 2) SUSPENDER_PROCESO
+    printf("Enviando SUSPENDER_PROCESO (PID=%u)...\n", pid);
+    send_syscall(sock, SUSPENDER_PROCESO, pid);
+    recv_response(sock, &resp);
+    printf("→ status=%u msj=%s\n", resp.status, resp.msj);
+    free(resp.msj);
+
+    // 3) DESUSPENDER_PROCESO
+    printf("Enviando DESUSPENDER_PROCESO (PID=%u)...\n", pid);
+    send_syscall(sock, DESUSPENDER_PROCESO, pid);
+    recv_response(sock, &resp);
+    printf("→ status=%u msj=%s\n", resp.status, resp.msj);
+    free(resp.msj);
+
     close(sock);
     return 0;
 }

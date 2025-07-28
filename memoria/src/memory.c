@@ -17,10 +17,26 @@ t_log* logger = NULL;
 
 static t_memoria* memoria_global = NULL;
 
+void* g_memoria = NULL;
+int g_kernel_fd = -1;
+
+
+/*t_config* cargar_configuracion(char* path) {
+    return config_create(path);
+    g_memoria->t_config = config;  
+
+}*/
 
 t_config* cargar_configuracion(char* path) {
-    return config_create(path);
+    // 1) Creas el config
+    t_config* config = config_create(path);
+    if (!config) {
+        log_error(logger, "No se pudo cargar configuración desde %s", path);
+        exit(EXIT_FAILURE);
+    }
+    return config;
 }
+
 
 
 t_memoria* memoria_crear(t_config* config){
@@ -41,6 +57,7 @@ t_memoria* memoria_crear(t_config* config){
     memoria->path_dump=strdup(config_get_string_value(config,"DUMP_PATH"));
     memoria->path_instrucciones = strdup(config_get_string_value(config, "PATH_INSTRUCCIONES"));
     memoria->marcos_total=marcos_total;
+    memoria->tamanios_por_pid = dictionary_create();
 
 
     //seguir completando aca todos los campos que se agreguen a t_memoria(tablas de paginas, heap, etc)
@@ -117,6 +134,10 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
                 char* ruta = string_from_format("%s/%s",args->memoria->path_instrucciones,init_msg.nombre);
                 status code = cargar_pseudocodigo(args->memoria, init_msg.pid, ruta);
                 free(ruta);
+                // suponiendo que init_msg.tamanio_proceso es el tamaño en bytes:
+                char* key = string_itoa(init_msg.pid);
+                dictionary_put(memoria_global->tamanios_por_pid,key,(void*)(uintptr_t)init_msg.tamanio_proceso);
+                free(key);
                 response res = {.status = (code == OK ? OK : ERROR),.msj    = (code == OK ? "OK" : "No pude abrir el script")};
                 enviar_estructura(&res, INICIALIZAR_PROCESO, serializar_response, args->cliente_fd);
                 free(init_msg.nombre);
@@ -124,41 +145,67 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
             }
 
 
-            case SUSPENDER_PROCESO:
+
+            case SUSPENDER_PROCESO: {
+                // 1) Leo el PID que me manda el Kernel
+                msg_pid pid_msg;
+                recibir_payload(&pid_msg, deserializar_msg_pid, args->cliente_fd);
+
+                swap_suspend(pid_msg.pid);
+                response res = {.status = OK,.msj    = "Proceso suspendido en SWAP"};
+                enviar_estructura(&res,SUSPENDER_PROCESO,serializar_response,args->cliente_fd);
+                break;
+            }
+
+            case DESUSPENDER_PROCESO: {
+                msg_pid pid_msg;
+                recibir_payload(&pid_msg, deserializar_msg_pid, args->cliente_fd);
+                swap_resume(pid_msg.pid);
+                response res = {.status = OK,.msj    = "Proceso restaurado desde SWAP"};
+                enviar_estructura(&res,DESUSPENDER_PROCESO,serializar_response,args->cliente_fd);
+                break;
+        }
+            //case SUSPENDER_PROCESO:
             case FINALIZAR_PROCESO:
-            case DESUSPENDER_PROCESO:
+            finalizar_proceso(pid_msg.pid);
+                    res.msj="Proceso finalizado en memoria";
+                    res.status=OK;
+                    enviar_estructura(&res,FINALIZAR_PROCESO,serializar_response,args->cliente_fd);
+                    break;
+            //case DESUSPENDER_PROCESO:
             case DUMP_MEMORIA: {
                 msg_pid pid_msg;
                 response res;
                 recibir_payload(&pid_msg,deserializar_msg_pid,args->cliente_fd);
                 //recibir_estructura(&pid_msg, deserializar_msg_pid, args->cliente_fd);
-                if (codigo_operacion == SUSPENDER_PROCESO){
-                    suspender_proceso(pid_msg.pid);
-                    res.msj="Proceso suspendido con exito";
-                    res.status=OK;
-                    enviar_estructura(&res,SUSPENDER_PROCESO, serializar_response,args->cliente_fd);
+                /*if (codigo_operacion == SUSPENDER_PROCESO){
+                    msg_pid pid_msg;
+                recibir_payload(&pid_msg, deserializar_msg_pid, args->cliente_fd);
+                swap_suspend(pid_msg.pid);
+                response res = {.status = OK,.msj    = "Proceso suspendido en SWAP"};
+                enviar_estructura(&res,SUSPENDER_PROCESO,serializar_response,args->cliente_fd);
+                break;
                 }
                 else if (codigo_operacion == DESUSPENDER_PROCESO){
-                    // implementar desuspender_proceso 
-                    res.msj="Proceso reiniciado con exito en memoria";
-                    res.status=OK;
-                    enviar_estructura(&res,DESUSPENDER_PROCESO, serializar_response,args->cliente_fd);
+                                   msg_pid pid_msg;
+                recibir_payload(&pid_msg, deserializar_msg_pid, args->cliente_fd);
+                swap_resume(pid_msg.pid);
+                response res = {.status = OK,.msj    = "Proceso restaurado desde SWAP"};
+                enviar_estructura(&res,DESUSPENDER_PROCESO,serializar_response,args->cliente_fd);
+                break;
                 }
-                
                 else if (codigo_operacion == FINALIZAR_PROCESO){
-
                     finalizar_proceso(pid_msg.pid);
-                    response res;
                     res.msj="Proceso finalizado en memoria";
                     res.status=OK;
                     enviar_estructura(&res,FINALIZAR_PROCESO,serializar_response,args->cliente_fd);
                 }
-                else{
+                else{*/
                     dump_memoria(pid_msg.pid);
                     res.status=OK;
                     res.msj="Dump realizado con exito en memoria";
                     enviar_estructura(&res,DUMP_MEMORIA,serializar_response,args->cliente_fd);
-                }
+                //}
                 break;
             }
 
@@ -218,7 +265,7 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
             case OBTENER_INSTRUCCION: {
                 msg_process process_msg;
 
-                recibir_payload(&process_msg,deserialize_msg_process,args->cliente_fd);
+                recibir_payload(&process_msg,(deserializador_t)deserialize_msg_process,args->cliente_fd);
                 printf(" PID recibido: %u\n", process_msg.PID);
                 char* key = string_itoa(process_msg.PID);
                 t_list* insts = dictionary_get(args->memoria->scripts, key);
@@ -298,6 +345,7 @@ void manejar_cliente(t_clienteArgs* args) {
 
     if (strcmp(tipo_cliente, "KERNEL") == 0) {
         response res;
+        g_kernel_fd = args->cliente_fd;
         res.msj="ok";
         res.status=OK;
         enviar_estructura(&res,HANDSHAKE,serializar_response,args->cliente_fd);
@@ -309,7 +357,7 @@ void manejar_cliente(t_clienteArgs* args) {
         res.entradas_tabla=memoria->entradas_tabla;
         res.niveles_memoria=memoria->niveles_memoria;
         res.tamanio_pagina=memoria->tamanio_pagina;
-        enviar_estructura(&res,HANDSHAKE,serializar_res_hsk_cpu_memoria,args->cliente_fd);
+        enviar_estructura(&res,HANDSHAKE,(serializador_t)serializar_res_hsk_cpu_memoria,args->cliente_fd);
         printf(" Conexión aceptada de una CPU\n");
         manejar_comunicacion_cpu(args);
     } else {
@@ -326,7 +374,7 @@ void* manejar_cliente_wrapper(void* arg) {
     return NULL;
 }
 
-void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger_ext, char* puerto) {
+/*void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger_ext, char* puerto) {
     int servidor_fd = iniciar_servidor(puerto);
     logger = logger_ext;
     log_info(logger,"Servicio de memoria online. Tamanio Total: %d,Numero de Marcos: %d, Tamanio de Marco: %d",memoria->tamanio_total,memoria->marcos_total,memoria->tamanio_pagina);
@@ -345,13 +393,60 @@ void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger_ext, char* puert
         pthread_create(&hilo, NULL, manejar_cliente_wrapper, args);
         pthread_detach(hilo);
     }
+}*/
+void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger_ext, char* puerto) {
+    // 1) Arranca servidor y loggea
+    int servidor_fd = iniciar_servidor(puerto);
+    logger = logger_ext;
+    log_info(logger, "Servicio de memoria online");
+
+    // 2) Inicializa tu tabla raíz como antes
+    tabla_raiz_global = crear_tabla_niveles(memoria->niveles_memoria,
+                                            memoria->entradas_tabla);
+
+    // 3) Configura el buffer de swap: apunta g_memoria al inicio de tu memoria física
+    //    Si tu memoria física es char memoria_fisica[MARCOS_TOTAL][TAM_PALABRA]:
+    g_memoria = &memoria_fisica[0][0];
+
+    // 4) Inicializa el módulo de swap
+    //    Lee la ruta desde tu config (ej: PATH_SWAPFILE)
+     const char* swap_path = config_get_string_value(memoria->config,"PATH_SWAPFILE");
+    swap_init(swap_path, logger);
+
+    // 5) Registra los callbacks que ya implementaste
+    swap_set_paginas_por_pid(  paginas_por_pid      );
+    swap_set_liberar_marcos(   liberar_marcos       );
+    swap_set_hay_espacio(      hay_espacio_wrapper  );
+    swap_set_asignar_marcos(   asignar_marcos       );
+    swap_set_obtener_marco(    obtener_marco_wrapper);
+    swap_set_send_ok(          enviar_ok_a_kernel   );
+    swap_set_send_error(       enviar_error_a_kernel);
+    swap_set_send_ok   (swap_send_ok);
+    swap_set_send_error(swap_send_error);
+
+    // 6) Ahora continúas aceptando clientes normalmente
+    while (1) {
+        int cliente_fd = aceptar_cliente(servidor_fd);
+
+        t_clienteArgs* args = malloc(sizeof(t_clienteArgs));
+        args->cliente_fd = cliente_fd;
+        args->logger    = logger;
+        args->memoria   = memoria;
+
+        pthread_t hilo;
+        pthread_create(&hilo, NULL, manejar_cliente_wrapper, args);
+        pthread_detach(hilo);
+    }
+
+    // Nunca llega aquí, pero si lo hiciera:
+    swap_destroy();
 }
 
 //FUNCIONES VACIAS
 
-void suspender_proceso(uint32_t pid) {
+/*void suspender_proceso(uint32_t pid) {
     log_info(logger, "Suspendiendo proceso %d", pid);
-}
+}*/
 
 void finalizar_proceso(uint32_t pid) {
     log_info(logger, "Finalizando proceso %d", pid);
@@ -528,7 +623,7 @@ void enviar_valor(int fd, msg_buffer msg) {
 
 void inicializar_estructuras_memoria(uint32_t pid, uint32_t tamanio,char* nombre) {
     log_info(logger, "Inicializando estructuras para PID %d (tamanio %d)", pid, tamanio);
-    log_info(logger, nombre);
+    //log_info(logger, "Script: %s", nombre);
     tabla_paginas_t* tabla = crear_tabla_niveles(memoria_global->niveles_memoria,memoria_global->entradas_tabla);
     char* key = string_itoa(pid);
     dictionary_put(memoria_global->tablas_por_pid, key, tabla);
@@ -635,4 +730,152 @@ uint32_t obtener_marco(msg_entrada_a_tabla entrada) {
 void enviar_marco(uint32_t numero_marco, int cliente_fd) {
     msg_frame m = { .frame = numero_marco };
     enviar_estructura(&m,OBTENER_MARCO,serializar_msg_frame,cliente_fd);
+}
+
+
+// -----------------------------------------------------------------------------
+// Wrappers para integrar swap_module con tus estructuras
+// -----------------------------------------------------------------------------
+
+// Deben ir en memory.c, antes de iniciar_servicio_memoria
+
+// Función auxiliar para destruir recursivamente una tabla multinivel
+static void tabla_destroy_rec(tabla_paginas_t* tabla,
+                              uint32_t niveles_restantes,
+                              uint32_t entradas_por_tabla) {
+    if (!tabla) return;
+
+    if (niveles_restantes > 1) {
+        // Nivel intermedio: destruyo cada subtabla
+        for (uint32_t i = 0; i < entradas_por_tabla; ++i) {
+            entrada_t ent = tabla->entradas[i];
+            tabla_paginas_t* sub = (tabla_paginas_t*)ent.puntero_a_tabla;
+            tabla_destroy_rec(sub, niveles_restantes - 1, entradas_por_tabla);
+        }
+    }
+
+    // Finalmente libero este nivel
+    free(tabla->entradas);
+    free(tabla);
+}
+
+// Función pública para destruir
+void destruir_tabla(tabla_paginas_t* tabla,
+                    uint32_t niveles_restantes,
+                    uint32_t entradas_por_tabla) {
+    tabla_destroy_rec(tabla, niveles_restantes, entradas_por_tabla);
+}
+
+
+// Recorre recursivamente para extraer todas las páginas asignadas a un PID
+static void recorrer(tabla_paginas_t* tabla,
+                     uint32_t nivel_actual,
+                     uint32_t virt_page,
+                     uint32_t pid,
+                     t_list* lista) {
+    for (uint32_t i = 0; i < memoria_global->entradas_tabla; ++i) {
+        entrada_t ent = tabla->entradas[i];
+        uint32_t nueva_vp = virt_page * memoria_global->entradas_tabla + i;
+
+        if (nivel_actual == memoria_global->niveles_memoria) {
+            // Hoja: si está presente, recojo el marco
+            if (ent.presente) {
+                pagina_t* p = malloc(sizeof(pagina_t));
+                p->pid        = pid;
+                p->nro_pagina = nueva_vp;
+                p->marco      = ent.nro_marco;
+                list_add(lista, p);
+            }
+        } else {
+            // Nivel intermedio: bajo a la subtabla
+            tabla_paginas_t* sub = (tabla_paginas_t*)ent.puntero_a_tabla;
+            if (sub) {
+                recorrer(sub,
+                         nivel_actual + 1,
+                         nueva_vp,
+                         pid,
+                         lista);
+            }
+        }
+    }
+}
+
+// Entrada pública para obtener lista de páginas de un PID
+t_list* paginas_por_pid(uint32_t pid) {
+    t_list* lista = list_create();
+    char* key = string_itoa(pid);
+    tabla_paginas_t* raiz = dictionary_get(memoria_global->tablas_por_pid, key);
+    free(key);
+
+    if (raiz) {
+        recorrer(raiz, 1, 0, pid, lista);
+    }
+    return lista;
+}
+
+// Libera todos los marcos usados por el PID y destruye su tabla
+void liberar_marcos(uint32_t pid) {
+    // 1) Libero los marcos del bitarray
+    t_list* paginas = paginas_por_pid(pid);
+    for (int i = 0; i < list_size(paginas); ++i) {
+        pagina_t* p = list_get(paginas, i);
+        bitarray_set_bit(memoria_global->marcos_libres, p->marco);
+        free(p);
+    }
+    list_destroy(paginas);
+
+    // 2) Quito y destruyo la tabla multinivel
+    char* key = string_itoa(pid);
+    tabla_paginas_t* raiz = dictionary_remove(memoria_global->tablas_por_pid, key);
+    free(key);
+    if (raiz) {
+        destruir_tabla(raiz,memoria_global->niveles_memoria,memoria_global->entradas_tabla);
+    }
+}
+
+// 3) ¿Hay espacio libre para recargar PID?
+//    Asume que guardaste el tamanio de cada pid en un dict PID->uint32_t
+int hay_espacio_wrapper(uint32_t pid) {
+    char* key = string_itoa(pid);
+    // Recupero el tamaño original (guardado como uintptr_t)
+    uint32_t tamanio = (uint32_t)(uintptr_t)
+        dictionary_get(memoria_global->tamanios_por_pid, key);
+    free(key);
+    return check_space(tamanio) ? 1 : 0;
+}
+// 4) Preasigna marcos (no es necesario si get_marco ya reserva)
+void asignar_marcos(uint32_t pid) {
+    // nada
+}
+
+// 5) Adaptador de obtener_marco(pid, nro_pagina)
+uint32_t obtener_marco_wrapper(uint32_t pid, uint32_t nro_pagina) {
+    msg_entrada_a_tabla e = {
+        .pid = pid,
+        .cantidad_entradas = 1,
+        .entradas = malloc(sizeof(uint32_t))
+    };
+    e.entradas[0] = nro_pagina;
+    uint32_t m = obtener_marco(e);
+    free(e.entradas);
+    return m;
+}
+
+// 6) Notificaciones OK/ERROR de vuelta al Kernel
+void enviar_ok_a_kernel(uint32_t pid) {
+    response r = { .status = OK, .msj = "" };
+    enviar_estructura(&r, SUSPENDER_PROCESO, serializar_response, g_kernel_fd);
+}
+void enviar_error_a_kernel(uint32_t pid) {
+    response r = { .status = ERROR, .msj = "" };
+    enviar_estructura(&r, SUSPENDER_PROCESO, serializar_response, g_kernel_fd);
+}
+
+
+void suspender_proceso(uint32_t pid) {
+    swap_suspend(pid);
+}
+
+void desuspender_proceso(uint32_t pid) {
+    swap_resume(pid);
 }

@@ -7,6 +7,8 @@
 #include <commons/bitarray.h>
 #include <commons/string.h>
 #include "estructuras_memoria.h"
+#include "memory_swap_handler.h"
+
 
 
 typedef struct {
@@ -27,10 +29,13 @@ typedef struct {
   t_bitarray*     marcos_libres;
 
  t_dictionary*   scripts; //Connjunto donde se almacenan las instrucciones por PID
+ t_dictionary*   tamanios_por_pid; 
   char*           path_instrucciones;
   int retardo_memoria;
   int retardo_swap;
   char* memoria_fisica;
+ t_config* config;
+
 }t_memoria;
 typedef struct {
     int cliente_fd;
@@ -122,6 +127,16 @@ uint32_t obtener_marco(msg_entrada_a_tabla entrada);
 void enviar_marco( uint32_t numero_marco,int cliente_fd);
 status cargar_pseudocodigo(t_memoria* memoria, uint32_t pid, const char* path);
 bool check_space(uint32_t tamanio);
+
+// ------- Wrappers para swap_module -------
+t_list*   paginas_por_pid(uint32_t pid);
+void      liberar_marcos(uint32_t pid);
+int       hay_espacio_wrapper(uint32_t pid);
+void      asignar_marcos(uint32_t pid);
+uint32_t  obtener_marco_wrapper(uint32_t pid, uint32_t nro_pagina);
+void      enviar_ok_a_kernel(uint32_t pid);
+void      enviar_error_a_kernel(uint32_t pid);
+
 
 
 

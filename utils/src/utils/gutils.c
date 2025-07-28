@@ -732,6 +732,7 @@ agregar_a_paquete(paquete, &res->status, sizeof(res->status));
 agregar_a_paquete(paquete, &res->entradas_tabla, sizeof(res->entradas_tabla));
 agregar_a_paquete(paquete, &res->niveles_memoria, sizeof(res->niveles_memoria));
 agregar_a_paquete(paquete, &res->tamanio_pagina, sizeof(res->tamanio_pagina));
+
 }
 
 void deserialize_res_hsk_cpu_memoria(void* buffer,res_hsk_cpu_memoria* res){

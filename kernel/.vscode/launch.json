@@ -6,7 +6,15 @@
       "type": "cppdbg",
       "request": "launch",
       "program": "${workspaceFolder}/bin/${workspaceFolderBasename}",
+<<<<<<< HEAD
       "args": ["PLANI_LYM_PLAZO","0"],
+=======
+<<<<<<< HEAD
+      "args": ["PLANI_CORTO_PLAZO","0"],
+=======
+      "args": ["42","20"],
+>>>>>>> 9f2eb2e (correcion modulo swap)
+>>>>>>> 0d0aded (correccion en modulo swap)
       "stopAtEntry": false,
       "cwd": "${workspaceFolder}",
       "environment": [],

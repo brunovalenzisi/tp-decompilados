@@ -28,7 +28,7 @@ tabla_paginas_t* crear_tabla_niveles(uint32_t niveles_restantes, uint32_t entrad
 }
 
 // Liberar recursivamente la estructura de tablas
-void destruir_tabla(tabla_paginas_t* tabla, uint32_t niveles_restantes, uint32_t entradas_por_tabla) {
+/*void destruir_tabla(tabla_paginas_t* tabla, uint32_t niveles_restantes, uint32_t entradas_por_tabla) {
     for (int i = 0; i < entradas_por_tabla; i++) {
         if (niveles_restantes > 1 && tabla->entradas[i].puntero_a_tabla != NULL) {
             destruir_tabla((tabla_paginas_t*)tabla->entradas[i].puntero_a_tabla, niveles_restantes - 1, entradas_por_tabla);
@@ -36,7 +36,7 @@ void destruir_tabla(tabla_paginas_t* tabla, uint32_t niveles_restantes, uint32_t
     }
     free(tabla->entradas);
     free(tabla);
-}
+}*/
 
 // Potencia entera: base^exp
 static uint32_t ipow(uint32_t base, uint32_t exp) {
