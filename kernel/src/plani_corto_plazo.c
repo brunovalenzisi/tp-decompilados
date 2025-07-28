@@ -59,8 +59,8 @@ t_pcb* check_desalojo(t_pcb* pcb_nuevo) {
     log_info(logger,"*** desalojo: Tiempo en cpu candidato (%d): %d",actual->pid,tiempo_en_cpu);
     log_info(logger,"*** desalojo: Tiempo ejecutado total candidato (%d): %d",actual->pid,ejecutado_total);
 
-            uint32_t restante_actual = (actual->rafaga_estimada > ejecutado_total)
-                                       ? actual->rafaga_estimada - ejecutado_total
+            uint32_t restante_actual = (actual->rafaga_estimada > tiempo_en_cpu)
+                                       ? actual->rafaga_estimada - tiempo_en_cpu
                                        : 0;
     log_info(logger,"*** desalojo: Tiempo restante candidato (%d): %d",actual->pid,restante_actual);
 

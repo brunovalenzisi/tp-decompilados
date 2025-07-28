@@ -127,10 +127,15 @@ t_instancia_io* io_obtener_instancia(t_io* io) {
     if(io->cantidad_instancias > 0) {
         pthread_mutex_lock(&io->instancias->mx_lista);
         instancia = list_find(io->instancias->lista, esta_libre);
+        if(instancia!=NULL){
+            list_remove_element(io->instancias->lista,instancia);
+            list_add(io->instancias->lista,instancia);
+        }
         pthread_mutex_unlock(&io->instancias->mx_lista);
     }
     pthread_mutex_unlock(&io->mx_instancias);
     if(instancia!=NULL){
+
         pthread_mutex_lock(&instancia->mx_instancia);
         instancia->is_running=true;
         pthread_mutex_unlock(&instancia->mx_instancia);

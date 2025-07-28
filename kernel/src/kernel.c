@@ -67,6 +67,7 @@ t_metricas* metricas_crear(){
 t_metricas* metricas=malloc(sizeof(t_metricas));
 metricas->tiempo_total_bloqueado=0;
 metricas->tiempo_total_en_ejecucion=0;
+metricas->tiempo_ultima_ejecucion=0;
 metricas->tiempo_total_sb=0;
 metricas->tiempo_total_new=0;
 metricas->tiempo_total_sr=0;
@@ -617,6 +618,7 @@ void actualizar_metricas(t_pcb* pcb,estado_proceso nuevo_estado){
         pcb->metricas->timestamp_inicio_blocked=timestamp;
         pcb->tiempo_ejecucion_actual+=tiempo_ejecutado;
         pcb->metricas->tiempo_total_en_ejecucion+=tiempo_ejecutado;
+        pcb->metricas->tiempo_ultima_ejecucion=tiempo_ejecutado;
         break;
     case READY:
         pcb->metricas->timestamp_inicio_ready=timestamp;
@@ -689,8 +691,7 @@ pcb->time_stamp_inicio_ejecucion=clock_get_time_stamp();
 
 void pcb_recalcular_rafaga(t_pcb* pcb) {
     double alfa = k_config->alfa;
-    double nueva_rafaga_estimada = alfa * pcb->tiempo_ejecucion_actual+(1 - alfa) * pcb->rafaga_estimada;
-    log_info(logger,"---calcular rafaga proceso (%d)  tiempo de ultima ejecucion: %d",pcb->pid,pcb->tiempo_ejecucion_actual);
+    double nueva_rafaga_estimada = alfa*pcb->metricas->tiempo_ultima_ejecucion+(1 - alfa) * pcb->rafaga_estimada;
     pcb->rafaga_estimada = (uint32_t) round(nueva_rafaga_estimada);
     pcb->tiempo_ejecucion_actual = 0;
     log_info(logger,"# (%d) Nueva rafaga estimada: %d",pcb->pid,pcb->rafaga_estimada);

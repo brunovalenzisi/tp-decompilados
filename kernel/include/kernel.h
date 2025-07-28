@@ -23,6 +23,7 @@ FINISH
 
 typedef struct{
 uint64_t tiempo_total_en_ejecucion;
+uint64_t tiempo_ultima_ejecucion;
 uint64_t tiempo_total_bloqueado;
 uint64_t tiempo_total_new;
 uint64_t tiempo_total_suspendido;
