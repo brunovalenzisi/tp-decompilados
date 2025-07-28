@@ -93,34 +93,7 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
         usleep(args->memoria->retardo_memoria*1000);
 
         switch (codigo_operacion) { //modifique estas lineas para que reciba el nombre del programa por mensaje(al comienzo memoria no sabe que pid le corresponde a cada programa)
-           /* case INICIALIZAR_PROCESO: {
-                msg_init_proc init_msg;
-                response res;
-                char* ruta;
-                recibir_payload(&init_msg,deserializar_msg_init_proc,args->cliente_fd);
-                //recibir_estructura(&init_msg, deserializar_msg_init_proc, args->cliente_fd);
-                if(check_space(init_msg.tamanio_proceso)){
-                inicializar_estructuras_memoria(init_msg.pid,init_msg.tamanio_proceso,init_msg.nombre);
-                ruta = string_from_format("%s/%s", args->memoria->path_instrucciones, init_msg.nombre);
-                status code=cargar_pseudocodigo(args->memoria,init_msg.pid,ruta);
-                if(code==OK){
-                res.status = OK; 
-                res.msj = "OK";
-                }else{
-                res.status = ERROR; 
-                res.msj = "no se encuentra el archivo de pseudocodigo";
-                }
-                }
-                    else{
-                    res.status=ERROR;
-                    res.msj = "Lugar insuficiente";
-                    }
 
-                enviar_estructura(&res,INICIALIZAR_PROCESO,serializar_response,args->cliente_fd);
-                free(ruta);
-                free(init_msg.nombre);
-                break;
-            }*/
 
             case INICIALIZAR_PROCESO: {
                 msg_init_proc init_msg;
@@ -144,13 +117,10 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
                 break;
             }
 
-
-
             case SUSPENDER_PROCESO: {
                 // 1) Leo el PID que me manda el Kernel
                 msg_pid pid_msg;
                 recibir_payload(&pid_msg, deserializar_msg_pid, args->cliente_fd);
-
                 swap_suspend(pid_msg.pid);
                 response res = {.status = OK,.msj    = "Proceso suspendido en SWAP"};
                 enviar_estructura(&res,SUSPENDER_PROCESO,serializar_response,args->cliente_fd);
@@ -164,49 +134,25 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
                 response res = {.status = OK,.msj    = "Proceso restaurado desde SWAP"};
                 enviar_estructura(&res,DESUSPENDER_PROCESO,serializar_response,args->cliente_fd);
                 break;
-        }
-            //case SUSPENDER_PROCESO:
-            case FINALIZAR_PROCESO:
-            finalizar_proceso(pid_msg.pid);
-                    res.msj="Proceso finalizado en memoria";
-                    res.status=OK;
-                    enviar_estructura(&res,FINALIZAR_PROCESO,serializar_response,args->cliente_fd);
-                    break;
-            //case DESUSPENDER_PROCESO:
+            }
+            case FINALIZAR_PROCESO: {
+                msg_pid pid_msg;
+                finalizar_proceso(pid_msg.pid);
+                response res;
+                res.msj="Proceso finalizado en memoria";
+                res.status=OK;
+                enviar_estructura(&res,FINALIZAR_PROCESO,serializar_response,args->cliente_fd);
+                break;
+            }
             case DUMP_MEMORIA: {
                 msg_pid pid_msg;
                 response res;
                 recibir_payload(&pid_msg,deserializar_msg_pid,args->cliente_fd);
-                //recibir_estructura(&pid_msg, deserializar_msg_pid, args->cliente_fd);
-                /*if (codigo_operacion == SUSPENDER_PROCESO){
-                    msg_pid pid_msg;
-                recibir_payload(&pid_msg, deserializar_msg_pid, args->cliente_fd);
-                swap_suspend(pid_msg.pid);
-                response res = {.status = OK,.msj    = "Proceso suspendido en SWAP"};
-                enviar_estructura(&res,SUSPENDER_PROCESO,serializar_response,args->cliente_fd);
-                break;
-                }
-                else if (codigo_operacion == DESUSPENDER_PROCESO){
-                                   msg_pid pid_msg;
-                recibir_payload(&pid_msg, deserializar_msg_pid, args->cliente_fd);
-                swap_resume(pid_msg.pid);
-                response res = {.status = OK,.msj    = "Proceso restaurado desde SWAP"};
-                enviar_estructura(&res,DESUSPENDER_PROCESO,serializar_response,args->cliente_fd);
-                break;
-                }
-                else if (codigo_operacion == FINALIZAR_PROCESO){
-                    finalizar_proceso(pid_msg.pid);
-                    res.msj="Proceso finalizado en memoria";
-                    res.status=OK;
-                    enviar_estructura(&res,FINALIZAR_PROCESO,serializar_response,args->cliente_fd);
-                }
-                else{*/
-                    dump_memoria(pid_msg.pid);
-                    res.status=OK;
-                    res.msj="Dump realizado con exito en memoria";
-                    enviar_estructura(&res,DUMP_MEMORIA,serializar_response,args->cliente_fd);
-                //}
-                break;
+                dump_memoria(pid_msg.pid);
+                res.status=OK;
+                res.msj="Dump realizado con exito en memoria";
+                enviar_estructura(&res,DUMP_MEMORIA,serializar_response,args->cliente_fd);
+                break;       
             }
 
             default:
@@ -453,10 +399,34 @@ void finalizar_proceso(uint32_t pid) {
 }
 
 void dump_memoria(uint32_t pid) {
-
-    //aca es importante devolver el status OK si salio todo bien o ERROR si hubo error, para que el kernel lo maneje adecuadamente y termine el proceso
-    log_info(logger, "Realizando dump de memoria para PID %d", pid);
+    log_info(logger, "## PID: %u - Memory Dump solicitado", pid);
+    const char* dump_dir = config_get_string_value(memoria_global->config, "DUMP_PATH");
+    time_t now = time(NULL);
+    char* filename = string_from_format("%s/%u-%ld.dmp", dump_dir, pid, now);
+    FILE* f = fopen(filename, "wb");
+    if (!f) {
+        log_error(logger, "Error creando dump file %s", filename);
+        free(filename);
+        return;
+    }
+    t_list* paginas = paginas_por_pid(pid);
+    for (int i = 0; i < list_size(paginas); ++i) {
+        pagina_t* p = list_get(paginas, i);
+        // Escribo TAM_PAGINA bytes desde el marco físico correspondiente
+        fwrite((char*)g_memoria
+               + p->marco * memoria_global->tamanio_pagina,
+               memoria_global->tamanio_pagina,
+               1,
+               f);
+        free(p);
+    }
+    list_destroy(paginas);
+    fclose(f);
+    free(filename);
+    log_info(logger, "## PID: %u - Memory Dump completado", pid);
 }
+
+
 
 char* obtener_instruccion(uint32_t pid, uint32_t pc) {
     // Convierte el PID a string para usarlo de clave
