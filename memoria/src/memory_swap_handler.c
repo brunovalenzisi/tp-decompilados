@@ -19,6 +19,7 @@ extern int g_kernel_fd;
 // guardamos el último código recibido
 static op_code last_swap_code;
 
+extern t_memoria* memoria_global; 
 
 
 // Callback types definidos en swap_module.h
@@ -72,6 +73,10 @@ void swap_suspend(uint32_t pid) {
         entry->offset_en_swap = offset;
         list_add(g_tabla_swap, entry);
     }
+    char* k = string_itoa(pid);
+    metrics_t* met = dictionary_get(memoria_global->metrics, k);
+    met->swap_downs += list_size(paginas);  // número de páginas volcadas
+    free(k);
     log_info(g_logger, "## PID: %d - Suspendido a SWAP", pid);
 }
 
@@ -99,6 +104,10 @@ void swap_resume(uint32_t pid) {
             free(list_remove(g_tabla_swap, i));
         }
     }
+    char* k = string_itoa(pid);
+    metrics_t* met = dictionary_get(memoria_global->metrics, k);
+    met->swap_ups += 1;  
+    free(k);
     log_info(g_logger, "## PID: %d - Restaurado desde SWAP", pid);
 
 

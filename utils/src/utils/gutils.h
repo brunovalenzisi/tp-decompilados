@@ -225,11 +225,13 @@ typedef struct {
 
 
 typedef struct {
+    uint32_t pid;
     uint32_t direccion_fisica;
     uint32_t tamanio;
 } msg_leer_mem;
 
 typedef struct {
+    uint32_t pid;
     uint32_t direccion_fisica;
     uint32_t tamanio;
     char* valor;

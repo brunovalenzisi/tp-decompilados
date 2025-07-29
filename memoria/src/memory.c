@@ -15,7 +15,7 @@ tabla_paginas_t* tabla_raiz_global = NULL;
 //#include "../../utils/src/utils/gutils.h"
 t_log* logger = NULL;
 
-static t_memoria* memoria_global = NULL;
+t_memoria* memoria_global = NULL;
 
 void* g_memoria = NULL;
 int g_kernel_fd = -1;
@@ -41,6 +41,7 @@ t_config* cargar_configuracion(char* path) {
 
 t_memoria* memoria_crear(t_config* config){
     t_memoria* memoria=malloc(sizeof(t_memoria));
+    memoria->config = config;
     if (!memoria) return NULL;
     int tamanio_pagina=config_get_int_value(config,"TAM_PAGINA");
     int tamanio_total=config_get_int_value(config,"TAM_MEMORIA");
@@ -59,6 +60,7 @@ t_memoria* memoria_crear(t_config* config){
     memoria->marcos_total=marcos_total;
     memoria->tamanios_por_pid = dictionary_create();
     memoria->metrics_por_pid  = dictionary_create();
+    memoria->metrics           = dictionary_create();
 
 
     //seguir completando aca todos los campos que se agreguen a t_memoria(tablas de paginas, heap, etc)
@@ -182,36 +184,23 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
 
         // 2) Despachamos y, para cada caso, llamamos a recibir_payload
         switch (codigo) {
-
-            /*case OBTENER_MARCO: {
-                msg_entrada_a_tabla entrada_a_tabla_msg;
-                
-                recibir_estructura(&entrada_a_tabla_msg,deserializar_msg_entrada_a_tabla,args->cliente_fd);
-                uint32_t numero_marco= obtener_marco(entrada_a_tabla_msg);
-                enviar_marco(numero_marco,args->cliente_fd);
-                free(entrada_a_tabla_msg.entradas); // corregir para que libere todas las posiciones del array
-                break;
-            }*/
             case OBTENER_MARCO: {
-    // 1) Deserializo solo el payload (size + datos)
-    msg_entrada_a_tabla entrada_a_tabla_msg;
-    if (recibir_payload(&entrada_a_tabla_msg,
-                        deserializar_msg_entrada_a_tabla,
-                        args->cliente_fd) < 0) {
-        log_error(logger, "Error al recibir msg_entrada_a_tabla");
-        break;
-    }
+            msg_entrada_a_tabla entrada_a_tabla_msg;
+            if (recibir_payload(&entrada_a_tabla_msg,deserializar_msg_entrada_a_tabla,args->cliente_fd) < 0) {
+                log_error(logger, "Error al recibir msg_entrada_a_tabla");
+                break;
+            }
+            char* key = string_itoa(entrada_a_tabla_msg.pid);
+                metrics_t* met = dictionary_get(memoria_global->metrics, key);
+            met->accesos_tablas += entrada_a_tabla_msg.cantidad_entradas;  // cada nivel de tabla
+            met->instr_solicitadas += 1;                      // cada vez que piden un marco
+            free(key);
+            uint32_t numero_marco = obtener_marco(entrada_a_tabla_msg);
+            enviar_marco(numero_marco, args->cliente_fd);
+            free(entrada_a_tabla_msg.entradas);
+            break;
+            }
 
-    // 2) Calculo el número de marco
-    uint32_t numero_marco = obtener_marco(entrada_a_tabla_msg);
-
-    // 3) Lo envío de vuelta
-    enviar_marco(numero_marco, args->cliente_fd);
-
-    // 4) Limpio el array de índices
-    free(entrada_a_tabla_msg.entradas);
-    break;
-}
             case OBTENER_INSTRUCCION: {
                 msg_process process_msg;
 
@@ -237,7 +226,12 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                 msg_leer_mem lm;
                 recibir_payload(&lm,deserializar_msg_leer_mem,args->cliente_fd);
                 printf("Leer memoria: dir=%u, size=%u\n",lm.direccion_fisica, lm.tamanio);
-                //log_info(logger,"## PID: %u - Lectura - Dir. Física: %u - Tamaño: %u",pid, lm.direccion_fisica, lm.tamanio);
+                log_info(logger,"## PID: %u - Lectura - Dir. Física: %u - Tamaño: %u",lm.pid, lm.direccion_fisica, lm.tamanio);
+                char* key = string_itoa(lm.pid);
+                metrics_t* met = dictionary_get(memoria_global->metrics, key);
+                met->lecturas += 1;
+                free(key);
+
                 void* val = leer_memoria(lm.direccion_fisica,lm.tamanio);
                 msg_buffer res;
                 res.tamanio=lm.tamanio;
@@ -252,7 +246,11 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                 msg_write_mem wm;
                 recibir_payload(&wm,deserializar_msg_write_mem,args->cliente_fd);
                 printf("Escribir memoria: dir=%u, size=%u, val='%s'\n",wm.direccion_fisica, wm.tamanio, wm.valor);
-                //log_info(logger,"## PID: %u - Escritura - Dir. Física: %u - Tamaño: %u",pid, wm.direccion_fisica, wm.tamanio);
+                log_info(logger,"## PID: %u - Escritura - Dir. Física: %u - Tamaño: %u",wm.pid, wm.direccion_fisica, wm.tamanio);
+                char* key = string_itoa(wm.pid);
+                metrics_t* met = dictionary_get(memoria_global->metrics, key);
+                met->escrituras += 1;
+                free(key);
                 escribir_memoria(wm.direccion_fisica, wm.valor, wm.tamanio);
                 res.status=OK;
                 res.msj="OK";
@@ -360,7 +358,7 @@ void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger_ext, char* puert
 
     // 3) Configura el buffer de swap: apunta g_memoria al inicio de tu memoria física
     //    Si tu memoria física es char memoria_fisica[MARCOS_TOTAL][TAM_PALABRA]:
-    g_memoria = &memoria_fisica[0][0];
+    g_memoria = memoria->memoria_fisica;
 
     // 4) Inicializa el módulo de swap
     //    Lee la ruta desde tu config (ej: PATH_SWAPFILE)
@@ -404,19 +402,26 @@ void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger_ext, char* puert
 
 void finalizar_proceso(uint32_t pid) {
     log_info(logger, "## (%u) - Solicitó syscall: FINALIZAR_PROCESO", pid);
-    log_info(logger,
-         "## PID: %u - Proceso Destruido - Métricas - "
-         "Acc.T.Pag: %u; Inst.Sol.: %u; "
-         "SWAP: %u; Mem.Prin.: %u; Lec.Mem.: %u; Esc.Mem.: %u",
-         pid,
-         memoria_global->metrics[pid].accesos_tablas,
-         memoria_global->metrics[pid].instr_solicitadas,
-         memoria_global->metrics[pid].swap_downs,
-         memoria_global->metrics[pid].swap_ups,
-         memoria_global->metrics[pid].lecturas,
-         memoria_global->metrics[pid].escrituras);
-    liberar_marcos(pid);
     char* key = string_itoa(pid);
+    metrics_t* met = dictionary_remove(memoria_global->metrics, key);
+     if (met) {
+        log_info(logger,
+             "## PID: %u - Proceso Destruido - Métricas - "
+            "Acc.T.Pag: %u; Inst.Sol.: %u; "
+            "SWAP: %u; Mem.Prin.: %u; Lec.Mem.: %u; Esc.Mem.: %u",
+            pid,
+            met->accesos_tablas,
+            met->instr_solicitadas,
+            met->swap_downs,
+            met->swap_ups,
+            met->lecturas,
+            met->escrituras
+        );
+         free(met);
+    } else {
+        log_warning(logger, "No encontré métricas para PID %u", pid);
+    }
+    liberar_marcos(pid);
     t_list* scripts = dictionary_remove(memoria_global->scripts, key);
     if (scripts) {
         list_destroy_and_destroy_elements(scripts, free);
@@ -626,14 +631,11 @@ void inicializar_estructuras_memoria(uint32_t pid, uint32_t tamanio,char* nombre
     tabla_paginas_t* tabla = crear_tabla_niveles(memoria_global->niveles_memoria,memoria_global->entradas_tabla);
     char* key = string_itoa(pid);
     dictionary_put(memoria_global->tablas_por_pid, key, tabla);
+    metrics_t* m = calloc(1, sizeof(metrics_t));
+    dictionary_put(memoria_global->metrics, key, m);
     free(key);
 }
 
-/*uint32_t obtener_marco(msg_entrada_a_tabla entrada){
-uint32_t numero_marco=0;
-return numero_marco;
-
-};*/
 
 
 

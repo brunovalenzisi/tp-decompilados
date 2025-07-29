@@ -19,24 +19,19 @@ typedef struct {
  uint32_t marcos_total; //avisar si cambian esto
  char* path_swapp;
  char* path_dump;
-
-
- 
-
  //ir agregando aca las estructuras de memoria(tabla de paginas, heap, etc)
-  tabla_paginas_t* tabla_raiz;
-  t_dictionary*   tablas_por_pid;    // clave = string PID, valor = tabla_paginas_t*
-  t_bitarray*     marcos_libres;
-  t_dictionary*   metrics_por_pid;
-
+ tabla_paginas_t* tabla_raiz;
+ t_dictionary*   tablas_por_pid;    // clave = string PID, valor = tabla_paginas_t*
+ t_bitarray*     marcos_libres;
+ t_dictionary*   metrics_por_pid;
  t_dictionary*   scripts; //Connjunto donde se almacenan las instrucciones por PID
  t_dictionary*   tamanios_por_pid; 
-  char*           path_instrucciones;
-  int retardo_memoria;
-  int retardo_swap;
-  char* memoria_fisica;
+ t_dictionary*   metrics;  
+ char*           path_instrucciones;
+ int retardo_memoria;
+ int retardo_swap;
+ char* memoria_fisica;
  t_config* config;
-
 }t_memoria;
 typedef struct {
     int cliente_fd;
@@ -110,6 +105,8 @@ typedef struct  {
 typedef struct {
 
 } t_mensajeRespuesta;
+
+extern t_memoria* memoria_global;
 
 //----------------------FUNCIONES----------------------
 t_config * cargar_configuracion(char * path);
