@@ -13,6 +13,12 @@ typedef struct {
  uint32_t niveles_memoria; //avisar si cambian esto
  uint32_t tamanio_pagina; //avisar si cambian esto
  uint32_t entradas_tabla; //avisar si cambian esto
+ uint32_t tamanio_total; //avisar si cambian esto
+ uint32_t marcos_total; //avisar si cambian esto
+ char* path_swapp;
+ char* path_dump;
+
+
  
 
  //ir agregando aca las estructuras de memoria(tabla de paginas, heap, etc)
@@ -24,6 +30,7 @@ typedef struct {
   char*           path_instrucciones;
   int retardo_memoria;
   int retardo_swap;
+  char* memoria_fisica;
 }t_memoria;
 typedef struct {
     int cliente_fd;

@@ -1,13 +1,13 @@
 #include "../include/memory.h"
 
 int main() {
-    t_log* logger = log_create("memoria.log", "Memoria", true, LOG_LEVEL_INFO);
 
     // Acá podrías inicializar la estructura t_memoria si la necesitás
     t_config* config = cargar_configuracion("./memoria.config");
+    t_log* logger = log_create("memoria.log", "Memoria", true, cast_log_level(config_get_string_value(config,"LOG_LEVEL")));
     t_memoria* memoria=memoria_crear(config);
     //Podrías usar el puerto del config más adelante
-    char* puerto = "4044";
+    char* puerto = config_get_string_value(config,"PUERTO_ESCUCHA");
     iniciar_servicio_memoria(memoria, logger, puerto);
 
 

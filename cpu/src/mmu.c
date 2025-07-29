@@ -55,7 +55,9 @@ t_direccion_fisica *mmu_traducir(t_mmu *mmu, uint32_t direccion_logica,uint32_t 
         mmu->direccion.entradas[i] = entrada;
     }
         uint32_t numero_marco=bus_enviar_msg_solicitar_marco(&mmu->direccion,pid);
-        tlb_agregar_entrada(tlb,numero_de_pagina,numero_marco);
+        if(tlb->cantidad_entradas>0){
+            tlb_agregar_entrada(tlb,numero_de_pagina,numero_marco);
+            }
         mmu->direccion.numero_marco=numero_marco;
 
     }

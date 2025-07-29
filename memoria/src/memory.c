@@ -1,13 +1,12 @@
 #include "../include/memory.h"
 #include"../include/estructuras_memoria.h"
 
-#define MARCOS_TOTAL 1024
-#define TAM_PALABRA 64
 
-void inicializar_estructuras(uint32_t pid, uint32_t tamanio);
+
+
 
 // Simulación de marcos físicos reales
-char memoria_fisica[MARCOS_TOTAL][TAM_PALABRA];
+
 
 
 // Tabla raíz para el sistema de páginas
@@ -25,18 +24,23 @@ t_config* cargar_configuracion(char* path) {
 
 
 t_memoria* memoria_crear(t_config* config){
-    memset(memoria_fisica, 0, MARCOS_TOTAL*TAM_PALABRA);
     t_memoria* memoria=malloc(sizeof(t_memoria));
     if (!memoria) return NULL;
+    int tamanio_pagina=config_get_int_value(config,"TAM_PAGINA");
+    int tamanio_total=config_get_int_value(config,"TAM_MEMORIA");
+    int marcos_total=tamanio_total/tamanio_pagina;
+
 
     memoria->entradas_tabla=config_get_int_value(config,"ENTRADAS_POR_TABLA");
     memoria->niveles_memoria=config_get_int_value(config,"CANTIDAD_NIVELES");
-    memoria->tamanio_pagina=config_get_int_value(config,"TAM_PAGINA");
+    memoria->tamanio_pagina=tamanio_pagina;
     memoria->retardo_memoria=config_get_int_value(config,"RETARDO_MEMORIA");
     memoria->retardo_swap=config_get_int_value(config,"RETARDO_SWAP");
-
-
-    memoria->path_instrucciones = config_get_string_value(config, "PATH_INSTRUCCIONES");
+    memoria->tamanio_total=tamanio_total;
+    memoria->path_swapp=strdup(config_get_string_value(config,"PATH_SWAPFILE"));
+    memoria->path_dump=strdup(config_get_string_value(config,"DUMP_PATH"));
+    memoria->path_instrucciones = strdup(config_get_string_value(config, "PATH_INSTRUCCIONES"));
+    memoria->marcos_total=marcos_total;
 
 
     //seguir completando aca todos los campos que se agreguen a t_memoria(tablas de paginas, heap, etc)
@@ -44,7 +48,7 @@ t_memoria* memoria_crear(t_config* config){
     memoria->tablas_por_pid = dictionary_create();   // PID > tabla_paginas_t*
     memoria->scripts        = dictionary_create();   // PID > t_list* (instrucciones)
 
-    size_t bits  = MARCOS_TOTAL;
+    size_t bits  = marcos_total;
     size_t bytes = (bits / 8) + 1;
     void*  buf   = calloc(bytes, 1);                 // memoria inicializada a 0
 
@@ -57,7 +61,7 @@ t_memoria* memoria_crear(t_config* config){
     }
     memoria->marcos_libres = ba;
     memoria_global = memoria;
-   
+    memoria->memoria_fisica = calloc(tamanio_total,sizeof(char));
 return memoria;
 }
 
@@ -325,7 +329,7 @@ void* manejar_cliente_wrapper(void* arg) {
 void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger_ext, char* puerto) {
     int servidor_fd = iniciar_servidor(puerto);
     logger = logger_ext;
-    log_info(logger,"Servicio de memoria online");
+    log_info(logger,"Servicio de memoria online. Tamanio Total: %d,Numero de Marcos: %d, Tamanio de Marco: %d",memoria->tamanio_total,memoria->marcos_total,memoria->tamanio_pagina);
     tabla_raiz_global = crear_tabla_niveles(3, 16); // 3 niveles, 16 entradas por tabla
 
     while (1) {
@@ -408,7 +412,34 @@ void enviar_instruccion(int fd, char* instruccion) {
     log_info(logger, "Escribiendo en marco %d: '%s'", direccion_fisica, memoria_fisica[direccion_fisica]);
 }*/
 
+
+
 void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio) {
+    uint32_t nro_marco = direccion_fisica / memoria_global->tamanio_pagina;
+    uint32_t offset = direccion_fisica % memoria_global->tamanio_pagina;
+
+    if (nro_marco >= memoria_global->marcos_total) {
+        log_warning(logger, "Dirección fuera del rango de memoria física");
+        return;
+    }
+
+    if (offset + tamanio > memoria_global->tamanio_pagina) {
+        log_warning(logger, "Escritura se pasa del marco %u (offset %u + %u bytes > %u)",
+                    nro_marco, offset, tamanio, memoria_global->tamanio_pagina);
+        return;
+    }
+
+ 
+    memcpy(memoria_global->memoria_fisica + direccion_fisica, valor, tamanio);
+
+    log_debug(logger, "Escritura OK: marco %u, offset %u, %u bytes -> '%.*s'",
+              nro_marco, offset, tamanio, tamanio, valor);
+}
+
+
+
+
+/*void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio) {
     uint32_t nro_marco = direccion_fisica / TAM_PALABRA;
     uint32_t offset = direccion_fisica % TAM_PALABRA;
 
@@ -427,7 +458,7 @@ void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio) 
 
     log_debug(logger, "Escritura OK: marco %u, offset %u, %u bytes -> '%.*s'",
               nro_marco, offset, tamanio, tamanio, valor);
-}
+}*/
 
 
 void mostrar_posiciones_null(char* buffer, size_t tamanio) {
@@ -439,7 +470,29 @@ void mostrar_posiciones_null(char* buffer, size_t tamanio) {
     }
 }
 
+
 void* leer_memoria(uint32_t direccion_fisica, uint32_t tamanio) {
+    uint32_t marco = direccion_fisica / memoria_global->tamanio_pagina;
+    uint32_t desplazamiento = direccion_fisica % memoria_global->tamanio_pagina;
+
+    if (marco >= memoria_global->marcos_total || desplazamiento + tamanio > memoria_global->tamanio_pagina) {
+        log_warning(logger, "Lectura fuera de rango");
+        return NULL;
+    }
+
+    void* buffer = malloc(tamanio);
+    if (!buffer) {
+        log_error(logger, "Fallo al reservar memoria para lectura");
+        return NULL;
+    }
+
+    memset(buffer, 0, tamanio);
+    memcpy(buffer, memoria_global->memoria_fisica + direccion_fisica, tamanio);
+
+    return buffer;
+}
+
+/*void* leer_memoria(uint32_t direccion_fisica, uint32_t tamanio) {
     
     uint32_t marco = direccion_fisica / TAM_PALABRA;
     uint32_t desplazamiento = direccion_fisica % TAM_PALABRA;
@@ -459,7 +512,7 @@ void* leer_memoria(uint32_t direccion_fisica, uint32_t tamanio) {
 
     memcpy(buffer, memoria_fisica[marco] + desplazamiento, tamanio);
     return buffer;
-}
+}*/
 
 
 
@@ -521,28 +574,31 @@ status cargar_pseudocodigo(t_memoria* memoria, uint32_t pid, const char* path) {
 }
 
 
-bool check_space(uint32_t tamanio){
+bool check_space(uint32_t tamanio) {
+    uint32_t paginas_necesarias =
+        (tamanio + memoria_global->tamanio_pagina - 1) / memoria_global->tamanio_pagina;
 
- uint32_t paginas_necesarias =
-        (tamanio + memoria_global->tamanio_pagina - 1)/ memoria_global->tamanio_pagina;
-uint32_t libres = 0;
-        t_bitarray *ba = memoria_global->marcos_libres;
-        for (uint32_t i = 0; i < ba->size; i++) {
-            if (bitarray_test_bit(ba, i)) {
+    uint32_t libres = 0;
+    t_bitarray *ba = memoria_global->marcos_libres;
+
+    for (uint32_t i = 0; i < ba->size; i++) {
+        if (bitarray_test_bit(ba, i)) {
             libres++;
             if (libres >= paginas_necesarias) {
-                return true;  // ya alcanza
+                log_info(logger, "[check_space] Se necesitan %u páginas, hay %u libres → TRUE", paginas_necesarias, libres);
+                return true;
             }
         }
     }
 
-    return false;  // no hay suficientes
+    log_info(logger, "[check_space] Se necesitan %u páginas, pero solo hay %u libres → FALSE", paginas_necesarias, libres);
+    return false;
 }
 
 
 // reserva el primer bit=1 y lo marca a 0; retorna índice o -1
 static int reservar_marco_libre(t_memoria* m) {
-    for (size_t i = 0; i < MARCOS_TOTAL; i++) {
+    for (size_t i = 0; i < m->marcos_total; i++) {
         if (bitarray_test_bit(m->marcos_libres, i)) {
             bitarray_clean_bit(m->marcos_libres, i);
             return i;

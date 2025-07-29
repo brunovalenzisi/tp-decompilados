@@ -78,6 +78,7 @@ metricas->timestamp_inicio_ready=0;
 metricas->timestamp_inicio_sb=0;
 metricas->timestamp_inicio_sr=0;
 metricas->timestamp_inicio_new=0;
+metricas->counter_ready=0;
 return metricas;
 }
 
@@ -181,10 +182,12 @@ void tgp_loguear_metricas(t_tgp* tgp,uint32_t pid){
     pthread_mutex_lock(&tgp->lista->mx_lista);
     t_pcb* pcb=lista_buscar(tgp->lista->lista,&pid,tgp_comparar_pid);
     pthread_mutex_unlock(&tgp->lista->mx_lista);
+    uint32_t tiempo_espera_promedio=pcb->metricas->tiempo_total_ready/pcb->metricas->counter_ready;
     log_info(logger,"-----------------------------Metricas proceso (%d)-----------------------------",pcb->pid);
     log_info(logger,"# (%d) Tiempo total en EXECUTE: %d", pcb->pid,pcb->metricas->tiempo_total_en_ejecucion);    
     log_info(logger,"# (%d) Tiempo total en NEW: %d", pcb->pid,pcb->metricas->tiempo_total_new);    
     log_info(logger,"# (%d) Tiempo total en READY: %d", pcb->pid,pcb->metricas->tiempo_total_ready);    
+    log_info(logger,"# (%d) Tiempo de espera promedio: %d", pcb->pid,tiempo_espera_promedio);    
     log_info(logger,"# (%d) Tiempo total en BLOCKED: %d", pcb->pid,pcb->metricas->tiempo_total_bloqueado);    
     log_info(logger,"# (%d) Tiempo total en SUSPENDIDO-READY: %d", pcb->pid,pcb->metricas->tiempo_total_sr);    
     log_info(logger,"# (%d) Tiempo total en SUSPENDIDO-BLOCKED: %d", pcb->pid,pcb->metricas->tiempo_total_sb);    
@@ -621,6 +624,7 @@ void actualizar_metricas(t_pcb* pcb,estado_proceso nuevo_estado){
         pcb->metricas->tiempo_ultima_ejecucion=tiempo_ejecutado;
         break;
     case READY:
+        pcb->metricas->counter_ready++;
         pcb->metricas->timestamp_inicio_ready=timestamp;
         if(pcb->estado==SUSP_READY){
             pcb->metricas->tiempo_total_sr+=clock_get_elapsed_time(timestamp,pcb->metricas->timestamp_inicio_sr);
