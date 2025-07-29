@@ -114,9 +114,11 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
                 // suponiendo que init_msg.tamanio_proceso es el tamaño en bytes:
                 char* key = string_itoa(init_msg.pid);
                 dictionary_put(memoria_global->tamanios_por_pid,key,(void*)(uintptr_t)init_msg.tamanio_proceso);
-                free(key);
+                metrics_t* met = calloc(1, sizeof(metrics_t));
+                dictionary_put(memoria_global->metrics, key, met);
                 response res = {.status = (code == OK ? OK : ERROR),.msj    = (code == OK ? "OK" : "No pude abrir el script")};
                 enviar_estructura(&res, INICIALIZAR_PROCESO, serializar_response, args->cliente_fd);
+                //free(key);
                 free(init_msg.nombre);
                 break;
             }
@@ -231,7 +233,6 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                 metrics_t* met = dictionary_get(memoria_global->metrics, key);
                 met->lecturas += 1;
                 free(key);
-
                 void* val = leer_memoria(lm.direccion_fisica,lm.tamanio);
                 msg_buffer res;
                 res.tamanio=lm.tamanio;

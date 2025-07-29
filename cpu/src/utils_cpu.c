@@ -218,7 +218,7 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
         t_direccion_fisica* direccion=mmu_traducir(mmu,ins->direccion,process->PID);
         t_entrada_cache* entrada=cache_buscar_pagina(cache,direccion->numero_pagina,process->PID);
         if(entrada==NULL){
-                void* buffer=bus_enviar_msg_leer_memoria(direccion->numero_marco*cache->tamanio_de_pagina,cache->tamanio_de_pagina);
+                void* buffer=bus_enviar_msg_leer_memoria(process->PID,direccion->numero_marco*cache->tamanio_de_pagina,cache->tamanio_de_pagina);
                 cache_agregar_pagina(cache,direccion->numero_pagina,direccion->numero_marco,buffer,process->PID);
                 free(buffer);
                
@@ -233,7 +233,7 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
 
    void manejar_read_en_memoria(Read_instruction* ins,msg_process* process){
                     t_direccion_fisica* direccion=mmu_traducir(mmu,ins->direccion,process->PID);
-                        void* buffer=bus_enviar_msg_leer_memoria(direccion->direccion_fisica,ins->tamanio);
+                        void* buffer=bus_enviar_msg_leer_memoria(process->PID,direccion->direccion_fisica,ins->tamanio);
                         imprimir_valor(logger,process->PID,"LEER",direccion->direccion_fisica,buffer,ins->tamanio);
                         free(buffer);
    } 
@@ -243,7 +243,7 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
         t_direccion_fisica* direccion=mmu_traducir(mmu,ins->direccion,process->PID);
         t_entrada_cache* entrada=cache_buscar_pagina(cache,direccion->numero_pagina,process->PID);
         if(entrada==NULL){
-                void* buffer=bus_enviar_msg_leer_memoria(direccion->numero_marco*cache->tamanio_de_pagina,cache->tamanio_de_pagina);
+                void* buffer=bus_enviar_msg_leer_memoria(process->PID,direccion->numero_marco*cache->tamanio_de_pagina,cache->tamanio_de_pagina);
                 cache_agregar_pagina(cache,direccion->numero_pagina,direccion->numero_marco,buffer,process->PID);
                 free(buffer);
         }
@@ -254,7 +254,7 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
    void manejar_write_en_memoria(Write_instruction* ins,msg_process* process){
                         t_direccion_fisica* direccion=mmu_traducir(mmu,ins->direccion,process->PID);                 
                         
-                        bus_enviar_msg_escribir_memoria(direccion->direccion_fisica,strlen(ins->datos),ins->datos);
+                        bus_enviar_msg_escribir_memoria(process->PID,direccion->direccion_fisica,strlen(ins->datos),ins->datos);
                         imprimir_valor(logger,process->PID,"ESCRIBIR",direccion->direccion_fisica,ins->datos,strlen(ins->datos));
    } 
 

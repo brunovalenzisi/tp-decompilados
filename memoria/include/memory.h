@@ -71,41 +71,6 @@ typedef enum {
 } op_operaciones; /*separar después esto en las demás enum*/
 
 
-// typedef enum {
-//     MENSAJE, 
-//     OP
-// } t_opKernel;
-
-// Operaciones recibidas desde la CPU
-// typedef enum {
-//     MENSAJECPU, 
-//     OPCPU
-// } t_opCpu;
-
-// Resultados posibles para las respuestas
-
-
-// Mensaje genérico de header (común a todas las operaciones)
-typedef struct  {
-
-} t_headerMensaje;
-
-// Mensaje específico para INIT_PROC (Kernel -> Memoria)
-typedef struct {
-
-} t_mensajeInitProc;
-
-// Mensaje para READ/WRITE (CPU -> Memoria)
-typedef struct  {
-
-} t_mensajeAccesoMem;
-
-
-// Mensaje de respuesta genérico (Memoria -> Kernel/CPU)
-typedef struct {
-
-} t_mensajeRespuesta;
-
 extern t_memoria* memoria_global;
 
 //----------------------FUNCIONES----------------------
