@@ -2,9 +2,22 @@
 
 
 int main(int argc, char* argv[]) {
+
+    if (argc < 2) {
+        fprintf(stderr, "Uso: %s <ID_CPU>\n", argv[0]);
+        return EXIT_FAILURE;
+    }
     char* idCPU = argv[1]; 
 
-    config = config_create("./cpu.config");
+    char ruta_config[64];
+    snprintf(ruta_config, sizeof(ruta_config), "./cpu%s.config", idCPU);
+
+    //config = config_create("./cpu.config");
+    config = config_create(ruta_config);
+    if (!config) {
+        fprintf(stderr, "Error: no pude abrir %s\n", ruta_config);
+        return EXIT_FAILURE;
+    }
     logger = log_create("cpu.log", "CPU", true, cast_log_level(config_get_string_value(config, "LOG_LEVEL")));
 
     int socketKI = iniciar_cliente(config_get_string_value(config, "IP_KERNEL"), config_get_string_value(config, "PUERTO_KERNEL_INTERRUPT"));  // Socket cliente kernel Interrupt

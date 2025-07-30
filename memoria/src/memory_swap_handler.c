@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <commons/log.h>
 #include <commons/collections/list.h>
+#include <unistd.h>  
 
 // Variables internas
 extern void* g_memoria;              // Memoria principal configurada externamente
@@ -60,6 +61,8 @@ void swap_destroy(void) {
 // Suspende un proceso escribiendo sus páginas en swap
 void swap_suspend(uint32_t pid) {
     if (!cb_paginas_por_pid || !cb_liberar_marcos) return;
+    usleep(memoria_global->retardo_swap * 1000);
+    log_debug(g_logger,"Swap OUT PID=%d: aplicando %d ms de retardo antes de escribir en swap",pid, memoria_global->retardo_swap);
     t_list* paginas = cb_paginas_por_pid(pid);
     for (int i = 0; i < list_size(paginas); i++) {
         pagina_t* pag = list_get(paginas, i);
@@ -91,6 +94,8 @@ void swap_resume(uint32_t pid) {
         return;
     }
     cb_asignar_marcos(pid);
+    usleep(memoria_global->retardo_swap * 1000);
+    log_debug(g_logger,"Swap IN PID=%d: aplicando %d ms de retardo antes de leer de swap",pid, memoria_global->retardo_swap);
     // Restaurar páginas
     for (int i = 0; i < list_size(g_tabla_swap); i++) {
         entrada_swap_t* e = list_get(g_tabla_swap, i);
