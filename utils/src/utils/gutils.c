@@ -383,7 +383,7 @@ int aceptar_cliente(int socket_servidor) {
 //-----------------Lectura de memoria-----------------------
 
 
-
+/*
 void serializar_msg_leer_mem(void* estructura, t_paquete* paquete) {
     msg_leer_mem* msg = (msg_leer_mem*)estructura;
     crear_buffer(paquete);
@@ -412,7 +412,42 @@ void deserializar_msg_leer_mem(void* buffer, void* estructura) {
     memcpy(&tamanio, buffer + offset, sizeof(uint32_t));
     offset += sizeof(uint32_t);
     memcpy(&(msg->tamanio), buffer + offset, tamanio);
+}*/
+
+void serializar_msg_leer_mem(void* estructura, t_paquete* paquete) {
+    msg_leer_mem* msg = (msg_leer_mem*)estructura;
+    crear_buffer(paquete);
+    // 1) PID
+    agregar_a_paquete(paquete, &msg->pid,             sizeof(msg->pid));
+    // 2) Dirección física
+    agregar_a_paquete(paquete, &msg->direccion_fisica, sizeof(msg->direccion_fisica));
+    // 3) Tamaño
+    agregar_a_paquete(paquete, &msg->tamanio,         sizeof(msg->tamanio));
 }
+
+void deserializar_msg_leer_mem(void* buffer, void* estructura) {
+    msg_leer_mem* msg = (msg_leer_mem*)estructura;
+    uint32_t offset = 0;
+    uint32_t campo_tam;
+
+    // PID
+    memcpy(&campo_tam, (char*)buffer + offset, sizeof(campo_tam));
+    offset += sizeof(campo_tam);
+    memcpy(&msg->pid, (char*)buffer + offset, campo_tam);
+    offset += campo_tam;
+
+    // Dirección física
+    memcpy(&campo_tam, (char*)buffer + offset, sizeof(campo_tam));
+    offset += sizeof(campo_tam);
+    memcpy(&msg->direccion_fisica, (char*)buffer + offset, campo_tam);
+    offset += campo_tam;
+
+    // Tamaño
+    memcpy(&campo_tam, (char*)buffer + offset, sizeof(campo_tam));
+    offset += sizeof(campo_tam);
+    memcpy(&msg->tamanio, (char*)buffer + offset, campo_tam);
+}
+
 
 
 void serializar_msg_syscall_io(void* estructura, t_paquete* paquete){
@@ -560,7 +595,7 @@ void deserialize_msg_syscall_dump_memory(void *buffer, void *estructura){
 //-----------------Escritura de memoria de memoria-----------------------
 
 
-
+/*
 // Serializar
 void serializar_msg_write_mem(void* e, t_paquete* p) {
   msg_write_mem* m = e;
@@ -604,8 +639,51 @@ void deserializar_msg_write_mem(void* buffer, void* estructura) {
     msg->valor = malloc(field_size);
     memcpy(msg->valor, buffer + offset, field_size);
 
+}*/
+// Serializar msg_write_mem (escribe memoria)
+void serializar_msg_write_mem(void* estructura, t_paquete* paquete) {
+    msg_write_mem* msg = (msg_write_mem*)estructura;
+    crear_buffer(paquete);
+    // 1) PID
+    agregar_a_paquete(paquete, &msg->pid,             sizeof(msg->pid));
+    // 2) Dirección física
+    agregar_a_paquete(paquete, &msg->direccion_fisica, sizeof(msg->direccion_fisica));
+    // 3) Tamaño
+    agregar_a_paquete(paquete, &msg->tamanio,         sizeof(msg->tamanio));
+    // 4) Datos
+    agregar_a_paquete(paquete,  msg->valor,           msg->tamanio);
 }
 
+void deserializar_msg_write_mem(void* buffer, void* estructura) {
+    msg_write_mem* msg = (msg_write_mem*) estructura;
+    char* buf = (char*) buffer;
+    uint32_t offset = 0;
+    uint32_t field_len = 0;
+
+    // PID
+    memcpy(&field_len, buf + offset, sizeof(field_len));
+    offset += sizeof(field_len);
+    memcpy(&msg->pid, buf + offset, field_len);
+    offset += field_len;
+
+    // Dirección física
+    memcpy(&field_len, buf + offset, sizeof(field_len));
+    offset += sizeof(field_len);
+    memcpy(&msg->direccion_fisica, buf + offset, field_len);
+    offset += field_len;
+
+    // Tamaño
+    memcpy(&field_len, buf + offset, sizeof(field_len));
+    offset += sizeof(field_len);
+    memcpy(&msg->tamanio, buf + offset, field_len);
+    offset += field_len;
+
+    // Valor
+    memcpy(&field_len, buf + offset, sizeof(field_len));
+    offset += sizeof(field_len);
+    msg->valor = malloc(field_len);
+    memcpy(msg->valor, buf + offset, field_len);
+}
 
 
 
