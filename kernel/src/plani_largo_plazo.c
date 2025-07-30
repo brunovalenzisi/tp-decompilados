@@ -255,6 +255,17 @@ static void reiniciar_proceso (t_pcb* pcb_suspendida) {
 }
 
 
+t_proceso* desencolar_new_pmcp(){
+    t_proceso* proceso=NULL;
+    pthread_mutex_lock(&cola_new->mx_cola);
+    list_sort(cola_new->cola->elements,comparador_tamanio_proceso);
+    proceso=queue_pop(cola_new->cola);
+    pthread_mutex_unlock(&cola_new->mx_cola);
+    return proceso;
+
+}
+
+
 
 
 
@@ -266,12 +277,8 @@ void* rutina_pmcp(void *arg){
        if(cola_sr_vacia()){
         /*sacó el último que llego y me fijo si es de menor tamaño que el resto*/
         if(!queue_is_empty(cola_new->cola)){
-        t_proceso * proceso = sacar_y_comparar_proceso(); 
-
-        /*Si lo obtengo lo intento inicializar*/
-        if( proceso != NULL) {
-            iniciar_proceso(agregar_proceso_cola_new, proceso); 
-        }
+        t_proceso * proceso = desencolar_new_pmcp(); 
+        iniciar_proceso(agregar_proceso_cola_new, proceso); 
        }
         }
        else{
