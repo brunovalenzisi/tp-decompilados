@@ -207,7 +207,7 @@ void cache_modificar_pagina(t_cache* cache, uint32_t numero_pagina, uint32_t pid
 
 void cache_actualizar_memoria(t_cache* cache, t_entrada_cache* entrada) {
     uint32_t direccion_fisica=entrada->numero_marco*cache->tamanio_de_pagina;
-    status estado = bus_enviar_msg_escribir_memoria(direccion_fisica, cache->tamanio_de_pagina, entrada->contenido_pagina);
+    status estado = bus_enviar_msg_escribir_memoria(entrada->pid,direccion_fisica, cache->tamanio_de_pagina, entrada->contenido_pagina);
     if (estado == ERROR) {
         log_error(logger, "Proceso finalizado por error conectando con memoria");
         exit(ERROR);

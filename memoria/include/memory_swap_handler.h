@@ -8,7 +8,7 @@
 #include <utils/gutils.h>
 
 // Configuración del módulo
-#define TAM_PAGINA       64      // ajustar según config
+
 #define CANT_PAGINAS_MAX 1024    // máximo páginas por proceso
 
 typedef struct {

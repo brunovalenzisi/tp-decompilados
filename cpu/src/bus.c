@@ -18,7 +18,7 @@ status bus_hsk_cpu_memoria(int socket)
     return res.status;
 }
 
-status bus_enviar_msg_escribir_memoria(uint32_t direccion_fisica, uint32_t tamanio, void *contenido_pagina)
+status bus_enviar_msg_escribir_memoria(uint32_t pid, uint32_t direccion_fisica, uint32_t tamanio, void *contenido_pagina)
 {   int socket= bus_iniciar_cliente();
     response res;
     
@@ -27,6 +27,7 @@ status bus_enviar_msg_escribir_memoria(uint32_t direccion_fisica, uint32_t taman
     {
 
         msg_write_mem escribir = {
+            .pid=pid,
             .direccion_fisica = direccion_fisica,
             .tamanio = tamanio,
             .valor = contenido_pagina};
@@ -53,7 +54,7 @@ status bus_enviar_msg_escribir_memoria(uint32_t direccion_fisica, uint32_t taman
     return res.status;
 }
 
-void * bus_enviar_msg_leer_memoria(uint32_t direccion_fisica, uint32_t tamanio_pagina)
+void * bus_enviar_msg_leer_memoria(uint32_t pid, uint32_t direccion_fisica, uint32_t tamanio_pagina)
 {
 int socket= bus_iniciar_cliente();
     response res;
@@ -63,6 +64,7 @@ int socket= bus_iniciar_cliente();
     {
 
         msg_leer_mem leer = {
+            .pid=pid,
             .direccion_fisica = direccion_fisica,
             .tamanio = tamanio_pagina};
 

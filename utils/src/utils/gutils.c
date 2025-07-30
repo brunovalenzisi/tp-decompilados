@@ -387,6 +387,7 @@ int aceptar_cliente(int socket_servidor) {
 void serializar_msg_leer_mem(void* estructura, t_paquete* paquete) {
     msg_leer_mem* msg = (msg_leer_mem*)estructura;
     crear_buffer(paquete);
+    agregar_a_paquete(paquete, &(msg->pid), sizeof(uint32_t));
     agregar_a_paquete(paquete, &(msg->direccion_fisica), sizeof(uint32_t));
     agregar_a_paquete(paquete, &(msg->tamanio), sizeof(uint32_t));
 }
@@ -397,6 +398,11 @@ void deserializar_msg_leer_mem(void* buffer, void* estructura) {
 
     int offset = 0;
     uint32_t tamanio;
+
+    memcpy(&tamanio, buffer + offset, sizeof(uint32_t));
+    offset += sizeof(uint32_t);
+    memcpy(&(msg->pid), buffer + offset, tamanio);
+    offset += tamanio;
 
     memcpy(&tamanio, buffer + offset, sizeof(uint32_t));
     offset += sizeof(uint32_t);
@@ -559,6 +565,7 @@ void deserialize_msg_syscall_dump_memory(void *buffer, void *estructura){
 void serializar_msg_write_mem(void* e, t_paquete* p) {
   msg_write_mem* m = e;
   // Asumimos paquete creado y buffer vacío:
+  agregar_a_paquete(p, &m->pid, sizeof(uint32_t));
   agregar_a_paquete(p, &m->direccion_fisica, sizeof(uint32_t));
   agregar_a_paquete(p, &m->tamanio, sizeof(uint32_t));
   agregar_a_paquete(p,  m->valor, m->tamanio);
@@ -570,8 +577,13 @@ void deserializar_msg_write_mem(void* buffer, void* estructura) {
     uint32_t offset = 0;
     uint32_t field_size;
 
-    // 1) Dirección física
-    //    [4 bytes size][4 bytes valor]
+
+    memcpy(&field_size, buffer + offset, sizeof(uint32_t));
+    offset += sizeof(uint32_t);
+    memcpy(&msg->pid, buffer + offset, field_size);
+    offset += field_size;
+
+   
     memcpy(&field_size, buffer + offset, sizeof(uint32_t));
     offset += sizeof(uint32_t);
     // ahora copio exactamente esos 4 bytes en msg->direccion_fisica

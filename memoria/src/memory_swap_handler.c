@@ -63,9 +63,9 @@ void swap_suspend(uint32_t pid) {
     t_list* paginas = cb_paginas_por_pid(pid);
     for (int i = 0; i < list_size(paginas); i++) {
         pagina_t* pag = list_get(paginas, i);
-        uint32_t offset = (pag->pid * CANT_PAGINAS_MAX + pag->nro_pagina) * TAM_PAGINA;
+        uint32_t offset = (pag->pid * memoria_global->max_paginas_por_proceso + pag->nro_pagina) * memoria_global->tamanio_pagina;
         fseek(g_swapfile, offset, SEEK_SET);
-        fwrite((char*)g_memoria + pag->marco * TAM_PAGINA, TAM_PAGINA, 1, g_swapfile);
+        fwrite((char*)g_memoria + pag->marco * memoria_global->tamanio_pagina, memoria_global->tamanio_pagina, 1, g_swapfile);
         fflush(g_swapfile);
         entrada_swap_t* entry = malloc(sizeof(entrada_swap_t));
         entry->pid = pag->pid;
@@ -75,8 +75,11 @@ void swap_suspend(uint32_t pid) {
     }
     char* k = string_itoa(pid);
     metrics_t* met = dictionary_get(memoria_global->metrics, k);
+    uint32_t tamanio= dictionary_get(memoria_global->tamanios_por_pid,k);
+    liberar_paginas_proceso(tamanio);
     met->swap_downs += list_size(paginas);  // número de páginas volcadas
     free(k);
+    
     log_info(g_logger, "## PID: %d - Suspendido a SWAP", pid);
 }
 
@@ -94,7 +97,7 @@ void swap_resume(uint32_t pid) {
         if (e->pid == pid) {
             fseek(g_swapfile, e->offset_en_swap, SEEK_SET);
             uint32_t marco = cb_obtener_marco(e->pid, e->nro_pagina);
-            fread((char*)g_memoria + marco * TAM_PAGINA, TAM_PAGINA, 1, g_swapfile);
+            fread((char*)g_memoria + marco * memoria_global->tamanio_pagina, memoria_global->tamanio_pagina, 1, g_swapfile);
         }
     }
     // Eliminar entradas usadas
@@ -106,6 +109,8 @@ void swap_resume(uint32_t pid) {
     }
     char* k = string_itoa(pid);
     metrics_t* met = dictionary_get(memoria_global->metrics, k);
+    uint32_t tamanio = dictionary_get(memoria_global->tamanios_por_pid, k);
+    reservar_paginas_proceso(tamanio);
     met->swap_ups += 1;  
     free(k);
     log_info(g_logger, "## PID: %d - Restaurado desde SWAP", pid);

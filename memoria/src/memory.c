@@ -46,10 +46,13 @@ t_memoria* memoria_crear(t_config* config){
     int tamanio_pagina=config_get_int_value(config,"TAM_PAGINA");
     int tamanio_total=config_get_int_value(config,"TAM_MEMORIA");
     int marcos_total=tamanio_total/tamanio_pagina;
+    uint32_t entradas_tabla=config_get_int_value(config,"ENTRADAS_POR_TABLA");
+    uint32_t niveles_memoria=config_get_int_value(config,"CANTIDAD_NIVELES");
+    uint32_t max_paginas_por_proceso = entradas_tabla ^ (niveles_memoria - 1);
 
-
-    memoria->entradas_tabla=config_get_int_value(config,"ENTRADAS_POR_TABLA");
-    memoria->niveles_memoria=config_get_int_value(config,"CANTIDAD_NIVELES");
+    memoria->max_paginas_por_proceso=max_paginas_por_proceso;
+    memoria->entradas_tabla=entradas_tabla;
+    memoria->niveles_memoria=niveles_memoria;
     memoria->tamanio_pagina=tamanio_pagina;
     memoria->retardo_memoria=config_get_int_value(config,"RETARDO_MEMORIA");
     memoria->retardo_swap=config_get_int_value(config,"RETARDO_SWAP");
@@ -58,9 +61,10 @@ t_memoria* memoria_crear(t_config* config){
     memoria->path_dump=strdup(config_get_string_value(config,"DUMP_PATH"));
     memoria->path_instrucciones = strdup(config_get_string_value(config, "PATH_INSTRUCCIONES"));
     memoria->marcos_total=marcos_total;
+    memoria->marcos_reservados=0;
     memoria->tamanios_por_pid = dictionary_create();
     memoria->metrics_por_pid  = dictionary_create();
-    memoria->metrics           = dictionary_create();
+    memoria->metrics  = dictionary_create();
 
 
     //seguir completando aca todos los campos que se agreguen a t_memoria(tablas de paginas, heap, etc)
@@ -106,7 +110,9 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
                     enviar_estructura(&res, INICIALIZAR_PROCESO, serializar_response, args->cliente_fd);
                     break;
                 }
-                 log_info(logger,"## PID: %u - Proceso Creado - Tamaño: %u",init_msg.pid, init_msg.tamanio_proceso);
+
+                log_info(logger,"## PID: %u - Proceso Creado - Tamaño: %u",init_msg.pid, init_msg.tamanio_proceso);
+                reservar_paginas_proceso(init_msg.tamanio_proceso);
                 inicializar_estructuras_memoria(init_msg.pid,init_msg.tamanio_proceso,init_msg.nombre);
                 char* ruta = string_from_format("%s/%s",args->memoria->path_instrucciones,init_msg.nombre);
                 status code = cargar_pseudocodigo(args->memoria, init_msg.pid, ruta);
@@ -227,8 +233,12 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                 recibir_payload(&lm,deserializar_msg_leer_mem,args->cliente_fd);
                 printf("Leer memoria: dir=%u, size=%u\n",lm.direccion_fisica, lm.tamanio);
                 log_info(logger,"## PID: %u - Lectura - Dir. Física: %u - Tamaño: %u",lm.pid, lm.direccion_fisica, lm.tamanio);
+                log_info(logger,"pid: %d",lm.pid);
                 char* key = string_itoa(lm.pid);
+                    saludar(key);
                 metrics_t* met = dictionary_get(memoria_global->metrics, key);
+                if(met==NULL){
+                }
                 met->lecturas += 1;
                 free(key);
 
@@ -404,6 +414,8 @@ void finalizar_proceso(uint32_t pid) {
     log_info(logger, "## (%u) - Solicitó syscall: FINALIZAR_PROCESO", pid);
     char* key = string_itoa(pid);
     metrics_t* met = dictionary_remove(memoria_global->metrics, key);
+    uint32_t tamanio = dictionary_get(memoria_global->tamanios_por_pid, key);
+    liberar_paginas_proceso(tamanio);
      if (met) {
         log_info(logger,
              "## PID: %u - Proceso Destruido - Métricas - "
@@ -669,26 +681,29 @@ status cargar_pseudocodigo(t_memoria* memoria, uint32_t pid, const char* path) {
     return OK;
 }
 
+void reservar_paginas_proceso(uint32_t tamanio){
+ uint32_t paginas_necesarias = (tamanio + memoria_global->tamanio_pagina - 1) / memoria_global->tamanio_pagina;
+ memoria_global->marcos_reservados+=paginas_necesarias;
+ log_info(logger,"Paginas reservadas: %d" , paginas_necesarias);
+}
+
+void liberar_paginas_proceso(uint32_t tamanio){
+ uint32_t paginas_liberadas = (tamanio + memoria_global->tamanio_pagina - 1) / memoria_global->tamanio_pagina;
+ memoria_global->marcos_reservados-=paginas_liberadas;
+ log_info(logger,"Paginas liberadas: %d" , paginas_liberadas);
+}
+
 
 bool check_space(uint32_t tamanio) {
-    uint32_t paginas_necesarias =
-        (tamanio + memoria_global->tamanio_pagina - 1) / memoria_global->tamanio_pagina;
 
-    uint32_t libres = 0;
-    t_bitarray *ba = memoria_global->marcos_libres;
+    uint32_t paginas_necesarias = (tamanio + memoria_global->tamanio_pagina - 1) / memoria_global->tamanio_pagina;
+    uint32_t marcos_disponibles=memoria_global->marcos_total-memoria_global->marcos_reservados;
+    log_info(logger,"CHECKSPACE: disponibles: %d , requeridas: %d",marcos_disponibles,paginas_necesarias);
 
-    for (uint32_t i = 0; i < ba->size; i++) {
-        if (bitarray_test_bit(ba, i)) {
-            libres++;
-            if (libres >= paginas_necesarias) {
-                log_info(logger, "[check_space] Se necesitan %u páginas, hay %u libres → TRUE", paginas_necesarias, libres);
-                return true;
-            }
-        }
-    }
+  return marcos_disponibles>=paginas_necesarias;
+    
 
-    log_info(logger, "[check_space] Se necesitan %u páginas, pero solo hay %u libres → FALSE", paginas_necesarias, libres);
-    return false;
+
 }
 
 

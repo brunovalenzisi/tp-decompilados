@@ -265,6 +265,7 @@ void* rutina_pmcp(void *arg){
         sem_wait(&sem_activar_rutina_lp); 
        if(cola_sr_vacia()){
         /*sacó el último que llego y me fijo si es de menor tamaño que el resto*/
+        if(!queue_is_empty(cola_new->cola)){
         t_proceso * proceso = sacar_y_comparar_proceso(); 
 
         /*Si lo obtengo lo intento inicializar*/
@@ -272,6 +273,7 @@ void* rutina_pmcp(void *arg){
             iniciar_proceso(agregar_proceso_cola_new, proceso); 
         }
        }
+        }
        else{
          t_pcb* pcb_suspendida=desencolar_cola_susp_ready("PCMP");
          reiniciar_proceso(pcb_suspendida);
@@ -290,8 +292,10 @@ void* rutina_fifo(void *arg) {
         /*Con el semáforo binario me fijo que la cola de suspended esté vacía*/
         //agregar funcion para postear sem_cola_vacia_sr chequeando la cola
         if(cola_sr_vacia()){
+          if(!queue_is_empty(cola_new->cola)){
         t_proceso *proceso = desencolar_cola_new();
         iniciar_proceso(agregar_proceso_cola_new_en_head,proceso);
+          } 
         }
         else{
             t_pcb* pcb_suspendida=desencolar_cola_susp_ready("FIFO");

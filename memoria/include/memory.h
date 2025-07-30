@@ -17,8 +17,10 @@ typedef struct {
  uint32_t entradas_tabla; //avisar si cambian esto
  uint32_t tamanio_total; //avisar si cambian esto
  uint32_t marcos_total; //avisar si cambian esto
+ uint32_t max_paginas_por_proceso; //avisar si cambian esto
  char* path_swapp;
  char* path_dump;
+ uint32_t marcos_reservados;
  //ir agregando aca las estructuras de memoria(tabla de paginas, heap, etc)
  tabla_paginas_t* tabla_raiz;
  t_dictionary*   tablas_por_pid;    // clave = string PID, valor = tabla_paginas_t*
@@ -142,6 +144,8 @@ void      asignar_marcos(uint32_t pid);
 uint32_t  obtener_marco_wrapper(uint32_t pid, uint32_t nro_pagina);
 void      enviar_ok_a_kernel(uint32_t pid);
 void      enviar_error_a_kernel(uint32_t pid);
+void reservar_paginas_proceso(uint32_t tamanio);
+void liberar_paginas_proceso(uint32_t tamanio);
 
 
 
