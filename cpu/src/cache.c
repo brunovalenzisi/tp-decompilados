@@ -56,12 +56,6 @@ t_entrada_cache* cache_buscar_pagina(t_cache* cache, uint32_t numero_pagina, uin
     t_pagina_pid key = { numero_pagina, pid };
     t_entrada_cache* entrada = lista_buscar(cache->entradas, &key, cache_comparar_pagina_pid);
 
-    if (entrada != NULL) {
-        log_info(logger, "## PID: (%d) - CACHE HIT - pagina: %d", pid, numero_pagina);
-    } else {
-        log_info(logger, "## PID: (%d) - CACHE MISS - pagina: %d", pid, numero_pagina);
-    }
-
     return entrada;
 }
 
@@ -146,48 +140,56 @@ void cache_reemplazar_pagina(t_cache* cache, t_entrada_cache* nueva_entrada) {
                 if (actual->dirty) {
                     cache_actualizar_memoria(cache, actual);
                 }
+                log_info(logger,"## PID: (%d) - REEMPLZAZO EN CACHE: %d por %d",actual->pid,actual->numero_pagina,nueva_entrada->numero_pagina);
                 entrada_cache_copiar(actual, nueva_entrada, cache->tamanio_de_pagina);
                 reemplazado = true;
             }
         }
     } else if (strcmp(algoritmo, "CLOCK-M") == 0) {
-        for (int i = 0; i < cache->cantidad_entradas; i++) {
+       
+        while (!reemplazado)
+        {
+           for (int i = 0; i < cache->cantidad_entradas; i++)
+    {
             t_entrada_cache* actual = list_get(cache->entradas,cache->puntero_reemplazo);
-
             if (!actual->accedido && !actual->dirty) {
+                log_info(logger,"## PID: (%d) - REEMPLZAZO EN CACHE: %d por %d",actual->pid,actual->numero_pagina,nueva_entrada->numero_pagina);
                 entrada_cache_copiar(actual, nueva_entrada, cache->tamanio_de_pagina);
+                 cache_mover_puntero_reemplazo(cache);
                 reemplazado = true;
                 break;
-            } else {
-                cache_mover_puntero_reemplazo(cache);
-            }
+          
+        }else{
+            cache_mover_puntero_reemplazo(cache);
         }
 
-        if (!reemplazado) {
-            for (int i = 0; i < cache->cantidad_entradas; i++) {
-                t_entrada_cache* actual = list_get(cache->entradas,cache->puntero_reemplazo);
 
-                if (!actual->accedido && actual->dirty) {
-                    cache_actualizar_memoria(cache, actual);
-                    entrada_cache_copiar(actual, nueva_entrada, cache->tamanio_de_pagina);
-                    reemplazado = true;
-                    break;
-                } else {
-                    actual->accedido = false;
-                    cache_mover_puntero_reemplazo(cache);
-                }
-            }
-        }
+    }
 
-        if (!reemplazado) {
+        for (int i = 0; i < cache->cantidad_entradas; i++)
+    {
             t_entrada_cache* actual = list_get(cache->entradas,cache->puntero_reemplazo);
-            if (actual->dirty) {
-                cache_actualizar_memoria(cache, actual);
-            }
-            entrada_cache_copiar(actual, nueva_entrada, cache->tamanio_de_pagina);
+            if (!actual->accedido && actual->dirty) {
+                log_info(logger,"## PID: (%d) - REEMPLZAZO EN CACHE: %d por %d",actual->pid,actual->numero_pagina,nueva_entrada->numero_pagina);
+                cache_actualizar_memoria(cache,actual);
+                entrada_cache_copiar(actual, nueva_entrada, cache->tamanio_de_pagina);
+                cache_mover_puntero_reemplazo(cache);
+                reemplazado = true;
+                break;
+          
+        }else{
+            actual->accedido=false;
+            cache_mover_puntero_reemplazo(cache);
         }
+
+
+    }
+        } 
     }
 }
+        
+    
+
 
 
 

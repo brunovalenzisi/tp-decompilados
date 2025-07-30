@@ -218,20 +218,22 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
         t_direccion_fisica* direccion=mmu_traducir(mmu,ins->direccion,process->PID);
         t_entrada_cache* entrada=cache_buscar_pagina(cache,direccion->numero_pagina,process->PID);
         if(entrada==NULL){
-
+                log_info(logger, "## PID: (%d) - CACHE MISS - pagina: %d", process->PID, direccion->numero_pagina);
                 void* buffer=bus_enviar_msg_leer_memoria(process->PID, direccion->numero_marco*cache->tamanio_de_pagina,cache->tamanio_de_pagina);
             
                 cache_agregar_pagina(cache,direccion->numero_pagina,direccion->numero_marco,buffer,process->PID);
                 free(buffer);
                
         }
-            
+                log_info(logger, "## PID: (%d) - CACHE HIT - pagina: %d",process->PID, direccion->numero_pagina);
                 void* lectura=cache_leer_bytes(cache,direccion->numero_pagina,process->PID,direccion->desplazamiento,ins->tamanio);
                 imprimir_valor(logger,process->PID,"LEER",direccion->direccion_fisica,lectura,ins->tamanio);
                 free(lectura);
             
 
    }
+
+  
 
    void manejar_read_en_memoria(Read_instruction* ins,msg_process* process){
                     t_direccion_fisica* direccion=mmu_traducir(mmu,ins->direccion,process->PID);
@@ -248,16 +250,21 @@ void imprimir_valor(t_log* logger, uint32_t pid, char* accion,uint32_t direccion
         t_direccion_fisica* direccion=mmu_traducir(mmu,ins->direccion,process->PID);
         t_entrada_cache* entrada=cache_buscar_pagina(cache,direccion->numero_pagina,process->PID);
         if(entrada==NULL){
-
+                log_info(logger, "## PID: (%d) - CACHE MISS - pagina: %d", process->PID, direccion->numero_pagina);
                 void* buffer=bus_enviar_msg_leer_memoria(process->PID, direccion->numero_marco*cache->tamanio_de_pagina,cache->tamanio_de_pagina);
                
                 cache_agregar_pagina(cache,direccion->numero_pagina,direccion->numero_marco,buffer,process->PID);
                 free(buffer);
         }
+                log_info(logger, "## PID: (%d) - CACHE HIT - pagina: %d", process->PID, direccion->numero_pagina);
                 cache_modificar_pagina(cache,direccion->numero_pagina,process->PID,direccion->desplazamiento,strlen(ins->datos),ins->datos); 
                 imprimir_valor(logger,process->PID,"ESCRIBIR",direccion->direccion_fisica,ins->datos,strlen(ins->datos));
 
    }
+
+ 
+
+
    void manejar_write_en_memoria(Write_instruction* ins,msg_process* process){
                         t_direccion_fisica* direccion=mmu_traducir(mmu,ins->direccion,process->PID);                 
                         
