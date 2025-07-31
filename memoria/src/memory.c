@@ -106,7 +106,7 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
                 msg_init_proc init_msg;
                 recibir_payload(&init_msg, deserializar_msg_init_proc, args->cliente_fd);
                 if (!check_space(init_msg.tamanio_proceso)) {
-                    response res = { .status = ERROR, .msj = "Lugar insuficiente" };
+                    response res = { .status = LUGAR_INSUFICIENTE, .msj = "Lugar insuficiente" };
                     enviar_estructura(&res, INICIALIZAR_PROCESO, serializar_response, args->cliente_fd);
                     break;
                 }
@@ -237,7 +237,7 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                 log_info(logger,"## PID: %u - Lectura - Dir. Física: %u - Tamaño: %u",lm.pid, lm.direccion_fisica, lm.tamanio);
                 log_info(logger,"pid: %d",lm.pid);
                 char* key = string_itoa(lm.pid);
-                    saludar(key);
+                  
                 metrics_t* met = dictionary_get(memoria_global->metrics, key);
                 if(met==NULL){
                 }

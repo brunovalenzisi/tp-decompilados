@@ -62,7 +62,8 @@ typedef enum {
 typedef enum {
     OK,
     INTERRUPTED,
-    ERROR
+    ERROR,
+    LUGAR_INSUFICIENTE
 } status;
 
 typedef enum {

@@ -229,6 +229,7 @@ static void iniciar_proceso (void (*puntero_funcion) (void *), void * proceso_pa
 
 
 static void reiniciar_proceso (t_pcb* pcb_suspendida) {
+    saludar("reiniciando");
     status cod = bus_enviar_msg_reiniciar_proceso(pcb_suspendida->pid);
         
         switch (cod)
@@ -240,13 +241,10 @@ static void reiniciar_proceso (t_pcb* pcb_suspendida) {
             
             default: /*no se aceptó el proceso...*/
 
-                pthread_mutex_lock(&mx_check_memoria);
                 agregar_pcb_cola_susp_ready(pcb_suspendida,true);
+                pthread_mutex_lock(&mx_check_memoria);
                 memoria_disponible=false;
-                    while(!memoria_disponible){
-                        pthread_cond_wait(&signal_memoria_liberada,&mx_check_memoria);
-                        memoria_disponible=true;
-                    }
+                pthread_cond_wait(&signal_memoria_liberada,&mx_check_memoria);
                 pthread_mutex_unlock(&mx_check_memoria);
                 sem_post(&sem_activar_rutina_lp);
                 break;
@@ -272,7 +270,6 @@ t_proceso* desencolar_new_pmcp(){
 void* rutina_pmcp(void *arg){
     sem_wait (&sem_iniciar_planificador_largo_plazo);
     while (1) {
-        log_info(logger,"Nuevo ciclo de planificacion LP PCMP");
         sem_wait(&sem_activar_rutina_lp); 
        if(cola_sr_vacia()){
         /*sacó el último que llego y me fijo si es de menor tamaño que el resto*/
@@ -292,10 +289,8 @@ void* rutina_pmcp(void *arg){
 
 void* rutina_fifo(void *arg) {
         sem_wait(&sem_iniciar_planificador_largo_plazo);
-    while (1)
-    {   log_info(logger,"Esperando proceso en NEW...");
+    while (1){
         sem_wait(&sem_activar_rutina_lp); 
-        log_info(logger,"Nuevo ciclo de planificacion LP FIFO");
         /*Con el semáforo binario me fijo que la cola de suspended esté vacía*/
         //agregar funcion para postear sem_cola_vacia_sr chequeando la cola
         if(cola_sr_vacia()){
@@ -312,6 +307,7 @@ void* rutina_fifo(void *arg) {
     }
     return NULL; 
 }
+
 
 
 /*void iniciar_proceso_memoria (char *archivo, uint32_t pid_proceso, int fd_socket) {

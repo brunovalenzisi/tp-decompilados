@@ -141,7 +141,7 @@ void swap_send_ok(uint32_t pid) {
     enviar_estructura(&res, last_swap_code, serializar_response, g_kernel_fd);
 }
 void swap_send_error(uint32_t pid) {
-    response res = { .status = ERROR, .msj = "ERROR" };
+    response res = { .status = LUGAR_INSUFICIENTE, .msj = "ERROR" };
     enviar_estructura(&res, last_swap_code, serializar_response, g_kernel_fd);
 }
 
