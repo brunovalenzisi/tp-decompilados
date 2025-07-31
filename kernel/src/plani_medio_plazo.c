@@ -149,6 +149,10 @@ void pcb_suspender_proceso(t_pcb* pcb){
 
         pcb_cambiar_estado(pcb,SUSP_BLOCKED);
         bus_enviar_msg_suspender_proceso(pcb->pid);
+         pthread_mutex_lock(&mx_check_memoria);
+         memoria_disponible=true;
+        pthread_mutex_unlock(&mx_check_memoria);
+        pthread_cond_broadcast(&signal_memoria_liberada);
 }
 
 void* rutina_hilo_timmer_suspension(void* arg){
@@ -158,7 +162,7 @@ void* rutina_hilo_timmer_suspension(void* arg){
     
     if(pcb->estado==BLOCKED && pcb->blocked_counter==snapshot){
         pcb_suspender_proceso(pcb);
-        sem_post(&signal_memoria_liberada);
+       
     }
     return NULL;
 }
@@ -180,9 +184,7 @@ void io_encolar_proceso(t_pcb* pcb, char* modulo, uint32_t tiempo) {
     pthread_mutex_lock(&diccionario_io->mx_dic);
     t_io* io = dictionary_get(diccionario_io->dic, modulo);
     pthread_mutex_unlock(&diccionario_io->mx_dic);
-    if(io==NULL){
-        saludar("IO NULL");
-    }
+  
 
 
     if (io!=NULL && io->instancias>0) {

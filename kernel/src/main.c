@@ -36,7 +36,8 @@ int main(int argc, char* argv[]) {
     inicializar_estructuras(); 
      
 
-
+    sem_t signal_finalizar_planificador;
+    sem_init(&signal_finalizar_planificador,0,0);
     //estructuras planificador
     t_planificador* planificador_largo_plazo=cargar_planificador_largo_plazo();
     t_planificador* planificador_corto_plazo=cargar_planificador_corto_plazo();
@@ -70,13 +71,12 @@ int main(int argc, char* argv[]) {
     
 
 
-    while (1)
-    {
-
-    //no borrar, este bucle evita que finalice en proceso del kernel
-
-
-    }
+    sem_wait(&signal_finalizar_planificador);
+    pthread_detach(hilo_escuchar_cnxs_cpu_dispatch);
+    pthread_detach(hilo_escuchar_cnxs_cpu_interrupt);
+    pthread_detach(hilo_servidor_io);
+    pthread_detach(hilo_planificador_corto_plazo);
+    pthread_detach(hilo_planificador_largo_plazo);
 
 
     return 0;

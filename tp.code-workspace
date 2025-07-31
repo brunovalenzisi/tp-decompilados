@@ -4,6 +4,7 @@
       "name": "kernel",
       "path": "kernel"
     },
+
     {
       "name": "cpu",
       "path": "cpu"
@@ -21,8 +22,8 @@
       "path": "utils"
     },
     {
-      "name": "tests",
-      "path": "tests"
+      "name": "IPasignator",
+      "path": "IPasignator"
     },
     {
       "name": "scripts",

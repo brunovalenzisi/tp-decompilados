@@ -1,6 +1,19 @@
 #include "../include/tlb.h"
 #include "../include/cpu.h"
 
+
+uint64_t clock_get_time_stamp() {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    uint64_t time_stamp = (uint64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
+    return (uint64_t)time_stamp;
+}
+
+uint64_t clock_get_elapsed_time(uint64_t tiempo_fin,uint64_t tiempo_inicio){
+return tiempo_fin-tiempo_inicio;
+}
+
+
 t_tlb *tlb_crear()
 {
     int cantidad_entradas = config_get_int_value(config, "ENTRADAS_TLB");
@@ -17,6 +30,7 @@ t_tlb *tlb_crear()
     tlb->indice_fifo=0;
     tlb->contador_hit_total=0;
     tlb->entradas = malloc(sizeof(t_entrada_tlb) * cantidad_entradas);
+    memset(tlb->entradas, 0, sizeof(t_entrada_tlb) * cantidad_entradas);
     tlb->bitmap_entradas = calloc(cantidad_entradas, sizeof(bool)); // calloc inicializa en false todas las posiciones
 
     return tlb;
@@ -27,6 +41,7 @@ t_entrada_tlb nueva_entrada;
 nueva_entrada.contador_hit=0;
 nueva_entrada.pagina_virtual=direccion;
 nueva_entrada.marco=marco;
+nueva_entrada.timestamp=clock_get_time_stamp();
 return nueva_entrada;
 }
 
@@ -56,18 +71,23 @@ void tlb_reemplazar_entrada(t_tlb* tlb,t_entrada_tlb* entrada){  //FIFO o LRU
     char* algoritmo;
     algoritmo=config_get_string_value(config,"REEMPLAZO_TLB");
     if(strcmp(algoritmo,"FIFO")==0){
+        log_info(logger,"TLB REEMPLAZO %d por %d",tlb->entradas[tlb->indice_fifo].pagina_virtual,entrada->pagina_virtual);
         tlb->entradas[tlb->indice_fifo]=*entrada;
         tlb_actualizar_indice_fifo(tlb);
     }
     else if(strcmp(algoritmo,"LRU")==0){
-        uint64_t min= UINT64_MAX;
+        uint64_t timestamp=clock_get_time_stamp();
+        uint64_t antiguendad_maxima=0;
         t_entrada_tlb* reemplazada=NULL;
         for(int i=0;i<tlb->cantidad_entradas;i++){
-            if(tlb->entradas[i].contador_hit<min){
-                min=tlb->entradas[i].contador_hit;
+            uint64_t antiguedad=clock_get_elapsed_time(timestamp,tlb->entradas[i].timestamp);
+            if(antiguedad>antiguendad_maxima){
+                antiguendad_maxima=antiguedad;
                 reemplazada=&tlb->entradas[i];
             }
+            
         }
+        log_info(logger,"TLB REEMPLAZO %d por %d",reemplazada->pagina_virtual,entrada->pagina_virtual);
         *reemplazada=*entrada;
 
     }
@@ -76,10 +96,7 @@ void tlb_reemplazar_entrada(t_tlb* tlb,t_entrada_tlb* entrada){  //FIFO o LRU
 
 void tlb_agregar_entrada(t_tlb *tlb, uint32_t numero_pagina,uint32_t numero_marco)
 {   
-    t_entrada_tlb nueva_entrada;
-    nueva_entrada.marco=numero_marco;
-    nueva_entrada.pagina_virtual=numero_pagina;
-    nueva_entrada.contador_hit=0;
+    t_entrada_tlb nueva_entrada = entrada_tlb_crear(numero_pagina, numero_marco);
 
 
     int pos_entrada = tlb_buscar_lugar_disponible(tlb);
@@ -108,6 +125,7 @@ t_entrada_tlb* tlb_buscar_entrada(t_tlb* tlb, uint32_t numero_pagina,uint32_t pi
         if (tlb->bitmap_entradas[i]) {
             if (tlb_comparar_pagina_virtual(&tlb->entradas[i], &numero_pagina)) {
                 encontrada = &tlb->entradas[i];
+                encontrada->timestamp=clock_get_time_stamp();
                 encontrada->contador_hit++;
                 tlb->contador_hit_total++;
                 break;  

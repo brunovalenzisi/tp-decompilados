@@ -7,10 +7,12 @@
 
 
 
+
 typedef struct{
 uint32_t pagina_virtual;
 uint32_t marco;
 uint64_t contador_hit;
+uint64_t timestamp;
 
 }t_entrada_tlb;
 

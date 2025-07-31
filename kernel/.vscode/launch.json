@@ -10,7 +10,7 @@
       //"args": ["PLANI_LYM_PLAZO","0"],
 
       //"args": ["PLANI_CORTO_PLAZO","0"],
-      "args": ["test.pc","0"],
+      "args": ["ESTABILIDAD_GENERAL","0"],
 
       "stopAtEntry": false,
       "cwd": "${workspaceFolder}",
