@@ -54,6 +54,7 @@ void handshake_kernel (t_io_args * args){
 
 void cargar_estructuras(char* nombre_io) {
     cargar_config(); 
+    crear_archivo_vacio("./logs/io_logs.log");
     logger=log_create("./logs/io_logs.log",nombre_io,true,io_config->log_level);
 }
 

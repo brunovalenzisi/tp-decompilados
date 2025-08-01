@@ -4,7 +4,8 @@ int main() {
 
     // Acá podrías inicializar la estructura t_memoria si la necesitás
     t_config* config = cargar_configuracion("./memoria.config");
-    t_log* logger = log_create("memoria.log", "Memoria", true, cast_log_level(config_get_string_value(config,"LOG_LEVEL")));
+    crear_archivo_vacio("./logs/memoria_logs.log");
+    t_log* logger = log_create("./logs/memoria_logs.log", "Memoria", true, cast_log_level(config_get_string_value(config,"LOG_LEVEL")));
     t_memoria* memoria=memoria_crear(config);
     //Podrías usar el puerto del config más adelante
     char* puerto = config_get_string_value(config,"PUERTO_ESCUCHA");

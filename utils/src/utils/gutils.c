@@ -939,3 +939,12 @@ void descerializar_msg_pid_io(void* buffer, void* estructura) {
     offset += sizeof(uint32_t);
     memcpy(&(msg->pid), buffer + offset, tamanio);
 }
+
+void crear_archivo_vacio(const char* path) {
+    FILE* f = fopen(path, "w");  // "w" crea o trunca
+    if (f == NULL) {
+        perror("Error al crear el archivo");
+        return -1;
+    }
+    fclose(f);
+}

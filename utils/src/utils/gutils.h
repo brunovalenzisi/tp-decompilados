@@ -301,6 +301,7 @@ char* obtener_instruccion(uint32_t pid, uint32_t pc);
 void enviar_instruccion(int fd, char* instruccion);
 void* leer_memoria(uint32_t direccion_fisica,uint32_t tamanio);
 void enviar_valor(int fd, msg_buffer msg);
+void crear_archivo_vacio(const char* path);
 void escribir_memoria(uint32_t direccion_fisica, char* valor, uint32_t tamanio);
 
 op_code recibir_operacion_seria(int socket);

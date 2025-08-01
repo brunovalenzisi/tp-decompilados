@@ -18,7 +18,8 @@ int main(int argc, char* argv[]) {
         fprintf(stderr, "Error: no pude abrir %s\n", ruta_config);
         return EXIT_FAILURE;
     }
-    logger = log_create("cpu.log", "CPU", true, cast_log_level(config_get_string_value(config, "LOG_LEVEL")));
+    crear_archivo_vacio("./logs/cpu_logs.log");
+    logger = log_create("./logs/cpu_logs.log", "CPU", true, cast_log_level(config_get_string_value(config, "LOG_LEVEL")));
 
     int socketKI = iniciar_cliente(config_get_string_value(config, "IP_KERNEL"), config_get_string_value(config, "PUERTO_KERNEL_INTERRUPT"));  // Socket cliente kernel Interrupt
     int socketKD = iniciar_cliente(config_get_string_value(config, "IP_KERNEL"), config_get_string_value(config, "PUERTO_KERNEL_DISPATCH"));  // Socket cliente kernel Dispatch
