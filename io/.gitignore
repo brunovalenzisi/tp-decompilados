@@ -8,6 +8,7 @@ obj/
 .cproject
 .project
 **/.config
+io.config
 
 # CLion files
 .idea/

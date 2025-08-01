@@ -3,6 +3,7 @@
 #include "../include/plani_medio_plazo.h"
 #include "../include/clock.h"
 
+//extern mx_kernel;
 
 void ejecutar_syscall_io(uint32_t pid,uint32_t pc,char* modulo,uint32_t tiempo){
 log_info(logger,"## (%d) - Solicitó syscall: IO",pid);

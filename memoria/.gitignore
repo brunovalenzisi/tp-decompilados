@@ -8,7 +8,7 @@ obj/
 .cproject
 .project
 **/.config
-
+memoria.config
 # CLion files
 .idea/
 
