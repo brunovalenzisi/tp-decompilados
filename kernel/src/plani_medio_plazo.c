@@ -198,7 +198,7 @@ void io_encolar_proceso(t_pcb* pcb, char* modulo, uint32_t tiempo) {
         }
     
     else{      
-        log_info(logger,"#(%d) El dispositivo io solicitado no existe",pcb->pid);
+        log_info(logger,"## (%d) - El dispositivo io solicitado no existe",pcb->pid);
         ejecutar_syscall_exit(pcb->pid,pcb->pc);                                 //el diccionario no tiene el io=>se termina el proceso
 
     }
@@ -392,7 +392,6 @@ void manejar_instancia_io(void* arg){
         sem_wait(&instancia->signal_ejecutar_io);
         t_entrada_cola_io* entrada= io_desencolar_proceso(instancia->io_padre);
         bus_enviar_proceso_a_io(entrada->pcb->pid,entrada->tiempo,*instancia->socket);
-        log_info(logger,"la pcb esta asociada a: %s",entrada->pcb->id_io);
         response res;
         op_code code=recibir_estructura(&res,deserialize_response,*instancia->socket);
         if(code==FIN_IO){

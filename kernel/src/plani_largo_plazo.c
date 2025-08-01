@@ -229,7 +229,7 @@ static void iniciar_proceso (void (*puntero_funcion) (void *), void * proceso_pa
 
 
 static void reiniciar_proceso (t_pcb* pcb_suspendida) {
-    saludar("reiniciando");
+    log_info(logger,"## (%d) - Reiniciando proceso",pcb_suspendida->pid);
     status cod = bus_enviar_msg_reiniciar_proceso(pcb_suspendida->pid);
         
         switch (cod)

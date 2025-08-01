@@ -36,6 +36,10 @@ uint64_t timestamp_inicio_blocked;
 uint64_t timestamp_inicio_sr;
 uint64_t timestamp_inicio_sb;
 uint64_t counter_ready;
+uint64_t counter_blocked;
+uint64_t counter_sr;
+uint64_t counter_sb;
+uint64_t counter_execute;
 
 
 }t_metricas;

@@ -43,7 +43,6 @@ t_pcb* check_desalojo(t_pcb* pcb_nuevo) {
     t_pcb* candidato = NULL;
     uint32_t time_stamp=clock_get_time_stamp();
     uint32_t rafaga_nuevo = pcb_nuevo->rafaga_estimada;
-    log_info(logger,"*** desalojo: Rafaga estimada nuevo proceso (%d): %d",pcb_nuevo->pid,pcb_nuevo->rafaga_estimada);
 
     pthread_mutex_lock(&tabla_global_procesos->lista->mx_lista);
     t_list_iterator* iterador = list_iterator_create(tabla_global_procesos->lista->lista);
@@ -56,13 +55,10 @@ t_pcb* check_desalojo(t_pcb* pcb_nuevo) {
         if (actual->estado == EXECUTE) {
             uint32_t tiempo_en_cpu = clock_get_elapsed_time(time_stamp, actual->time_stamp_inicio_ejecucion);
             uint32_t ejecutado_total = actual->tiempo_ejecucion_actual + tiempo_en_cpu;
-    log_info(logger,"*** desalojo: Tiempo en cpu candidato (%d): %d",actual->pid,tiempo_en_cpu);
-    log_info(logger,"*** desalojo: Tiempo ejecutado total candidato (%d): %d",actual->pid,ejecutado_total);
 
             uint32_t restante_actual = (actual->rafaga_estimada > tiempo_en_cpu)
                                        ? actual->rafaga_estimada - tiempo_en_cpu
                                        : 0;
-    log_info(logger,"*** desalojo: Tiempo restante candidato (%d): %d",actual->pid,restante_actual);
 
            
             if (rafaga_nuevo < restante_actual) {

@@ -79,6 +79,10 @@ metricas->timestamp_inicio_sb=0;
 metricas->timestamp_inicio_sr=0;
 metricas->timestamp_inicio_new=0;
 metricas->counter_ready=0;
+metricas->counter_blocked=0;
+metricas->counter_execute=0;
+metricas->counter_sr=0;
+metricas->counter_sb=0;
 return metricas;
 }
 
@@ -184,14 +188,19 @@ void tgp_loguear_metricas(t_tgp* tgp,uint32_t pid){
     pthread_mutex_unlock(&tgp->lista->mx_lista);
     uint32_t tiempo_espera_promedio=pcb->metricas->tiempo_total_ready/pcb->metricas->counter_ready;
     log_info(logger,"-----------------------------Metricas proceso (%d)-----------------------------",pcb->pid);
-    log_info(logger,"# (%d) Tiempo total en EXECUTE: %d", pcb->pid,pcb->metricas->tiempo_total_en_ejecucion);    
-    log_info(logger,"# (%d) Tiempo total en NEW: %d", pcb->pid,pcb->metricas->tiempo_total_new);    
-    log_info(logger,"# (%d) Tiempo total en READY: %d", pcb->pid,pcb->metricas->tiempo_total_ready);    
-    log_info(logger,"# (%d) Tiempo de espera promedio: %d", pcb->pid,tiempo_espera_promedio);    
-    log_info(logger,"# (%d) Tiempo total en BLOCKED: %d", pcb->pid,pcb->metricas->tiempo_total_bloqueado);    
-    log_info(logger,"# (%d) Tiempo total en SUSPENDIDO-READY: %d", pcb->pid,pcb->metricas->tiempo_total_sr);    
-    log_info(logger,"# (%d) Tiempo total en SUSPENDIDO-BLOCKED: %d", pcb->pid,pcb->metricas->tiempo_total_sb);    
-    log_info(logger,"# (%d) Tiempo total en SUSPENDIDO: %d", pcb->pid,pcb->metricas->tiempo_total_suspendido);    
+    log_info(logger,"## (%d) - Tiempo total en EXECUTE: %d", pcb->pid,pcb->metricas->tiempo_total_en_ejecucion);    
+    log_info(logger,"## (%d) - Tiempo total en NEW: %d", pcb->pid,pcb->metricas->tiempo_total_new);    
+    log_info(logger,"## (%d) - Tiempo total en READY: %d", pcb->pid,pcb->metricas->tiempo_total_ready);    
+    log_info(logger,"## (%d) - Tiempo de espera promedio: %d", pcb->pid,tiempo_espera_promedio);    
+    log_info(logger,"## (%d) - Tiempo total en BLOCKED: %d", pcb->pid,pcb->metricas->tiempo_total_bloqueado);    
+    log_info(logger,"## (%d) - Tiempo total en SUSPENDIDO-READY: %d", pcb->pid,pcb->metricas->tiempo_total_sr);    
+    log_info(logger,"## (%d) - Tiempo total en SUSPENDIDO-BLOCKED: %d", pcb->pid,pcb->metricas->tiempo_total_sb);    
+    log_info(logger,"## (%d) - Tiempo total en SUSPENDIDO: %d", pcb->pid,pcb->metricas->tiempo_total_suspendido);    
+    log_info(logger,"## (%d) - Contador READY: %d", pcb->pid,pcb->metricas->counter_ready);    
+    log_info(logger,"## (%d) - Contador BLOCKED: %d", pcb->pid,pcb->metricas->counter_blocked);    
+    log_info(logger,"## (%d) - Contador SUSP_READY: %d", pcb->pid,pcb->metricas->counter_sr);    
+    log_info(logger,"## (%d) - Contador SUSP_BLOCKED: %d", pcb->pid,pcb->metricas->counter_sb);    
+    log_info(logger,"## (%d) - Contador EXECUTE: %d", pcb->pid,pcb->metricas->counter_execute);    
     log_info(logger,"-------------------------------------------------------------------------------");
 }
 
@@ -389,7 +398,7 @@ cpu->disponible=true;
     
 reintentar_procesos_en_cola_desalojos_fallidos();
 sem_post(&sem_hay_cpu_disponible);
-log_info(logger,"# (%d) Libero cpu id: %d",pcb->pid,cpu->id_cpu);
+log_info(logger,"## (%d) - Libero cpu id: %d",pcb->pid,cpu->id_cpu);
 }
 
 cpu* cpu_obtener_libre() {
@@ -618,13 +627,14 @@ void actualizar_metricas(t_pcb* pcb,estado_proceso nuevo_estado){
     switch (nuevo_estado)
     {
     case BLOCKED:
+    pcb->metricas->counter_blocked++;
         pcb->metricas->timestamp_inicio_blocked=timestamp;
         pcb->tiempo_ejecucion_actual+=tiempo_ejecutado;
         pcb->metricas->tiempo_total_en_ejecucion+=tiempo_ejecutado;
         pcb->metricas->tiempo_ultima_ejecucion=tiempo_ejecutado;
         break;
     case READY:
-        pcb->metricas->counter_ready++;
+         pcb->metricas->counter_ready++;
         pcb->metricas->timestamp_inicio_ready=timestamp;
         if(pcb->estado==SUSP_READY){
             pcb->metricas->tiempo_total_sr+=clock_get_elapsed_time(timestamp,pcb->metricas->timestamp_inicio_sr);
@@ -641,15 +651,18 @@ void actualizar_metricas(t_pcb* pcb,estado_proceso nuevo_estado){
         break;
         
     case SUSP_BLOCKED:
+        pcb->metricas->counter_sb++;
         pcb->metricas->timestamp_inicio_sb=timestamp;
         pcb->metricas->tiempo_total_bloqueado+=clock_get_elapsed_time(timestamp,pcb->metricas->timestamp_inicio_blocked);
         break;
     case SUSP_READY:
+    pcb->metricas->counter_sr++;
         pcb->metricas->timestamp_inicio_sr=timestamp;
         pcb->metricas->tiempo_total_sb+=clock_get_elapsed_time(timestamp,pcb->metricas->timestamp_inicio_sb);
         pcb->metricas->tiempo_total_suspendido+=clock_get_elapsed_time(timestamp,pcb->metricas->timestamp_inicio_sb);
         break;
     case EXECUTE:
+    pcb->metricas->counter_execute++;
         pcb->metricas->tiempo_total_ready+=clock_get_elapsed_time(timestamp,pcb->metricas->timestamp_inicio_ready);
         pcb->time_stamp_inicio_ejecucion=timestamp;
         break;
@@ -676,7 +689,7 @@ void pcb_cambiar_estado(t_pcb* pcb,estado_proceso nuevo_estado){
      char* char_estado_anterior=cast_estado_proceso(pcb->estado);
      char* char_nuevo_estado=cast_estado_proceso(nuevo_estado);
      actualizar_metricas(pcb,nuevo_estado);
-     log_info(logger, "## (%d) Pasa del estado %s al estado %s",pcb->pid,char_estado_anterior,char_nuevo_estado);
+     log_info(logger, "## (%d) - Pasa del estado %s al estado %s",pcb->pid,char_estado_anterior,char_nuevo_estado);
      pcb->estado=nuevo_estado;
      if(nuevo_estado==BLOCKED){
         pcb->blocked_counter++;
@@ -698,7 +711,7 @@ void pcb_recalcular_rafaga(t_pcb* pcb) {
     double nueva_rafaga_estimada = alfa*pcb->metricas->tiempo_ultima_ejecucion+(1 - alfa) * pcb->rafaga_estimada;
     pcb->rafaga_estimada = (uint32_t) round(nueva_rafaga_estimada);
     pcb->tiempo_ejecucion_actual = 0;
-    log_info(logger,"# (%d) Nueva rafaga estimada: %d",pcb->pid,pcb->rafaga_estimada);
+    log_info(logger,"## (%d) - Nueva rafaga estimada: %d",pcb->pid,pcb->rafaga_estimada);
 }
 
 void encolar_desalojo_fallido(t_pcb* pcb){

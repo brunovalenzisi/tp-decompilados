@@ -1,5 +1,8 @@
 #include "../include/memory.h"
 #include"../include/estructuras_memoria.h"
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <errno.h>
 
 
 
@@ -78,7 +81,7 @@ t_memoria* memoria_crear(t_config* config){
 
     memoria->tabla_raiz = crear_tabla_niveles(memoria->niveles_memoria,memoria->entradas_tabla);
     memoria->scripts    = dictionary_create();
-    
+   
     t_bitarray* ba = bitarray_create_with_mode(buf, bits, LSB_FIRST);
     for (size_t i = 0; i < bits; i++) {
         bitarray_set_bit(ba, i);  // marca cada marco como libre
@@ -86,6 +89,7 @@ t_memoria* memoria_crear(t_config* config){
     memoria->marcos_libres = ba;
     memoria_global = memoria;
     memoria->memoria_fisica = calloc(tamanio_total,sizeof(char));
+    pthread_mutex_init(&memoria_global->mutex, NULL);
 return memoria;
 }
 
@@ -198,12 +202,14 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                 log_error(logger, "Error al recibir msg_entrada_a_tabla");
                 break;
             }
+            pthread_mutex_lock(&args->memoria->mutex);
             char* key = string_itoa(entrada_a_tabla_msg.pid);
                 metrics_t* met = dictionary_get(memoria_global->metrics, key);
             met->accesos_tablas += entrada_a_tabla_msg.cantidad_entradas;  // cada nivel de tabla
             met->instr_solicitadas += 1;                      // cada vez que piden un marco
             free(key);
             uint32_t numero_marco = obtener_marco(entrada_a_tabla_msg);
+            pthread_mutex_unlock(&args->memoria->mutex);
             enviar_marco(numero_marco, args->cliente_fd);
             free(entrada_a_tabla_msg.entradas);
             break;
@@ -215,6 +221,7 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                 recibir_payload(&process_msg,(deserializador_t)deserialize_msg_process,args->cliente_fd);
                 printf(" PID recibido: %u\n", process_msg.PID);
                 char* key = string_itoa(process_msg.PID);
+                pthread_mutex_lock(&args->memoria->mutex);
                 t_list* insts = dictionary_get(args->memoria->scripts, key);
                 free(key);
                 char* instruccion;
@@ -224,6 +231,7 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                 } else {
                     instruccion = strdup(list_get(insts, process_msg.PC));
                 }
+                pthread_mutex_unlock(&args->memoria->mutex);
                 response res = { .status = OK, .msj = instruccion };
                 log_info(logger,"## PID: %u - Obtener instrucción: %u - Instrucción: %s",process_msg.PID,process_msg.PC,instruccion);
                 enviar_estructura(&res,OBTENER_INSTRUCCION,serializar_response,args->cliente_fd);
@@ -237,13 +245,14 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                 log_info(logger,"## PID: %u - Lectura - Dir. Física: %u - Tamaño: %u",lm.pid, lm.direccion_fisica, lm.tamanio);
                 log_info(logger,"pid: %d",lm.pid);
                 char* key = string_itoa(lm.pid);
-                  
+                pthread_mutex_lock(&args->memoria->mutex);
                 metrics_t* met = dictionary_get(memoria_global->metrics, key);
                 if(met==NULL){
                 }
                 met->lecturas += 1;
                 free(key);
                 void* val = leer_memoria(lm.direccion_fisica,lm.tamanio);
+                pthread_mutex_unlock(&args->memoria->mutex);
                 msg_buffer res;
                 res.tamanio=lm.tamanio;
                 res.buffer=val;
@@ -259,10 +268,12 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                 printf("Escribir memoria: dir=%u, size=%u, val='%s'\n",wm.direccion_fisica, wm.tamanio, wm.valor);
                 log_info(logger,"## PID: %u - Escritura - Dir. Física: %u - Tamaño: %u",wm.pid, wm.direccion_fisica, wm.tamanio);
                 char* key = string_itoa(wm.pid);
+                pthread_mutex_lock(&args->memoria->mutex);
                 metrics_t* met = dictionary_get(memoria_global->metrics, key);
                 met->escrituras += 1;
                 free(key);
                 escribir_memoria(wm.direccion_fisica, wm.valor, wm.tamanio);
+                pthread_mutex_unlock(&args->memoria->mutex);
                 res.status=OK;
                 res.msj="OK";
                 enviar_estructura(&res,ESCRIBIR_MEMORIA,serializar_response,args->cliente_fd);
@@ -337,26 +348,6 @@ void* manejar_cliente_wrapper(void* arg) {
     return NULL;
 }
 
-/*void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger_ext, char* puerto) {
-    int servidor_fd = iniciar_servidor(puerto);
-    logger = logger_ext;
-    log_info(logger,"Servicio de memoria online. Tamanio Total: %d,Numero de Marcos: %d, Tamanio de Marco: %d",memoria->tamanio_total,memoria->marcos_total,memoria->tamanio_pagina);
-    tabla_raiz_global = crear_tabla_niveles(3, 16); // 3 niveles, 16 entradas por tabla
-
-    while (1) {
-        int cliente_fd = aceptar_cliente(servidor_fd);
-        
-
-        t_clienteArgs* args = malloc(sizeof(t_clienteArgs));
-        args->cliente_fd = cliente_fd;
-        args->logger = logger;
-        args->memoria = memoria;
-
-        pthread_t hilo;
-        pthread_create(&hilo, NULL, manejar_cliente_wrapper, args);
-        pthread_detach(hilo);
-    }
-}*/
 void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger_ext, char* puerto) {
     // 1) Arranca servidor y loggea
     int servidor_fd = iniciar_servidor(puerto);
@@ -403,6 +394,7 @@ void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger_ext, char* puert
 
     // Nunca llega aquí, pero si lo hiciera:
     swap_destroy();
+    pthread_mutex_destroy(&memoria_global->mutex);
 }
 
 //FUNCIONES VACIAS
@@ -448,25 +440,34 @@ void finalizar_proceso(uint32_t pid) {
 void dump_memoria(uint32_t pid) {
     log_info(logger, "## PID: %u - Memory Dump solicitado", pid);
     const char* dump_dir = config_get_string_value(memoria_global->config, "DUMP_PATH");
+
+    // Crear directorio si no existe
+    struct stat st = {0};
+    if (stat(dump_dir, &st) == -1) {
+        if (mkdir(dump_dir, 0755) != 0) {
+            log_error(logger, "No se pudo crear el directorio %s: %s", dump_dir, strerror(errno));
+            return;
+        }
+    }
+
     time_t now = time(NULL);
     char* filename = string_from_format("%s/%u-%ld.dmp", dump_dir, pid, now);
     FILE* f = fopen(filename, "wb");
     if (!f) {
+        perror("fopen");  // Para debug en consola
         log_error(logger, "Error creando dump file %s", filename);
         free(filename);
         return;
     }
+
     t_list* paginas = paginas_por_pid(pid);
     for (int i = 0; i < list_size(paginas); ++i) {
         pagina_t* p = list_get(paginas, i);
-        // Escribo TAM_PAGINA bytes desde el marco físico correspondiente
-        fwrite((char*)g_memoria
-               + p->marco * memoria_global->tamanio_pagina,
-               memoria_global->tamanio_pagina,
-               1,
-               f);
+        fwrite((char*)g_memoria + p->marco * memoria_global->tamanio_pagina,
+               memoria_global->tamanio_pagina, 1, f);
         free(p);
     }
+
     list_destroy(paginas);
     fclose(f);
     free(filename);
