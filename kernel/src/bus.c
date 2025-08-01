@@ -54,7 +54,7 @@ status bus_enviar_msg_suspender_proceso(uint32_t pid)
         recibir_estructura(&res, deserialize_response, socket);
         if (res.status == OK)
         {   
-            log_info(logger, "Proceso suspendido con exito en memoria");
+            log_info(logger, "## (%d) - Proceso suspendido con exito en memoria",pid);
         }
         else
         {
@@ -87,7 +87,7 @@ status bus_enviar_msg_reiniciar_proceso(uint32_t pid){
         recibir_estructura(&res, deserialize_response, socket);
         if (res.status == OK)
         {
-            log_info(logger, "Proceso reiniciado con exito en memoria");
+            log_info(logger, "## (%d) - Proceso reiniciado con exito en memoria",pid);;
         }
         else
         {
@@ -127,15 +127,15 @@ status bus_enviar_msg_iniciar_proceso(uint32_t pid,uint32_t tamanio,char* nombre
         recibir_estructura(&res, deserialize_response, socket);
         if (res.status == OK)
         {
-            log_info(logger, "Proceso inicializado con exito en memoria");
+            log_info(logger, "## (%d) - Proceso inicializado con exito en memoria",pid);
         }
         else
         {
            if(res.status==LUGAR_INSUFICIENTE){
-            log_info(logger,"## (%d) Lugar insuficiente en memoria, reencolando proceso",pid);
+            log_info(logger,"## (%d) - Lugar insuficiente en memoria, reencolando proceso",pid);
            }
            else{
-            log_error(logger,"## (%d) Hubo un error al iniciar el proceso en memoria",pid);
+            log_error(logger,"## (%d) - Hubo un error al iniciar el proceso en memoria",pid);
             
            }
         }
@@ -165,12 +165,12 @@ status bus_enviar_msg_dump_memory(uint32_t pid)
         recibir_estructura(&res, deserialize_response, socket);
         if (res.status == OK)
         {
-            log_info(logger, res.msj);
+            log_info(logger,"## (%d) - DUMP realizado con exito en memoria",pid);
         }
         else
         {
             
-            log_error(logger,"## (%d) Hubo un error al realizar DUMP en memoria",pid);
+            log_error(logger,"## (%d) - Hubo un error al realizar DUMP en memoria",pid);
         }
     }
     else
@@ -198,12 +198,12 @@ status bus_enviar_msg_exit(uint32_t pid)
         recibir_estructura(&res, deserialize_response, socket);
         if (res.status == OK)
         {
-            log_info(logger, res.msj);
+            log_info(logger, "## (%d) - Proceso finalizado con exito en memoria",pid);
         }
         else
         {
             
-            log_error(logger,res.msj);
+            log_error(logger, "## (%d) - Hubo unb error al finalizar proceso en memoria",pid);
         }
     }
     else

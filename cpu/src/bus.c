@@ -122,13 +122,13 @@ char* bus_enviar_msg_solicitar_instruccion(msg_process* process){
         else
         {
 
-            log_error(logger, "Hubo un error al obtener instruccion");
+            log_error(logger, "Hubo un error al obtener instruccion STATUS: %d",res.status);
         }
     }
     else
     {
 
-        log_error(logger, "Hubo un error al conectar con memoria");
+        log_error(logger, "Hubo un error al conectar con memoria STATUS: %d",status);
     }
     close(socket);
     return res.msj;

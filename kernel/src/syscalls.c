@@ -5,7 +5,7 @@
 
 
 void ejecutar_syscall_io(uint32_t pid,uint32_t pc,char* modulo,uint32_t tiempo){
-log_info(logger,"Syscall recibida:## (%d) - Solicitó syscall: IO",pid);
+log_info(logger,"## (%d) - Solicitó syscall: IO",pid);
  t_pcb* pcb=tgp_buscar_pcb_por_pid(tabla_global_procesos,pid);
 pcb_cambiar_estado(pcb,BLOCKED);
 log_info(logger, "## (%d) - Bloqueado por IO: %s", pid,modulo);
@@ -20,15 +20,15 @@ io_encolar_proceso(pcb,modulo,tiempo);
 
 void ejecutar_syscall_init_proc(uint32_t pid,char* nombre,uint32_t tamanio){
 
-log_info(logger,"Syscall recibida:## (%d) - Solicitó syscall: INIT_PROC",pid);
+log_info(logger,"## (%d) - Solicitó syscall: INIT_PROC",pid);
 uint32_t pid_new_process=inicializar_proceso(nombre,tamanio);
-log_info(logger,"## (%d) Se crea el proceso - Estado: NEW",pid_new_process);
+log_info(logger,"## (%d) - Se crea el proceso - Estado: NEW",pid_new_process);
 }
 
 
 
 void ejecutar_syscall_exit(uint32_t pid,uint32_t pc){
-               log_info(logger,"Syscall recibida:## (%d) - Solicitó syscall: EXIT",pid);
+               log_info(logger,"## (%d) - Solicitó syscall: EXIT",pid);
                 bus_enviar_msg_exit(pid);
                 t_pcb* pcb=tgp_buscar_pcb_por_pid(tabla_global_procesos,pid);
                 pcb_cambiar_estado(pcb,FINISH);
@@ -45,7 +45,7 @@ status ejecutar_syscall_dump_memory(uint32_t pid,uint32_t pc){
  uint32_t time_stamp=clock_get_time_stamp();
  t_pcb* pcb=tgp_buscar_pcb_por_pid(tabla_global_procesos,pid);
  pcb->pc=pc;
-log_info(logger,"Syscall recibida:## (%d) - Solicitó syscall: DUMP-MEMORY",pid);
+log_info(logger,"## (%d) - Solicitó syscall: DUMP-MEMORY",pid);
 log_info(logger, "## (%d) - Bloqueado por DUMP-MEMORY", pid);
 pcb_cambiar_estado(pcb,BLOCKED);
 uint64_t tiempo_ejecutado = clock_get_elapsed_time(time_stamp, pcb->time_stamp_inicio_ejecucion);

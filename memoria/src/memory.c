@@ -1,5 +1,8 @@
 #include "../include/memory.h"
 #include"../include/estructuras_memoria.h"
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <errno.h>
 
 
 
@@ -448,25 +451,34 @@ void finalizar_proceso(uint32_t pid) {
 void dump_memoria(uint32_t pid) {
     log_info(logger, "## PID: %u - Memory Dump solicitado", pid);
     const char* dump_dir = config_get_string_value(memoria_global->config, "DUMP_PATH");
+
+    // Crear directorio si no existe
+    struct stat st = {0};
+    if (stat(dump_dir, &st) == -1) {
+        if (mkdir(dump_dir, 0755) != 0) {
+            log_error(logger, "No se pudo crear el directorio %s: %s", dump_dir, strerror(errno));
+            return;
+        }
+    }
+
     time_t now = time(NULL);
     char* filename = string_from_format("%s/%u-%ld.dmp", dump_dir, pid, now);
     FILE* f = fopen(filename, "wb");
     if (!f) {
+        perror("fopen");  // Para debug en consola
         log_error(logger, "Error creando dump file %s", filename);
         free(filename);
         return;
     }
+
     t_list* paginas = paginas_por_pid(pid);
     for (int i = 0; i < list_size(paginas); ++i) {
         pagina_t* p = list_get(paginas, i);
-        // Escribo TAM_PAGINA bytes desde el marco físico correspondiente
-        fwrite((char*)g_memoria
-               + p->marco * memoria_global->tamanio_pagina,
-               memoria_global->tamanio_pagina,
-               1,
-               f);
+        fwrite((char*)g_memoria + p->marco * memoria_global->tamanio_pagina,
+               memoria_global->tamanio_pagina, 1, f);
         free(p);
     }
+
     list_destroy(paginas);
     fclose(f);
     free(filename);
