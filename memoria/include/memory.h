@@ -29,6 +29,7 @@ typedef struct {
  t_dictionary*   scripts; //Connjunto donde se almacenan las instrucciones por PID
  t_dictionary*   tamanios_por_pid; 
  t_dictionary*   metrics;  
+ pthread_mutex_t mutex; 
  char*           path_instrucciones;
  int retardo_memoria;
  int retardo_swap;
