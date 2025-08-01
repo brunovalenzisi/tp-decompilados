@@ -60345,3 +60345,44 @@
 [INFO] 19:28:38:499 Memoria/(2171:2341): Paginas liberadas: 1
 [INFO] 19:28:38:499 Memoria/(2171:2341): ## PID: 4 - Suspendido a SWAP
 [INFO] 19:28:38:499 Memoria/(2171:2341): Kernel desconectado
+[INFO] 23:03:19:928 Memoria/(4032:4032): Servicio de memoria online
+[INFO] 23:03:19:929 Memoria/(4032:4032): Swap inicializado en /home/utnso/swapfile.bin
+[INFO] 23:03:25:263 Memoria/(4032:4040): ## CPU Conectada - FD del socket: 6
+[INFO] 23:03:25:263 Memoria/(4032:4040): CPU desconectada
+[INFO] 23:03:28:421 Memoria/(4032:4050): ## CPU Conectada - FD del socket: 7
+[INFO] 23:03:28:421 Memoria/(4032:4050): CPU desconectada
+[INFO] 23:03:35:163 Memoria/(4032:4062): ## Kernel Conectado - FD del socket: 6
+[INFO] 23:03:35:664 Memoria/(4032:4062): CHECKSPACE: disponibles: 64 , requeridas: 0
+[INFO] 23:03:35:665 Memoria/(4032:4062): ## PID: 0 - Proceso Creado - Tamaño: 0
+[INFO] 23:03:35:665 Memoria/(4032:4062): Paginas reservadas: 0
+[INFO] 23:03:35:665 Memoria/(4032:4062): Inicializando estructuras para PID 0 (tamanio 0)
+[ERROR] 23:03:35:665 Memoria/(4032:4062): No pude abrir ../scripts/PLANI_CORT_PLAZO para PID 0
+[INFO] 23:03:35:667 Memoria/(4032:4062): Kernel desconectado
+[INFO] 23:04:03:693 Memoria/(4071:4071): Servicio de memoria online
+[INFO] 23:04:03:695 Memoria/(4071:4071): Swap inicializado en /home/utnso/swapfile.bin
+[INFO] 23:04:11:123 Memoria/(4071:4093): ## CPU Conectada - FD del socket: 6
+[INFO] 23:04:11:123 Memoria/(4071:4093): CPU desconectada
+[INFO] 23:04:12:928 Memoria/(4071:4097): ## CPU Conectada - FD del socket: 7
+[INFO] 23:04:12:929 Memoria/(4071:4097): CPU desconectada
+[INFO] 23:04:17:327 Memoria/(4071:4109): ## Kernel Conectado - FD del socket: 6
+[INFO] 23:04:17:830 Memoria/(4071:4109): CHECKSPACE: disponibles: 64 , requeridas: 0
+[INFO] 23:04:17:830 Memoria/(4071:4109): ## PID: 0 - Proceso Creado - Tamaño: 0
+[INFO] 23:04:17:830 Memoria/(4071:4109): Paginas reservadas: 0
+[INFO] 23:04:17:830 Memoria/(4071:4109): Inicializando estructuras para PID 0 (tamanio 0)
+[ERROR] 23:04:17:830 Memoria/(4071:4109): No pude abrir ../scripts/PLANI_CORT_PLAZO para PID 0
+[INFO] 23:04:17:831 Memoria/(4071:4109): Kernel desconectado
+[INFO] 23:04:54:205 Memoria/(4147:4147): Servicio de memoria online
+[INFO] 23:04:54:205 Memoria/(4147:4147): Swap inicializado en /home/utnso/swapfile.bin
+[INFO] 23:04:56:028 Memoria/(4147:4149): ## CPU Conectada - FD del socket: 6
+[INFO] 23:04:56:028 Memoria/(4147:4149): CPU desconectada
+[INFO] 23:04:57:903 Memoria/(4147:4153): ## CPU Conectada - FD del socket: 7
+[INFO] 23:04:57:904 Memoria/(4147:4153): CPU desconectada
+[INFO] 23:05:06:629 Memoria/(4147:4171): ## Kernel Conectado - FD del socket: 6
+[INFO] 23:05:07:130 Memoria/(4147:4171): CHECKSPACE: disponibles: 64 , requeridas: 0
+[INFO] 23:05:07:130 Memoria/(4147:4171): ## PID: 0 - Proceso Creado - Tamaño: 0
+[INFO] 23:05:07:130 Memoria/(4147:4171): Paginas reservadas: 0
+[INFO] 23:05:07:130 Memoria/(4147:4171): Inicializando estructuras para PID 0 (tamanio 0)
+[ERROR] 23:05:07:130 Memoria/(4147:4171): No pude abrir ../scripts/PLANI_CORT_PLAZO para PID 0
+[INFO] 23:05:07:131 Memoria/(4147:4171): Kernel desconectado
+[INFO] 23:05:47:188 Memoria/(4192:4192): Servicio de memoria online
+[INFO] 23:05:47:188 Memoria/(4192:4192): Swap inicializado en /home/utnso/swapfile.bin

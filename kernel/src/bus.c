@@ -2,9 +2,9 @@
 #include "../include/bus.h"
 
 
+static int bus_iniciar_cliente();
 
-
-int bus_iniciar_cliente(){
+static int bus_iniciar_cliente(){
 return iniciar_cliente(k_config->ip_memoria, k_config->puerto_memoria);
 
 }
@@ -41,6 +41,7 @@ status bus_enviar_proceso_a_io(uint32_t pid,uint32_t tiempo,int socket){
 
 status bus_enviar_msg_suspender_proceso(uint32_t pid)
 {   int socket= bus_iniciar_cliente();
+    while(socket < 0)socket= bus_iniciar_cliente();
     response res;
     status status = bus_hsk_kernel_memoria(socket);
     if (status == OK)

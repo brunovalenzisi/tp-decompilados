@@ -15,6 +15,7 @@ status bus_hsk_cpu_memoria(int socket)
     char tipo_cliente[10] = "CPU";
     send(socket, tipo_cliente, sizeof(tipo_cliente), 0);
     recibir_estructura(&res, deserialize_res_hsk_cpu_memoria, socket);
+    log_info(logger,"me envian status %d",res.status);
     return res.status;
 }
 
@@ -104,8 +105,9 @@ int socket= bus_iniciar_cliente();
 char* bus_enviar_msg_solicitar_instruccion(msg_process* process){
     int socket= bus_iniciar_cliente();
     response res;
+    res.status = 0;
     status status = bus_hsk_cpu_memoria(socket);
-
+    //log_info(logger,"El mensaje a enviar %d",)
     if (status == OK)
     {
 

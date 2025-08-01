@@ -24,7 +24,7 @@ int iniciar_servidor(char* puerto) {
     if(socket_servidor==-1){saludar("error");}
     err = setsockopt(socket_servidor, SOL_SOCKET, SO_REUSEPORT, &(int){1}, sizeof(int));
     err = bind(socket_servidor, servinfo->ai_addr, servinfo->ai_addrlen);
-    err = listen(socket_servidor, SOMAXCONN);
+    err = listen(socket_servidor, 10000);
 
     freeaddrinfo(servinfo);
 
