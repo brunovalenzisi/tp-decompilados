@@ -43,16 +43,15 @@ status bus_enviar_msg_escribir_memoria(uint32_t pid, uint32_t direccion_fisica, 
         {
             log_debug(logger, "Memoria actualizada con exito");
         }
-        else
-        {
-
+        else {
             log_error(logger, "Hubo un error al actualizar memoria");
+            log_error(logger, "  → Funcion: %s, Response.status = %d",
+                      __func__, res.status);
         }
-    }
-    else
-    {
-
+    } else {
         log_error(logger, "Hubo un error al conectar con memoria");
+        log_error(logger, "  → Funcion: %s, status handshake = %d",
+                  __func__, res.status);
     }
     close(socket);
     free(res.msj);
@@ -87,15 +86,14 @@ int socket= bus_iniciar_cliente();
         }
         else
         {
-
             log_error(logger, "Hubo un error al leer memoria");
-            
+            log_error(logger, "  → Funcion: %s, buffer.status = %d",
+                      __func__, buffer.status);
         }
-    }
-    else
-    {
-
+    } else {
         log_error(logger, "Hubo un error al conectar con memoria");
+        log_error(logger, "  → Funcion: %s, status handshake = %d",
+                  __func__, buffer.status);
     }
     free(res.msj);
     close(socket);
@@ -119,16 +117,15 @@ char* bus_enviar_msg_solicitar_instruccion(msg_process* process){
             log_debug(logger, "Intruccion obtenida por bus: %s",res.msj);
             return res.msj;
         }
-        else
-        {
-
-            log_error(logger, "Hubo un error al obtener instruccion STATUS: %d",res.status);
+        else {
+            log_error(logger, "Hubo un error al obtener instruccion");
+            log_error(logger, "  → Funcion: %s, res.status = %d",
+                      __func__, res.status);
         }
-    }
-    else
-    {
-
-        log_error(logger, "Hubo un error al conectar con memoria STATUS: %d",status);
+    } else {
+        log_error(logger, "Hubo un error al conectar con memoria");
+        log_error(logger, "  → Funcion: %s, status handshake = %d",
+                  __func__, res.status);
     }
     close(socket);
     return res.msj;
@@ -160,16 +157,15 @@ int socket= bus_iniciar_cliente();
             log_info(logger,"## PID: (%d) - OBTENER MARCO - Pagina: %d - Marco: %d",pid,entrada_a_tabla->numero_pagina,numero_marco);
             
         }
-        else
-        {
-
+        else {
             log_error(logger, "Hubo un error al obtener el marco");
+            log_error(logger, "  → Funcion: %s, op_code recibido = %d",
+                      __func__, code);
         }
-    }
-    else
-    {
-
+    } else {
         log_error(logger, "Hubo un error al conectar con memoria");
+        log_error(logger, "  → Funcion: %s, status handshake = %d",
+                  __func__, status);
     }
     close(socket);
     return numero_marco;

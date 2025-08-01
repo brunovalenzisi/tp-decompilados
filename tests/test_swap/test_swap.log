@@ -1,0 +1,3 @@
+[INFO] 22:11:30:778 swap/(13073:13073): Swap inicializado en test_swap.bin
+[INFO] 22:11:30:779 swap/(13073:13073): ## PID: 42 - Suspendido a SWAP
+[INFO] 22:11:30:779 swap/(13073:13073): ## PID: 42 - Restaurado desde SWAP

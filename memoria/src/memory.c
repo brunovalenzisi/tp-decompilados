@@ -129,9 +129,10 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
                 metrics_t* met = calloc(1, sizeof(metrics_t));
                 dictionary_put(memoria_global->metrics, key, met);
                 pthread_mutex_unlock(&args->memoria->mutex);
+                
                 response res = {.status = (code == OK ? OK : ERROR),.msj    = (code == OK ? "OK" : "No pude abrir el script")};
                 enviar_estructura(&res, INICIALIZAR_PROCESO, serializar_response, args->cliente_fd);
-                //free(key);
+                free(key);
                 free(init_msg.nombre);
                 break;
             }
@@ -215,9 +216,13 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
             }
             pthread_mutex_lock(&args->memoria->mutex);
             char* key = string_itoa(entrada_a_tabla_msg.pid);
-                metrics_t* met = dictionary_get(memoria_global->metrics, key);
+            metrics_t* met = dictionary_get(memoria_global->metrics, key);
+            if (!met) {
+                log_error(logger, "No se encontraron métricas para PID %s", key);
+            } else {
             met->accesos_tablas += entrada_a_tabla_msg.cantidad_entradas;  // cada nivel de tabla
             met->instr_solicitadas += 1;                      // cada vez que piden un marco
+            }
             free(key);
             uint32_t numero_marco = obtener_marco(entrada_a_tabla_msg);
             pthread_mutex_unlock(&args->memoria->mutex);
@@ -258,9 +263,11 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                 char* key = string_itoa(lm.pid);
                 pthread_mutex_lock(&args->memoria->mutex);
                 metrics_t* met = dictionary_get(memoria_global->metrics, key);
-                if(met==NULL){
-                }
+                if (!met) {
+                    log_error(logger, "No se encontraron métricas para PID %s", key);
+                } else {
                 met->lecturas += 1;
+                }
                 free(key);
                 void* val = leer_memoria(lm.direccion_fisica,lm.tamanio);
                 pthread_mutex_unlock(&args->memoria->mutex);
@@ -281,7 +288,11 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
                 char* key = string_itoa(wm.pid);
                 pthread_mutex_lock(&args->memoria->mutex);
                 metrics_t* met = dictionary_get(memoria_global->metrics, key);
-                met->escrituras += 1;
+                if (!met) {
+                    log_error(logger, "No se encontraron métricas para PID %s", key);
+                } else {
+                    met->escrituras += 1;
+                }
                 free(key);
                 escribir_memoria(wm.direccion_fisica, wm.valor, wm.tamanio);
                 pthread_mutex_unlock(&args->memoria->mutex);

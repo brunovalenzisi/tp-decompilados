@@ -5,7 +5,7 @@
 .idea/
 
 # Log files
-*.log
+#*.log
 
 # Prerequisites
 *.d
