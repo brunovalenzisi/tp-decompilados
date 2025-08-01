@@ -7,8 +7,11 @@ obj/
 .settings/
 .cproject
 .project
-**/.config
-
+*/.config
+cpu1.config
+cpu2.config
+cpu3.config
+cpu4.config
 # CLion files
 .idea/
 

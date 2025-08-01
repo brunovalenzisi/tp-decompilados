@@ -11,6 +11,7 @@ bool memoria_disponible=true;
 uint32_t pid_contador  = 0;  
 pthread_mutex_t mx_pid_contador;
 pthread_mutex_t mx_check_memoria;
+pthread_mutex_t mx_kernel;
 
 t_cola *cola_new = NULL;
 t_cola *cola_ready = NULL;
@@ -301,6 +302,8 @@ void inicializar_estructuras () {
     sem_init(&sem_hay_cpu_disponible, 0, 0);
     pthread_cond_init (&signal_memoria_liberada,NULL);
     pthread_mutex_init(&mx_check_memoria,NULL);
+    pthread_mutex_init(&mx_pid_contador, NULL);
+    pthread_mutex_init(&mx_kernel, NULL);
 
 }
 
@@ -420,16 +423,20 @@ void escuchar_devoluciones_cpu(void* arg){
 
     while (1) {
         code = inspeccionar_operacion(socket_escucha);
+        
         if (code == -1) {
             log_info(logger, "CPU desconectada");
             break;
         }
+        
 
         switch (code) {
             case PETICION_IO: {
                 msg_syscall_io msg_io;
                 recibir_estructura(&msg_io, deserialize_msg_syscall_io, socket_escucha);
+                pthread_mutex_lock(&mx_kernel);
                 ejecutar_syscall_io(msg_io.pid,msg_io.pc,msg_io.modulo,msg_io.tiempo);
+                pthread_mutex_unlock(&mx_kernel);
                 free(msg_io.modulo);
                 break;
             }
@@ -437,7 +444,9 @@ void escuchar_devoluciones_cpu(void* arg){
             case DUMP_MEMORIA: {
                 msg_syscall_dump_memory msg_dump;
                 recibir_estructura(&msg_dump, deserialize_msg_syscall_dump_memory, socket_escucha);
+                pthread_mutex_lock(&mx_kernel);
                 ejecutar_syscall_dump_memory(msg_dump.pid,msg_dump.pc);
+                pthread_mutex_unlock(&mx_kernel);
                 break;
                 }
              
@@ -446,7 +455,9 @@ void escuchar_devoluciones_cpu(void* arg){
             case INICIALIZAR_PROCESO:
             msg_syscall_init_proc msg_init_proc;
             recibir_estructura(&msg_init_proc,deserialize_msg_syscall_init_proc,socket_escucha);
+            pthread_mutex_lock(&mx_kernel);
             ejecutar_syscall_init_proc(msg_init_proc.pid, msg_init_proc.nombre_archivo,msg_init_proc.tamanio);
+            pthread_mutex_unlock(&mx_kernel);
             free(msg_init_proc.nombre_archivo);
                 break;
 
@@ -454,6 +465,7 @@ void escuchar_devoluciones_cpu(void* arg){
                 uint32_t time_stamp=clock_get_time_stamp();
                 msg_syscall_exit msg_exit;
                 recibir_estructura(&msg_exit,deserialize_msg_syscall_exit,socket_escucha);
+                pthread_mutex_lock(&mx_kernel);
                 t_pcb* pcb=tgp_buscar_pcb_por_pid(tabla_global_procesos,msg_exit.pid);
                 pcb->pc=msg_exit.pc;
                 uint64_t tiempo_ejecutado = clock_get_elapsed_time(time_stamp, pcb->time_stamp_inicio_ejecucion);
@@ -461,12 +473,15 @@ void escuchar_devoluciones_cpu(void* arg){
                 pcb->tiempo_ejecucion_actual += tiempo_ejecutado;
                 cpu_liberar(pcb);
                 ejecutar_syscall_exit(msg_exit.pid,msg_exit.pc);
+                pthread_mutex_unlock(&mx_kernel);
                 break;
 
             case DEVOLUCION_PROCESO:
             msg_process proceso; 
             recibir_estructura(&proceso,deserialize_msg_process,socket_escucha);
+            pthread_mutex_lock(&mx_kernel);
             ejecutar_syscall_actualizar_pcb(proceso.PID,proceso.PC);  
+            pthread_mutex_unlock(&mx_kernel);
             break;
 
             default:

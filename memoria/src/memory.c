@@ -109,7 +109,9 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
             case INICIALIZAR_PROCESO: {
                 msg_init_proc init_msg;
                 recibir_payload(&init_msg, deserializar_msg_init_proc, args->cliente_fd);
+                pthread_mutex_lock(&args->memoria->mutex);
                 if (!check_space(init_msg.tamanio_proceso)) {
+                    pthread_mutex_unlock(&args->memoria->mutex);
                     response res = { .status = LUGAR_INSUFICIENTE, .msj = "Lugar insuficiente" };
                     enviar_estructura(&res, INICIALIZAR_PROCESO, serializar_response, args->cliente_fd);
                     break;
@@ -126,6 +128,7 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
                 dictionary_put(memoria_global->tamanios_por_pid,key,(void*)(uintptr_t)init_msg.tamanio_proceso);
                 metrics_t* met = calloc(1, sizeof(metrics_t));
                 dictionary_put(memoria_global->metrics, key, met);
+                pthread_mutex_unlock(&args->memoria->mutex);
                 response res = {.status = (code == OK ? OK : ERROR),.msj    = (code == OK ? "OK" : "No pude abrir el script")};
                 enviar_estructura(&res, INICIALIZAR_PROCESO, serializar_response, args->cliente_fd);
                 //free(key);
@@ -137,7 +140,9 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
                 // 1) Leo el PID que me manda el Kernel
                 msg_pid pid_msg;
                 recibir_payload(&pid_msg, deserializar_msg_pid, args->cliente_fd);
+                pthread_mutex_lock(&args->memoria->mutex);
                 swap_suspend(pid_msg.pid);
+                pthread_mutex_unlock(&args->memoria->mutex);
                 response res = {.status = OK,.msj    = "Proceso suspendido en SWAP"};
                 enviar_estructura(&res,SUSPENDER_PROCESO,serializar_response,args->cliente_fd);
                 break;
@@ -146,7 +151,9 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
             case DESUSPENDER_PROCESO: {
                 msg_pid pid_msg;
                 recibir_payload(&pid_msg, deserializar_msg_pid, args->cliente_fd);
+                pthread_mutex_lock(&args->memoria->mutex);
                 swap_resume(pid_msg.pid);
+                pthread_mutex_unlock(&args->memoria->mutex);
                 response res = {.status = OK,.msj    = "Proceso restaurado desde SWAP"};
                 enviar_estructura(&res,DESUSPENDER_PROCESO,serializar_response,args->cliente_fd);
                 break;
@@ -155,7 +162,9 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
 
                 msg_pid pid_msg;
                 recibir_payload(&pid_msg, deserializar_msg_pid, args->cliente_fd);
+                pthread_mutex_lock(&args->memoria->mutex);
                 finalizar_proceso(pid_msg.pid);
+                pthread_mutex_unlock(&args->memoria->mutex);
                 response res;
                 res.msj="Proceso finalizado en memoria";
                 res.status=OK;
@@ -166,7 +175,9 @@ void manejar_comunicacion_kernel(t_clienteArgs* args) {
                 msg_pid pid_msg;
                 response res;
                 recibir_payload(&pid_msg,deserializar_msg_pid,args->cliente_fd);
+                pthread_mutex_lock(&args->memoria->mutex);
                 dump_memoria(pid_msg.pid);
+                pthread_mutex_unlock(&args->memoria->mutex);
                 res.status=OK;
                 res.msj="Dump realizado con exito en memoria";
                 enviar_estructura(&res,DUMP_MEMORIA,serializar_response,args->cliente_fd);
