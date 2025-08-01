@@ -2,6 +2,7 @@
 #include "../include/syscalls.h"
 #include <poll.h>
 
+static void io_eliminar(t_io* io); 
 
 t_io* io_crear(char* nombre){
     t_io* nuevo_io=malloc(sizeof(t_io));
@@ -73,7 +74,7 @@ void io_eliminar_instancia(t_io* io,t_instancia_io* instancia){
     }
 }
 
-void io_eliminar(t_io* io) {
+static void io_eliminar(t_io* io) {
     if (!io) return;
     pthread_mutex_lock(&diccionario_io->mx_dic);
     dictionary_remove(diccionario_io->dic,io->nombre_io);

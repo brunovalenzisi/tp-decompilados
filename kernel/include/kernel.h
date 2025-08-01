@@ -3,70 +3,11 @@
 #include <utils/gutils.h>
 #include <commons/collections/list.h>
 #include <commons/collections/queue.h>
-
-
+#include "estructuras.h"
 #include <readline/readline.h>
 #include <readline/history.h>
 
 /*Respetar orden: 1-Estructuras, 2-Extern, 3..*/
-
-
-typedef enum{
-NEW,
-READY,
-EXECUTE,
-BLOCKED,
-SUSP_BLOCKED,
-SUSP_READY,
-FINISH
-}estado_proceso;
-
-typedef struct{
-uint64_t tiempo_total_en_ejecucion;
-uint64_t tiempo_ultima_ejecucion;
-uint64_t tiempo_total_bloqueado;
-uint64_t tiempo_total_new;
-uint64_t tiempo_total_suspendido;
-uint64_t tiempo_total_sr;
-uint64_t tiempo_total_sb;
-uint64_t tiempo_total_ready;
-uint64_t timestamp_inicio_new;
-uint64_t timestamp_inicio_ready;
-uint64_t timestamp_inicio_blocked;
-uint64_t timestamp_inicio_sr;
-uint64_t timestamp_inicio_sb;
-uint64_t counter_ready;
-uint64_t counter_blocked;
-uint64_t counter_sr;
-uint64_t counter_sb;
-uint64_t counter_execute;
-
-
-}t_metricas;
-
-
-typedef struct
-{   uint32_t tamanio_proceso;
-    uint32_t pid;
-    uint32_t pc;
-    uint32_t rafaga_estimada;
-    uint64_t tiempo_ejecucion_actual;
-    uint64_t time_stamp_inicio_ejecucion;
-    t_metricas* metricas;
-    uint8_t id_cpu; 
-    char*  id_io;
-    uint64_t blocked_counter;
-    estado_proceso estado;
-} t_pcb;
-
-typedef struct
-{
-    char *nombre_archivo;
-    uint32_t size_archivo;
-    t_pcb *un_pcb;
-} t_proceso;
-
-
 
 
 
@@ -134,20 +75,6 @@ typedef struct
 
 } t_metricasEstadoCpu;
 
-typedef struct
-{
-    t_queue *cola;
-    pthread_mutex_t mx_cola;
-
-} t_cola;
-
-
-typedef struct
-{
-    t_list *lista;
-    pthread_mutex_t mx_lista;
-} t_lista;
-
 
 
 typedef struct{
@@ -200,10 +127,12 @@ extern sem_t sem_iniciar_planificador_largo_plazo;
 extern sem_t sem_hay_cpu_disponible;
 extern pthread_cond_t signal_memoria_liberada;
 
+
+extern pthread_mutex_t mutex_log;
+
 /*Semáforo binario de Suspended Ready
 1-- Si la cola está vacía
 0 -- si al menos tiene un proceso*/
-
 void incrementar_pid_contador(); 
 
 /*Colas de estado*/
@@ -211,12 +140,10 @@ void inicializar_colas_estado();
 void inicializar_listas();
 void inicializar_diccionarios ();
 void inicializar_estructuras(); 
-void agregar_proceso_cola_new(void *proceso);
+void agregar_proceso_cola_new(void *proceso); 
 
+void log_info_seguro(const char* mensaje);
 
-
-/*Funciones relacionadas a planificadores*/
-int size_cola(t_cola *cola_estado);
 
 /*Funciones del largo plazo*/
 void agregar_pcb_cola_ready(void *pcb);
@@ -243,7 +170,7 @@ void destruir_pcb(t_pcb *pcb);
 
 
 /*Funciones de conexión*/
-void escuchar_devoluciones_cpu (void *arg);
+void* escuchar_devoluciones_cpu (void *arg);
 bool comparar_id_cpu(void* parametro1,void* parametro2);
 void agregar_cpu(uint32_t id_cpu,int socket,int type);
 void *escuchar_cnxs_cpu_dispatch(); 

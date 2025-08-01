@@ -12,27 +12,27 @@ return pcb;
 
 
 bool tiene_menor_rafaga(void* a, void* b){
-t_pcb* pcb_a=(t_pcb*)a;
-t_pcb* pcb_b=(t_pcb*)b;
-return pcb_a->rafaga_estimada < pcb_b->rafaga_estimada;
+    t_pcb* pcb_a=(t_pcb*)a;
+    t_pcb* pcb_b=(t_pcb*)b;
+    return pcb_a->rafaga_estimada < pcb_b->rafaga_estimada;
 }
 
 t_pcb* cola_ready_desencolar_sjf(){
-t_pcb* pcb=NULL;
-pthread_mutex_lock(&cola_ready->mx_cola);
-list_sort(cola_ready->cola->elements,tiene_menor_rafaga);
-pcb=queue_pop(cola_ready->cola);
-pthread_mutex_unlock(&cola_ready->mx_cola);
-return pcb;
+    t_pcb* pcb=NULL;
+    pthread_mutex_lock(&cola_ready->mx_cola);
+    list_sort(cola_ready->cola->elements,tiene_menor_rafaga);
+    pcb=queue_pop(cola_ready->cola);
+    pthread_mutex_unlock(&cola_ready->mx_cola);
+    return pcb;
 };
 
 int asignar_proceso_a_cpu(t_pcb* pcb){
     int socket=-1;
     cpu* cpu=cpu_obtener_libre();
     if(cpu!=NULL){
-    cpu->disponible=false;
-    pcb->id_cpu=cpu->id_cpu;
-    socket=cpu->socket_dispath;
+        cpu->disponible=false;
+        pcb->id_cpu=cpu->id_cpu;
+        socket=cpu->socket_dispath;
     }
     return socket;
 };
@@ -86,7 +86,7 @@ t_pcb* check_desalojo(t_pcb* pcb_nuevo) {
 
 void desalojar_proceso(t_pcb* pcb_a_desalojo){
    
-bus_suspender_proceso_en_ejecucion(pcb_a_desalojo->pid);
+    bus_suspender_proceso_en_ejecucion(pcb_a_desalojo->pid);    
 }
 
 
@@ -94,60 +94,60 @@ bus_suspender_proceso_en_ejecucion(pcb_a_desalojo->pid);
 
 
 void *rutina_planificar_corto_plazo_fifo(){
-log_info(logger,"Planificador corto fifo plazo iniciado con exito");
-while(1){
-sem_wait(&sem_hay_procesos_ready);
-sem_wait(&sem_hay_cpu_disponible);
-t_pcb* pcb=cola_ready_desencolar_fifo();
-int socket_cpu=asignar_proceso_a_cpu(pcb);
-pcb_cambiar_estado(pcb,EXECUTE);
-bus_enviar_proceso_a_cpu(pcb,socket_cpu);
+    log_info(logger,"Planificador corto fifo plazo iniciado con exito");
+    while(1){
+        sem_wait(&sem_hay_procesos_ready);
+        sem_wait(&sem_hay_cpu_disponible);
+        t_pcb* pcb=cola_ready_desencolar_fifo();
+        int socket_cpu=asignar_proceso_a_cpu(pcb);
+        pcb_cambiar_estado(pcb,EXECUTE);
+        bus_enviar_proceso_a_cpu(pcb,socket_cpu);
 }
 
 };
 
 void *rutina_planificar_corto_plazo_sjf(){
-log_info(logger,"Planificador corto plazo sjf iniciado con exito");
-while (1)
-{
-sem_wait(&sem_hay_procesos_ready);
-sem_wait(&sem_hay_cpu_disponible);
-t_pcb* pcb=cola_ready_desencolar_sjf();
-int socket_cpu=asignar_proceso_a_cpu(pcb);
-pcb_cambiar_estado(pcb,EXECUTE);
-bus_enviar_proceso_a_cpu(pcb,socket_cpu);
-}
+    log_info(logger,"Planificador corto plazo sjf iniciado con exito");
+    while (1)
+    {
+        sem_wait(&sem_hay_procesos_ready);
+        sem_wait(&sem_hay_cpu_disponible);
+        t_pcb* pcb=cola_ready_desencolar_sjf();
+        int socket_cpu=asignar_proceso_a_cpu(pcb);
+        pcb_cambiar_estado(pcb,EXECUTE);
+        bus_enviar_proceso_a_cpu(pcb,socket_cpu);
+    }
 };
 
 void *rutina_planificar_corto_plazo_srt(){
-log_info(logger,"Planificador corto plazo srt iniciado con exito");
+    log_info(logger,"Planificador corto plazo srt iniciado con exito");
 
-while (1)
-{
-sem_wait(&sem_hay_procesos_ready);
-uint32_t timestamp=clock_get_time_stamp();   
-t_pcb* pcb=cola_ready_desencolar_sjf();
-int socket_cpu=asignar_proceso_a_cpu(pcb);
+    while (1)
+    {
+        sem_wait(&sem_hay_procesos_ready);
+        uint32_t timestamp=clock_get_time_stamp();   
+        t_pcb* pcb=cola_ready_desencolar_sjf();
+        int socket_cpu=asignar_proceso_a_cpu(pcb);
 
-if(socket_cpu>=0){
-sem_wait(&sem_hay_cpu_disponible);
-pcb_cambiar_estado(pcb,EXECUTE);    
-bus_enviar_proceso_a_cpu(pcb,socket_cpu);
-}
-else{
-t_pcb* proceso_a_desalojo=check_desalojo(pcb);
-    if(proceso_a_desalojo!=NULL){
-desalojar_proceso(proceso_a_desalojo);
-sem_wait(&sem_hay_cpu_disponible);
-socket_cpu=asignar_proceso_a_cpu(pcb);
-pcb_cambiar_estado(pcb,EXECUTE);    
-bus_enviar_proceso_a_cpu(pcb,socket_cpu);
-}
-else{
-encolar_desalojo_fallido(pcb);
-}
-}
-}
+         if(socket_cpu>=0){
+            sem_wait(&sem_hay_cpu_disponible);
+            pcb_cambiar_estado(pcb,EXECUTE);    
+            bus_enviar_proceso_a_cpu(pcb,socket_cpu);
+        } 
+        else{
+        t_pcb* proceso_a_desalojo=check_desalojo(pcb);
+            if(proceso_a_desalojo!=NULL){
+                desalojar_proceso(proceso_a_desalojo);
+                sem_wait(&sem_hay_cpu_disponible);
+                socket_cpu=asignar_proceso_a_cpu(pcb);
+                pcb_cambiar_estado(pcb,EXECUTE);    
+                bus_enviar_proceso_a_cpu(pcb,socket_cpu);
+        }
+            else{
+                encolar_desalojo_fallido(pcb);
+            }
+    }
+    }
 };
 
 

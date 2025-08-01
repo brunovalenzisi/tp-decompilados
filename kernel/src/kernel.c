@@ -34,6 +34,8 @@ sem_t sem_hay_procesos_suspended_ready;
 pthread_cond_t signal_memoria_liberada; 
 
 
+pthread_mutex_t mutex_log  = PTHREAD_MUTEX_INITIALIZER;
+
 /*--------------------*/
 void cargar_config_kernel(char *path_config) {
     t_config* config = config_create(path_config);
@@ -55,6 +57,12 @@ void cargar_config_kernel(char *path_config) {
 static void _destroy_list_mt (void *ptr); 
 static void _destroy_list_me (void *ptr); 
 
+void log_info_seguro(const char* mensaje) {
+    pthread_mutex_lock(&mutex_log);
+    log_info(logger, "%s", mensaje);    
+    pthread_mutex_unlock(&mutex_log);
+}
+
 
 
 void incrementar_pid_contador () {
@@ -62,6 +70,8 @@ void incrementar_pid_contador () {
     pid_contador ++;
     pthread_mutex_unlock(&mx_pid_contador);
 }
+
+
 
 t_metricas* metricas_crear(){
 t_metricas* metricas=malloc(sizeof(t_metricas));
@@ -92,10 +102,12 @@ t_pcb * crear_pcb (uint32_t tamanio_proceso) {
     pthread_mutex_lock(&mx_pid_contador);
     pcb->pid=pid_contador;
     pid_contador++;
+    pthread_mutex_unlock(&mx_pid_contador);
+
+    pthread_mutex_init(&pcb->pcb_mx, NULL); 
     pcb->tamanio_proceso=tamanio_proceso;
     pcb->id_io=NULL;
     pcb->blocked_counter=0;
-    pthread_mutex_unlock(&mx_pid_contador);
     pcb->pc=0; 
     pcb->rafaga_estimada=k_config->est_inicial; 
     pcb->tiempo_ejecucion_actual=0;
@@ -118,8 +130,8 @@ t_tgp* tgp_crear(){
 void tgp_agregar_pcb(t_tgp* tgp,t_pcb* pcb){
     pthread_mutex_lock(&tgp->lista->mx_lista);
     list_add(tgp->lista->lista,pcb);
-    pthread_mutex_unlock(&tgp->lista->mx_lista);
     tgp->size++; 
+    pthread_mutex_unlock(&tgp->lista->mx_lista);
 }
 
 
@@ -229,6 +241,9 @@ char* cast_estado_proceso(estado_proceso estado) {
     if (estado==NEW) return "NEW";
     if (estado==FINISH) return "FINISH";
     if (estado==READY) return "READY";
+    else { 
+        return NULL; 
+    }
 }
 
 static void _destroy_list_me (void * ptr) {
@@ -246,6 +261,7 @@ void destruir_pcb (t_pcb * pcb) {
     if(pcb->id_io!=NULL){
         free(pcb->id_io);
     }
+    pthread_mutex_destroy(&pcb->pcb_mx);
     free(pcb->metricas);
     free(pcb);
 }
@@ -322,14 +338,6 @@ void agregar_pcb_cola_ready(void *pcb) {
 }
 
 /*Funciones relacionadas a planificadores*/
-int size_cola(t_cola * cola_estado)
-{
-    pthread_mutex_lock(&cola_estado->mx_cola);
-    int size = queue_size(cola_estado->cola);
-    pthread_mutex_unlock(&cola_estado->mx_cola);
-    return size; 
-}
-
 
 bool comparador_tamanio_proceso (void *a, void *b) {
     t_proceso* un_pcb = (t_proceso*) a;
@@ -393,7 +401,7 @@ cpu* cpu_buscar_por_id(uint32_t pid) {
 
 void cpu_liberar(t_pcb* pcb){
 cpu* cpu=cpu_buscar_por_id(pcb->id_cpu);
-pcb->id_cpu=1000;
+pcb->id_cpu=200; //num error-> uint8_t no puede almacenar el valor 1000
 cpu->disponible=true;
     
 reintentar_procesos_en_cola_desalojos_fallidos();
@@ -413,7 +421,7 @@ cpu* cpu_obtener_libre() {
 
 
 
-void escuchar_devoluciones_cpu(void* arg){
+void* escuchar_devoluciones_cpu(void* arg){
     
     int socket_escucha = *(int*)arg;
     op_code code;
@@ -474,6 +482,7 @@ void escuchar_devoluciones_cpu(void* arg){
                 break;
         }
     }
+    return NULL;
 }
 
 
@@ -482,7 +491,8 @@ void escuchar_devoluciones_cpu(void* arg){
 
 bool comparar_id_cpu(void* parametro1,void* parametro2){
      cpu* nuevo_cpu = (cpu*) parametro1; 
-     uint32_t* id = (uint8_t*) parametro2; 
+     uint8_t *to_cast = (uint8_t*) parametro2;
+     uint32_t* id = (uint32_t *) to_cast;
      return nuevo_cpu->id_cpu==*id;
 }
 
@@ -528,21 +538,21 @@ void *escuchar_cnxs_cpu_dispatch()
     
     
     int  socket_nvas_cxns = iniciar_servidor(k_config->puerto_esc_dispatch);
-    
-    log_info(logger, "Servidor Dispatch/Kernel escuchando");
+    log_info_seguro("Servidor Dispatch/Kernel escuchando"); 
 
     while (1)
     {  
         int* socket_cliente=malloc(sizeof(int));
         *socket_cliente = accept(socket_nvas_cxns, NULL, NULL);
-        log_info(logger, "Se conecto un cliente!");
+        log_info_seguro("Se conecto un cliente!"); 
 
         handshake_cpu_kernel hsk;
         op_code code = recibir_estructura(&hsk, deserialize_handshake_cpu_kernel, *socket_cliente);
 
         if (code == HANDSHAKE)
-        {   
-            log_info(logger, "NUEVO CPU DISPATCH");
+
+        {  
+            log_info_seguro("NUEVO CPU DISPATCH"); 
             agregar_cpu(hsk.id_cpu,*socket_cliente,0);   
             response res;
             res.msj = "CPU-DISPATCH agregado con exito";
@@ -564,20 +574,20 @@ void *escuchar_cnxs_cpu_interrupt()
     
 
     int socket_nvas_cxns = iniciar_servidor (k_config->puerto_esc_interrupt);
-    log_info(logger, "Servidor Interrupt/Kernel escuchando");
+    log_info_seguro("Servidor Interrupt/Kernel escuchando");
 
     while (1)
     {
         int* socket_cliente=malloc(sizeof(int));
         
        *socket_cliente = accept(socket_nvas_cxns, NULL, NULL);
-        log_info(logger, "Se conecto un cliente!");
+        log_info_seguro("Se conecto un cliente!");
 
         handshake_cpu_kernel hsk;
         op_code code = recibir_estructura(&hsk, deserialize_handshake_cpu_kernel, *socket_cliente);
         if (code == HANDSHAKE)
         {
-            log_info(logger, "NUEVO CPU INTERRUPT");
+            log_info_seguro("NUEVO CPU INTERRUPT");
             agregar_cpu(hsk.id_cpu,*socket_cliente,1);
             response res;
             res.msj = "CPU-INTERRUPT agregado con exito";
@@ -686,21 +696,26 @@ void actualizar_metricas(t_pcb* pcb,estado_proceso nuevo_estado){
 
 
 void pcb_cambiar_estado(t_pcb* pcb,estado_proceso nuevo_estado){
+    char* char_nuevo_estado=cast_estado_proceso(nuevo_estado);
+
+    pthread_mutex_lock(&pcb->pcb_mx);
      char* char_estado_anterior=cast_estado_proceso(pcb->estado);
-     char* char_nuevo_estado=cast_estado_proceso(nuevo_estado);
      actualizar_metricas(pcb,nuevo_estado);
      log_info(logger, "## (%d) - Pasa del estado %s al estado %s",pcb->pid,char_estado_anterior,char_nuevo_estado);
      pcb->estado=nuevo_estado;
      if(nuevo_estado==BLOCKED){
         pcb->blocked_counter++;
         lanzar_timmer_suspension(pcb);
+        pthread_mutex_unlock(&pcb->pcb_mx);
+        return; 
      }
+    pthread_mutex_unlock(&pcb->pcb_mx);
 
 
 }
 
 void pcb_time_stamp(t_pcb* pcb, uint64_t time_stamp){
-pcb->time_stamp_inicio_ejecucion=clock_get_time_stamp();
+    pcb->time_stamp_inicio_ejecucion=clock_get_time_stamp();
 }
 
 
