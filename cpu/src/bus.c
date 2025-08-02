@@ -6,7 +6,24 @@
 
 
 int bus_iniciar_cliente(){
-return iniciar_cliente(config_get_string_value(config, "IP_MEMORIA"), config_get_string_value(config, "PUERTO_MEMORIA"));
+
+    int fd_local;
+
+    do {
+        fd_local = iniciar_cliente(config_get_string_value(config, "IP_MEMORIA"), config_get_string_value(config, "PUERTO_MEMORIA"));
+        if (fd_local < 0) {
+            log_warning(logger,
+                        "No pude conectar con Memoria en %s:%s, reintentando...",
+                        config_get_string_value(config, "IP_MEMORIA"),
+                        config_get_string_value(config, "PUERTO_MEMORIA"));
+            sleep(1);  // espera 1 segundo antes de reintentar
+        }
+    } while (fd_local < 0);
+
+    log_info(logger, "Conexión a Memoria establecida en fd %d", fd_local);
+    sleep(1);
+    return fd_local;
+
 }
 
 status bus_hsk_cpu_memoria(int socket)
