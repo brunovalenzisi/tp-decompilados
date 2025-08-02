@@ -4,9 +4,24 @@
 
 static int bus_iniciar_cliente();
 
-static int bus_iniciar_cliente(){
-return iniciar_cliente(k_config->ip_memoria, k_config->puerto_memoria);
+static int bus_iniciar_cliente() {
+    int fd_local;
 
+    do {
+        fd_local = iniciar_cliente(k_config->ip_memoria,
+                                   k_config->puerto_memoria);
+        if (fd_local < 0) {
+            log_warning(logger,
+                        "No pude conectar con Memoria en %s:%s, reintentando...",
+                        k_config->ip_memoria,
+                        k_config->puerto_memoria);
+            sleep(1);  // espera 1 segundo antes de reintentar
+        }
+    } while (fd_local < 0);
+
+    log_info(logger, "Conexión a Memoria establecida en fd %d", fd_local);
+    sleep(1);
+    return fd_local;
 }
 
 status bus_hsk_kernel_memoria(int socket)
@@ -41,7 +56,6 @@ status bus_enviar_proceso_a_io(uint32_t pid,uint32_t tiempo,int socket){
 
 status bus_enviar_msg_suspender_proceso(uint32_t pid)
 {   int socket= bus_iniciar_cliente();
-    while(socket < 0)socket= bus_iniciar_cliente();
     response res;
     status status = bus_hsk_kernel_memoria(socket);
     if (status == OK)

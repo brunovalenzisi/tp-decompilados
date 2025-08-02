@@ -1,5 +1,1261 @@
-[INFO] 23:26:13:890 Kernel/(5417:5421): Servidor Dispatch/Kernel escuchando
-[INFO] 23:26:13:896 Kernel/(5417:5422): Servidor Interrupt/Kernel escuchando
-[INFO] 23:26:13:904 Kernel/(5417:5423): Servidor IO escuchando
-[INFO] 23:26:13:915 Kernel/(5417:5424): Planificador corto fifo plazo iniciado con exito
-[INFO] 23:26:13:919 Kernel/(5417:5426): PLANIFICADOR_LARGO_PLAZO PARADO, ESPERA ENTER POR TECLADO
+[INFO] 00:35:09:308 Kernel/(10805:10806): Servidor Dispatch/Kernel escuchando
+[INFO] 00:35:09:309 Kernel/(10805:10808): Servidor IO escuchando
+[INFO] 00:35:09:310 Kernel/(10805:10811): PLANIFICADOR_LARGO_PLAZO PARADO, ESPERA ENTER POR TECLADO
+[INFO] 00:35:09:311 Kernel/(10805:10809): Planificador corto fifo plazo iniciado con exito
+[INFO] 00:35:09:311 Kernel/(10805:10807): Servidor Interrupt/Kernel escuchando
+[INFO] 00:35:15:312 Kernel/(10805:10807): Se conecto un cliente!
+[INFO] 00:35:15:315 Kernel/(10805:10806): Se conecto un cliente!
+[INFO] 00:35:15:357 Kernel/(10805:10806): NUEVO CPU DISPATCH
+[INFO] 00:35:15:358 Kernel/(10805:10806): Cpu disponible id: 1
+[INFO] 00:35:15:358 Kernel/(10805:10807): NUEVO CPU INTERRUPT
+[INFO] 00:35:16:501 Kernel/(10805:10807): Se conecto un cliente!
+[INFO] 00:35:16:501 Kernel/(10805:10806): Se conecto un cliente!
+[INFO] 00:35:16:513 Kernel/(10805:10806): NUEVO CPU DISPATCH
+[INFO] 00:35:16:513 Kernel/(10805:10806): Cpu disponible id: 2
+[INFO] 00:35:16:513 Kernel/(10805:10807): NUEVO CPU INTERRUPT
+[INFO] 00:35:18:187 Kernel/(10805:10807): Se conecto un cliente!
+[INFO] 00:35:18:188 Kernel/(10805:10806): Se conecto un cliente!
+[INFO] 00:35:18:196 Kernel/(10805:10806): NUEVO CPU DISPATCH
+[INFO] 00:35:18:196 Kernel/(10805:10806): Cpu disponible id: 4
+[INFO] 00:35:18:197 Kernel/(10805:10807): NUEVO CPU INTERRUPT
+[INFO] 00:35:20:031 Kernel/(10805:10807): Se conecto un cliente!
+[INFO] 00:35:20:032 Kernel/(10805:10806): Se conecto un cliente!
+[INFO] 00:35:20:048 Kernel/(10805:10806): NUEVO CPU DISPATCH
+[INFO] 00:35:20:048 Kernel/(10805:10806): Cpu disponible id: 3
+[INFO] 00:35:20:051 Kernel/(10805:10807): NUEVO CPU INTERRUPT
+[INFO] 00:35:24:937 Kernel/(10805:10808): Nuevo dispositivo io conectado: DISCO
+[INFO] 00:35:24:938 Kernel/(10805:10829): Manejando nuevo io: DISCO
+[INFO] 00:35:24:940 Kernel/(10805:10830): Manejando nueva instancia de DISCO, socket: 7
+[INFO] 00:35:32:332 Kernel/(10805:10808): Nuevo dispositivo io conectado: DISCO
+[INFO] 00:35:32:332 Kernel/(10805:10832): Manejando nueva instancia de DISCO, socket: 18
+[INFO] 00:35:36:066 Kernel/(10805:10834): Manejando nueva instancia de DISCO, socket: 19
+[INFO] 00:35:36:067 Kernel/(10805:10808): Nuevo dispositivo io conectado: DISCO
+[INFO] 00:35:39:096 Kernel/(10805:10836): Manejando nueva instancia de DISCO, socket: 20
+[INFO] 00:35:39:096 Kernel/(10805:10808): Nuevo dispositivo io conectado: DISCO
+[INFO] 00:35:41:273 Kernel/(10805:10811): YA INGRESARON ENTER!
+[INFO] 00:35:41:273 Kernel/(10805:10811): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:41:273 Kernel/(10805:10811): ## (0) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:41:274 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:35:42:782 Kernel/(10805:10810): ## (0) - Proceso inicializado con exito en memoria
+[INFO] 00:35:42:783 Kernel/(10805:10810): ## (0) - Pasa del estado NEW al estado READY
+[INFO] 00:35:42:783 Kernel/(10805:10809): ## (0) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:35:43:799 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:43:799 Kernel/(10805:10814): ## (1) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:43:800 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:35:44:302 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:44:303 Kernel/(10805:10814): ## (2) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:44:805 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:44:805 Kernel/(10805:10814): ## (3) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:45:311 Kernel/(10805:10810): ## (1) - Proceso inicializado con exito en memoria
+[INFO] 00:35:45:312 Kernel/(10805:10810): ## (1) - Pasa del estado NEW al estado READY
+[INFO] 00:35:45:312 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:35:45:312 Kernel/(10805:10809): ## (1) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:35:45:312 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:45:312 Kernel/(10805:10814): ## (4) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:45:817 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:45:817 Kernel/(10805:10814): ## (5) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:46:321 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:46:321 Kernel/(10805:10814): ## (6) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:46:829 Kernel/(10805:10810): ## (2) - Proceso inicializado con exito en memoria
+[INFO] 00:35:46:830 Kernel/(10805:10810): ## (2) - Pasa del estado NEW al estado READY
+[INFO] 00:35:46:830 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:46:830 Kernel/(10805:10814): ## (7) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:46:830 Kernel/(10805:10809): ## (2) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:35:46:831 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:35:47:334 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:47:334 Kernel/(10805:10814): ## (8) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:47:839 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:47:839 Kernel/(10805:10814): ## (9) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:48:347 Kernel/(10805:10810): ## (3) - Proceso inicializado con exito en memoria
+[INFO] 00:35:48:348 Kernel/(10805:10810): ## (3) - Pasa del estado NEW al estado READY
+[INFO] 00:35:48:348 Kernel/(10805:10809): ## (3) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:35:48:348 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:35:48:349 Kernel/(10805:10818): ## (1) - Solicitó syscall: IO
+[INFO] 00:35:48:349 Kernel/(10805:10818): ## (1) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:35:48:349 Kernel/(10805:10818): ## (1) - Bloqueado por IO: DISCO
+[INFO] 00:35:48:350 Kernel/(10805:10818): ## (1) - Nueva rafaga estimada: 3037
+[INFO] 00:35:48:350 Kernel/(10805:10818): ## (1) - Libero cpu id: 2
+[INFO] 00:35:48:351 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:48:351 Kernel/(10805:10814): ## (10) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:48:857 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:48:857 Kernel/(10805:10814): ## (11) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:49:361 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:49:361 Kernel/(10805:10814): ## (12) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:49:853 Kernel/(10805:10810): ## (4) - Proceso inicializado con exito en memoria
+[INFO] 00:35:49:854 Kernel/(10805:10810): ## (4) - Pasa del estado NEW al estado READY
+[INFO] 00:35:49:854 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:35:49:854 Kernel/(10805:10809): ## (4) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:35:49:865 Kernel/(10805:10822): ## (2) - Solicitó syscall: IO
+[INFO] 00:35:49:866 Kernel/(10805:10822): ## (2) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:35:49:866 Kernel/(10805:10822): ## (2) - Bloqueado por IO: DISCO
+[INFO] 00:35:49:866 Kernel/(10805:10822): ## (2) - Nueva rafaga estimada: 3035
+[INFO] 00:35:49:866 Kernel/(10805:10822): ## (2) - Libero cpu id: 4
+[INFO] 00:35:49:867 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:49:867 Kernel/(10805:10814): ## (13) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:50:373 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:50:373 Kernel/(10805:10814): ## (14) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:50:878 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:50:879 Kernel/(10805:10814): ## (15) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:51:351 Kernel/(10805:10830): ## (1) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:35:51:353 Kernel/(10805:10830): ## (1) - IO realizada con exito en: DISCO
+[INFO] 00:35:51:354 Kernel/(10805:10809): ## (1) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:35:51:383 Kernel/(10805:10810): ## (5) - Proceso inicializado con exito en memoria
+[INFO] 00:35:51:383 Kernel/(10805:10810): ## (5) - Pasa del estado NEW al estado READY
+[INFO] 00:35:51:383 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:35:51:386 Kernel/(10805:10826): ## (3) - Solicitó syscall: IO
+[INFO] 00:35:51:386 Kernel/(10805:10826): ## (3) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:35:51:387 Kernel/(10805:10826): ## (3) - Bloqueado por IO: DISCO
+[INFO] 00:35:51:387 Kernel/(10805:10826): ## (3) - Nueva rafaga estimada: 3039
+[INFO] 00:35:51:387 Kernel/(10805:10826): ## (3) - Libero cpu id: 3
+[INFO] 00:35:51:387 Kernel/(10805:10809): ## (5) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:35:51:388 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:51:389 Kernel/(10805:10814): ## (16) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:51:893 Kernel/(10805:10814): ## (0) - Solicitó syscall: IO
+[INFO] 00:35:51:894 Kernel/(10805:10814): ## (0) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:35:51:894 Kernel/(10805:10814): ## (0) - Bloqueado por IO: DISCO
+[INFO] 00:35:51:894 Kernel/(10805:10814): ## (0) - Nueva rafaga estimada: 9110
+[INFO] 00:35:51:894 Kernel/(10805:10814): ## (0) - Libero cpu id: 1
+[INFO] 00:35:51:997 Kernel/(10805:10836): ## (0) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:35:51:997 Kernel/(10805:10836): ## (0) - IO realizada con exito en: DISCO
+[INFO] 00:35:51:998 Kernel/(10805:10809): ## (0) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:35:52:876 Kernel/(10805:10832): ## (2) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:35:52:876 Kernel/(10805:10832): ## (2) - IO realizada con exito en: DISCO
+[INFO] 00:35:52:895 Kernel/(10805:10810): ## (6) - Proceso inicializado con exito en memoria
+[INFO] 00:35:52:896 Kernel/(10805:10810): ## (6) - Pasa del estado NEW al estado READY
+[INFO] 00:35:52:896 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:35:52:899 Kernel/(10805:10818): ## (4) - Solicitó syscall: IO
+[INFO] 00:35:52:899 Kernel/(10805:10818): ## (4) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:35:52:899 Kernel/(10805:10818): ## (4) - Bloqueado por IO: DISCO
+[INFO] 00:35:52:899 Kernel/(10805:10818): ## (4) - Nueva rafaga estimada: 3045
+[INFO] 00:35:52:900 Kernel/(10805:10818): ## (4) - Libero cpu id: 2
+[INFO] 00:35:52:900 Kernel/(10805:10809): ## (2) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:35:53:519 Kernel/(10805:10826): ## (5) - Solicitó syscall: IO
+[INFO] 00:35:53:519 Kernel/(10805:10826): ## (5) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:35:53:520 Kernel/(10805:10826): ## (5) - Bloqueado por IO: DISCO
+[INFO] 00:35:53:520 Kernel/(10805:10826): ## (5) - Nueva rafaga estimada: 2132
+[INFO] 00:35:53:521 Kernel/(10805:10826): ## (5) - Libero cpu id: 3
+[INFO] 00:35:53:521 Kernel/(10805:10809): ## (6) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:35:53:921 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:53:922 Kernel/(10805:10814): ## (17) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:54:394 Kernel/(10805:10834): ## (3) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:35:54:395 Kernel/(10805:10834): ## (3) - IO realizada con exito en: DISCO
+[INFO] 00:35:54:394 Kernel/(10805:10822): ## (1) - Solicitó syscall: IO
+[INFO] 00:35:54:395 Kernel/(10805:10822): ## (1) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:35:54:395 Kernel/(10805:10822): ## (1) - Bloqueado por IO: DISCO
+[INFO] 00:35:54:395 Kernel/(10805:10822): ## (1) - Nueva rafaga estimada: 3041
+[INFO] 00:35:54:395 Kernel/(10805:10822): ## (1) - Libero cpu id: 4
+[INFO] 00:35:54:395 Kernel/(10805:10809): ## (3) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:35:54:398 Kernel/(10805:10810): ## (7) - Proceso inicializado con exito en memoria
+[INFO] 00:35:54:398 Kernel/(10805:10810): ## (7) - Pasa del estado NEW al estado READY
+[INFO] 00:35:54:399 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:35:54:424 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:54:424 Kernel/(10805:10814): ## (18) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:54:928 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:54:928 Kernel/(10805:10814): ## (19) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:55:181 Kernel/(10805:10826): ## (6) - Solicitó syscall: IO
+[INFO] 00:35:55:181 Kernel/(10805:10826): ## (6) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:35:55:181 Kernel/(10805:10826): ## (6) - Bloqueado por IO: DISCO
+[INFO] 00:35:55:181 Kernel/(10805:10826): ## (6) - Nueva rafaga estimada: 1660
+[INFO] 00:35:55:181 Kernel/(10805:10826): ## (6) - Libero cpu id: 3
+[INFO] 00:35:55:181 Kernel/(10805:10809): ## (7) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:35:55:432 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:55:432 Kernel/(10805:10814): ## (20) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:55:902 Kernel/(10805:10830): ## (4) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:35:55:902 Kernel/(10805:10810): ## (8) - Proceso inicializado con exito en memoria
+[INFO] 00:35:55:903 Kernel/(10805:10810): ## (8) - Pasa del estado NEW al estado READY
+[INFO] 00:35:55:903 Kernel/(10805:10830): ## (4) - IO realizada con exito en: DISCO
+[INFO] 00:35:55:903 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:35:55:936 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:55:936 Kernel/(10805:10814): ## (21) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:56:426 Kernel/(10805:10818): ## (2) - Solicitó syscall: IO
+[INFO] 00:35:56:427 Kernel/(10805:10818): ## (2) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:35:56:427 Kernel/(10805:10818): ## (2) - Bloqueado por IO: DISCO
+[INFO] 00:35:56:427 Kernel/(10805:10818): ## (2) - Nueva rafaga estimada: 3527
+[INFO] 00:35:56:427 Kernel/(10805:10818): ## (2) - Libero cpu id: 2
+[INFO] 00:35:56:427 Kernel/(10805:10809): ## (4) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:35:56:440 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:56:440 Kernel/(10805:10814): ## (22) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:56:524 Kernel/(10805:10832): ## (5) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:35:56:524 Kernel/(10805:10832): ## (5) - IO realizada con exito en: DISCO
+[INFO] 00:35:56:914 Kernel/(10805:10826): ## (7) - Solicitó syscall: IO
+[INFO] 00:35:56:914 Kernel/(10805:10826): ## (7) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:35:56:915 Kernel/(10805:10826): ## (7) - Bloqueado por IO: DISCO
+[INFO] 00:35:56:915 Kernel/(10805:10826): ## (7) - Nueva rafaga estimada: 1734
+[INFO] 00:35:56:915 Kernel/(10805:10826): ## (7) - Libero cpu id: 3
+[INFO] 00:35:56:915 Kernel/(10805:10809): ## (8) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:35:56:943 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:56:943 Kernel/(10805:10814): ## (23) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:57:398 Kernel/(10805:10834): ## (1) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:35:57:399 Kernel/(10805:10834): ## (1) - IO realizada con exito en: DISCO
+[INFO] 00:35:57:416 Kernel/(10805:10810): ## (9) - Proceso inicializado con exito en memoria
+[INFO] 00:35:57:416 Kernel/(10805:10810): ## (9) - Pasa del estado NEW al estado READY
+[INFO] 00:35:57:416 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:35:57:446 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:57:446 Kernel/(10805:10814): ## (24) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:57:927 Kernel/(10805:10822): ## (3) - Solicitó syscall: IO
+[INFO] 00:35:57:927 Kernel/(10805:10822): ## (3) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:35:57:927 Kernel/(10805:10822): ## (3) - Bloqueado por IO: DISCO
+[INFO] 00:35:57:928 Kernel/(10805:10822): ## (3) - Nueva rafaga estimada: 3531
+[INFO] 00:35:57:928 Kernel/(10805:10822): ## (3) - Libero cpu id: 4
+[INFO] 00:35:57:928 Kernel/(10805:10809): ## (5) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:35:57:950 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:57:950 Kernel/(10805:10814): ## (25) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:58:453 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:58:453 Kernel/(10805:10814): ## (26) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:58:665 Kernel/(10805:10826): ## (8) - Solicitó syscall: IO
+[INFO] 00:35:58:665 Kernel/(10805:10826): ## (8) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:35:58:665 Kernel/(10805:10826): ## (8) - Bloqueado por IO: DISCO
+[INFO] 00:35:58:666 Kernel/(10805:10826): ## (8) - Nueva rafaga estimada: 1749
+[INFO] 00:35:58:667 Kernel/(10805:10826): ## (8) - Libero cpu id: 3
+[INFO] 00:35:58:667 Kernel/(10805:10809): ## (1) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:35:58:926 Kernel/(10805:10810): ## (10) - Proceso inicializado con exito en memoria
+[INFO] 00:35:58:927 Kernel/(10805:10810): ## (10) - Pasa del estado NEW al estado READY
+[INFO] 00:35:58:927 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:35:58:956 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:58:956 Kernel/(10805:10814): ## (27) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:59:429 Kernel/(10805:10830): ## (2) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:35:59:429 Kernel/(10805:10830): ## (2) - IO realizada con exito en: DISCO
+[INFO] 00:35:59:462 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:59:463 Kernel/(10805:10814): ## (28) - Se crea el proceso - Estado: NEW
+[INFO] 00:35:59:944 Kernel/(10805:10822): ## (5) - Solicitó syscall: IO
+[INFO] 00:35:59:944 Kernel/(10805:10822): ## (5) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:35:59:944 Kernel/(10805:10822): ## (5) - Bloqueado por IO: DISCO
+[INFO] 00:35:59:944 Kernel/(10805:10822): ## (5) - Nueva rafaga estimada: 2016
+[INFO] 00:35:59:945 Kernel/(10805:10822): ## (5) - Libero cpu id: 4
+[INFO] 00:35:59:945 Kernel/(10805:10809): ## (9) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:35:59:964 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:35:59:965 Kernel/(10805:10814): ## (29) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:00:432 Kernel/(10805:10810): ## (11) - Proceso inicializado con exito en memoria
+[INFO] 00:36:00:432 Kernel/(10805:10810): ## (11) - Pasa del estado NEW al estado READY
+[INFO] 00:36:00:433 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:00:469 Kernel/(10805:10818): ## (4) - Solicitó syscall: IO
+[INFO] 00:36:00:469 Kernel/(10805:10818): ## (4) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:00:469 Kernel/(10805:10818): ## (4) - Bloqueado por IO: DISCO
+[INFO] 00:36:00:469 Kernel/(10805:10818): ## (4) - Nueva rafaga estimada: 4042
+[INFO] 00:36:00:470 Kernel/(10805:10818): ## (4) - Libero cpu id: 2
+[INFO] 00:36:00:470 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:00:471 Kernel/(10805:10814): ## (30) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:00:471 Kernel/(10805:10809): ## (10) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:00:931 Kernel/(10805:10834): ## (3) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:00:931 Kernel/(10805:10834): ## (3) - IO realizada con exito en: DISCO
+[INFO] 00:36:00:951 Kernel/(10805:10822): ## (9) - Solicitó syscall: IO
+[INFO] 00:36:00:951 Kernel/(10805:10822): ## (9) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:00:952 Kernel/(10805:10822): ## (9) - Bloqueado por IO: DISCO
+[INFO] 00:36:00:952 Kernel/(10805:10822): ## (9) - Nueva rafaga estimada: 1006
+[INFO] 00:36:00:952 Kernel/(10805:10822): ## (9) - Libero cpu id: 4
+[INFO] 00:36:00:952 Kernel/(10805:10809): ## (2) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:00:975 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:00:975 Kernel/(10805:10814): ## (31) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:01:479 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:01:479 Kernel/(10805:10814): ## (32) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:01:938 Kernel/(10805:10810): ## (12) - Proceso inicializado con exito en memoria
+[INFO] 00:36:01:939 Kernel/(10805:10810): ## (12) - Pasa del estado NEW al estado READY
+[INFO] 00:36:01:939 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:01:989 Kernel/(10805:10814): ## (0) - Solicitó syscall: IO
+[INFO] 00:36:01:989 Kernel/(10805:10814): ## (0) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:01:989 Kernel/(10805:10814): ## (0) - Bloqueado por IO: DISCO
+[INFO] 00:36:01:989 Kernel/(10805:10814): ## (0) - Nueva rafaga estimada: 9991
+[INFO] 00:36:01:989 Kernel/(10805:10814): ## (0) - Libero cpu id: 1
+[INFO] 00:36:01:990 Kernel/(10805:10809): ## (11) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:02:431 Kernel/(10805:10826): ## (1) - Solicitó syscall: IO
+[INFO] 00:36:02:431 Kernel/(10805:10826): ## (1) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:02:432 Kernel/(10805:10826): ## (1) - Bloqueado por IO: DISCO
+[INFO] 00:36:02:432 Kernel/(10805:10826): ## (1) - Nueva rafaga estimada: 3765
+[INFO] 00:36:02:432 Kernel/(10805:10826): ## (1) - Libero cpu id: 3
+[INFO] 00:36:02:433 Kernel/(10805:10809): ## (3) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:03:450 Kernel/(10805:10810): ## (13) - Proceso inicializado con exito en memoria
+[INFO] 00:36:03:450 Kernel/(10805:10810): ## (13) - Pasa del estado NEW al estado READY
+[INFO] 00:36:03:450 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:03:503 Kernel/(10805:10814): ## (11) - Solicitó syscall: IO
+[INFO] 00:36:03:504 Kernel/(10805:10814): ## (11) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:03:504 Kernel/(10805:10814): ## (11) - Bloqueado por IO: DISCO
+[INFO] 00:36:03:504 Kernel/(10805:10814): ## (11) - Nueva rafaga estimada: 1514
+[INFO] 00:36:03:504 Kernel/(10805:10814): ## (11) - Libero cpu id: 1
+[INFO] 00:36:03:504 Kernel/(10805:10809): ## (12) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:03:934 Kernel/(10805:10834): ## (5) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:03:935 Kernel/(10805:10834): ## (5) - IO realizada con exito en: DISCO
+[INFO] 00:36:03:977 Kernel/(10805:10822): ## (2) - Solicitó syscall: IO
+[INFO] 00:36:03:977 Kernel/(10805:10822): ## (2) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:03:977 Kernel/(10805:10822): ## (2) - Bloqueado por IO: DISCO
+[INFO] 00:36:03:977 Kernel/(10805:10822): ## (2) - Nueva rafaga estimada: 3025
+[INFO] 00:36:03:977 Kernel/(10805:10822): ## (2) - Libero cpu id: 4
+[INFO] 00:36:03:977 Kernel/(10805:10809): ## (13) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:04:970 Kernel/(10805:10810): ## (14) - Proceso inicializado con exito en memoria
+[INFO] 00:36:04:971 Kernel/(10805:10810): ## (14) - Pasa del estado NEW al estado READY
+[INFO] 00:36:04:972 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:04:988 Kernel/(10805:10822): ## (13) - Solicitó syscall: IO
+[INFO] 00:36:04:988 Kernel/(10805:10822): ## (13) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:04:988 Kernel/(10805:10822): ## (13) - Bloqueado por IO: DISCO
+[INFO] 00:36:04:988 Kernel/(10805:10822): ## (13) - Nueva rafaga estimada: 1010
+[INFO] 00:36:04:989 Kernel/(10805:10822): ## (13) - Libero cpu id: 4
+[INFO] 00:36:04:989 Kernel/(10805:10809): ## (5) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:05:023 Kernel/(10805:10814): ## (12) - Solicitó syscall: IO
+[INFO] 00:36:05:025 Kernel/(10805:10814): ## (12) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:05:025 Kernel/(10805:10814): ## (12) - Bloqueado por IO: DISCO
+[INFO] 00:36:05:025 Kernel/(10805:10814): ## (12) - Nueva rafaga estimada: 1521
+[INFO] 00:36:05:025 Kernel/(10805:10814): ## (12) - Libero cpu id: 1
+[INFO] 00:36:05:025 Kernel/(10805:10809): ## (14) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:05:185 Kernel/(10805:10836): ## (6) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:05:186 Kernel/(10805:10836): ## (6) - IO realizada con exito en: DISCO
+[INFO] 00:36:06:495 Kernel/(10805:10810): ## (15) - Proceso inicializado con exito en memoria
+[INFO] 00:36:06:495 Kernel/(10805:10810): ## (15) - Pasa del estado NEW al estado READY
+[INFO] 00:36:06:495 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:06:663 Kernel/(10805:10826): ## (3) - Solicitó syscall: IO
+[INFO] 00:36:06:664 Kernel/(10805:10826): ## (3) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:06:664 Kernel/(10805:10826): ## (3) - Bloqueado por IO: DISCO
+[INFO] 00:36:06:664 Kernel/(10805:10826): ## (3) - Nueva rafaga estimada: 4231
+[INFO] 00:36:06:664 Kernel/(10805:10826): ## (3) - Libero cpu id: 3
+[INFO] 00:36:06:664 Kernel/(10805:10809): ## (6) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:06:917 Kernel/(10805:10832): ## (7) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:06:917 Kernel/(10805:10832): ## (7) - IO realizada con exito en: DISCO
+[INFO] 00:36:06:938 Kernel/(10805:10834): ## (4) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:06:938 Kernel/(10805:10834): ## (4) - IO realizada con exito en: DISCO
+[INFO] 00:36:07:019 Kernel/(10805:10832): ## (0) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:07:020 Kernel/(10805:10832): ## (0) - IO realizada con exito en: DISCO
+[INFO] 00:36:07:031 Kernel/(10805:10822): ## (5) - Solicitó syscall: IO
+[INFO] 00:36:07:031 Kernel/(10805:10822): ## (5) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:07:032 Kernel/(10805:10822): ## (5) - Bloqueado por IO: DISCO
+[INFO] 00:36:07:032 Kernel/(10805:10822): ## (5) - Nueva rafaga estimada: 2042
+[INFO] 00:36:07:032 Kernel/(10805:10822): ## (5) - Libero cpu id: 4
+[INFO] 00:36:07:032 Kernel/(10805:10809): ## (15) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:08:012 Kernel/(10805:10810): ## (16) - Proceso inicializado con exito en memoria
+[INFO] 00:36:08:013 Kernel/(10805:10810): ## (16) - Pasa del estado NEW al estado READY
+[INFO] 00:36:08:013 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:09:433 Kernel/(10805:10830): ## (8) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:09:433 Kernel/(10805:10830): ## (8) - IO realizada con exito en: DISCO
+[INFO] 00:36:09:519 Kernel/(10805:10810): ## (17) - Proceso inicializado con exito en memoria
+[INFO] 00:36:09:519 Kernel/(10805:10810): ## (17) - Pasa del estado NEW al estado READY
+[INFO] 00:36:09:520 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:09:943 Kernel/(10805:10834): ## (1) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:09:943 Kernel/(10805:10834): ## (1) - IO realizada con exito en: DISCO
+[INFO] 00:36:10:302 Kernel/(10805:10826): ## (6) - Libero cpu id: 3
+[INFO] 00:36:10:302 Kernel/(10805:10826): ## (6) - Solicitó syscall: EXIT
+[INFO] 00:36:10:302 Kernel/(10805:10809): ## (7) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:10:303 Kernel/(10805:10826): Conexión a Memoria establecida en fd 23
+[INFO] 00:36:11:028 Kernel/(10805:10810): ## (18) - Proceso inicializado con exito en memoria
+[INFO] 00:36:11:029 Kernel/(10805:10810): ## (18) - Pasa del estado NEW al estado READY
+[INFO] 00:36:11:030 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:11:818 Kernel/(10805:10826): ## (6) - Proceso finalizado con exito en memoria
+[INFO] 00:36:11:818 Kernel/(10805:10826): ## (6) - Pasa del estado EXECUTE al estado FINISH
+[INFO] 00:36:11:818 Kernel/(10805:10826): -----------------------------Metricas proceso (6)-----------------------------
+[INFO] 00:36:11:818 Kernel/(10805:10826): ## (6) - Tiempo total en EXECUTE: 10450
+[INFO] 00:36:11:818 Kernel/(10805:10826): ## (6) - Tiempo total en NEW: 6575
+[INFO] 00:36:11:818 Kernel/(10805:10826): ## (6) - Tiempo total en READY: 2105
+[INFO] 00:36:11:818 Kernel/(10805:10826): ## (6) - Tiempo de espera promedio: 1052
+[INFO] 00:36:11:818 Kernel/(10805:10826): ## (6) - Tiempo total en BLOCKED: 10004
+[INFO] 00:36:11:818 Kernel/(10805:10826): ## (6) - Tiempo total en SUSPENDIDO-READY: 0
+[INFO] 00:36:11:818 Kernel/(10805:10826): ## (6) - Tiempo total en SUSPENDIDO-BLOCKED: 0
+[INFO] 00:36:11:818 Kernel/(10805:10826): ## (6) - Tiempo total en SUSPENDIDO: 0
+[INFO] 00:36:11:818 Kernel/(10805:10826): ## (6) - Contador READY: 2
+[INFO] 00:36:11:818 Kernel/(10805:10826): ## (6) - Contador BLOCKED: 1
+[INFO] 00:36:11:818 Kernel/(10805:10826): ## (6) - Contador SUSP_READY: 0
+[INFO] 00:36:11:818 Kernel/(10805:10826): ## (6) - Contador SUSP_BLOCKED: 0
+[INFO] 00:36:11:818 Kernel/(10805:10826): ## (6) - Contador EXECUTE: 2
+[INFO] 00:36:11:818 Kernel/(10805:10826): -------------------------------------------------------------------------------
+[INFO] 00:36:12:436 Kernel/(10805:10830): ## (2) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:12:436 Kernel/(10805:10830): ## (2) - IO realizada con exito en: DISCO
+[INFO] 00:36:12:547 Kernel/(10805:10810): ## (19) - Proceso inicializado con exito en memoria
+[INFO] 00:36:12:548 Kernel/(10805:10810): ## (19) - Pasa del estado NEW al estado READY
+[INFO] 00:36:12:548 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:14:060 Kernel/(10805:10810): ## (20) - Proceso inicializado con exito en memoria
+[INFO] 00:36:14:061 Kernel/(10805:10810): ## (20) - Pasa del estado NEW al estado READY
+[INFO] 00:36:14:062 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:14:125 Kernel/(10805:10826): ## (7) - Libero cpu id: 3
+[INFO] 00:36:14:125 Kernel/(10805:10826): ## (7) - Solicitó syscall: EXIT
+[INFO] 00:36:14:125 Kernel/(10805:10809): ## (4) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:14:125 Kernel/(10805:10826): Conexión a Memoria establecida en fd 23
+[INFO] 00:36:15:196 Kernel/(10805:10836): ## (9) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:15:196 Kernel/(10805:10836): ## (9) - IO realizada con exito en: DISCO
+[INFO] 00:36:15:567 Kernel/(10805:10810): ## (21) - Proceso inicializado con exito en memoria
+[INFO] 00:36:15:567 Kernel/(10805:10810): ## (21) - Pasa del estado NEW al estado READY
+[INFO] 00:36:15:568 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:15:629 Kernel/(10805:10826): ## (7) - Proceso finalizado con exito en memoria
+[INFO] 00:36:15:629 Kernel/(10805:10826): ## (7) - Pasa del estado EXECUTE al estado FINISH
+[INFO] 00:36:15:629 Kernel/(10805:10826): -----------------------------Metricas proceso (7)-----------------------------
+[INFO] 00:36:15:629 Kernel/(10805:10826): ## (7) - Tiempo total en EXECUTE: 10885
+[INFO] 00:36:15:630 Kernel/(10805:10826): ## (7) - Tiempo total en NEW: 7568
+[INFO] 00:36:15:631 Kernel/(10805:10826): ## (7) - Tiempo total en READY: 4167
+[INFO] 00:36:15:631 Kernel/(10805:10826): ## (7) - Tiempo de espera promedio: 2083
+[INFO] 00:36:15:631 Kernel/(10805:10826): ## (7) - Tiempo total en BLOCKED: 10002
+[INFO] 00:36:15:631 Kernel/(10805:10826): ## (7) - Tiempo total en SUSPENDIDO-READY: 0
+[INFO] 00:36:15:631 Kernel/(10805:10826): ## (7) - Tiempo total en SUSPENDIDO-BLOCKED: 0
+[INFO] 00:36:15:631 Kernel/(10805:10826): ## (7) - Tiempo total en SUSPENDIDO: 0
+[INFO] 00:36:15:631 Kernel/(10805:10826): ## (7) - Contador READY: 2
+[INFO] 00:36:15:632 Kernel/(10805:10826): ## (7) - Contador BLOCKED: 1
+[INFO] 00:36:15:632 Kernel/(10805:10826): ## (7) - Contador SUSP_READY: 0
+[INFO] 00:36:15:632 Kernel/(10805:10826): ## (7) - Contador SUSP_BLOCKED: 0
+[INFO] 00:36:15:632 Kernel/(10805:10826): ## (7) - Contador EXECUTE: 2
+[INFO] 00:36:15:632 Kernel/(10805:10826): -------------------------------------------------------------------------------
+[INFO] 00:36:17:023 Kernel/(10805:10832): ## (11) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:17:023 Kernel/(10805:10832): ## (11) - IO realizada con exito en: DISCO
+[INFO] 00:36:17:071 Kernel/(10805:10810): ## (22) - Proceso inicializado con exito en memoria
+[INFO] 00:36:17:072 Kernel/(10805:10810): ## (22) - Pasa del estado NEW al estado READY
+[INFO] 00:36:17:072 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:18:197 Kernel/(10805:10836): ## (3) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:18:197 Kernel/(10805:10836): ## (3) - IO realizada con exito en: DISCO
+[INFO] 00:36:18:475 Kernel/(10805:10826): ## (4) - Solicitó syscall: IO
+[INFO] 00:36:18:475 Kernel/(10805:10826): ## (4) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:18:475 Kernel/(10805:10826): ## (4) - Bloqueado por IO: DISCO
+[INFO] 00:36:18:475 Kernel/(10805:10826): ## (4) - Nueva rafaga estimada: 4350
+[INFO] 00:36:18:475 Kernel/(10805:10826): ## (4) - Libero cpu id: 3
+[INFO] 00:36:18:475 Kernel/(10805:10809): ## (0) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:18:580 Kernel/(10805:10810): ## (23) - Proceso inicializado con exito en memoria
+[INFO] 00:36:18:580 Kernel/(10805:10810): ## (23) - Pasa del estado NEW al estado READY
+[INFO] 00:36:18:580 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:19:947 Kernel/(10805:10834): ## (13) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:19:948 Kernel/(10805:10834): ## (13) - IO realizada con exito en: DISCO
+[INFO] 00:36:20:027 Kernel/(10805:10832): ## (5) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:20:027 Kernel/(10805:10832): ## (5) - IO realizada con exito en: DISCO
+[INFO] 00:36:20:085 Kernel/(10805:10810): ## (24) - Proceso inicializado con exito en memoria
+[INFO] 00:36:20:085 Kernel/(10805:10810): ## (24) - Pasa del estado NEW al estado READY
+[INFO] 00:36:20:086 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:20:616 Kernel/(10805:10826): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:20:616 Kernel/(10805:10826): ## (33) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:21:119 Kernel/(10805:10826): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:21:119 Kernel/(10805:10826): ## (34) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:21:193 Kernel/(10805:10818): ## (10) - Libero cpu id: 2
+[INFO] 00:36:21:194 Kernel/(10805:10818): ## (10) - Solicitó syscall: EXIT
+[INFO] 00:36:21:194 Kernel/(10805:10818): Conexión a Memoria establecida en fd 23
+[INFO] 00:36:21:197 Kernel/(10805:10809): ## (16) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:21:478 Kernel/(10805:10836): ## (4) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:21:478 Kernel/(10805:10836): ## (4) - IO realizada con exito en: DISCO
+[INFO] 00:36:21:591 Kernel/(10805:10810): ## (25) - Proceso inicializado con exito en memoria
+[INFO] 00:36:21:591 Kernel/(10805:10810): ## (25) - Pasa del estado NEW al estado READY
+[INFO] 00:36:21:591 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:22:440 Kernel/(10805:10830): ## (12) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:22:441 Kernel/(10805:10830): ## (12) - IO realizada con exito en: DISCO
+[INFO] 00:36:22:700 Kernel/(10805:10818): ## (10) - Proceso finalizado con exito en memoria
+[INFO] 00:36:22:700 Kernel/(10805:10818): ## (10) - Pasa del estado EXECUTE al estado FINISH
+[INFO] 00:36:22:700 Kernel/(10805:10818): -----------------------------Metricas proceso (10)-----------------------------
+[INFO] 00:36:22:700 Kernel/(10805:10818): ## (10) - Tiempo total en EXECUTE: 42952
+[INFO] 00:36:22:700 Kernel/(10805:10818): ## (10) - Tiempo total en NEW: 10576
+[INFO] 00:36:22:701 Kernel/(10805:10818): ## (10) - Tiempo total en READY: 1544
+[INFO] 00:36:22:701 Kernel/(10805:10818): ## (10) - Tiempo de espera promedio: 1544
+[INFO] 00:36:22:701 Kernel/(10805:10818): ## (10) - Tiempo total en BLOCKED: 0
+[INFO] 00:36:22:701 Kernel/(10805:10818): ## (10) - Tiempo total en SUSPENDIDO-READY: 0
+[INFO] 00:36:22:702 Kernel/(10805:10818): ## (10) - Tiempo total en SUSPENDIDO-BLOCKED: 0
+[INFO] 00:36:22:702 Kernel/(10805:10818): ## (10) - Tiempo total en SUSPENDIDO: 0
+[INFO] 00:36:22:702 Kernel/(10805:10818): ## (10) - Contador READY: 1
+[INFO] 00:36:22:703 Kernel/(10805:10818): ## (10) - Contador BLOCKED: 0
+[INFO] 00:36:22:703 Kernel/(10805:10818): ## (10) - Contador SUSP_READY: 0
+[INFO] 00:36:22:703 Kernel/(10805:10818): ## (10) - Contador SUSP_BLOCKED: 0
+[INFO] 00:36:22:703 Kernel/(10805:10818): ## (10) - Contador EXECUTE: 1
+[INFO] 00:36:22:704 Kernel/(10805:10818): -------------------------------------------------------------------------------
+[INFO] 00:36:22:704 Kernel/(10805:10826): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:22:704 Kernel/(10805:10826): ## (35) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:22:704 Kernel/(10805:10826): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:22:704 Kernel/(10805:10826): ## (36) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:22:704 Kernel/(10805:10826): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:22:704 Kernel/(10805:10826): ## (37) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:23:097 Kernel/(10805:10810): ## (26) - Proceso inicializado con exito en memoria
+[INFO] 00:36:23:097 Kernel/(10805:10810): ## (26) - Pasa del estado NEW al estado READY
+[INFO] 00:36:23:098 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:23:136 Kernel/(10805:10826): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:23:137 Kernel/(10805:10826): ## (38) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:23:645 Kernel/(10805:10826): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:23:645 Kernel/(10805:10826): ## (39) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:24:152 Kernel/(10805:10826): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:24:152 Kernel/(10805:10826): ## (40) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:24:603 Kernel/(10805:10810): ## (27) - Proceso inicializado con exito en memoria
+[INFO] 00:36:24:603 Kernel/(10805:10810): ## (27) - Pasa del estado NEW al estado READY
+[INFO] 00:36:24:604 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:24:656 Kernel/(10805:10826): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:24:656 Kernel/(10805:10826): ## (41) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:25:165 Kernel/(10805:10826): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:25:165 Kernel/(10805:10826): ## (42) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:25:670 Kernel/(10805:10826): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:25:670 Kernel/(10805:10826): ## (43) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:26:123 Kernel/(10805:10810): ## (28) - Proceso inicializado con exito en memoria
+[INFO] 00:36:26:124 Kernel/(10805:10810): ## (28) - Pasa del estado NEW al estado READY
+[INFO] 00:36:26:124 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:26:179 Kernel/(10805:10826): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:26:179 Kernel/(10805:10826): ## (44) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:26:687 Kernel/(10805:10826): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:26:691 Kernel/(10805:10826): ## (45) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:27:195 Kernel/(10805:10826): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:27:195 Kernel/(10805:10826): ## (46) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:27:636 Kernel/(10805:10810): ## (29) - Proceso inicializado con exito en memoria
+[INFO] 00:36:27:636 Kernel/(10805:10810): ## (29) - Pasa del estado NEW al estado READY
+[INFO] 00:36:27:637 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:27:709 Kernel/(10805:10826): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:27:709 Kernel/(10805:10826): ## (47) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:28:220 Kernel/(10805:10826): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:28:220 Kernel/(10805:10826): ## (48) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:28:257 Kernel/(10805:10818): ## (16) - Solicitó syscall: IO
+[INFO] 00:36:28:257 Kernel/(10805:10818): ## (16) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:28:258 Kernel/(10805:10818): ## (16) - Bloqueado por IO: DISCO
+[INFO] 00:36:28:258 Kernel/(10805:10818): ## (16) - Nueva rafaga estimada: 7060
+[INFO] 00:36:28:258 Kernel/(10805:10818): ## (16) - Libero cpu id: 2
+[INFO] 00:36:28:258 Kernel/(10805:10809): ## (8) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:28:724 Kernel/(10805:10826): ## (0) - Solicitó syscall: IO
+[INFO] 00:36:28:724 Kernel/(10805:10826): ## (0) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:28:724 Kernel/(10805:10826): ## (0) - Bloqueado por IO: DISCO
+[INFO] 00:36:28:724 Kernel/(10805:10826): ## (0) - Nueva rafaga estimada: 10249
+[INFO] 00:36:28:724 Kernel/(10805:10826): ## (0) - Libero cpu id: 3
+[INFO] 00:36:28:724 Kernel/(10805:10809): ## (17) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:28:828 Kernel/(10805:10830): ## (0) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:28:828 Kernel/(10805:10830): ## (0) - IO realizada con exito en: DISCO
+[INFO] 00:36:29:158 Kernel/(10805:10810): ## (30) - Proceso inicializado con exito en memoria
+[INFO] 00:36:29:159 Kernel/(10805:10810): ## (30) - Pasa del estado NEW al estado READY
+[INFO] 00:36:29:159 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:30:669 Kernel/(10805:10810): ## (31) - Proceso inicializado con exito en memoria
+[INFO] 00:36:30:669 Kernel/(10805:10810): ## (31) - Pasa del estado NEW al estado READY
+[INFO] 00:36:30:669 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:32:183 Kernel/(10805:10810): ## (32) - Proceso inicializado con exito en memoria
+[INFO] 00:36:32:183 Kernel/(10805:10810): ## (32) - Pasa del estado NEW al estado READY
+[INFO] 00:36:32:183 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:32:339 Kernel/(10805:10826): ## (17) - Solicitó syscall: IO
+[INFO] 00:36:32:339 Kernel/(10805:10826): ## (17) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:32:339 Kernel/(10805:10826): ## (17) - Bloqueado por IO: DISCO
+[INFO] 00:36:32:339 Kernel/(10805:10826): ## (17) - Nueva rafaga estimada: 3615
+[INFO] 00:36:32:340 Kernel/(10805:10826): ## (17) - Libero cpu id: 3
+[INFO] 00:36:32:340 Kernel/(10805:10809): ## (1) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:32:806 Kernel/(10805:10818): ## (8) - Libero cpu id: 2
+[INFO] 00:36:32:806 Kernel/(10805:10818): ## (8) - Solicitó syscall: EXIT
+[INFO] 00:36:32:806 Kernel/(10805:10809): ## (18) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:32:806 Kernel/(10805:10818): Conexión a Memoria establecida en fd 23
+[INFO] 00:36:33:691 Kernel/(10805:10810): ## (33) - Proceso inicializado con exito en memoria
+[INFO] 00:36:33:691 Kernel/(10805:10810): ## (33) - Pasa del estado NEW al estado READY
+[INFO] 00:36:33:691 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:34:318 Kernel/(10805:10818): ## (8) - Proceso finalizado con exito en memoria
+[INFO] 00:36:34:318 Kernel/(10805:10818): ## (8) - Pasa del estado EXECUTE al estado FINISH
+[INFO] 00:36:34:319 Kernel/(10805:10818): -----------------------------Metricas proceso (8)-----------------------------
+[INFO] 00:36:34:319 Kernel/(10805:10818): ## (8) - Tiempo total en EXECUTE: 12358
+[INFO] 00:36:34:319 Kernel/(10805:10818): ## (8) - Tiempo total en NEW: 8569
+[INFO] 00:36:34:319 Kernel/(10805:10818): ## (8) - Tiempo total en READY: 19838
+[INFO] 00:36:34:319 Kernel/(10805:10818): ## (8) - Tiempo de espera promedio: 9919
+[INFO] 00:36:34:319 Kernel/(10805:10818): ## (8) - Tiempo total en BLOCKED: 10768
+[INFO] 00:36:34:319 Kernel/(10805:10818): ## (8) - Tiempo total en SUSPENDIDO-READY: 0
+[INFO] 00:36:34:319 Kernel/(10805:10818): ## (8) - Tiempo total en SUSPENDIDO-BLOCKED: 0
+[INFO] 00:36:34:319 Kernel/(10805:10818): ## (8) - Tiempo total en SUSPENDIDO: 0
+[INFO] 00:36:34:319 Kernel/(10805:10818): ## (8) - Contador READY: 2
+[INFO] 00:36:34:319 Kernel/(10805:10818): ## (8) - Contador BLOCKED: 1
+[INFO] 00:36:34:319 Kernel/(10805:10818): ## (8) - Contador SUSP_READY: 0
+[INFO] 00:36:34:319 Kernel/(10805:10818): ## (8) - Contador SUSP_BLOCKED: 0
+[INFO] 00:36:34:319 Kernel/(10805:10818): ## (8) - Contador EXECUTE: 2
+[INFO] 00:36:34:319 Kernel/(10805:10818): -------------------------------------------------------------------------------
+[INFO] 00:36:35:198 Kernel/(10805:10810): ## (34) - Proceso inicializado con exito en memoria
+[INFO] 00:36:35:200 Kernel/(10805:10810): ## (34) - Pasa del estado NEW al estado READY
+[INFO] 00:36:35:200 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:35:343 Kernel/(10805:10832): ## (17) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:35:343 Kernel/(10805:10832): ## (17) - IO realizada con exito en: DISCO
+[INFO] 00:36:35:972 Kernel/(10805:10826): ## (1) - Solicitó syscall: IO
+[INFO] 00:36:35:972 Kernel/(10805:10826): ## (1) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:35:973 Kernel/(10805:10826): ## (1) - Bloqueado por IO: DISCO
+[INFO] 00:36:35:973 Kernel/(10805:10826): ## (1) - Nueva rafaga estimada: 3632
+[INFO] 00:36:35:973 Kernel/(10805:10826): ## (1) - Libero cpu id: 3
+[INFO] 00:36:35:973 Kernel/(10805:10809): ## (2) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:36:336 Kernel/(10805:10818): ## (18) - Solicitó syscall: IO
+[INFO] 00:36:36:336 Kernel/(10805:10818): ## (18) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:36:336 Kernel/(10805:10818): ## (18) - Bloqueado por IO: DISCO
+[INFO] 00:36:36:337 Kernel/(10805:10818): ## (18) - Nueva rafaga estimada: 3530
+[INFO] 00:36:36:337 Kernel/(10805:10818): ## (18) - Libero cpu id: 2
+[INFO] 00:36:36:337 Kernel/(10805:10809): ## (19) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:36:704 Kernel/(10805:10810): ## (35) - Proceso inicializado con exito en memoria
+[INFO] 00:36:36:705 Kernel/(10805:10810): ## (35) - Pasa del estado NEW al estado READY
+[INFO] 00:36:36:706 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:36:831 Kernel/(10805:10814): ## (14) - Solicitó syscall: IO
+[INFO] 00:36:36:834 Kernel/(10805:10814): ## (14) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:36:834 Kernel/(10805:10814): ## (14) - Bloqueado por IO: DISCO
+[INFO] 00:36:36:834 Kernel/(10805:10814): ## (14) - Nueva rafaga estimada: 31809
+[INFO] 00:36:36:834 Kernel/(10805:10814): ## (14) - Libero cpu id: 1
+[INFO] 00:36:36:834 Kernel/(10805:10809): ## (20) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:36:842 Kernel/(10805:10822): ## (15) - Solicitó syscall: IO
+[INFO] 00:36:36:842 Kernel/(10805:10822): ## (15) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:36:842 Kernel/(10805:10822): ## (15) - Bloqueado por IO: DISCO
+[INFO] 00:36:36:843 Kernel/(10805:10822): ## (15) - Nueva rafaga estimada: 29811
+[INFO] 00:36:36:843 Kernel/(10805:10822): ## (15) - Libero cpu id: 4
+[INFO] 00:36:36:843 Kernel/(10805:10809): ## (9) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:38:222 Kernel/(10805:10810): ## (36) - Proceso inicializado con exito en memoria
+[INFO] 00:36:38:223 Kernel/(10805:10810): ## (36) - Pasa del estado NEW al estado READY
+[INFO] 00:36:38:223 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:38:979 Kernel/(10805:10836): ## (1) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:38:979 Kernel/(10805:10836): ## (1) - IO realizada con exito en: DISCO
+[INFO] 00:36:39:338 Kernel/(10805:10830): ## (18) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:39:339 Kernel/(10805:10830): ## (18) - IO realizada con exito en: DISCO
+[INFO] 00:36:39:729 Kernel/(10805:10810): ## (37) - Proceso inicializado con exito en memoria
+[INFO] 00:36:39:729 Kernel/(10805:10810): ## (37) - Pasa del estado NEW al estado READY
+[INFO] 00:36:39:730 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:39:763 Kernel/(10805:10826): ## (2) - Solicitó syscall: IO
+[INFO] 00:36:39:763 Kernel/(10805:10826): ## (2) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:39:764 Kernel/(10805:10826): ## (2) - Bloqueado por IO: DISCO
+[INFO] 00:36:39:764 Kernel/(10805:10826): ## (2) - Nueva rafaga estimada: 3790
+[INFO] 00:36:39:764 Kernel/(10805:10826): ## (2) - Libero cpu id: 3
+[INFO] 00:36:39:768 Kernel/(10805:10809): ## (21) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:39:875 Kernel/(10805:10818): ## (19) - Solicitó syscall: IO
+[INFO] 00:36:39:875 Kernel/(10805:10818): ## (19) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:39:875 Kernel/(10805:10818): ## (19) - Bloqueado por IO: DISCO
+[INFO] 00:36:39:876 Kernel/(10805:10818): ## (19) - Nueva rafaga estimada: 3538
+[INFO] 00:36:39:876 Kernel/(10805:10818): ## (19) - Libero cpu id: 2
+[INFO] 00:36:39:876 Kernel/(10805:10809): ## (11) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:39:876 Kernel/(10805:10822): ## (9) - Libero cpu id: 4
+[INFO] 00:36:39:876 Kernel/(10805:10822): ## (9) - Solicitó syscall: EXIT
+[INFO] 00:36:39:876 Kernel/(10805:10809): ## (22) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:39:877 Kernel/(10805:10822): Conexión a Memoria establecida en fd 23
+[INFO] 00:36:41:236 Kernel/(10805:10810): ## (38) - Proceso inicializado con exito en memoria
+[INFO] 00:36:41:236 Kernel/(10805:10810): ## (38) - Pasa del estado NEW al estado READY
+[INFO] 00:36:41:237 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:41:381 Kernel/(10805:10822): ## (9) - Proceso finalizado con exito en memoria
+[INFO] 00:36:41:381 Kernel/(10805:10822): ## (9) - Pasa del estado EXECUTE al estado FINISH
+[INFO] 00:36:41:381 Kernel/(10805:10822): -----------------------------Metricas proceso (9)-----------------------------
+[INFO] 00:36:41:381 Kernel/(10805:10822): ## (9) - Tiempo total en EXECUTE: 8578
+[INFO] 00:36:41:382 Kernel/(10805:10822): ## (9) - Tiempo total en NEW: 9577
+[INFO] 00:36:41:382 Kernel/(10805:10822): ## (9) - Tiempo total en READY: 24176
+[INFO] 00:36:41:382 Kernel/(10805:10822): ## (9) - Tiempo de espera promedio: 12088
+[INFO] 00:36:41:382 Kernel/(10805:10822): ## (9) - Tiempo total en BLOCKED: 14245
+[INFO] 00:36:41:382 Kernel/(10805:10822): ## (9) - Tiempo total en SUSPENDIDO-READY: 0
+[INFO] 00:36:41:382 Kernel/(10805:10822): ## (9) - Tiempo total en SUSPENDIDO-BLOCKED: 0
+[INFO] 00:36:41:382 Kernel/(10805:10822): ## (9) - Tiempo total en SUSPENDIDO: 0
+[INFO] 00:36:41:382 Kernel/(10805:10822): ## (9) - Contador READY: 2
+[INFO] 00:36:41:383 Kernel/(10805:10822): ## (9) - Contador BLOCKED: 1
+[INFO] 00:36:41:383 Kernel/(10805:10822): ## (9) - Contador SUSP_READY: 0
+[INFO] 00:36:41:383 Kernel/(10805:10822): ## (9) - Contador SUSP_BLOCKED: 0
+[INFO] 00:36:41:383 Kernel/(10805:10822): ## (9) - Contador EXECUTE: 2
+[INFO] 00:36:41:383 Kernel/(10805:10822): -------------------------------------------------------------------------------
+[INFO] 00:36:41:383 Kernel/(10805:10822): ## (22) - Solicitó syscall: IO
+[INFO] 00:36:41:383 Kernel/(10805:10822): ## (22) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:41:383 Kernel/(10805:10822): ## (22) - Bloqueado por IO: DISCO
+[INFO] 00:36:41:383 Kernel/(10805:10822): ## (22) - Nueva rafaga estimada: 1506
+[INFO] 00:36:41:383 Kernel/(10805:10822): ## (22) - Libero cpu id: 4
+[INFO] 00:36:41:383 Kernel/(10805:10814): ## (20) - Solicitó syscall: IO
+[INFO] 00:36:41:383 Kernel/(10805:10814): ## (20) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:41:383 Kernel/(10805:10809): ## (3) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:41:384 Kernel/(10805:10814): ## (20) - Bloqueado por IO: DISCO
+[INFO] 00:36:41:384 Kernel/(10805:10814): ## (20) - Nueva rafaga estimada: 4549
+[INFO] 00:36:41:384 Kernel/(10805:10814): ## (20) - Libero cpu id: 1
+[INFO] 00:36:41:384 Kernel/(10805:10809): ## (23) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:42:019 Kernel/(10805:10826): ## (21) - Solicitó syscall: IO
+[INFO] 00:36:42:019 Kernel/(10805:10826): ## (21) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:42:019 Kernel/(10805:10826): ## (21) - Bloqueado por IO: DISCO
+[INFO] 00:36:42:019 Kernel/(10805:10826): ## (21) - Nueva rafaga estimada: 2251
+[INFO] 00:36:42:020 Kernel/(10805:10826): ## (21) - Libero cpu id: 3
+[INFO] 00:36:42:020 Kernel/(10805:10809): ## (13) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:42:417 Kernel/(10805:10814): ## (23) - Solicitó syscall: IO
+[INFO] 00:36:42:417 Kernel/(10805:10814): ## (23) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:42:418 Kernel/(10805:10814): ## (23) - Bloqueado por IO: DISCO
+[INFO] 00:36:42:418 Kernel/(10805:10814): ## (23) - Nueva rafaga estimada: 1032
+[INFO] 00:36:42:418 Kernel/(10805:10814): ## (23) - Libero cpu id: 1
+[INFO] 00:36:42:418 Kernel/(10805:10809): ## (5) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:42:740 Kernel/(10805:10810): ## (39) - Proceso inicializado con exito en memoria
+[INFO] 00:36:42:740 Kernel/(10805:10810): ## (39) - Pasa del estado NEW al estado READY
+[INFO] 00:36:42:741 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:42:767 Kernel/(10805:10830): ## (2) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:42:767 Kernel/(10805:10830): ## (2) - IO realizada con exito en: DISCO
+[INFO] 00:36:43:420 Kernel/(10805:10818): ## (11) - Libero cpu id: 2
+[INFO] 00:36:43:420 Kernel/(10805:10818): ## (11) - Solicitó syscall: EXIT
+[INFO] 00:36:43:420 Kernel/(10805:10818): Conexión a Memoria establecida en fd 23
+[INFO] 00:36:43:420 Kernel/(10805:10809): ## (24) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:44:249 Kernel/(10805:10810): ## (40) - Proceso inicializado con exito en memoria
+[INFO] 00:36:44:250 Kernel/(10805:10810): ## (40) - Pasa del estado NEW al estado READY
+[INFO] 00:36:44:250 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:44:932 Kernel/(10805:10818): ## (11) - Proceso finalizado con exito en memoria
+[INFO] 00:36:44:933 Kernel/(10805:10818): ## (11) - Pasa del estado EXECUTE al estado FINISH
+[INFO] 00:36:44:933 Kernel/(10805:10818): -----------------------------Metricas proceso (11)-----------------------------
+[INFO] 00:36:44:933 Kernel/(10805:10818): ## (11) - Tiempo total en EXECUTE: 10115
+[INFO] 00:36:44:933 Kernel/(10805:10818): ## (11) - Tiempo total en NEW: 11576
+[INFO] 00:36:44:933 Kernel/(10805:10818): ## (11) - Tiempo total en READY: 24410
+[INFO] 00:36:44:933 Kernel/(10805:10818): ## (11) - Tiempo de espera promedio: 12205
+[INFO] 00:36:44:933 Kernel/(10805:10818): ## (11) - Tiempo total en BLOCKED: 13519
+[INFO] 00:36:44:933 Kernel/(10805:10818): ## (11) - Tiempo total en SUSPENDIDO-READY: 0
+[INFO] 00:36:44:933 Kernel/(10805:10818): ## (11) - Tiempo total en SUSPENDIDO-BLOCKED: 0
+[INFO] 00:36:44:933 Kernel/(10805:10818): ## (11) - Tiempo total en SUSPENDIDO: 0
+[INFO] 00:36:44:933 Kernel/(10805:10818): ## (11) - Contador READY: 2
+[INFO] 00:36:44:933 Kernel/(10805:10818): ## (11) - Contador BLOCKED: 1
+[INFO] 00:36:44:933 Kernel/(10805:10818): ## (11) - Contador SUSP_READY: 0
+[INFO] 00:36:44:933 Kernel/(10805:10818): ## (11) - Contador SUSP_BLOCKED: 0
+[INFO] 00:36:44:933 Kernel/(10805:10818): ## (11) - Contador EXECUTE: 2
+[INFO] 00:36:44:934 Kernel/(10805:10818): -------------------------------------------------------------------------------
+[INFO] 00:36:44:934 Kernel/(10805:10814): ## (5) - Solicitó syscall: IO
+[INFO] 00:36:44:934 Kernel/(10805:10814): ## (5) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:44:934 Kernel/(10805:10814): ## (5) - Bloqueado por IO: DISCO
+[INFO] 00:36:44:934 Kernel/(10805:10814): ## (5) - Nueva rafaga estimada: 2516
+[INFO] 00:36:44:934 Kernel/(10805:10814): ## (5) - Libero cpu id: 1
+[INFO] 00:36:44:934 Kernel/(10805:10809): ## (4) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:44:937 Kernel/(10805:10822): ## (3) - Solicitó syscall: IO
+[INFO] 00:36:44:937 Kernel/(10805:10822): ## (3) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:44:937 Kernel/(10805:10822): ## (3) - Bloqueado por IO: DISCO
+[INFO] 00:36:44:937 Kernel/(10805:10822): ## (3) - Nueva rafaga estimada: 3554
+[INFO] 00:36:44:937 Kernel/(10805:10822): ## (3) - Libero cpu id: 4
+[INFO] 00:36:44:938 Kernel/(10805:10809): ## (25) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:44:939 Kernel/(10805:10818): ## (24) - Solicitó syscall: IO
+[INFO] 00:36:44:939 Kernel/(10805:10818): ## (24) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:44:940 Kernel/(10805:10818): ## (24) - Bloqueado por IO: DISCO
+[INFO] 00:36:44:940 Kernel/(10805:10818): ## (24) - Nueva rafaga estimada: 1519
+[INFO] 00:36:44:940 Kernel/(10805:10818): ## (24) - Libero cpu id: 2
+[INFO] 00:36:44:940 Kernel/(10805:10809): ## (12) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:45:758 Kernel/(10805:10810): ## (41) - Proceso inicializado con exito en memoria
+[INFO] 00:36:45:759 Kernel/(10805:10810): ## (41) - Pasa del estado NEW al estado READY
+[INFO] 00:36:45:759 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:45:772 Kernel/(10805:10830): ## (19) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:45:772 Kernel/(10805:10830): ## (19) - IO realizada con exito en: DISCO
+[INFO] 00:36:45:890 Kernel/(10805:10826): ## (13) - Libero cpu id: 3
+[INFO] 00:36:45:890 Kernel/(10805:10809): ## (26) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:45:890 Kernel/(10805:10826): ## (13) - Solicitó syscall: EXIT
+[INFO] 00:36:45:891 Kernel/(10805:10826): Conexión a Memoria establecida en fd 23
+[INFO] 00:36:47:269 Kernel/(10805:10810): ## (42) - Proceso inicializado con exito en memoria
+[INFO] 00:36:47:270 Kernel/(10805:10810): ## (42) - Pasa del estado NEW al estado READY
+[INFO] 00:36:47:270 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:47:398 Kernel/(10805:10826): ## (13) - Proceso finalizado con exito en memoria
+[INFO] 00:36:47:398 Kernel/(10805:10826): ## (13) - Pasa del estado EXECUTE al estado FINISH
+[INFO] 00:36:47:398 Kernel/(10805:10826): -----------------------------Metricas proceso (13)-----------------------------
+[INFO] 00:36:47:398 Kernel/(10805:10826): ## (13) - Tiempo total en EXECUTE: 10258
+[INFO] 00:36:47:398 Kernel/(10805:10826): ## (13) - Tiempo total en NEW: 13583
+[INFO] 00:36:47:398 Kernel/(10805:10826): ## (13) - Tiempo total en READY: 22600
+[INFO] 00:36:47:398 Kernel/(10805:10826): ## (13) - Tiempo de espera promedio: 11300
+[INFO] 00:36:47:398 Kernel/(10805:10826): ## (13) - Tiempo total en BLOCKED: 14960
+[INFO] 00:36:47:398 Kernel/(10805:10826): ## (13) - Tiempo total en SUSPENDIDO-READY: 0
+[INFO] 00:36:47:398 Kernel/(10805:10826): ## (13) - Tiempo total en SUSPENDIDO-BLOCKED: 0
+[INFO] 00:36:47:398 Kernel/(10805:10826): ## (13) - Tiempo total en SUSPENDIDO: 0
+[INFO] 00:36:47:398 Kernel/(10805:10826): ## (13) - Contador READY: 2
+[INFO] 00:36:47:398 Kernel/(10805:10826): ## (13) - Contador BLOCKED: 1
+[INFO] 00:36:47:398 Kernel/(10805:10826): ## (13) - Contador SUSP_READY: 0
+[INFO] 00:36:47:398 Kernel/(10805:10826): ## (13) - Contador SUSP_BLOCKED: 0
+[INFO] 00:36:47:398 Kernel/(10805:10826): ## (13) - Contador EXECUTE: 2
+[INFO] 00:36:47:398 Kernel/(10805:10826): -------------------------------------------------------------------------------
+[INFO] 00:36:47:399 Kernel/(10805:10822): ## (25) - Solicitó syscall: IO
+[INFO] 00:36:47:399 Kernel/(10805:10822): ## (25) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:47:399 Kernel/(10805:10822): ## (25) - Bloqueado por IO: DISCO
+[INFO] 00:36:47:399 Kernel/(10805:10822): ## (25) - Nueva rafaga estimada: 2460
+[INFO] 00:36:47:399 Kernel/(10805:10822): ## (25) - Libero cpu id: 4
+[INFO] 00:36:47:399 Kernel/(10805:10809): ## (27) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:48:262 Kernel/(10805:10834): ## (16) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:48:262 Kernel/(10805:10834): ## (16) - IO realizada con exito en: DISCO
+[INFO] 00:36:48:421 Kernel/(10805:10822): ## (27) - Solicitó syscall: IO
+[INFO] 00:36:48:421 Kernel/(10805:10822): ## (27) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:48:422 Kernel/(10805:10822): ## (27) - Bloqueado por IO: DISCO
+[INFO] 00:36:48:422 Kernel/(10805:10822): ## (27) - Nueva rafaga estimada: 1021
+[INFO] 00:36:48:422 Kernel/(10805:10822): ## (27) - Libero cpu id: 4
+[INFO] 00:36:48:422 Kernel/(10805:10809): ## (28) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:48:480 Kernel/(10805:10818): ## (12) - Libero cpu id: 2
+[INFO] 00:36:48:480 Kernel/(10805:10809): ## (29) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:48:480 Kernel/(10805:10818): ## (12) - Solicitó syscall: EXIT
+[INFO] 00:36:48:480 Kernel/(10805:10818): Conexión a Memoria establecida en fd 23
+[INFO] 00:36:48:778 Kernel/(10805:10810): ## (43) - Proceso inicializado con exito en memoria
+[INFO] 00:36:48:778 Kernel/(10805:10810): ## (43) - Pasa del estado NEW al estado READY
+[INFO] 00:36:48:778 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:49:985 Kernel/(10805:10818): ## (12) - Proceso finalizado con exito en memoria
+[INFO] 00:36:49:986 Kernel/(10805:10818): ## (12) - Pasa del estado EXECUTE al estado FINISH
+[INFO] 00:36:49:986 Kernel/(10805:10818): -----------------------------Metricas proceso (12)-----------------------------
+[INFO] 00:36:49:986 Kernel/(10805:10818): ## (12) - Tiempo total en EXECUTE: 10107
+[INFO] 00:36:49:986 Kernel/(10805:10818): ## (12) - Tiempo total en NEW: 12578
+[INFO] 00:36:49:986 Kernel/(10805:10818): ## (12) - Tiempo total en READY: 24065
+[INFO] 00:36:49:986 Kernel/(10805:10818): ## (12) - Tiempo de espera promedio: 12032
+[INFO] 00:36:49:986 Kernel/(10805:10818): ## (12) - Tiempo total en BLOCKED: 17415
+[INFO] 00:36:49:986 Kernel/(10805:10818): ## (12) - Tiempo total en SUSPENDIDO-READY: 0
+[INFO] 00:36:49:986 Kernel/(10805:10818): ## (12) - Tiempo total en SUSPENDIDO-BLOCKED: 0
+[INFO] 00:36:49:986 Kernel/(10805:10818): ## (12) - Tiempo total en SUSPENDIDO: 0
+[INFO] 00:36:49:986 Kernel/(10805:10818): ## (12) - Contador READY: 2
+[INFO] 00:36:49:986 Kernel/(10805:10818): ## (12) - Contador BLOCKED: 1
+[INFO] 00:36:49:986 Kernel/(10805:10818): ## (12) - Contador SUSP_READY: 0
+[INFO] 00:36:49:987 Kernel/(10805:10818): ## (12) - Contador SUSP_BLOCKED: 0
+[INFO] 00:36:49:987 Kernel/(10805:10818): ## (12) - Contador EXECUTE: 2
+[INFO] 00:36:49:987 Kernel/(10805:10818): -------------------------------------------------------------------------------
+[INFO] 00:36:49:988 Kernel/(10805:10814): ## (4) - Solicitó syscall: IO
+[INFO] 00:36:49:988 Kernel/(10805:10814): ## (4) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:49:988 Kernel/(10805:10814): ## (4) - Bloqueado por IO: DISCO
+[INFO] 00:36:49:988 Kernel/(10805:10814): ## (4) - Nueva rafaga estimada: 5054
+[INFO] 00:36:49:988 Kernel/(10805:10814): ## (4) - Libero cpu id: 1
+[INFO] 00:36:49:988 Kernel/(10805:10822): ## (28) - Solicitó syscall: IO
+[INFO] 00:36:49:988 Kernel/(10805:10822): ## (28) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:49:989 Kernel/(10805:10822): ## (28) - Bloqueado por IO: DISCO
+[INFO] 00:36:49:989 Kernel/(10805:10822): ## (28) - Nueva rafaga estimada: 1567
+[INFO] 00:36:49:989 Kernel/(10805:10822): ## (28) - Libero cpu id: 4
+[INFO] 00:36:49:989 Kernel/(10805:10809): ## (0) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:49:990 Kernel/(10805:10809): ## (30) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:50:005 Kernel/(10805:10818): ## (29) - Solicitó syscall: IO
+[INFO] 00:36:50:005 Kernel/(10805:10818): ## (29) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:50:006 Kernel/(10805:10818): ## (29) - Bloqueado por IO: DISCO
+[INFO] 00:36:50:006 Kernel/(10805:10818): ## (29) - Nueva rafaga estimada: 1525
+[INFO] 00:36:50:006 Kernel/(10805:10809): ## (31) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:36:50:006 Kernel/(10805:10818): ## (29) - Libero cpu id: 2
+[INFO] 00:36:50:290 Kernel/(10805:10810): ## (44) - Proceso inicializado con exito en memoria
+[INFO] 00:36:50:290 Kernel/(10805:10810): ## (44) - Pasa del estado NEW al estado READY
+[INFO] 00:36:50:290 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:51:265 Kernel/(10805:10834): ## (20) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:51:265 Kernel/(10805:10834): ## (20) - IO realizada con exito en: DISCO
+[INFO] 00:36:51:519 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:51:519 Kernel/(10805:10814): ## (49) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:51:797 Kernel/(10805:10810): ## (45) - Proceso inicializado con exito en memoria
+[INFO] 00:36:51:798 Kernel/(10805:10810): ## (45) - Pasa del estado NEW al estado READY
+[INFO] 00:36:51:798 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:52:026 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:52:027 Kernel/(10805:10814): ## (50) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:52:536 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:52:537 Kernel/(10805:10814): ## (51) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:53:041 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:53:041 Kernel/(10805:10814): ## (52) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:53:303 Kernel/(10805:10810): ## (46) - Proceso inicializado con exito en memoria
+[INFO] 00:36:53:303 Kernel/(10805:10810): ## (46) - Pasa del estado NEW al estado READY
+[INFO] 00:36:53:303 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:36:53:544 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:53:545 Kernel/(10805:10814): ## (53) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:54:048 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:54:049 Kernel/(10805:10814): ## (54) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:54:268 Kernel/(10805:10834): ## (21) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:54:268 Kernel/(10805:10834): ## (21) - IO realizada con exito en: DISCO
+[INFO] 00:36:54:555 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:54:556 Kernel/(10805:10814): ## (55) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:54:812 Kernel/(10805:10810): ## (47) - Lugar insuficiente en memoria, reencolando proceso
+[INFO] 00:36:55:058 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:55:058 Kernel/(10805:10814): ## (56) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:55:562 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:55:562 Kernel/(10805:10814): ## (57) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:55:782 Kernel/(10805:10830): ## (22) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:55:787 Kernel/(10805:10830): ## (22) - IO realizada con exito en: DISCO
+[INFO] 00:36:56:066 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:56:066 Kernel/(10805:10814): ## (58) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:56:571 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:56:572 Kernel/(10805:10814): ## (59) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:57:076 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:57:076 Kernel/(10805:10814): ## (60) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:57:580 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:57:580 Kernel/(10805:10814): ## (61) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:58:087 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:58:088 Kernel/(10805:10814): ## (62) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:58:592 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:58:593 Kernel/(10805:10814): ## (63) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:58:794 Kernel/(10805:10830): ## (5) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:36:58:794 Kernel/(10805:10830): ## (5) - IO realizada con exito en: DISCO
+[INFO] 00:36:59:097 Kernel/(10805:10814): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:36:59:097 Kernel/(10805:10814): ## (64) - Se crea el proceso - Estado: NEW
+[INFO] 00:36:59:599 Kernel/(10805:10814): ## (0) - Solicitó syscall: IO
+[INFO] 00:36:59:599 Kernel/(10805:10814): ## (0) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:36:59:600 Kernel/(10805:10814): ## (0) - Bloqueado por IO: DISCO
+[INFO] 00:36:59:600 Kernel/(10805:10814): ## (0) - Nueva rafaga estimada: 9610
+[INFO] 00:36:59:600 Kernel/(10805:10814): ## (0) - Libero cpu id: 1
+[INFO] 00:36:59:600 Kernel/(10805:10809): ## (32) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:01:798 Kernel/(10805:10830): ## (3) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:37:01:798 Kernel/(10805:10830): ## (3) - IO realizada con exito en: DISCO
+[INFO] 00:37:04:274 Kernel/(10805:10834): ## (23) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:37:04:275 Kernel/(10805:10834): ## (23) - IO realizada con exito en: DISCO
+[INFO] 00:37:06:856 Kernel/(10805:10826): ## (26) - Libero cpu id: 3
+[INFO] 00:37:06:856 Kernel/(10805:10809): ## (33) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:06:856 Kernel/(10805:10826): ## (26) - Solicitó syscall: EXIT
+[INFO] 00:37:06:856 Kernel/(10805:10826): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:08:365 Kernel/(10805:10826): ## (26) - Proceso finalizado con exito en memoria
+[INFO] 00:37:08:366 Kernel/(10805:10826): ## (26) - Pasa del estado EXECUTE al estado FINISH
+[INFO] 00:37:08:366 Kernel/(10805:10826): -----------------------------Metricas proceso (26)-----------------------------
+[INFO] 00:37:08:366 Kernel/(10805:10826): ## (26) - Tiempo total en EXECUTE: 43442
+[INFO] 00:37:08:366 Kernel/(10805:10826): ## (26) - Tiempo total en NEW: 24643
+[INFO] 00:37:08:366 Kernel/(10805:10826): ## (26) - Tiempo total en READY: 22793
+[INFO] 00:37:08:367 Kernel/(10805:10826): ## (26) - Tiempo de espera promedio: 22793
+[INFO] 00:37:08:367 Kernel/(10805:10826): ## (26) - Tiempo total en BLOCKED: 0
+[INFO] 00:37:08:367 Kernel/(10805:10826): ## (26) - Tiempo total en SUSPENDIDO-READY: 0
+[INFO] 00:37:08:367 Kernel/(10805:10826): ## (26) - Tiempo total en SUSPENDIDO-BLOCKED: 0
+[INFO] 00:37:08:367 Kernel/(10805:10826): ## (26) - Tiempo total en SUSPENDIDO: 0
+[INFO] 00:37:08:367 Kernel/(10805:10826): ## (26) - Contador READY: 1
+[INFO] 00:37:08:367 Kernel/(10805:10826): ## (26) - Contador BLOCKED: 0
+[INFO] 00:37:08:367 Kernel/(10805:10826): ## (26) - Contador SUSP_READY: 0
+[INFO] 00:37:08:367 Kernel/(10805:10826): ## (26) - Contador SUSP_BLOCKED: 0
+[INFO] 00:37:08:367 Kernel/(10805:10826): ## (26) - Contador EXECUTE: 1
+[INFO] 00:37:08:368 Kernel/(10805:10826): -------------------------------------------------------------------------------
+[INFO] 00:37:08:368 Kernel/(10805:10814): ## (32) - Solicitó syscall: IO
+[INFO] 00:37:08:368 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:08:368 Kernel/(10805:10814): ## (32) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:08:369 Kernel/(10805:10814): ## (32) - Bloqueado por IO: DISCO
+[INFO] 00:37:08:369 Kernel/(10805:10814): ## (32) - Nueva rafaga estimada: 8768
+[INFO] 00:37:08:369 Kernel/(10805:10814): ## (32) - Libero cpu id: 1
+[INFO] 00:37:08:370 Kernel/(10805:10809): ## (34) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:09:874 Kernel/(10805:10810): ## (47) - Proceso inicializado con exito en memoria
+[INFO] 00:37:09:874 Kernel/(10805:10810): ## (47) - Pasa del estado NEW al estado READY
+[INFO] 00:37:09:874 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:10:780 Kernel/(10805:10826): ## (33) - Solicitó syscall: IO
+[INFO] 00:37:10:780 Kernel/(10805:10826): ## (33) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:10:782 Kernel/(10805:10826): ## (33) - Bloqueado por IO: DISCO
+[INFO] 00:37:10:782 Kernel/(10805:10826): ## (33) - Nueva rafaga estimada: 3925
+[INFO] 00:37:10:782 Kernel/(10805:10826): ## (33) - Libero cpu id: 3
+[INFO] 00:37:10:782 Kernel/(10805:10809): ## (17) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:11:378 Kernel/(10805:10810): ## (48) - Lugar insuficiente en memoria, reencolando proceso
+[INFO] 00:37:11:403 Kernel/(10805:10814): ## (34) - Solicitó syscall: IO
+[INFO] 00:37:11:404 Kernel/(10805:10814): ## (34) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:11:404 Kernel/(10805:10814): ## (34) - Bloqueado por IO: DISCO
+[INFO] 00:37:11:404 Kernel/(10805:10814): ## (34) - Nueva rafaga estimada: 3034
+[INFO] 00:37:11:404 Kernel/(10805:10814): ## (34) - Libero cpu id: 1
+[INFO] 00:37:11:404 Kernel/(10805:10809): ## (35) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:11:801 Kernel/(10805:10830): ## (24) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:37:11:801 Kernel/(10805:10830): ## (24) - IO realizada con exito en: DISCO
+[INFO] 00:37:14:279 Kernel/(10805:10834): ## (25) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:37:14:279 Kernel/(10805:10834): ## (25) - IO realizada con exito en: DISCO
+[INFO] 00:37:14:482 Kernel/(10805:10826): ## (17) - Solicitó syscall: IO
+[INFO] 00:37:14:483 Kernel/(10805:10826): ## (17) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:14:483 Kernel/(10805:10826): ## (17) - Bloqueado por IO: DISCO
+[INFO] 00:37:14:483 Kernel/(10805:10826): ## (17) - Nueva rafaga estimada: 3701
+[INFO] 00:37:14:483 Kernel/(10805:10826): ## (17) - Libero cpu id: 3
+[INFO] 00:37:14:483 Kernel/(10805:10809): ## (36) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:14:960 Kernel/(10805:10814): ## (35) - Solicitó syscall: IO
+[INFO] 00:37:14:960 Kernel/(10805:10814): ## (35) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:14:960 Kernel/(10805:10814): ## (35) - Bloqueado por IO: DISCO
+[INFO] 00:37:14:961 Kernel/(10805:10814): ## (35) - Nueva rafaga estimada: 3556
+[INFO] 00:37:14:961 Kernel/(10805:10814): ## (35) - Libero cpu id: 1
+[INFO] 00:37:14:961 Kernel/(10805:10809): ## (1) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:16:474 Kernel/(10805:10814): ## (1) - Libero cpu id: 1
+[INFO] 00:37:16:475 Kernel/(10805:10814): ## (1) - Solicitó syscall: EXIT
+[INFO] 00:37:16:475 Kernel/(10805:10809): ## (18) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:16:476 Kernel/(10805:10814): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:17:290 Kernel/(10805:10834): ## (4) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:37:17:290 Kernel/(10805:10834): ## (4) - IO realizada con exito en: DISCO
+[INFO] 00:37:17:981 Kernel/(10805:10814): ## (1) - Proceso finalizado con exito en memoria
+[INFO] 00:37:17:982 Kernel/(10805:10814): ## (1) - Pasa del estado EXECUTE al estado FINISH
+[INFO] 00:37:17:982 Kernel/(10805:10814): -----------------------------Metricas proceso (1)-----------------------------
+[INFO] 00:37:17:982 Kernel/(10805:10814): ## (1) - Tiempo total en EXECUTE: 18010
+[INFO] 00:37:17:982 Kernel/(10805:10814): ## (1) - Tiempo total en NEW: 1512
+[INFO] 00:37:17:982 Kernel/(10805:10814): ## (1) - Tiempo total en READY: 59652
+[INFO] 00:37:17:982 Kernel/(10805:10814): ## (1) - Tiempo de espera promedio: 11930
+[INFO] 00:37:17:982 Kernel/(10805:10814): ## (1) - Tiempo total en BLOCKED: 16522
+[INFO] 00:37:17:982 Kernel/(10805:10814): ## (1) - Tiempo total en SUSPENDIDO-READY: 0
+[INFO] 00:37:17:982 Kernel/(10805:10814): ## (1) - Tiempo total en SUSPENDIDO-BLOCKED: 0
+[INFO] 00:37:17:983 Kernel/(10805:10814): ## (1) - Tiempo total en SUSPENDIDO: 0
+[INFO] 00:37:17:983 Kernel/(10805:10814): ## (1) - Contador READY: 5
+[INFO] 00:37:17:983 Kernel/(10805:10814): ## (1) - Contador BLOCKED: 4
+[INFO] 00:37:17:983 Kernel/(10805:10814): ## (1) - Contador SUSP_READY: 0
+[INFO] 00:37:17:983 Kernel/(10805:10814): ## (1) - Contador SUSP_BLOCKED: 0
+[INFO] 00:37:17:983 Kernel/(10805:10814): ## (1) - Contador EXECUTE: 5
+[INFO] 00:37:17:983 Kernel/(10805:10814): -------------------------------------------------------------------------------
+[INFO] 00:37:17:983 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:18:262 Kernel/(10805:10826): ## (36) - Solicitó syscall: IO
+[INFO] 00:37:18:262 Kernel/(10805:10826): ## (36) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:18:262 Kernel/(10805:10826): ## (36) - Bloqueado por IO: DISCO
+[INFO] 00:37:18:262 Kernel/(10805:10826): ## (36) - Nueva rafaga estimada: 3779
+[INFO] 00:37:18:263 Kernel/(10805:10826): ## (36) - Libero cpu id: 3
+[INFO] 00:37:18:263 Kernel/(10805:10809): ## (37) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:19:496 Kernel/(10805:10810): ## (48) - Proceso inicializado con exito en memoria
+[INFO] 00:37:19:496 Kernel/(10805:10810): ## (48) - Pasa del estado NEW al estado READY
+[INFO] 00:37:19:497 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:19:798 Kernel/(10805:10822): ## (30) - Solicitó syscall: IO
+[INFO] 00:37:19:798 Kernel/(10805:10822): ## (30) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:19:799 Kernel/(10805:10822): ## (30) - Bloqueado por IO: DISCO
+[INFO] 00:37:19:799 Kernel/(10805:10822): ## (30) - Nueva rafaga estimada: 29808
+[INFO] 00:37:19:799 Kernel/(10805:10822): ## (30) - Libero cpu id: 4
+[INFO] 00:37:19:799 Kernel/(10805:10809): ## (38) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:20:009 Kernel/(10805:10814): ## (18) - Solicitó syscall: IO
+[INFO] 00:37:20:010 Kernel/(10805:10814): ## (18) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:20:010 Kernel/(10805:10814): ## (18) - Bloqueado por IO: DISCO
+[INFO] 00:37:20:011 Kernel/(10805:10814): ## (18) - Nueva rafaga estimada: 3535
+[INFO] 00:37:20:011 Kernel/(10805:10814): ## (18) - Libero cpu id: 1
+[INFO] 00:37:20:011 Kernel/(10805:10809): ## (39) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:20:514 Kernel/(10805:10826): ## (37) - Solicitó syscall: IO
+[INFO] 00:37:20:515 Kernel/(10805:10826): ## (37) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:20:515 Kernel/(10805:10826): ## (37) - Bloqueado por IO: DISCO
+[INFO] 00:37:20:515 Kernel/(10805:10826): ## (37) - Nueva rafaga estimada: 2252
+[INFO] 00:37:20:515 Kernel/(10805:10826): ## (37) - Libero cpu id: 3
+[INFO] 00:37:20:515 Kernel/(10805:10809): ## (2) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:20:810 Kernel/(10805:10822): ## (38) - Solicitó syscall: IO
+[INFO] 00:37:20:810 Kernel/(10805:10822): ## (38) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:20:811 Kernel/(10805:10822): ## (38) - Bloqueado por IO: DISCO
+[INFO] 00:37:20:812 Kernel/(10805:10822): ## (38) - Nueva rafaga estimada: 1012
+[INFO] 00:37:20:812 Kernel/(10805:10822): ## (38) - Libero cpu id: 4
+[INFO] 00:37:20:813 Kernel/(10805:10809): ## (40) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:21:003 Kernel/(10805:10810): ## (49) - Lugar insuficiente en memoria, reencolando proceso
+[INFO] 00:37:21:518 Kernel/(10805:10814): ## (39) - Solicitó syscall: IO
+[INFO] 00:37:21:518 Kernel/(10805:10814): ## (39) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:21:519 Kernel/(10805:10814): ## (39) - Bloqueado por IO: DISCO
+[INFO] 00:37:21:519 Kernel/(10805:10814): ## (39) - Nueva rafaga estimada: 1508
+[INFO] 00:37:21:519 Kernel/(10805:10814): ## (39) - Libero cpu id: 1
+[INFO] 00:37:21:520 Kernel/(10805:10809): ## (41) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:21:812 Kernel/(10805:10830): ## (27) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:37:21:812 Kernel/(10805:10830): ## (27) - IO realizada con exito en: DISCO
+[INFO] 00:37:21:822 Kernel/(10805:10822): ## (40) - Solicitó syscall: IO
+[INFO] 00:37:21:822 Kernel/(10805:10822): ## (40) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:21:822 Kernel/(10805:10822): ## (40) - Bloqueado por IO: DISCO
+[INFO] 00:37:21:822 Kernel/(10805:10822): ## (40) - Nueva rafaga estimada: 1009
+[INFO] 00:37:21:822 Kernel/(10805:10822): ## (40) - Libero cpu id: 4
+[INFO] 00:37:21:822 Kernel/(10805:10809): ## (19) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:22:133 Kernel/(10805:10826): ## (2) - Libero cpu id: 3
+[INFO] 00:37:22:133 Kernel/(10805:10826): ## (2) - Solicitó syscall: EXIT
+[INFO] 00:37:22:133 Kernel/(10805:10809): ## (42) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:22:133 Kernel/(10805:10826): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:23:641 Kernel/(10805:10826): ## (2) - Proceso finalizado con exito en memoria
+[INFO] 00:37:23:641 Kernel/(10805:10826): ## (2) - Pasa del estado EXECUTE al estado FINISH
+[INFO] 00:37:23:641 Kernel/(10805:10826): -----------------------------Metricas proceso (2)-----------------------------
+[INFO] 00:37:23:641 Kernel/(10805:10826): ## (2) - Tiempo total en EXECUTE: 18119
+[INFO] 00:37:23:641 Kernel/(10805:10826): ## (2) - Tiempo total en NEW: 2527
+[INFO] 00:37:23:641 Kernel/(10805:10826): ## (2) - Tiempo total en READY: 62834
+[INFO] 00:37:23:641 Kernel/(10805:10826): ## (2) - Tiempo de espera promedio: 12566
+[INFO] 00:37:23:641 Kernel/(10805:10826): ## (2) - Tiempo total en BLOCKED: 17475
+[INFO] 00:37:23:641 Kernel/(10805:10826): ## (2) - Tiempo total en SUSPENDIDO-READY: 0
+[INFO] 00:37:23:641 Kernel/(10805:10826): ## (2) - Tiempo total en SUSPENDIDO-BLOCKED: 0
+[INFO] 00:37:23:642 Kernel/(10805:10826): ## (2) - Tiempo total en SUSPENDIDO: 0
+[INFO] 00:37:23:642 Kernel/(10805:10826): ## (2) - Contador READY: 5
+[INFO] 00:37:23:642 Kernel/(10805:10826): ## (2) - Contador BLOCKED: 4
+[INFO] 00:37:23:642 Kernel/(10805:10826): ## (2) - Contador SUSP_READY: 0
+[INFO] 00:37:23:642 Kernel/(10805:10826): ## (2) - Contador SUSP_BLOCKED: 0
+[INFO] 00:37:23:642 Kernel/(10805:10826): ## (2) - Contador EXECUTE: 5
+[INFO] 00:37:23:642 Kernel/(10805:10826): -------------------------------------------------------------------------------
+[INFO] 00:37:23:643 Kernel/(10805:10814): ## (41) - Solicitó syscall: IO
+[INFO] 00:37:23:643 Kernel/(10805:10814): ## (41) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:23:643 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:23:643 Kernel/(10805:10814): ## (41) - Bloqueado por IO: DISCO
+[INFO] 00:37:23:643 Kernel/(10805:10814): ## (41) - Nueva rafaga estimada: 2123
+[INFO] 00:37:23:643 Kernel/(10805:10814): ## (41) - Libero cpu id: 1
+[INFO] 00:37:23:644 Kernel/(10805:10809): ## (16) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:23:908 Kernel/(10805:10818): ## (31) - Solicitó syscall: IO
+[INFO] 00:37:23:909 Kernel/(10805:10818): ## (31) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:23:909 Kernel/(10805:10818): ## (31) - Bloqueado por IO: DISCO
+[INFO] 00:37:23:909 Kernel/(10805:10818): ## (31) - Nueva rafaga estimada: 33903
+[INFO] 00:37:23:910 Kernel/(10805:10809): ## (43) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:23:910 Kernel/(10805:10818): ## (31) - Libero cpu id: 2
+[INFO] 00:37:24:148 Kernel/(10805:10814): ## (16) - Solicitó syscall: DUMP-MEMORY
+[INFO] 00:37:24:148 Kernel/(10805:10814): ## (16) - Bloqueado por DUMP-MEMORY
+[INFO] 00:37:24:148 Kernel/(10805:10814): ## (16) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:24:148 Kernel/(10805:10814): ## (16) - Nueva rafaga estimada: 504
+[INFO] 00:37:24:149 Kernel/(10805:10814): ## (16) - Libero cpu id: 1
+[INFO] 00:37:24:149 Kernel/(10805:10814): Conexión a Memoria establecida en fd 23
+[INFO] 00:37:24:149 Kernel/(10805:10809): ## (44) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:25:149 Kernel/(10805:10810): ## (49) - Proceso inicializado con exito en memoria
+[INFO] 00:37:25:151 Kernel/(10805:10810): ## (49) - Pasa del estado NEW al estado READY
+[INFO] 00:37:25:151 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:25:670 Kernel/(10805:10814): ## (16) - DUMP realizado con exito en memoria
+[INFO] 00:37:25:671 Kernel/(10805:10814): ## (16) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:37:25:671 Kernel/(10805:10814): ## (44) - Solicitó syscall: IO
+[INFO] 00:37:25:671 Kernel/(10805:10814): ## (44) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:25:671 Kernel/(10805:10814): ## (44) - Bloqueado por IO: DISCO
+[INFO] 00:37:25:671 Kernel/(10805:10814): ## (44) - Nueva rafaga estimada: 1522
+[INFO] 00:37:25:671 Kernel/(10805:10814): ## (44) - Libero cpu id: 1
+[INFO] 00:37:25:672 Kernel/(10805:10809): ## (20) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:25:672 Kernel/(10805:10818): ## (43) - Solicitó syscall: IO
+[INFO] 00:37:25:672 Kernel/(10805:10818): ## (43) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:25:672 Kernel/(10805:10818): ## (43) - Bloqueado por IO: DISCO
+[INFO] 00:37:25:672 Kernel/(10805:10818): ## (43) - Nueva rafaga estimada: 1762
+[INFO] 00:37:25:672 Kernel/(10805:10818): ## (43) - Libero cpu id: 2
+[INFO] 00:37:25:673 Kernel/(10805:10822): ## (19) - Solicitó syscall: IO
+[INFO] 00:37:25:673 Kernel/(10805:10822): ## (19) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:25:673 Kernel/(10805:10809): ## (45) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:25:673 Kernel/(10805:10822): ## (19) - Bloqueado por IO: DISCO
+[INFO] 00:37:25:673 Kernel/(10805:10822): ## (19) - Nueva rafaga estimada: 3850
+[INFO] 00:37:25:673 Kernel/(10805:10822): ## (19) - Libero cpu id: 4
+[INFO] 00:37:25:674 Kernel/(10805:10809): ## (46) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:26:658 Kernel/(10805:10810): ## (50) - Lugar insuficiente en memoria, reencolando proceso
+[INFO] 00:37:26:933 Kernel/(10805:10818): ## (45) - Solicitó syscall: IO
+[INFO] 00:37:26:933 Kernel/(10805:10818): ## (45) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:26:934 Kernel/(10805:10818): ## (45) - Bloqueado por IO: DISCO
+[INFO] 00:37:26:934 Kernel/(10805:10818): ## (45) - Nueva rafaga estimada: 1261
+[INFO] 00:37:26:934 Kernel/(10805:10818): ## (45) - Libero cpu id: 2
+[INFO] 00:37:26:934 Kernel/(10805:10809): ## (21) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:27:296 Kernel/(10805:10834): ## (28) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:37:27:297 Kernel/(10805:10834): ## (28) - IO realizada con exito en: DISCO
+[INFO] 00:37:27:400 Kernel/(10805:10834): ## (0) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:37:27:400 Kernel/(10805:10834): ## (0) - IO realizada con exito en: DISCO
+[INFO] 00:37:29:459 Kernel/(10805:10818): ## (21) - Solicitó syscall: IO
+[INFO] 00:37:29:459 Kernel/(10805:10818): ## (21) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:29:459 Kernel/(10805:10818): ## (21) - Bloqueado por IO: DISCO
+[INFO] 00:37:29:459 Kernel/(10805:10818): ## (21) - Nueva rafaga estimada: 2525
+[INFO] 00:37:29:459 Kernel/(10805:10818): ## (21) - Libero cpu id: 2
+[INFO] 00:37:29:460 Kernel/(10805:10809): ## (22) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:29:701 Kernel/(10805:10814): ## (20) - Solicitó syscall: IO
+[INFO] 00:37:29:701 Kernel/(10805:10814): ## (20) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:29:702 Kernel/(10805:10814): ## (20) - Bloqueado por IO: DISCO
+[INFO] 00:37:29:702 Kernel/(10805:10814): ## (20) - Nueva rafaga estimada: 4029
+[INFO] 00:37:29:702 Kernel/(10805:10814): ## (20) - Libero cpu id: 1
+[INFO] 00:37:29:702 Kernel/(10805:10809): ## (5) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:31:814 Kernel/(10805:10830): ## (29) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:37:31:814 Kernel/(10805:10830): ## (29) - IO realizada con exito en: DISCO
+[INFO] 00:37:32:238 Kernel/(10805:10814): ## (5) - Solicitó syscall: IO
+[INFO] 00:37:32:238 Kernel/(10805:10814): ## (5) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:32:238 Kernel/(10805:10814): ## (5) - Bloqueado por IO: DISCO
+[INFO] 00:37:32:238 Kernel/(10805:10814): ## (5) - Nueva rafaga estimada: 2536
+[INFO] 00:37:32:239 Kernel/(10805:10814): ## (5) - Libero cpu id: 1
+[INFO] 00:37:32:239 Kernel/(10805:10809): ## (3) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:32:991 Kernel/(10805:10818): ## (22) - Libero cpu id: 2
+[INFO] 00:37:32:991 Kernel/(10805:10818): ## (22) - Solicitó syscall: EXIT
+[INFO] 00:37:32:991 Kernel/(10805:10818): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:32:991 Kernel/(10805:10809): ## (23) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:34:495 Kernel/(10805:10818): ## (22) - Proceso finalizado con exito en memoria
+[INFO] 00:37:34:495 Kernel/(10805:10818): ## (22) - Pasa del estado EXECUTE al estado FINISH
+[INFO] 00:37:34:495 Kernel/(10805:10818): -----------------------------Metricas proceso (22)-----------------------------
+[INFO] 00:37:34:495 Kernel/(10805:10818): ## (22) - Tiempo total en EXECUTE: 10070
+[INFO] 00:37:34:495 Kernel/(10805:10818): ## (22) - Tiempo total en NEW: 20632
+[INFO] 00:37:34:495 Kernel/(10805:10818): ## (22) - Tiempo total en READY: 56483
+[INFO] 00:37:34:495 Kernel/(10805:10818): ## (22) - Tiempo de espera promedio: 28241
+[INFO] 00:37:34:495 Kernel/(10805:10818): ## (22) - Tiempo total en BLOCKED: 14400
+[INFO] 00:37:34:496 Kernel/(10805:10818): ## (22) - Tiempo total en SUSPENDIDO-READY: 0
+[INFO] 00:37:34:496 Kernel/(10805:10818): ## (22) - Tiempo total en SUSPENDIDO-BLOCKED: 0
+[INFO] 00:37:34:496 Kernel/(10805:10818): ## (22) - Tiempo total en SUSPENDIDO: 0
+[INFO] 00:37:34:496 Kernel/(10805:10818): ## (22) - Contador READY: 2
+[INFO] 00:37:34:496 Kernel/(10805:10818): ## (22) - Contador BLOCKED: 1
+[INFO] 00:37:34:496 Kernel/(10805:10818): ## (22) - Contador SUSP_READY: 0
+[INFO] 00:37:34:496 Kernel/(10805:10818): ## (22) - Contador SUSP_BLOCKED: 0
+[INFO] 00:37:34:496 Kernel/(10805:10818): ## (22) - Contador EXECUTE: 2
+[INFO] 00:37:34:496 Kernel/(10805:10818): -------------------------------------------------------------------------------
+[INFO] 00:37:34:496 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:34:816 Kernel/(10805:10830): ## (33) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:37:34:816 Kernel/(10805:10830): ## (33) - IO realizada con exito en: DISCO
+[INFO] 00:37:36:000 Kernel/(10805:10810): ## (50) - Proceso inicializado con exito en memoria
+[INFO] 00:37:36:000 Kernel/(10805:10810): ## (50) - Pasa del estado NEW al estado READY
+[INFO] 00:37:36:000 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:36:276 Kernel/(10805:10814): ## (3) - Solicitó syscall: IO
+[INFO] 00:37:36:276 Kernel/(10805:10814): ## (3) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:36:277 Kernel/(10805:10814): ## (3) - Bloqueado por IO: DISCO
+[INFO] 00:37:36:277 Kernel/(10805:10814): ## (3) - Nueva rafaga estimada: 4038
+[INFO] 00:37:36:277 Kernel/(10805:10814): ## (3) - Libero cpu id: 1
+[INFO] 00:37:36:277 Kernel/(10805:10809): ## (47) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:36:515 Kernel/(10805:10818): ## (23) - Libero cpu id: 2
+[INFO] 00:37:36:515 Kernel/(10805:10818): ## (23) - Solicitó syscall: EXIT
+[INFO] 00:37:36:515 Kernel/(10805:10809): ## (24) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:36:515 Kernel/(10805:10818): Conexión a Memoria establecida en fd 23
+[INFO] 00:37:37:505 Kernel/(10805:10810): ## (51) - Lugar insuficiente en memoria, reencolando proceso
+[INFO] 00:37:37:821 Kernel/(10805:10830): ## (34) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:37:37:822 Kernel/(10805:10830): ## (34) - IO realizada con exito en: DISCO
+[INFO] 00:37:38:026 Kernel/(10805:10818): ## (23) - Proceso finalizado con exito en memoria
+[INFO] 00:37:38:027 Kernel/(10805:10818): ## (23) - Pasa del estado EXECUTE al estado FINISH
+[INFO] 00:37:38:027 Kernel/(10805:10818): -----------------------------Metricas proceso (23)-----------------------------
+[INFO] 00:37:38:027 Kernel/(10805:10818): ## (23) - Tiempo total en EXECUTE: 9592
+[INFO] 00:37:38:028 Kernel/(10805:10818): ## (23) - Tiempo total en NEW: 21637
+[INFO] 00:37:38:029 Kernel/(10805:10818): ## (23) - Tiempo total en READY: 51521
+[INFO] 00:37:38:030 Kernel/(10805:10818): ## (23) - Tiempo de espera promedio: 25760
+[INFO] 00:37:38:030 Kernel/(10805:10818): ## (23) - Tiempo total en BLOCKED: 21858
+[INFO] 00:37:38:030 Kernel/(10805:10818): ## (23) - Tiempo total en SUSPENDIDO-READY: 0
+[INFO] 00:37:38:030 Kernel/(10805:10818): ## (23) - Tiempo total en SUSPENDIDO-BLOCKED: 0
+[INFO] 00:37:38:030 Kernel/(10805:10818): ## (23) - Tiempo total en SUSPENDIDO: 0
+[INFO] 00:37:38:030 Kernel/(10805:10818): ## (23) - Contador READY: 2
+[INFO] 00:37:38:030 Kernel/(10805:10818): ## (23) - Contador BLOCKED: 1
+[INFO] 00:37:38:030 Kernel/(10805:10818): ## (23) - Contador SUSP_READY: 0
+[INFO] 00:37:38:030 Kernel/(10805:10818): ## (23) - Contador SUSP_BLOCKED: 0
+[INFO] 00:37:38:030 Kernel/(10805:10818): ## (23) - Contador EXECUTE: 2
+[INFO] 00:37:38:030 Kernel/(10805:10818): -------------------------------------------------------------------------------
+[INFO] 00:37:38:031 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:39:539 Kernel/(10805:10810): ## (51) - Proceso inicializado con exito en memoria
+[INFO] 00:37:39:539 Kernel/(10805:10810): ## (51) - Pasa del estado NEW al estado READY
+[INFO] 00:37:39:539 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:40:048 Kernel/(10805:10818): ## (24) - Libero cpu id: 2
+[INFO] 00:37:40:049 Kernel/(10805:10809): ## (25) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:40:049 Kernel/(10805:10818): ## (24) - Solicitó syscall: EXIT
+[INFO] 00:37:40:050 Kernel/(10805:10818): Conexión a Memoria establecida en fd 23
+[INFO] 00:37:40:826 Kernel/(10805:10830): ## (17) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:37:40:826 Kernel/(10805:10830): ## (17) - IO realizada con exito en: DISCO
+[INFO] 00:37:41:044 Kernel/(10805:10810): ## (52) - Lugar insuficiente en memoria, reencolando proceso
+[INFO] 00:37:41:556 Kernel/(10805:10818): ## (24) - Proceso finalizado con exito en memoria
+[INFO] 00:37:41:556 Kernel/(10805:10818): ## (24) - Pasa del estado EXECUTE al estado FINISH
+[INFO] 00:37:41:556 Kernel/(10805:10818): -----------------------------Metricas proceso (24)-----------------------------
+[INFO] 00:37:41:557 Kernel/(10805:10818): ## (24) - Tiempo total en EXECUTE: 10095
+[INFO] 00:37:41:557 Kernel/(10805:10818): ## (24) - Tiempo total en NEW: 22638
+[INFO] 00:37:41:557 Kernel/(10805:10818): ## (24) - Tiempo total en READY: 48049
+[INFO] 00:37:41:557 Kernel/(10805:10818): ## (24) - Tiempo de espera promedio: 24024
+[INFO] 00:37:41:557 Kernel/(10805:10818): ## (24) - Tiempo total en BLOCKED: 26862
+[INFO] 00:37:41:557 Kernel/(10805:10818): ## (24) - Tiempo total en SUSPENDIDO-READY: 0
+[INFO] 00:37:41:557 Kernel/(10805:10818): ## (24) - Tiempo total en SUSPENDIDO-BLOCKED: 0
+[INFO] 00:37:41:558 Kernel/(10805:10818): ## (24) - Tiempo total en SUSPENDIDO: 0
+[INFO] 00:37:41:558 Kernel/(10805:10818): ## (24) - Contador READY: 2
+[INFO] 00:37:41:558 Kernel/(10805:10818): ## (24) - Contador BLOCKED: 1
+[INFO] 00:37:41:558 Kernel/(10805:10818): ## (24) - Contador SUSP_READY: 0
+[INFO] 00:37:41:558 Kernel/(10805:10818): ## (24) - Contador SUSP_BLOCKED: 0
+[INFO] 00:37:41:559 Kernel/(10805:10818): ## (24) - Contador EXECUTE: 2
+[INFO] 00:37:41:559 Kernel/(10805:10818): -------------------------------------------------------------------------------
+[INFO] 00:37:41:559 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:42:982 Kernel/(10805:10826): ## (42) - Libero cpu id: 3
+[INFO] 00:37:42:982 Kernel/(10805:10826): ## (42) - Solicitó syscall: EXIT
+[INFO] 00:37:42:982 Kernel/(10805:10826): Conexión a Memoria establecida en fd 23
+[INFO] 00:37:42:982 Kernel/(10805:10809): ## (4) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:43:066 Kernel/(10805:10810): ## (52) - Proceso inicializado con exito en memoria
+[INFO] 00:37:43:066 Kernel/(10805:10810): ## (52) - Pasa del estado NEW al estado READY
+[INFO] 00:37:43:067 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:43:831 Kernel/(10805:10830): ## (35) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:37:43:832 Kernel/(10805:10830): ## (35) - IO realizada con exito en: DISCO
+[INFO] 00:37:44:505 Kernel/(10805:10826): ## (42) - Proceso finalizado con exito en memoria
+[INFO] 00:37:44:505 Kernel/(10805:10826): ## (42) - Pasa del estado EXECUTE al estado FINISH
+[INFO] 00:37:44:505 Kernel/(10805:10826): -----------------------------Metricas proceso (42)-----------------------------
+[INFO] 00:37:44:505 Kernel/(10805:10826): ## (42) - Tiempo total en EXECUTE: 43221
+[INFO] 00:37:44:505 Kernel/(10805:10826): ## (42) - Tiempo total en NEW: 22105
+[INFO] 00:37:44:505 Kernel/(10805:10826): ## (42) - Tiempo total en READY: 34863
+[INFO] 00:37:44:505 Kernel/(10805:10826): ## (42) - Tiempo de espera promedio: 34863
+[INFO] 00:37:44:505 Kernel/(10805:10826): ## (42) - Tiempo total en BLOCKED: 0
+[INFO] 00:37:44:505 Kernel/(10805:10826): ## (42) - Tiempo total en SUSPENDIDO-READY: 0
+[INFO] 00:37:44:505 Kernel/(10805:10826): ## (42) - Tiempo total en SUSPENDIDO-BLOCKED: 0
+[INFO] 00:37:44:505 Kernel/(10805:10826): ## (42) - Tiempo total en SUSPENDIDO: 0
+[INFO] 00:37:44:505 Kernel/(10805:10826): ## (42) - Contador READY: 1
+[INFO] 00:37:44:505 Kernel/(10805:10826): ## (42) - Contador BLOCKED: 0
+[INFO] 00:37:44:505 Kernel/(10805:10826): ## (42) - Contador SUSP_READY: 0
+[INFO] 00:37:44:505 Kernel/(10805:10826): ## (42) - Contador SUSP_BLOCKED: 0
+[INFO] 00:37:44:505 Kernel/(10805:10826): ## (42) - Contador EXECUTE: 1
+[INFO] 00:37:44:505 Kernel/(10805:10826): -------------------------------------------------------------------------------
+[INFO] 00:37:44:505 Kernel/(10805:10818): ## (25) - Libero cpu id: 2
+[INFO] 00:37:44:505 Kernel/(10805:10818): ## (25) - Solicitó syscall: EXIT
+[INFO] 00:37:44:505 Kernel/(10805:10818): Conexión a Memoria establecida en fd 23
+[INFO] 00:37:44:505 Kernel/(10805:10809): ## (48) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:44:576 Kernel/(10805:10810): ## (53) - Proceso inicializado con exito en memoria
+[INFO] 00:37:44:576 Kernel/(10805:10810): ## (53) - Pasa del estado NEW al estado READY
+[INFO] 00:37:44:577 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:46:010 Kernel/(10805:10818): ## (25) - Proceso finalizado con exito en memoria
+[INFO] 00:37:46:011 Kernel/(10805:10818): ## (25) - Pasa del estado EXECUTE al estado FINISH
+[INFO] 00:37:46:011 Kernel/(10805:10818): -----------------------------Metricas proceso (25)-----------------------------
+[INFO] 00:37:46:011 Kernel/(10805:10818): ## (25) - Tiempo total en EXECUTE: 11948
+[INFO] 00:37:46:011 Kernel/(10805:10818): ## (25) - Tiempo total en NEW: 23641
+[INFO] 00:37:46:011 Kernel/(10805:10818): ## (25) - Tiempo total en READY: 49118
+[INFO] 00:37:46:012 Kernel/(10805:10818): ## (25) - Tiempo de espera promedio: 24559
+[INFO] 00:37:46:012 Kernel/(10805:10818): ## (25) - Tiempo total en BLOCKED: 26880
+[INFO] 00:37:46:012 Kernel/(10805:10818): ## (25) - Tiempo total en SUSPENDIDO-READY: 0
+[INFO] 00:37:46:012 Kernel/(10805:10818): ## (25) - Tiempo total en SUSPENDIDO-BLOCKED: 0
+[INFO] 00:37:46:012 Kernel/(10805:10818): ## (25) - Tiempo total en SUSPENDIDO: 0
+[INFO] 00:37:46:012 Kernel/(10805:10818): ## (25) - Contador READY: 2
+[INFO] 00:37:46:012 Kernel/(10805:10818): ## (25) - Contador BLOCKED: 1
+[INFO] 00:37:46:012 Kernel/(10805:10818): ## (25) - Contador SUSP_READY: 0
+[INFO] 00:37:46:012 Kernel/(10805:10818): ## (25) - Contador SUSP_BLOCKED: 0
+[INFO] 00:37:46:012 Kernel/(10805:10818): ## (25) - Contador EXECUTE: 2
+[INFO] 00:37:46:013 Kernel/(10805:10818): -------------------------------------------------------------------------------
+[INFO] 00:37:46:081 Kernel/(10805:10810): ## (54) - Proceso inicializado con exito en memoria
+[INFO] 00:37:46:082 Kernel/(10805:10810): ## (54) - Pasa del estado NEW al estado READY
+[INFO] 00:37:46:084 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:46:834 Kernel/(10805:10830): ## (36) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:37:46:834 Kernel/(10805:10830): ## (36) - IO realizada con exito en: DISCO
+[INFO] 00:37:47:219 Kernel/(10805:10826): ## (4) - Solicitó syscall: IO
+[INFO] 00:37:47:219 Kernel/(10805:10826): ## (4) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:47:219 Kernel/(10805:10826): ## (4) - Bloqueado por IO: DISCO
+[INFO] 00:37:47:219 Kernel/(10805:10826): ## (4) - Nueva rafaga estimada: 4236
+[INFO] 00:37:47:219 Kernel/(10805:10826): ## (4) - Libero cpu id: 3
+[INFO] 00:37:47:219 Kernel/(10805:10809): ## (27) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:47:406 Kernel/(10805:10834): ## (32) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:37:47:406 Kernel/(10805:10834): ## (32) - IO realizada con exito en: DISCO
+[INFO] 00:37:47:588 Kernel/(10805:10810): ## (55) - Proceso inicializado con exito en memoria
+[INFO] 00:37:47:589 Kernel/(10805:10810): ## (55) - Pasa del estado NEW al estado READY
+[INFO] 00:37:47:590 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:49:094 Kernel/(10805:10810): ## (56) - Proceso inicializado con exito en memoria
+[INFO] 00:37:49:095 Kernel/(10805:10810): ## (56) - Pasa del estado NEW al estado READY
+[INFO] 00:37:49:095 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:50:411 Kernel/(10805:10834): ## (18) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:37:50:411 Kernel/(10805:10834): ## (18) - IO realizada con exito en: DISCO
+[INFO] 00:37:50:604 Kernel/(10805:10810): ## (57) - Proceso inicializado con exito en memoria
+[INFO] 00:37:50:605 Kernel/(10805:10810): ## (57) - Pasa del estado NEW al estado READY
+[INFO] 00:37:50:605 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:50:881 Kernel/(10805:10826): ## (27) - Libero cpu id: 3
+[INFO] 00:37:50:881 Kernel/(10805:10826): ## (27) - Solicitó syscall: EXIT
+[INFO] 00:37:50:881 Kernel/(10805:10809): ## (49) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:50:882 Kernel/(10805:10826): Conexión a Memoria establecida en fd 23
+[INFO] 00:37:52:114 Kernel/(10805:10810): ## (58) - Lugar insuficiente en memoria, reencolando proceso
+[INFO] 00:37:52:394 Kernel/(10805:10826): ## (27) - Proceso finalizado con exito en memoria
+[INFO] 00:37:52:395 Kernel/(10805:10826): ## (27) - Pasa del estado EXECUTE al estado FINISH
+[INFO] 00:37:52:395 Kernel/(10805:10826): -----------------------------Metricas proceso (27)-----------------------------
+[INFO] 00:37:52:395 Kernel/(10805:10826): ## (27) - Tiempo total en EXECUTE: 9856
+[INFO] 00:37:52:395 Kernel/(10805:10826): ## (27) - Tiempo total en NEW: 25648
+[INFO] 00:37:52:395 Kernel/(10805:10826): ## (27) - Tiempo total en READY: 48203
+[INFO] 00:37:52:395 Kernel/(10805:10826): ## (27) - Tiempo de espera promedio: 24101
+[INFO] 00:37:52:395 Kernel/(10805:10826): ## (27) - Tiempo total en BLOCKED: 33392
+[INFO] 00:37:52:395 Kernel/(10805:10826): ## (27) - Tiempo total en SUSPENDIDO-READY: 0
+[INFO] 00:37:52:396 Kernel/(10805:10826): ## (27) - Tiempo total en SUSPENDIDO-BLOCKED: 0
+[INFO] 00:37:52:396 Kernel/(10805:10826): ## (27) - Tiempo total en SUSPENDIDO: 0
+[INFO] 00:37:52:396 Kernel/(10805:10826): ## (27) - Contador READY: 2
+[INFO] 00:37:52:396 Kernel/(10805:10826): ## (27) - Contador BLOCKED: 1
+[INFO] 00:37:52:396 Kernel/(10805:10826): ## (27) - Contador SUSP_READY: 0
+[INFO] 00:37:52:396 Kernel/(10805:10826): ## (27) - Contador SUSP_BLOCKED: 0
+[INFO] 00:37:52:396 Kernel/(10805:10826): ## (27) - Contador EXECUTE: 2
+[INFO] 00:37:52:396 Kernel/(10805:10826): -------------------------------------------------------------------------------
+[INFO] 00:37:52:396 Kernel/(10805:10818): ## (48) - Solicitó syscall: IO
+[INFO] 00:37:52:397 Kernel/(10805:10818): ## (48) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:52:397 Kernel/(10805:10810): Conexión a Memoria establecida en fd 22
+[INFO] 00:37:52:397 Kernel/(10805:10818): ## (48) - Bloqueado por IO: DISCO
+[INFO] 00:37:52:398 Kernel/(10805:10818): ## (48) - Nueva rafaga estimada: 7891
+[INFO] 00:37:52:399 Kernel/(10805:10818): ## (48) - Libero cpu id: 2
+[INFO] 00:37:52:399 Kernel/(10805:10809): ## (16) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:53:413 Kernel/(10805:10834): ## (37) - Pasa del estado BLOCKED al estado READY
+[INFO] 00:37:53:413 Kernel/(10805:10834): ## (37) - IO realizada con exito en: DISCO
+[INFO] 00:37:53:910 Kernel/(10805:10810): ## (58) - Lugar insuficiente en memoria, reencolando proceso
+[INFO] 00:37:54:586 Kernel/(10805:10826): ## (49) - Solicitó syscall: IO
+[INFO] 00:37:54:587 Kernel/(10805:10826): ## (49) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:54:588 Kernel/(10805:10826): ## (49) - Bloqueado por IO: DISCO
+[INFO] 00:37:54:588 Kernel/(10805:10826): ## (49) - Nueva rafaga estimada: 3707
+[INFO] 00:37:54:588 Kernel/(10805:10826): ## (49) - Libero cpu id: 3
+[INFO] 00:37:54:588 Kernel/(10805:10809): ## (28) - Pasa del estado READY al estado EXECUTE
+[INFO] 00:37:55:526 Kernel/(10805:10822): ## (46) - Solicitó syscall: IO
+[INFO] 00:37:55:527 Kernel/(10805:10822): ## (46) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 00:37:55:527 Kernel/(10805:10822): ## (46) - Bloqueado por IO: DISCO
+[INFO] 00:37:55:527 Kernel/(10805:10822): ## (46) - Nueva rafaga estimada: 29853
+[INFO] 00:37:55:527 Kernel/(10805:10822): ## (46) - Libero cpu id: 4
+[INFO] 00:37:55:527 Kernel/(10805:10809): ## (0) - Pasa del estado READY al estado EXECUTE
