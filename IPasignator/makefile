@@ -1,22 +1,22 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c99
 
-# Targets
-TARGETS = ipassignator test_loader
+TARGETS = ipassignator test_loader clean_logs
 
-# Source files
 IPASSIGN_SRCS = ipassignator.c
 TESTLOADER_SRCS = testLoader.c
+CLEANLOGS_SRCS = clean_logs.c
 
 all: $(TARGETS)
 
-# Build ipassignator
 ipassignator: $(IPASSIGN_SRCS)
 	$(CC) $(CFLAGS) -o $@ $(IPASSIGN_SRCS)
 
-# Build test_loader
 test_loader: $(TESTLOADER_SRCS)
 	$(CC) $(CFLAGS) -o $@ $(TESTLOADER_SRCS)
+
+clean_logs: $(CLEANLOGS_SRCS)
+	$(CC) $(CFLAGS) -o $@ $(CLEANLOGS_SRCS)
 
 clean:
 	rm -f $(TARGETS)
