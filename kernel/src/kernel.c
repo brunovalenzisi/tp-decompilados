@@ -101,6 +101,8 @@ t_pcb * crear_pcb (uint32_t tamanio_proceso) {
     pcb->rafaga_estimada=k_config->est_inicial; 
     pcb->tiempo_ejecucion_actual=0;
     pcb->estado=NEW;
+    pthread_mutex_init(&pcb->mutex_pcb,NULL); 
+  
     return pcb;
 }
 
@@ -396,7 +398,9 @@ cpu* cpu_buscar_por_id(uint32_t pid) {
 
 void cpu_liberar(t_pcb* pcb){
 cpu* cpu=cpu_buscar_por_id(pcb->id_cpu);
+pthread_mutex_lock(&pcb->mutex_pcb);
 pcb->id_cpu=1000;
+pthread_mutex_unlock(&pcb->mutex_pcb);
 cpu->disponible=true;
     
 reintentar_procesos_en_cola_desalojos_fallidos();
@@ -701,17 +705,16 @@ void actualizar_metricas(t_pcb* pcb,estado_proceso nuevo_estado){
 
 
 void pcb_cambiar_estado(t_pcb* pcb,estado_proceso nuevo_estado){
+    pthread_mutex_lock(&pcb->mutex_pcb);
      char* char_estado_anterior=cast_estado_proceso(pcb->estado);
      char* char_nuevo_estado=cast_estado_proceso(nuevo_estado);
      actualizar_metricas(pcb,nuevo_estado);
      log_info(logger, "## (%d) - Pasa del estado %s al estado %s",pcb->pid,char_estado_anterior,char_nuevo_estado);
      pcb->estado=nuevo_estado;
-     if(nuevo_estado==BLOCKED){
-        pcb->blocked_counter++;
+    pthread_mutex_unlock(&pcb->mutex_pcb);
+    if(nuevo_estado==BLOCKED){
         lanzar_timmer_suspension(pcb);
-     }
-
-
+    }
 }
 
 void pcb_time_stamp(t_pcb* pcb, uint64_t time_stamp){
@@ -724,9 +727,11 @@ pcb->time_stamp_inicio_ejecucion=clock_get_time_stamp();
 void pcb_recalcular_rafaga(t_pcb* pcb) {
     double alfa = k_config->alfa;
     double nueva_rafaga_estimada = alfa*pcb->metricas->tiempo_ultima_ejecucion+(1 - alfa) * pcb->rafaga_estimada;
+    pthread_mutex_lock(&pcb->mutex_pcb);
     pcb->rafaga_estimada = (uint32_t) round(nueva_rafaga_estimada);
     pcb->tiempo_ejecucion_actual = 0;
     log_info(logger,"## (%d) - Nueva rafaga estimada: %d",pcb->pid,pcb->rafaga_estimada);
+    pthread_mutex_unlock(&pcb->mutex_pcb);
 }
 
 void encolar_desalojo_fallido(t_pcb* pcb){

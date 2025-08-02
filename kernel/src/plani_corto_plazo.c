@@ -31,7 +31,9 @@ int asignar_proceso_a_cpu(t_pcb* pcb){
     cpu* cpu=cpu_obtener_libre();
     if(cpu!=NULL){
     cpu->disponible=false;
+    pthread_mutex_lock(&pcb->mutex_pcb);
     pcb->id_cpu=cpu->id_cpu;
+    pthread_mutex_unlock(&pcb->mutex_pcb);
     socket=cpu->socket_dispath;
     }
     return socket;
@@ -51,6 +53,9 @@ t_pcb* check_desalojo(t_pcb* pcb_nuevo) {
 
     while (list_iterator_has_next(iterador)) {
         t_pcb* actual = list_iterator_next(iterador);
+         pthread_mutex_lock(&actual->mutex_pcb);
+
+        
 
         if (actual->estado == EXECUTE) {
             uint32_t tiempo_en_cpu = clock_get_elapsed_time(time_stamp, actual->time_stamp_inicio_ejecucion);
@@ -70,6 +75,7 @@ t_pcb* check_desalojo(t_pcb* pcb_nuevo) {
                 }
             }
         }
+         pthread_mutex_unlock(&actual->mutex_pcb);
     }
 
     list_iterator_destroy(iterador);

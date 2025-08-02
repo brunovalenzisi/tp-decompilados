@@ -10,7 +10,9 @@ log_info(logger,"## (%d) - Solicitó syscall: IO",pid);
  t_pcb* pcb=tgp_buscar_pcb_por_pid(tabla_global_procesos,pid);
 pcb_cambiar_estado(pcb,BLOCKED);
 log_info(logger, "## (%d) - Bloqueado por IO: %s", pid,modulo);
+ pthread_mutex_lock(&pcb->mutex_pcb);
  pcb->pc=pc;
+ pthread_mutex_unlock(&pcb->mutex_pcb);
 pcb_recalcular_rafaga(pcb); 
 cpu_liberar(pcb);
 io_encolar_proceso(pcb,modulo,tiempo);
@@ -45,13 +47,15 @@ void ejecutar_syscall_exit(uint32_t pid,uint32_t pc){
 status ejecutar_syscall_dump_memory(uint32_t pid,uint32_t pc){
  uint32_t time_stamp=clock_get_time_stamp();
  t_pcb* pcb=tgp_buscar_pcb_por_pid(tabla_global_procesos,pid);
+  pthread_mutex_lock(&pcb->mutex_pcb);
  pcb->pc=pc;
+  pthread_mutex_unlock(&pcb->mutex_pcb);
 log_info(logger,"## (%d) - Solicitó syscall: DUMP-MEMORY",pid);
 log_info(logger, "## (%d) - Bloqueado por DUMP-MEMORY", pid);
 pcb_cambiar_estado(pcb,BLOCKED);
-uint64_t tiempo_ejecutado = clock_get_elapsed_time(time_stamp, pcb->time_stamp_inicio_ejecucion);
-pcb->metricas->tiempo_total_en_ejecucion += tiempo_ejecutado;
-pcb->tiempo_ejecucion_actual += tiempo_ejecutado;
+//uint64_t tiempo_ejecutado = clock_get_elapsed_time(time_stamp, pcb->time_stamp_inicio_ejecucion);
+//pcb->metricas->tiempo_total_en_ejecucion += tiempo_ejecutado;
+//pcb->tiempo_ejecucion_actual += tiempo_ejecutado;
 pcb_recalcular_rafaga(pcb); 
 cpu_liberar(pcb);
 status stat=bus_enviar_msg_dump_memory(pid);
@@ -67,7 +71,9 @@ status stat=bus_enviar_msg_dump_memory(pid);
 void ejecutar_syscall_actualizar_pcb(uint32_t pid,uint32_t pc){
     uint32_t time_stamp=clock_get_time_stamp();
 t_pcb* pcb=tgp_buscar_pcb_por_pid(tabla_global_procesos,pid);
+ pthread_mutex_lock(&pcb->mutex_pcb);
 pcb->pc=pc;
+ pthread_mutex_unlock(&pcb->mutex_pcb);
 pcb_cambiar_estado(pcb,READY);
 agregar_pcb_cola_ready(pcb);
 cpu_liberar(pcb);

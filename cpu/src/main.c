@@ -19,7 +19,7 @@ int main(int argc, char* argv[]) {
         return EXIT_FAILURE;
     }
     crear_archivo_vacio("./logs/cpu_logs.log");
-    logger = log_create("./logs/cpu_logs.log", "CPU", true, cast_log_level(config_get_string_value(config, "LOG_LEVEL")));
+    logger = log_create("./logs/_logs.log", "CPU", true, cast_log_level(config_get_string_value(config, "LOG_LEVEL")));
 
     int socketKI = iniciar_cliente(config_get_string_value(config, "IP_KERNEL"), config_get_string_value(config, "PUERTO_KERNEL_INTERRUPT"));  // Socket cliente kernel Interrupt
     int socketKD = iniciar_cliente(config_get_string_value(config, "IP_KERNEL"), config_get_string_value(config, "PUERTO_KERNEL_DISPATCH"));  // Socket cliente kernel Dispatch

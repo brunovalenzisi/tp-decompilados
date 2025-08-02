@@ -57,6 +57,7 @@ typedef struct
     char*  id_io;
     uint64_t blocked_counter;
     estado_proceso estado;
+    pthread_mutex_t mutex_pcb;
 } t_pcb;
 
 typedef struct
