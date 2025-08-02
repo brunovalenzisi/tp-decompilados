@@ -40,6 +40,7 @@ typedef struct {
     int cliente_fd;
     t_log* logger;
     t_memoria* memoria;
+    tipo_cliente cliente;
 } t_clienteArgs;          //estructura la cual pasa los contextos a los hilos 
 
 typedef struct {

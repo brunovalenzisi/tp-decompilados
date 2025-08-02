@@ -92,8 +92,8 @@ void handshakeMemoria()
 {
     int socketM = iniciar_cliente(config_get_string_value(config, "IP_MEMORIA"), config_get_string_value(config, "PUERTO_MEMORIA"));
     res_hsk_cpu_memoria res;
-    char tipo_cliente[10] = "CPU";
-    send(socketM, tipo_cliente, sizeof(tipo_cliente), 0);
+    tipo_cliente cliente = CLIENTE_CPU;
+    send(socketM, &cliente, sizeof(tipo_cliente), 0);
 
     recibir_estructura(&res, deserialize_res_hsk_cpu_memoria, socketM);
     if (res.status == OK)

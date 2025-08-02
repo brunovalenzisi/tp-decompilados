@@ -16,12 +16,12 @@ int bus_iniciar_cliente(){
                         "No pude conectar con Memoria en %s:%s, reintentando...",
                         config_get_string_value(config, "IP_MEMORIA"),
                         config_get_string_value(config, "PUERTO_MEMORIA"));
-            sleep(1);  // espera 1 segundo antes de reintentar
+            usleep(500000);  // espera 0.5 segundos antes de reintentar
         }
     } while (fd_local < 0);
-
+    usleep(1000);
     log_info(logger, "Conexión a Memoria establecida en fd %d", fd_local);
-    sleep(1);
+    
     return fd_local;
 
 }
@@ -29,8 +29,8 @@ int bus_iniciar_cliente(){
 status bus_hsk_cpu_memoria(int socket)
 {  
     res_hsk_cpu_memoria res;
-    char tipo_cliente[10] = "CPU";
-    send(socket, tipo_cliente, sizeof(tipo_cliente), 0);
+    tipo_cliente cliente=CLIENTE_CPU;
+    send(socket, &cliente, sizeof(tipo_cliente), 0);
     recibir_estructura(&res, deserialize_res_hsk_cpu_memoria, socket);
     log_info(logger,"me envian status %d",res.status);
     return res.status;

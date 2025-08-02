@@ -73,7 +73,10 @@ typedef enum {
     KILL_PROCESS_INTERRUPT
 } interruption_code;
 
-
+typedef enum {
+CLIENTE_KERNEL,
+CLIENTE_CPU
+} tipo_cliente;
 
 
 

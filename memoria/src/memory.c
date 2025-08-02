@@ -324,20 +324,12 @@ void manejar_comunicacion_cpu(t_clienteArgs* args) {
 void manejar_cliente(t_clienteArgs* args) {
         
     t_memoria* memoria=args->memoria;
-    char tipo_cliente[10] = {0};
-    int bytes = recv(args->cliente_fd, tipo_cliente, sizeof(tipo_cliente), 0);
 
-    if (bytes <= 0) {
-        printf(" Error recibiendo tipo de cliente\n");
-        close(args->cliente_fd);
-        return;
-    }
-
-    printf(" Tipo cliente recibido: '%s'\n", tipo_cliente);
+    printf(" Tipo cliente recibido: %d",args->cliente);
 
     // RESPONDER AL HANDSHAKE
 
-    if (strcmp(tipo_cliente, "KERNEL") == 0) {
+    if (args->cliente==CLIENTE_KERNEL) {
         response res;
         g_kernel_fd = args->cliente_fd;
         res.msj="ok";
@@ -346,7 +338,7 @@ void manejar_cliente(t_clienteArgs* args) {
         printf(" Conexión aceptada del Kernel\n");
         log_info(logger, "## Kernel Conectado - FD del socket: %d", args->cliente_fd);
         manejar_comunicacion_kernel(args);
-    } else if (strcmp(tipo_cliente, "CPU") == 0) {
+    } else if (args->cliente==CLIENTE_CPU) {
         res_hsk_cpu_memoria res;
         res.status=OK;
         res.entradas_tabla=memoria->entradas_tabla;
@@ -357,7 +349,7 @@ void manejar_cliente(t_clienteArgs* args) {
         log_info(logger, "## CPU Conectada - FD del socket: %d", args->cliente_fd);
         manejar_comunicacion_cpu(args);
     } else {
-        printf("Tipo de cliente no reconocido: '%s'\n", tipo_cliente);
+        printf("Tipo de cliente no reconocido: %d", args->cliente);
         close(args->cliente_fd);
     }
 }
@@ -403,15 +395,26 @@ void iniciar_servicio_memoria(t_memoria* memoria, t_log* logger_ext, char* puert
     // 6) Ahora continúas aceptando clientes normalmente
     while (1) {
         int cliente_fd = aceptar_cliente(servidor_fd);
+          tipo_cliente tipo_cliente;
+         int bytes = recv(cliente_fd, &tipo_cliente, sizeof(tipo_cliente), 0);
 
+     if (bytes <= 0) {
+        printf(" Error recibiendo tipo de cliente\n");
+        close(cliente_fd);
+        
+    }else{
         t_clienteArgs* args = malloc(sizeof(t_clienteArgs));
         args->cliente_fd = cliente_fd;
         args->logger    = logger;
         args->memoria   = memoria;
+        args->cliente=tipo_cliente;
 
         pthread_t hilo;
         pthread_create(&hilo, NULL, manejar_cliente_wrapper, args);
         pthread_detach(hilo);
+
+    }
+
     }
 
     // Nunca llega aquí, pero si lo hiciera:

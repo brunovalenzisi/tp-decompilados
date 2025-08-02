@@ -1,135 +1,1730 @@
-[INFO] 04:22:04:104 DISCO/(167042:167042): Handshake realizado con éxito
-[INFO] 04:22:04:104 DISCO/(167042:167042): Esperando peticion
-[INFO] 04:23:07:785 DISCO/(165880:165880): ## PID: (1)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:23:09:285 DISCO/(166451:166451): ## PID: (2)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:23:10:787 DISCO/(165880:165880): ## PID: (1)  - Fin de IO
-[INFO] 04:23:10:787 DISCO/(165880:165880): Esperando peticion
-[INFO] 04:23:10:789 DISCO/(166795:166795): ## PID: (3)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:23:12:288 DISCO/(166451:166451): ## PID: (2)  - Fin de IO
-[INFO] 04:23:12:288 DISCO/(166451:166451): Esperando peticion
-[INFO] 04:23:13:790 DISCO/(166795:166795): ## PID: (3)  - Fin de IO
-[INFO] 04:23:13:790 DISCO/(166795:166795): Esperando peticion
-[INFO] 04:23:14:293 DISCO/(167042:167042): ## PID: (5)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:23:14:294 DISCO/(165880:165880): ## PID: (6)  - Inicio de IO - Tiempo: 10000
-[INFO] 04:23:17:187 DISCO/(166451:166451): ## PID: (4)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:23:17:293 DISCO/(167042:167042): ## PID: (5)  - Fin de IO
-[INFO] 04:23:17:293 DISCO/(167042:167042): Esperando peticion
-[INFO] 04:23:17:804 DISCO/(166795:166795): ## PID: (8)  - Inicio de IO - Tiempo: 10000
-[INFO] 04:23:17:804 DISCO/(167042:167042): ## PID: (7)  - Inicio de IO - Tiempo: 10000
-[INFO] 04:23:20:187 DISCO/(166451:166451): ## PID: (4)  - Fin de IO
-[INFO] 04:23:20:187 DISCO/(166451:166451): Esperando peticion
-[INFO] 04:23:21:307 DISCO/(166451:166451): ## PID: (9)  - Inicio de IO - Tiempo: 10000
-[INFO] 04:23:24:295 DISCO/(165880:165880): ## PID: (6)  - Fin de IO
-[INFO] 04:23:24:295 DISCO/(165880:165880): Esperando peticion
-[INFO] 04:23:24:295 DISCO/(165880:165880): ## PID: (0)  - Inicio de IO - Tiempo: 100
-[INFO] 04:23:24:395 DISCO/(165880:165880): ## PID: (0)  - Fin de IO
-[INFO] 04:23:24:395 DISCO/(165880:165880): Esperando peticion
-[INFO] 04:23:26:544 DISCO/(165880:165880): ## PID: (1)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:23:27:804 DISCO/(166795:166795): ## PID: (8)  - Fin de IO
-[INFO] 04:23:27:805 DISCO/(167042:167042): ## PID: (7)  - Fin de IO
-[INFO] 04:23:27:805 DISCO/(166795:166795): Esperando peticion
-[INFO] 04:23:27:805 DISCO/(167042:167042): Esperando peticion
-[INFO] 04:23:27:805 DISCO/(167042:167042): ## PID: (2)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:23:29:544 DISCO/(165880:165880): ## PID: (1)  - Fin de IO
-[INFO] 04:23:29:544 DISCO/(165880:165880): Esperando peticion
-[INFO] 04:23:29:903 DISCO/(166795:166795): ## PID: (11)  - Inicio de IO - Tiempo: 10000
-[INFO] 04:23:30:809 DISCO/(167042:167042): ## PID: (2)  - Fin de IO
-[INFO] 04:23:30:809 DISCO/(167042:167042): Esperando peticion
-[INFO] 04:23:30:817 DISCO/(165880:165880): ## PID: (12)  - Inicio de IO - Tiempo: 10000
-[INFO] 04:23:31:307 DISCO/(166451:166451): ## PID: (9)  - Fin de IO
-[INFO] 04:23:31:307 DISCO/(166451:166451): Esperando peticion
-[INFO] 04:23:31:817 DISCO/(166451:166451): ## PID: (3)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:23:33:293 DISCO/(167042:167042): ## PID: (13)  - Inicio de IO - Tiempo: 10000
-[INFO] 04:23:34:818 DISCO/(166451:166451): ## PID: (3)  - Fin de IO
-[INFO] 04:23:34:818 DISCO/(166451:166451): Esperando peticion
-[INFO] 04:23:37:323 DISCO/(166451:166451): ## PID: (5)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:23:39:903 DISCO/(166795:166795): ## PID: (11)  - Fin de IO
-[INFO] 04:23:39:903 DISCO/(166795:166795): Esperando peticion
-[INFO] 04:23:40:324 DISCO/(166451:166451): ## PID: (5)  - Fin de IO
-[INFO] 04:23:40:324 DISCO/(166451:166451): Esperando peticion
-[INFO] 04:23:40:817 DISCO/(165880:165880): ## PID: (12)  - Fin de IO
-[INFO] 04:23:40:817 DISCO/(165880:165880): Esperando peticion
-[INFO] 04:23:43:294 DISCO/(167042:167042): ## PID: (13)  - Fin de IO
-[INFO] 04:23:43:294 DISCO/(167042:167042): Esperando peticion
-[INFO] 04:23:48:333 DISCO/(166795:166795): ## PID: (4)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:23:51:334 DISCO/(166795:166795): ## PID: (4)  - Fin de IO
-[INFO] 04:23:51:334 DISCO/(166795:166795): Esperando peticion
-[INFO] 04:24:04:348 DISCO/(165880:165880): ## PID: (16)  - Inicio de IO - Tiempo: 20000
-[INFO] 04:24:23:365 DISCO/(167042:167042): ## PID: (15)  - Inicio de IO - Tiempo: 999999
-[INFO] 04:24:24:348 DISCO/(165880:165880): ## PID: (16)  - Fin de IO
-[INFO] 04:24:24:348 DISCO/(165880:165880): Esperando peticion
-[INFO] 04:24:40:881 DISCO/(166451:166451): ## PID: (1)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:24:43:886 DISCO/(166451:166451): ## PID: (1)  - Fin de IO
-[INFO] 04:24:43:886 DISCO/(166451:166451): Esperando peticion
-[INFO] 04:24:45:890 DISCO/(166795:166795): ## PID: (0)  - Inicio de IO - Tiempo: 100
-[INFO] 04:24:45:990 DISCO/(166795:166795): ## PID: (0)  - Fin de IO
-[INFO] 04:24:45:990 DISCO/(166795:166795): Esperando peticion
-[INFO] 04:24:48:074 DISCO/(165880:165880): ## PID: (2)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:24:51:076 DISCO/(165880:165880): ## PID: (2)  - Fin de IO
-[INFO] 04:24:51:076 DISCO/(165880:165880): Esperando peticion
-[INFO] 04:24:56:903 DISCO/(166451:166451): ## PID: (3)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:24:56:904 DISCO/(166795:166795): ## PID: (5)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:24:59:904 DISCO/(166451:166451): ## PID: (3)  - Fin de IO
-[INFO] 04:24:59:904 DISCO/(166451:166451): Esperando peticion
-[INFO] 04:24:59:904 DISCO/(166795:166795): ## PID: (5)  - Fin de IO
-[INFO] 04:24:59:904 DISCO/(166795:166795): Esperando peticion
-[INFO] 04:25:00:408 DISCO/(165880:165880): ## PID: (14)  - Inicio de IO - Tiempo: 999999
-[INFO] 04:25:09:417 DISCO/(166451:166451): ## PID: (4)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:25:10:924 DISCO/(166795:166795): ## PID: (17)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:25:12:418 DISCO/(166451:166451): ## PID: (4)  - Fin de IO
-[INFO] 04:25:12:418 DISCO/(166451:166451): Esperando peticion
-[INFO] 04:25:13:925 DISCO/(166795:166795): ## PID: (17)  - Fin de IO
-[INFO] 04:25:13:925 DISCO/(166795:166795): Esperando peticion
-[INFO] 04:25:15:427 DISCO/(166451:166451): ## PID: (21)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:25:16:929 DISCO/(166795:166795): ## PID: (18)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:25:18:428 DISCO/(166451:166451): ## PID: (21)  - Fin de IO
-[INFO] 04:25:18:428 DISCO/(166451:166451): Esperando peticion
-[INFO] 04:25:18:431 DISCO/(166451:166451): ## PID: (19)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:25:19:930 DISCO/(166795:166795): ## PID: (18)  - Fin de IO
-[INFO] 04:25:19:930 DISCO/(166795:166795): Esperando peticion
-[INFO] 04:25:19:930 DISCO/(166795:166795): ## PID: (22)  - Inicio de IO - Tiempo: 10000
-[INFO] 04:25:21:432 DISCO/(166451:166451): ## PID: (19)  - Fin de IO
-[INFO] 04:25:21:432 DISCO/(166451:166451): Esperando peticion
-[INFO] 04:25:21:432 DISCO/(166451:166451): ## PID: (20)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:25:24:432 DISCO/(166451:166451): ## PID: (20)  - Fin de IO
-[INFO] 04:25:24:432 DISCO/(166451:166451): Esperando peticion
-[INFO] 04:25:24:433 DISCO/(166451:166451): ## PID: (23)  - Inicio de IO - Tiempo: 10000
-[INFO] 04:25:29:931 DISCO/(166795:166795): ## PID: (22)  - Fin de IO
-[INFO] 04:25:29:931 DISCO/(166795:166795): Esperando peticion
-[INFO] 04:25:29:931 DISCO/(166795:166795): ## PID: (25)  - Inicio de IO - Tiempo: 10000
-[INFO] 04:25:34:433 DISCO/(166451:166451): ## PID: (23)  - Fin de IO
-[INFO] 04:25:34:433 DISCO/(166451:166451): Esperando peticion
-[INFO] 04:25:34:433 DISCO/(166451:166451): ## PID: (24)  - Inicio de IO - Tiempo: 10000
-[INFO] 04:25:39:932 DISCO/(166795:166795): ## PID: (25)  - Fin de IO
-[INFO] 04:25:39:932 DISCO/(166795:166795): Esperando peticion
-[INFO] 04:25:39:932 DISCO/(166795:166795): ## PID: (27)  - Inicio de IO - Tiempo: 10000
-[INFO] 04:25:44:435 DISCO/(166451:166451): ## PID: (24)  - Fin de IO
-[INFO] 04:25:44:435 DISCO/(166451:166451): Esperando peticion
-[INFO] 04:25:44:435 DISCO/(166451:166451): ## PID: (28)  - Inicio de IO - Tiempo: 10000
-[INFO] 04:25:49:932 DISCO/(166795:166795): ## PID: (27)  - Fin de IO
-[INFO] 04:25:49:932 DISCO/(166795:166795): Esperando peticion
-[INFO] 04:25:49:933 DISCO/(166795:166795): ## PID: (29)  - Inicio de IO - Tiempo: 10000
-[INFO] 04:25:54:435 DISCO/(166451:166451): ## PID: (28)  - Fin de IO
-[INFO] 04:25:54:435 DISCO/(166451:166451): Esperando peticion
-[INFO] 04:25:54:436 DISCO/(166451:166451): ## PID: (1)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:25:57:438 DISCO/(166451:166451): ## PID: (1)  - Fin de IO
-[INFO] 04:25:57:438 DISCO/(166451:166451): Esperando peticion
-[INFO] 04:25:59:933 DISCO/(166795:166795): ## PID: (29)  - Fin de IO
-[INFO] 04:25:59:933 DISCO/(166795:166795): Esperando peticion
-[INFO] 04:26:01:976 DISCO/(166795:166795): ## PID: (0)  - Inicio de IO - Tiempo: 100
-[INFO] 04:26:02:077 DISCO/(166795:166795): ## PID: (0)  - Fin de IO
-[INFO] 04:26:02:077 DISCO/(166795:166795): Esperando peticion
-[INFO] 04:26:15:346 DISCO/(166451:166451): ## PID: (31)  - Inicio de IO - Tiempo: 999999
-[INFO] 04:26:18:637 DISCO/(166795:166795): ## PID: (32)  - Inicio de IO - Tiempo: 20000
-[INFO] 04:26:38:638 DISCO/(166795:166795): ## PID: (32)  - Fin de IO
-[INFO] 04:26:38:638 DISCO/(166795:166795): Esperando peticion
-[INFO] 04:26:39:869 DISCO/(166795:166795): ## PID: (5)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:26:42:870 DISCO/(166795:166795): ## PID: (5)  - Fin de IO
-[INFO] 04:26:42:870 DISCO/(166795:166795): Esperando peticion
-[INFO] 04:26:42:871 DISCO/(166795:166795): ## PID: (3)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:26:45:871 DISCO/(166795:166795): ## PID: (3)  - Fin de IO
-[INFO] 04:26:45:871 DISCO/(166795:166795): Esperando peticion
-[INFO] 04:26:45:871 DISCO/(166795:166795): ## PID: (2)  - Inicio de IO - Tiempo: 3000
-[INFO] 04:26:48:872 DISCO/(166795:166795): ## PID: (2)  - Fin de IO
-[INFO] 04:26:48:872 DISCO/(166795:166795): Esperando peticion
-[INFO] 04:27:19:579 DISCO/(166795:166795): ## PID: (30)  - Inicio de IO - Tiempo: 999999
+[INFO] 04:35:06:718 DISCO/(180485:180485): Handshake realizado con éxito
+[INFO] 04:35:06:718 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:35:16:460 DISCO/(180835:180835): Handshake realizado con éxito
+[INFO] 04:35:16:460 DISCO/(180835:180835): Esperando peticion
+[INFO] 04:35:21:428 DISCO/(181143:181143): Handshake realizado con éxito
+[INFO] 04:35:21:429 DISCO/(181143:181143): Esperando peticion
+[INFO] 04:35:26:210 DISCO/(181467:181467): Handshake realizado con éxito
+[INFO] 04:35:26:210 DISCO/(181467:181467): Esperando peticion
+[INFO] 04:36:33:130 DISCO/(180485:180485): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:36:34:633 DISCO/(180835:180835): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:36:36:130 DISCO/(180485:180485): ## PID: (1)  - Fin de IO
+[INFO] 04:36:36:130 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:36:36:138 DISCO/(181143:181143): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:36:37:634 DISCO/(180835:180835): ## PID: (2)  - Fin de IO
+[INFO] 04:36:37:634 DISCO/(180835:180835): Esperando peticion
+[INFO] 04:36:39:138 DISCO/(181143:181143): ## PID: (3)  - Fin de IO
+[INFO] 04:36:39:138 DISCO/(181143:181143): Esperando peticion
+[INFO] 04:36:39:140 DISCO/(181467:181467): ## PID: (6)  - Inicio de IO - Tiempo: 10000
+[INFO] 04:36:39:494 DISCO/(180485:180485): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:36:42:145 DISCO/(180835:180835): ## PID: (7)  - Inicio de IO - Tiempo: 10000
+[INFO] 04:36:42:494 DISCO/(180485:180485): ## PID: (5)  - Fin de IO
+[INFO] 04:36:42:495 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:36:42:640 DISCO/(181143:181143): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:36:42:878 DISCO/(180485:180485): ## PID: (8)  - Inicio de IO - Tiempo: 10000
+[INFO] 04:36:45:640 DISCO/(181143:181143): ## PID: (4)  - Fin de IO
+[INFO] 04:36:45:640 DISCO/(181143:181143): Esperando peticion
+[INFO] 04:36:46:143 DISCO/(181143:181143): ## PID: (9)  - Inicio de IO - Tiempo: 10000
+[INFO] 04:36:49:140 DISCO/(181467:181467): ## PID: (6)  - Fin de IO
+[INFO] 04:36:49:141 DISCO/(181467:181467): Esperando peticion
+[INFO] 04:36:49:141 DISCO/(181467:181467): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 04:36:49:241 DISCO/(181467:181467): ## PID: (0)  - Fin de IO
+[INFO] 04:36:49:241 DISCO/(181467:181467): Esperando peticion
+[INFO] 04:36:51:417 DISCO/(181467:181467): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:36:52:147 DISCO/(180835:180835): ## PID: (7)  - Fin de IO
+[INFO] 04:36:52:147 DISCO/(180835:180835): Esperando peticion
+[INFO] 04:36:52:263 DISCO/(180835:180835): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:36:52:879 DISCO/(180485:180485): ## PID: (8)  - Fin de IO
+[INFO] 04:36:52:879 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:36:54:417 DISCO/(181467:181467): ## PID: (1)  - Fin de IO
+[INFO] 04:36:54:417 DISCO/(181467:181467): Esperando peticion
+[INFO] 04:36:54:421 DISCO/(180485:180485): ## PID: (11)  - Inicio de IO - Tiempo: 10000
+[INFO] 04:36:55:263 DISCO/(180835:180835): ## PID: (2)  - Fin de IO
+[INFO] 04:36:55:263 DISCO/(180835:180835): Esperando peticion
+[INFO] 04:36:55:644 DISCO/(181467:181467): ## PID: (12)  - Inicio de IO - Tiempo: 10000
+[INFO] 04:36:56:144 DISCO/(181143:181143): ## PID: (9)  - Fin de IO
+[INFO] 04:36:56:144 DISCO/(181143:181143): Esperando peticion
+[INFO] 04:36:57:426 DISCO/(181143:181143): ## PID: (13)  - Inicio de IO - Tiempo: 10000
+[INFO] 04:36:57:679 DISCO/(180835:180835): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:37:00:679 DISCO/(180835:180835): ## PID: (3)  - Fin de IO
+[INFO] 04:37:00:679 DISCO/(180835:180835): Esperando peticion
+[INFO] 04:37:02:027 DISCO/(180835:180835): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:37:04:421 DISCO/(180485:180485): ## PID: (11)  - Fin de IO
+[INFO] 04:37:04:421 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:37:05:027 DISCO/(180835:180835): ## PID: (5)  - Fin de IO
+[INFO] 04:37:05:027 DISCO/(180835:180835): Esperando peticion
+[INFO] 04:37:05:644 DISCO/(181467:181467): ## PID: (12)  - Fin de IO
+[INFO] 04:37:05:644 DISCO/(181467:181467): Esperando peticion
+[INFO] 04:37:07:428 DISCO/(181143:181143): ## PID: (13)  - Fin de IO
+[INFO] 04:37:07:428 DISCO/(181143:181143): Esperando peticion
+[INFO] 04:37:12:909 DISCO/(180485:180485): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:37:15:910 DISCO/(180485:180485): ## PID: (4)  - Fin de IO
+[INFO] 04:37:15:910 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:37:51:218 DISCO/(181467:181467): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 04:37:51:319 DISCO/(181467:181467): ## PID: (0)  - Fin de IO
+[INFO] 04:37:51:319 DISCO/(181467:181467): Esperando peticion
+[INFO] 04:38:11:512 DISCO/(181143:181143): ## PID: (15)  - Inicio de IO - Tiempo: 999999
+[INFO] 04:38:19:410 DISCO/(180835:180835): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:38:21:317 DISCO/(180485:180485): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:38:22:411 DISCO/(180835:180835): ## PID: (1)  - Fin de IO
+[INFO] 04:38:22:411 DISCO/(180835:180835): Esperando peticion
+[INFO] 04:38:24:317 DISCO/(180485:180485): ## PID: (2)  - Fin de IO
+[INFO] 04:38:24:317 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:38:26:066 DISCO/(181467:181467): ## PID: (14)  - Inicio de IO - Tiempo: 999999
+[INFO] 04:38:32:335 DISCO/(180835:180835): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:38:35:336 DISCO/(180835:180835): ## PID: (3)  - Fin de IO
+[INFO] 04:38:35:336 DISCO/(180835:180835): Esperando peticion
+[INFO] 04:38:36:581 DISCO/(180485:180485): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:38:39:582 DISCO/(180485:180485): ## PID: (5)  - Fin de IO
+[INFO] 04:38:39:582 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:39:17:011 DISCO/(180835:180835): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:39:20:012 DISCO/(180835:180835): ## PID: (4)  - Fin de IO
+[INFO] 04:39:20:013 DISCO/(180835:180835): Esperando peticion
+[INFO] 04:39:23:019 DISCO/(180485:180485): ## PID: (17)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:39:26:019 DISCO/(180485:180485): ## PID: (17)  - Fin de IO
+[INFO] 04:39:26:020 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:39:26:438 DISCO/(180835:180835): ## PID: (18)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:39:28:527 DISCO/(180485:180485): ## PID: (16)  - Inicio de IO - Tiempo: 20000
+[INFO] 04:39:29:438 DISCO/(180835:180835): ## PID: (18)  - Fin de IO
+[INFO] 04:39:29:438 DISCO/(180835:180835): Esperando peticion
+[INFO] 04:39:32:028 DISCO/(180835:180835): ## PID: (19)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:39:35:029 DISCO/(180835:180835): ## PID: (19)  - Fin de IO
+[INFO] 04:39:35:029 DISCO/(180835:180835): Esperando peticion
+[INFO] 04:39:35:032 DISCO/(180835:180835): ## PID: (22)  - Inicio de IO - Tiempo: 10000
+[INFO] 04:39:45:033 DISCO/(180835:180835): ## PID: (22)  - Fin de IO
+[INFO] 04:39:45:033 DISCO/(180835:180835): Esperando peticion
+[INFO] 04:39:45:033 DISCO/(180835:180835): ## PID: (21)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:39:48:034 DISCO/(180835:180835): ## PID: (21)  - Fin de IO
+[INFO] 04:39:48:034 DISCO/(180835:180835): Esperando peticion
+[INFO] 04:39:48:034 DISCO/(180835:180835): ## PID: (20)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:39:48:528 DISCO/(180485:180485): ## PID: (16)  - Fin de IO
+[INFO] 04:39:48:528 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:39:48:528 DISCO/(180485:180485): ## PID: (23)  - Inicio de IO - Tiempo: 10000
+[INFO] 04:39:51:034 DISCO/(180835:180835): ## PID: (20)  - Fin de IO
+[INFO] 04:39:51:034 DISCO/(180835:180835): Esperando peticion
+[INFO] 04:39:51:035 DISCO/(180835:180835): ## PID: (24)  - Inicio de IO - Tiempo: 10000
+[INFO] 04:39:58:528 DISCO/(180485:180485): ## PID: (23)  - Fin de IO
+[INFO] 04:39:58:528 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:39:58:528 DISCO/(180485:180485): ## PID: (25)  - Inicio de IO - Tiempo: 10000
+[INFO] 04:40:01:035 DISCO/(180835:180835): ## PID: (24)  - Fin de IO
+[INFO] 04:40:01:035 DISCO/(180835:180835): Esperando peticion
+[INFO] 04:40:01:036 DISCO/(180835:180835): ## PID: (27)  - Inicio de IO - Tiempo: 10000
+[INFO] 04:40:08:529 DISCO/(180485:180485): ## PID: (25)  - Fin de IO
+[INFO] 04:40:08:529 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:40:08:529 DISCO/(180485:180485): ## PID: (28)  - Inicio de IO - Tiempo: 10000
+[INFO] 04:40:11:037 DISCO/(180835:180835): ## PID: (27)  - Fin de IO
+[INFO] 04:40:11:037 DISCO/(180835:180835): Esperando peticion
+[INFO] 04:40:11:037 DISCO/(180835:180835): ## PID: (29)  - Inicio de IO - Tiempo: 10000
+[INFO] 04:40:18:530 DISCO/(180485:180485): ## PID: (28)  - Fin de IO
+[INFO] 04:40:18:530 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:40:18:530 DISCO/(180485:180485): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 04:40:18:631 DISCO/(180485:180485): ## PID: (0)  - Fin de IO
+[INFO] 04:40:18:631 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:40:21:038 DISCO/(180835:180835): ## PID: (29)  - Fin de IO
+[INFO] 04:40:21:038 DISCO/(180835:180835): Esperando peticion
+[INFO] 04:41:08:545 DISCO/(180835:180835): ## PID: (30)  - Inicio de IO - Tiempo: 999999
+[INFO] 04:41:22:407 DISCO/(180485:180485): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:41:25:407 DISCO/(180485:180485): ## PID: (1)  - Fin de IO
+[INFO] 04:41:25:407 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:41:25:407 DISCO/(180485:180485): ## PID: (32)  - Inicio de IO - Tiempo: 20000
+[INFO] 04:41:45:409 DISCO/(180485:180485): ## PID: (32)  - Fin de IO
+[INFO] 04:41:45:409 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:41:45:409 DISCO/(180485:180485): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:41:48:410 DISCO/(180485:180485): ## PID: (2)  - Fin de IO
+[INFO] 04:41:48:410 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:41:48:410 DISCO/(180485:180485): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:41:51:410 DISCO/(180485:180485): ## PID: (3)  - Fin de IO
+[INFO] 04:41:51:411 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:41:51:411 DISCO/(180485:180485): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:41:54:414 DISCO/(180485:180485): ## PID: (5)  - Fin de IO
+[INFO] 04:41:54:414 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:41:54:414 DISCO/(180485:180485): ## PID: (17)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:41:57:417 DISCO/(180485:180485): ## PID: (17)  - Fin de IO
+[INFO] 04:41:57:417 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:41:57:417 DISCO/(180485:180485): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:42:00:417 DISCO/(180485:180485): ## PID: (4)  - Fin de IO
+[INFO] 04:42:00:417 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:42:00:418 DISCO/(180485:180485): ## PID: (18)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:42:03:419 DISCO/(180485:180485): ## PID: (18)  - Fin de IO
+[INFO] 04:42:03:419 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:42:03:419 DISCO/(180485:180485): ## PID: (19)  - Inicio de IO - Tiempo: 3000
+[INFO] 04:42:06:420 DISCO/(180485:180485): ## PID: (19)  - Fin de IO
+[INFO] 04:42:06:420 DISCO/(180485:180485): Esperando peticion
+[INFO] 04:42:06:420 DISCO/(180485:180485): ## PID: (31)  - Inicio de IO - Tiempo: 999999
+[INFO] 05:05:17:704 DISCO/(197479:197479): Handshake realizado con éxito
+[INFO] 05:05:17:704 DISCO/(197479:197479): Esperando peticion
+[INFO] 05:05:40:690 DISCO/(198400:198400): Handshake realizado con éxito
+[INFO] 05:05:40:690 DISCO/(198400:198400): Esperando peticion
+[INFO] 05:05:45:456 DISCO/(198680:198680): Handshake realizado con éxito
+[INFO] 05:05:45:456 DISCO/(198680:198680): Esperando peticion
+[INFO] 05:05:50:875 DISCO/(199012:199012): Handshake realizado con éxito
+[INFO] 05:05:50:875 DISCO/(199012:199012): Esperando peticion
+[INFO] 05:05:55:695 DISCO/(199318:199318): Handshake realizado con éxito
+[INFO] 05:05:55:695 DISCO/(199318:199318): Esperando peticion
+[INFO] 05:09:41:380 DISCO/(200996:200996): Handshake realizado con éxito
+[INFO] 05:09:41:380 DISCO/(200996:200996): Esperando peticion
+[INFO] 05:14:57:284 DISCO/(204353:204353): Handshake realizado con éxito
+[INFO] 05:14:57:284 DISCO/(204353:204353): Esperando peticion
+[INFO] 05:15:20:733 DISCO/(204353:204353): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:15:20:833 DISCO/(204353:204353): ## PID: (0)  - Fin de IO
+[INFO] 05:15:20:833 DISCO/(204353:204353): Esperando peticion
+[INFO] 05:15:23:748 DISCO/(204353:204353): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:15:26:749 DISCO/(204353:204353): ## PID: (1)  - Fin de IO
+[INFO] 05:15:26:750 DISCO/(204353:204353): Esperando peticion
+[INFO] 05:15:26:759 DISCO/(204353:204353): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:15:29:760 DISCO/(204353:204353): ## PID: (2)  - Fin de IO
+[INFO] 05:15:29:760 DISCO/(204353:204353): Esperando peticion
+[INFO] 05:15:29:770 DISCO/(204353:204353): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:15:32:770 DISCO/(204353:204353): ## PID: (3)  - Fin de IO
+[INFO] 05:15:32:770 DISCO/(204353:204353): Esperando peticion
+[INFO] 05:15:32:782 DISCO/(204353:204353): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:15:35:783 DISCO/(204353:204353): ## PID: (4)  - Fin de IO
+[INFO] 05:15:35:783 DISCO/(204353:204353): Esperando peticion
+[INFO] 05:15:35:783 DISCO/(204353:204353): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:15:38:783 DISCO/(204353:204353): ## PID: (5)  - Fin de IO
+[INFO] 05:15:38:784 DISCO/(204353:204353): Esperando peticion
+[INFO] 05:15:38:784 DISCO/(204353:204353): ## PID: (6)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:15:48:784 DISCO/(204353:204353): ## PID: (6)  - Fin de IO
+[INFO] 05:15:48:784 DISCO/(204353:204353): Esperando peticion
+[INFO] 05:15:48:784 DISCO/(204353:204353): ## PID: (7)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:15:58:785 DISCO/(204353:204353): ## PID: (7)  - Fin de IO
+[INFO] 05:15:58:785 DISCO/(204353:204353): Esperando peticion
+[INFO] 05:15:58:785 DISCO/(204353:204353): ## PID: (8)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:16:17:893 DISCO/(206585:206585): Handshake realizado con éxito
+[INFO] 05:16:17:893 DISCO/(206585:206585): Esperando peticion
+[INFO] 05:16:25:516 DISCO/(206905:206905): Handshake realizado con éxito
+[INFO] 05:16:25:516 DISCO/(206905:206905): Esperando peticion
+[INFO] 05:16:31:416 DISCO/(207230:207230): Handshake realizado con éxito
+[INFO] 05:16:31:416 DISCO/(207230:207230): Esperando peticion
+[INFO] 05:16:35:933 DISCO/(207521:207521): Handshake realizado con éxito
+[INFO] 05:16:35:933 DISCO/(207521:207521): Esperando peticion
+[INFO] 05:17:21:772 DISCO/(206585:206585): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:17:22:303 DISCO/(206905:206905): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:17:22:808 DISCO/(207230:207230): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:17:24:309 DISCO/(207521:207521): ## PID: (6)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:17:24:772 DISCO/(206585:206585): ## PID: (1)  - Fin de IO
+[INFO] 05:17:24:772 DISCO/(206585:206585): Esperando peticion
+[INFO] 05:17:24:772 DISCO/(206585:206585): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:17:25:303 DISCO/(206905:206905): ## PID: (2)  - Fin de IO
+[INFO] 05:17:25:303 DISCO/(206905:206905): Esperando peticion
+[INFO] 05:17:25:303 DISCO/(206905:206905): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:17:25:808 DISCO/(207230:207230): ## PID: (3)  - Fin de IO
+[INFO] 05:17:25:809 DISCO/(207230:207230): Esperando peticion
+[INFO] 05:17:26:292 DISCO/(207230:207230): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:17:26:392 DISCO/(207230:207230): ## PID: (0)  - Fin de IO
+[INFO] 05:17:26:392 DISCO/(207230:207230): Esperando peticion
+[INFO] 05:17:27:773 DISCO/(206585:206585): ## PID: (5)  - Fin de IO
+[INFO] 05:17:27:773 DISCO/(206585:206585): Esperando peticion
+[INFO] 05:17:27:851 DISCO/(206585:206585): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:17:28:304 DISCO/(206905:206905): ## PID: (4)  - Fin de IO
+[INFO] 05:17:28:304 DISCO/(206905:206905): Esperando peticion
+[INFO] 05:17:28:501 DISCO/(206905:206905): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:17:29:329 DISCO/(207230:207230): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:17:30:853 DISCO/(206585:206585): ## PID: (1)  - Fin de IO
+[INFO] 05:17:30:853 DISCO/(206585:206585): Esperando peticion
+[INFO] 05:17:30:853 DISCO/(206585:206585): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:17:31:503 DISCO/(206905:206905): ## PID: (2)  - Fin de IO
+[INFO] 05:17:31:503 DISCO/(206905:206905): Esperando peticion
+[INFO] 05:17:32:329 DISCO/(207230:207230): ## PID: (3)  - Fin de IO
+[INFO] 05:17:32:329 DISCO/(207230:207230): Esperando peticion
+[INFO] 05:17:32:345 DISCO/(206905:206905): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:17:33:853 DISCO/(206585:206585): ## PID: (5)  - Fin de IO
+[INFO] 05:17:33:854 DISCO/(206585:206585): Esperando peticion
+[INFO] 05:17:33:881 DISCO/(207230:207230): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:17:34:309 DISCO/(207521:207521): ## PID: (6)  - Fin de IO
+[INFO] 05:17:34:309 DISCO/(207521:207521): Esperando peticion
+[INFO] 05:17:34:520 DISCO/(207521:207521): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:17:35:345 DISCO/(206905:206905): ## PID: (4)  - Fin de IO
+[INFO] 05:17:35:345 DISCO/(206905:206905): Esperando peticion
+[INFO] 05:17:36:000 DISCO/(206585:206585): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:17:36:100 DISCO/(206585:206585): ## PID: (0)  - Fin de IO
+[INFO] 05:17:36:100 DISCO/(206585:206585): Esperando peticion
+[INFO] 05:17:36:195 DISCO/(206905:206905): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:17:36:393 DISCO/(206585:206585): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:17:36:881 DISCO/(207230:207230): ## PID: (1)  - Fin de IO
+[INFO] 05:17:36:881 DISCO/(207230:207230): Esperando peticion
+[INFO] 05:17:37:520 DISCO/(207521:207521): ## PID: (2)  - Fin de IO
+[INFO] 05:17:37:520 DISCO/(207521:207521): Esperando peticion
+[INFO] 05:17:39:196 DISCO/(206905:206905): ## PID: (3)  - Fin de IO
+[INFO] 05:17:39:196 DISCO/(206905:206905): Esperando peticion
+[INFO] 05:17:39:394 DISCO/(206585:206585): ## PID: (5)  - Fin de IO
+[INFO] 05:17:39:394 DISCO/(206585:206585): Esperando peticion
+[INFO] 05:19:46:327 DISCO/(211101:211101): Handshake realizado con éxito
+[INFO] 05:19:46:327 DISCO/(211101:211101): Esperando peticion
+[INFO] 05:19:57:825 DISCO/(211714:211714): Handshake realizado con éxito
+[INFO] 05:19:57:825 DISCO/(211714:211714): Esperando peticion
+[INFO] 05:20:02:618 DISCO/(211999:211999): Handshake realizado con éxito
+[INFO] 05:20:02:619 DISCO/(211999:211999): Esperando peticion
+[INFO] 05:20:07:815 DISCO/(212326:212326): Handshake realizado con éxito
+[INFO] 05:20:07:815 DISCO/(212326:212326): Esperando peticion
+[INFO] 05:20:43:970 DISCO/(211101:211101): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:20:44:464 DISCO/(211714:211714): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:20:44:972 DISCO/(211999:211999): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:20:45:975 DISCO/(212326:212326): ## PID: (6)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:20:46:971 DISCO/(211101:211101): ## PID: (1)  - Fin de IO
+[INFO] 05:20:46:971 DISCO/(211101:211101): Esperando peticion
+[INFO] 05:20:46:971 DISCO/(211101:211101): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:20:47:464 DISCO/(211714:211714): ## PID: (2)  - Fin de IO
+[INFO] 05:20:47:464 DISCO/(211714:211714): Esperando peticion
+[INFO] 05:20:47:464 DISCO/(211714:211714): ## PID: (7)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:20:47:972 DISCO/(211999:211999): ## PID: (3)  - Fin de IO
+[INFO] 05:20:47:972 DISCO/(211999:211999): Esperando peticion
+[INFO] 05:20:47:973 DISCO/(211999:211999): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:20:49:973 DISCO/(211101:211101): ## PID: (5)  - Fin de IO
+[INFO] 05:20:49:973 DISCO/(211101:211101): Esperando peticion
+[INFO] 05:20:49:973 DISCO/(211101:211101): ## PID: (8)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:20:50:974 DISCO/(211999:211999): ## PID: (4)  - Fin de IO
+[INFO] 05:20:50:974 DISCO/(211999:211999): Esperando peticion
+[INFO] 05:20:50:974 DISCO/(211999:211999): ## PID: (9)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:20:55:975 DISCO/(212326:212326): ## PID: (6)  - Fin de IO
+[INFO] 05:20:55:975 DISCO/(212326:212326): Esperando peticion
+[INFO] 05:20:55:976 DISCO/(212326:212326): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:20:56:076 DISCO/(212326:212326): ## PID: (0)  - Fin de IO
+[INFO] 05:20:56:076 DISCO/(212326:212326): Esperando peticion
+[INFO] 05:20:56:076 DISCO/(212326:212326): ## PID: (11)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:20:57:464 DISCO/(211714:211714): ## PID: (7)  - Fin de IO
+[INFO] 05:20:57:464 DISCO/(211714:211714): Esperando peticion
+[INFO] 05:20:57:464 DISCO/(211714:211714): ## PID: (12)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:20:59:974 DISCO/(211101:211101): ## PID: (8)  - Fin de IO
+[INFO] 05:20:59:974 DISCO/(211101:211101): Esperando peticion
+[INFO] 05:20:59:974 DISCO/(211101:211101): ## PID: (13)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:21:00:975 DISCO/(211999:211999): ## PID: (9)  - Fin de IO
+[INFO] 05:21:00:975 DISCO/(211999:211999): Esperando peticion
+[INFO] 05:21:00:975 DISCO/(211999:211999): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:21:03:977 DISCO/(211999:211999): ## PID: (1)  - Fin de IO
+[INFO] 05:21:03:977 DISCO/(211999:211999): Esperando peticion
+[INFO] 05:21:03:977 DISCO/(211999:211999): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:21:06:077 DISCO/(212326:212326): ## PID: (11)  - Fin de IO
+[INFO] 05:21:06:077 DISCO/(212326:212326): Esperando peticion
+[INFO] 05:21:06:077 DISCO/(212326:212326): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:21:06:977 DISCO/(211999:211999): ## PID: (2)  - Fin de IO
+[INFO] 05:21:06:977 DISCO/(211999:211999): Esperando peticion
+[INFO] 05:21:06:977 DISCO/(211999:211999): ## PID: (16)  - Inicio de IO - Tiempo: 20000
+[INFO] 05:21:07:465 DISCO/(211714:211714): ## PID: (12)  - Fin de IO
+[INFO] 05:21:07:465 DISCO/(211714:211714): Esperando peticion
+[INFO] 05:21:07:465 DISCO/(211714:211714): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:21:09:078 DISCO/(212326:212326): ## PID: (3)  - Fin de IO
+[INFO] 05:21:09:078 DISCO/(212326:212326): Esperando peticion
+[INFO] 05:21:09:078 DISCO/(212326:212326): ## PID: (14)  - Inicio de IO - Tiempo: 999999
+[INFO] 05:21:09:974 DISCO/(211101:211101): ## PID: (13)  - Fin de IO
+[INFO] 05:21:09:974 DISCO/(211101:211101): Esperando peticion
+[INFO] 05:21:10:465 DISCO/(211714:211714): ## PID: (5)  - Fin de IO
+[INFO] 05:21:10:466 DISCO/(211714:211714): Esperando peticion
+[INFO] 05:21:10:557 DISCO/(211101:211101): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:21:13:557 DISCO/(211101:211101): ## PID: (4)  - Fin de IO
+[INFO] 05:21:13:557 DISCO/(211101:211101): Esperando peticion
+[INFO] 05:21:18:237 DISCO/(211714:211714): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:21:18:337 DISCO/(211714:211714): ## PID: (0)  - Fin de IO
+[INFO] 05:21:18:338 DISCO/(211714:211714): Esperando peticion
+[INFO] 05:21:19:499 DISCO/(211101:211101): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:21:21:746 DISCO/(211714:211714): ## PID: (15)  - Inicio de IO - Tiempo: 999999
+[INFO] 05:21:22:500 DISCO/(211101:211101): ## PID: (1)  - Fin de IO
+[INFO] 05:21:22:500 DISCO/(211101:211101): Esperando peticion
+[INFO] 05:21:22:500 DISCO/(211101:211101): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:21:25:501 DISCO/(211101:211101): ## PID: (2)  - Fin de IO
+[INFO] 05:21:25:501 DISCO/(211101:211101): Esperando peticion
+[INFO] 05:21:25:502 DISCO/(211101:211101): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:21:26:977 DISCO/(211999:211999): ## PID: (16)  - Fin de IO
+[INFO] 05:21:26:977 DISCO/(211999:211999): Esperando peticion
+[INFO] 05:21:26:978 DISCO/(211999:211999): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:21:28:502 DISCO/(211101:211101): ## PID: (5)  - Fin de IO
+[INFO] 05:21:28:503 DISCO/(211101:211101): Esperando peticion
+[INFO] 05:21:28:503 DISCO/(211101:211101): ## PID: (17)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:21:29:978 DISCO/(211999:211999): ## PID: (3)  - Fin de IO
+[INFO] 05:21:29:978 DISCO/(211999:211999): Esperando peticion
+[INFO] 05:21:29:978 DISCO/(211999:211999): ## PID: (19)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:21:31:503 DISCO/(211101:211101): ## PID: (17)  - Fin de IO
+[INFO] 05:21:31:503 DISCO/(211101:211101): Esperando peticion
+[INFO] 05:21:31:503 DISCO/(211101:211101): ## PID: (18)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:21:32:979 DISCO/(211999:211999): ## PID: (19)  - Fin de IO
+[INFO] 05:21:32:980 DISCO/(211999:211999): Esperando peticion
+[INFO] 05:21:32:980 DISCO/(211999:211999): ## PID: (21)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:21:34:504 DISCO/(211101:211101): ## PID: (18)  - Fin de IO
+[INFO] 05:21:34:504 DISCO/(211101:211101): Esperando peticion
+[INFO] 05:21:34:504 DISCO/(211101:211101): ## PID: (20)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:21:35:980 DISCO/(211999:211999): ## PID: (21)  - Fin de IO
+[INFO] 05:21:35:980 DISCO/(211999:211999): Esperando peticion
+[INFO] 05:21:35:980 DISCO/(211999:211999): ## PID: (22)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:21:37:505 DISCO/(211101:211101): ## PID: (20)  - Fin de IO
+[INFO] 05:21:37:505 DISCO/(211101:211101): Esperando peticion
+[INFO] 05:21:37:505 DISCO/(211101:211101): ## PID: (23)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:21:45:981 DISCO/(211999:211999): ## PID: (22)  - Fin de IO
+[INFO] 05:21:45:981 DISCO/(211999:211999): Esperando peticion
+[INFO] 05:21:45:981 DISCO/(211999:211999): ## PID: (25)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:21:47:508 DISCO/(211101:211101): ## PID: (23)  - Fin de IO
+[INFO] 05:21:47:508 DISCO/(211101:211101): Esperando peticion
+[INFO] 05:21:47:508 DISCO/(211101:211101): ## PID: (24)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:21:55:982 DISCO/(211999:211999): ## PID: (25)  - Fin de IO
+[INFO] 05:21:55:982 DISCO/(211999:211999): Esperando peticion
+[INFO] 05:21:55:982 DISCO/(211999:211999): ## PID: (27)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:21:57:508 DISCO/(211101:211101): ## PID: (24)  - Fin de IO
+[INFO] 05:21:57:508 DISCO/(211101:211101): Esperando peticion
+[INFO] 05:21:57:509 DISCO/(211101:211101): ## PID: (28)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:22:05:982 DISCO/(211999:211999): ## PID: (27)  - Fin de IO
+[INFO] 05:22:05:982 DISCO/(211999:211999): Esperando peticion
+[INFO] 05:22:05:982 DISCO/(211999:211999): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:22:07:509 DISCO/(211101:211101): ## PID: (28)  - Fin de IO
+[INFO] 05:22:07:509 DISCO/(211101:211101): Esperando peticion
+[INFO] 05:22:07:510 DISCO/(211101:211101): ## PID: (29)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:22:08:982 DISCO/(211999:211999): ## PID: (4)  - Fin de IO
+[INFO] 05:22:08:982 DISCO/(211999:211999): Esperando peticion
+[INFO] 05:22:08:983 DISCO/(211999:211999): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:22:09:083 DISCO/(211999:211999): ## PID: (0)  - Fin de IO
+[INFO] 05:22:09:083 DISCO/(211999:211999): Esperando peticion
+[INFO] 05:22:09:083 DISCO/(211999:211999): ## PID: (32)  - Inicio de IO - Tiempo: 20000
+[INFO] 05:22:54:148 DISCO/(218101:218101): Handshake realizado con éxito
+[INFO] 05:22:54:148 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:22:59:699 DISCO/(218104:218104): Handshake realizado con éxito
+[INFO] 05:22:59:700 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:02:456 DISCO/(218110:218110): Handshake realizado con éxito
+[INFO] 05:23:02:456 DISCO/(218110:218110): Esperando peticion
+[INFO] 05:23:04:843 DISCO/(218112:218112): Handshake realizado con éxito
+[INFO] 05:23:04:843 DISCO/(218112:218112): Esperando peticion
+[INFO] 05:23:11:158 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:11:659 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:23:11:729 DISCO/(218112:218112): Esperando peticion
+[INFO] 05:23:12:255 DISCO/(218110:218110): Esperando peticion
+[INFO] 05:23:12:316 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:13:327 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:23:13:465 DISCO/(218112:218112): Esperando peticion
+[INFO] 05:23:13:481 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:14:540 DISCO/(218110:218110): Esperando peticion
+[INFO] 05:23:14:650 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:15:028 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:23:15:233 DISCO/(218112:218112): Esperando peticion
+[INFO] 05:23:15:827 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:16:690 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:23:16:846 DISCO/(218110:218110): Esperando peticion
+[INFO] 05:23:17:011 DISCO/(218112:218112): Esperando peticion
+[INFO] 05:23:17:090 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:18:194 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:18:396 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:23:18:745 DISCO/(218112:218112): Esperando peticion
+[INFO] 05:23:19:174 DISCO/(218110:218110): Esperando peticion
+[INFO] 05:23:19:421 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:20:156 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:23:20:585 DISCO/(218112:218112): Esperando peticion
+[INFO] 05:23:20:619 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:21:533 DISCO/(218110:218110): Esperando peticion
+[INFO] 05:23:21:803 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:21:937 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:23:22:452 DISCO/(218112:218112): Esperando peticion
+[INFO] 05:23:23:027 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:23:636 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:23:23:942 DISCO/(218110:218110): Esperando peticion
+[INFO] 05:23:24:253 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:24:278 DISCO/(218112:218112): Esperando peticion
+[INFO] 05:23:25:427 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:25:427 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:23:26:059 DISCO/(218112:218112): Esperando peticion
+[INFO] 05:23:26:362 DISCO/(218110:218110): Esperando peticion
+[INFO] 05:23:26:632 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:27:168 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:23:27:778 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:27:849 DISCO/(218112:218112): Esperando peticion
+[INFO] 05:23:28:677 DISCO/(218110:218110): Esperando peticion
+[INFO] 05:23:28:874 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:23:28:974 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:29:655 DISCO/(218112:218112): Esperando peticion
+[INFO] 05:23:30:131 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:30:574 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:23:31:008 DISCO/(218110:218110): Esperando peticion
+[INFO] 05:23:31:329 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:31:433 DISCO/(218112:218112): Esperando peticion
+[INFO] 05:23:32:344 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:23:32:520 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:33:440 DISCO/(218110:218110): Esperando peticion
+[INFO] 05:23:33:769 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:34:159 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:23:34:937 DISCO/(218104:218104): Esperando peticion
+[INFO] 05:23:35:721 DISCO/(218110:218110): Esperando peticion
+[INFO] 05:23:35:802 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:23:37:209 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:23:38:586 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:23:39:942 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:23:41:301 DISCO/(218101:218101): Esperando peticion
+[INFO] 05:23:53:470 DISCO/(218137:218137): Handshake realizado con éxito
+[INFO] 05:23:53:470 DISCO/(218137:218137): Esperando peticion
+[INFO] 05:23:55:693 DISCO/(218140:218140): Handshake realizado con éxito
+[INFO] 05:23:55:693 DISCO/(218140:218140): Esperando peticion
+[INFO] 05:23:57:791 DISCO/(218142:218142): Handshake realizado con éxito
+[INFO] 05:23:57:791 DISCO/(218142:218142): Esperando peticion
+[INFO] 05:24:00:367 DISCO/(218144:218144): Handshake realizado con éxito
+[INFO] 05:24:00:367 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:24:23:568 DISCO/(218137:218137): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:24:24:077 DISCO/(218140:218140): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:24:24:579 DISCO/(218142:218142): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:24:25:592 DISCO/(218144:218144): ## PID: (6)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:24:26:572 DISCO/(218137:218137): ## PID: (1)  - Fin de IO
+[INFO] 05:24:26:572 DISCO/(218137:218137): Esperando peticion
+[INFO] 05:24:26:595 DISCO/(218137:218137): ## PID: (7)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:24:27:083 DISCO/(218140:218140): ## PID: (2)  - Fin de IO
+[INFO] 05:24:27:083 DISCO/(218140:218140): Esperando peticion
+[INFO] 05:24:27:084 DISCO/(218140:218140): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:24:27:580 DISCO/(218142:218142): ## PID: (3)  - Fin de IO
+[INFO] 05:24:27:580 DISCO/(218142:218142): Esperando peticion
+[INFO] 05:24:27:580 DISCO/(218142:218142): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:24:30:084 DISCO/(218140:218140): ## PID: (5)  - Fin de IO
+[INFO] 05:24:30:084 DISCO/(218140:218140): Esperando peticion
+[INFO] 05:24:30:084 DISCO/(218140:218140): ## PID: (8)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:24:30:581 DISCO/(218142:218142): ## PID: (4)  - Fin de IO
+[INFO] 05:24:30:581 DISCO/(218142:218142): Esperando peticion
+[INFO] 05:24:30:581 DISCO/(218142:218142): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:24:30:681 DISCO/(218142:218142): ## PID: (0)  - Fin de IO
+[INFO] 05:24:30:681 DISCO/(218142:218142): Esperando peticion
+[INFO] 05:24:30:682 DISCO/(218142:218142): ## PID: (11)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:24:35:596 DISCO/(218144:218144): ## PID: (6)  - Fin de IO
+[INFO] 05:24:35:596 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:24:35:597 DISCO/(218144:218144): ## PID: (9)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:24:36:605 DISCO/(218137:218137): ## PID: (7)  - Fin de IO
+[INFO] 05:24:36:605 DISCO/(218137:218137): Esperando peticion
+[INFO] 05:24:36:605 DISCO/(218137:218137): ## PID: (12)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:24:40:085 DISCO/(218140:218140): ## PID: (8)  - Fin de IO
+[INFO] 05:24:40:085 DISCO/(218140:218140): Esperando peticion
+[INFO] 05:24:40:085 DISCO/(218140:218140): ## PID: (13)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:24:40:684 DISCO/(218142:218142): ## PID: (11)  - Fin de IO
+[INFO] 05:24:40:684 DISCO/(218142:218142): Esperando peticion
+[INFO] 05:24:40:684 DISCO/(218142:218142): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:24:43:685 DISCO/(218142:218142): ## PID: (1)  - Fin de IO
+[INFO] 05:24:43:685 DISCO/(218142:218142): Esperando peticion
+[INFO] 05:24:43:685 DISCO/(218142:218142): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:24:45:598 DISCO/(218144:218144): ## PID: (9)  - Fin de IO
+[INFO] 05:24:45:598 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:24:45:598 DISCO/(218144:218144): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:24:46:606 DISCO/(218137:218137): ## PID: (12)  - Fin de IO
+[INFO] 05:24:46:606 DISCO/(218137:218137): Esperando peticion
+[INFO] 05:24:46:606 DISCO/(218137:218137): ## PID: (16)  - Inicio de IO - Tiempo: 20000
+[INFO] 05:24:46:685 DISCO/(218142:218142): ## PID: (2)  - Fin de IO
+[INFO] 05:24:46:685 DISCO/(218142:218142): Esperando peticion
+[INFO] 05:24:46:685 DISCO/(218142:218142): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:24:48:600 DISCO/(218144:218144): ## PID: (3)  - Fin de IO
+[INFO] 05:24:48:600 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:24:48:601 DISCO/(218144:218144): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:24:49:686 DISCO/(218142:218142): ## PID: (5)  - Fin de IO
+[INFO] 05:24:49:686 DISCO/(218142:218142): Esperando peticion
+[INFO] 05:24:49:686 DISCO/(218142:218142): ## PID: (14)  - Inicio de IO - Tiempo: 999999
+[INFO] 05:24:50:095 DISCO/(218140:218140): ## PID: (13)  - Fin de IO
+[INFO] 05:24:50:095 DISCO/(218140:218140): Esperando peticion
+[INFO] 05:24:51:610 DISCO/(218144:218144): ## PID: (4)  - Fin de IO
+[INFO] 05:24:51:610 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:24:55:732 DISCO/(218140:218140): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:24:55:833 DISCO/(218140:218140): ## PID: (0)  - Fin de IO
+[INFO] 05:24:55:833 DISCO/(218140:218140): Esperando peticion
+[INFO] 05:24:58:245 DISCO/(218144:218144): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:25:01:246 DISCO/(218144:218144): ## PID: (1)  - Fin de IO
+[INFO] 05:25:01:246 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:25:01:792 DISCO/(218140:218140): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:25:02:255 DISCO/(218144:218144): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:25:04:792 DISCO/(218140:218140): ## PID: (2)  - Fin de IO
+[INFO] 05:25:04:793 DISCO/(218140:218140): Esperando peticion
+[INFO] 05:25:04:793 DISCO/(218140:218140): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:25:05:256 DISCO/(218144:218144): ## PID: (3)  - Fin de IO
+[INFO] 05:25:05:256 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:25:05:256 DISCO/(218144:218144): ## PID: (17)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:25:06:615 DISCO/(218137:218137): ## PID: (16)  - Fin de IO
+[INFO] 05:25:06:616 DISCO/(218137:218137): Esperando peticion
+[INFO] 05:25:06:616 DISCO/(218137:218137): ## PID: (15)  - Inicio de IO - Tiempo: 999999
+[INFO] 05:25:07:807 DISCO/(218140:218140): ## PID: (5)  - Fin de IO
+[INFO] 05:25:07:807 DISCO/(218140:218140): Esperando peticion
+[INFO] 05:25:07:807 DISCO/(218140:218140): ## PID: (18)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:25:08:260 DISCO/(218144:218144): ## PID: (17)  - Fin de IO
+[INFO] 05:25:08:260 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:25:08:260 DISCO/(218144:218144): ## PID: (19)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:25:10:807 DISCO/(218140:218140): ## PID: (18)  - Fin de IO
+[INFO] 05:25:10:808 DISCO/(218140:218140): Esperando peticion
+[INFO] 05:25:10:808 DISCO/(218140:218140): ## PID: (21)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:25:11:261 DISCO/(218144:218144): ## PID: (19)  - Fin de IO
+[INFO] 05:25:11:261 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:25:11:261 DISCO/(218144:218144): ## PID: (22)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:25:13:809 DISCO/(218140:218140): ## PID: (21)  - Fin de IO
+[INFO] 05:25:13:809 DISCO/(218140:218140): Esperando peticion
+[INFO] 05:25:13:809 DISCO/(218140:218140): ## PID: (20)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:25:16:820 DISCO/(218140:218140): ## PID: (20)  - Fin de IO
+[INFO] 05:25:16:820 DISCO/(218140:218140): Esperando peticion
+[INFO] 05:25:16:820 DISCO/(218140:218140): ## PID: (23)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:25:21:267 DISCO/(218144:218144): ## PID: (22)  - Fin de IO
+[INFO] 05:25:21:267 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:25:21:268 DISCO/(218144:218144): ## PID: (24)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:25:26:823 DISCO/(218140:218140): ## PID: (23)  - Fin de IO
+[INFO] 05:25:26:823 DISCO/(218140:218140): Esperando peticion
+[INFO] 05:25:26:824 DISCO/(218140:218140): ## PID: (25)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:25:31:269 DISCO/(218144:218144): ## PID: (24)  - Fin de IO
+[INFO] 05:25:31:269 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:25:31:269 DISCO/(218144:218144): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:25:34:270 DISCO/(218144:218144): ## PID: (4)  - Fin de IO
+[INFO] 05:25:34:270 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:25:34:270 DISCO/(218144:218144): ## PID: (27)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:25:36:824 DISCO/(218140:218140): ## PID: (25)  - Fin de IO
+[INFO] 05:25:36:824 DISCO/(218140:218140): Esperando peticion
+[INFO] 05:25:36:824 DISCO/(218140:218140): ## PID: (28)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:25:44:270 DISCO/(218144:218144): ## PID: (27)  - Fin de IO
+[INFO] 05:25:44:271 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:25:44:271 DISCO/(218144:218144): ## PID: (29)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:25:46:827 DISCO/(218140:218140): ## PID: (28)  - Fin de IO
+[INFO] 05:25:46:827 DISCO/(218140:218140): Esperando peticion
+[INFO] 05:25:46:828 DISCO/(218140:218140): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:25:46:928 DISCO/(218140:218140): ## PID: (0)  - Fin de IO
+[INFO] 05:25:46:928 DISCO/(218140:218140): Esperando peticion
+[INFO] 05:25:46:928 DISCO/(218140:218140): ## PID: (30)  - Inicio de IO - Tiempo: 999999
+[INFO] 05:25:54:271 DISCO/(218144:218144): ## PID: (29)  - Fin de IO
+[INFO] 05:25:54:272 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:25:54:272 DISCO/(218144:218144): ## PID: (32)  - Inicio de IO - Tiempo: 20000
+[INFO] 05:26:14:272 DISCO/(218144:218144): ## PID: (32)  - Fin de IO
+[INFO] 05:26:14:272 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:26:14:272 DISCO/(218144:218144): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:26:17:273 DISCO/(218144:218144): ## PID: (2)  - Fin de IO
+[INFO] 05:26:17:273 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:26:17:273 DISCO/(218144:218144): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:26:20:273 DISCO/(218144:218144): ## PID: (5)  - Fin de IO
+[INFO] 05:26:20:273 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:26:20:273 DISCO/(218144:218144): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:26:23:274 DISCO/(218144:218144): ## PID: (3)  - Fin de IO
+[INFO] 05:26:23:274 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:26:23:274 DISCO/(218144:218144): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:26:26:274 DISCO/(218144:218144): ## PID: (1)  - Fin de IO
+[INFO] 05:26:26:275 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:26:26:275 DISCO/(218144:218144): ## PID: (17)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:26:29:275 DISCO/(218144:218144): ## PID: (17)  - Fin de IO
+[INFO] 05:26:29:275 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:26:29:275 DISCO/(218144:218144): ## PID: (18)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:26:32:276 DISCO/(218144:218144): ## PID: (18)  - Fin de IO
+[INFO] 05:26:32:276 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:26:32:276 DISCO/(218144:218144): ## PID: (19)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:26:35:283 DISCO/(218144:218144): ## PID: (19)  - Fin de IO
+[INFO] 05:26:35:283 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:26:35:283 DISCO/(218144:218144): ## PID: (21)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:26:38:284 DISCO/(218144:218144): ## PID: (21)  - Fin de IO
+[INFO] 05:26:38:284 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:26:38:284 DISCO/(218144:218144): ## PID: (33)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:26:41:294 DISCO/(218144:218144): ## PID: (33)  - Fin de IO
+[INFO] 05:26:41:294 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:26:41:294 DISCO/(218144:218144): ## PID: (35)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:26:44:294 DISCO/(218144:218144): ## PID: (35)  - Fin de IO
+[INFO] 05:26:44:295 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:26:44:295 DISCO/(218144:218144): ## PID: (34)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:26:47:295 DISCO/(218144:218144): ## PID: (34)  - Fin de IO
+[INFO] 05:26:47:295 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:26:47:295 DISCO/(218144:218144): ## PID: (37)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:26:50:362 DISCO/(218144:218144): ## PID: (37)  - Fin de IO
+[INFO] 05:26:50:363 DISCO/(218144:218144): Esperando peticion
+[INFO] 05:26:50:363 DISCO/(218144:218144): ## PID: (31)  - Inicio de IO - Tiempo: 999999
+[INFO] 05:27:58:278 DISCO/(219206:219206): Handshake realizado con éxito
+[INFO] 05:27:58:278 DISCO/(219206:219206): Esperando peticion
+[INFO] 05:28:00:116 DISCO/(219214:219214): Handshake realizado con éxito
+[INFO] 05:28:00:116 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:01:792 DISCO/(219216:219216): Handshake realizado con éxito
+[INFO] 05:28:01:792 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:04:058 DISCO/(219218:219218): Handshake realizado con éxito
+[INFO] 05:28:04:058 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:28:20:492 DISCO/(219206:219206): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:28:20:994 DISCO/(219214:219214): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:28:23:492 DISCO/(219206:219206): ## PID: (1)  - Fin de IO
+[INFO] 05:28:23:492 DISCO/(219206:219206): Esperando peticion
+[INFO] 05:28:23:995 DISCO/(219214:219214): ## PID: (2)  - Fin de IO
+[INFO] 05:28:23:995 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:25:018 DISCO/(219216:219216): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:28:25:119 DISCO/(219216:219216): ## PID: (0)  - Fin de IO
+[INFO] 05:28:25:119 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:26:520 DISCO/(219218:219218): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:28:27:027 DISCO/(219206:219206): Esperando peticion
+[INFO] 05:28:27:045 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:27:198 DISCO/(219206:219206): Esperando peticion
+[INFO] 05:28:27:236 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:27:368 DISCO/(219206:219206): Esperando peticion
+[INFO] 05:28:27:415 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:27:522 DISCO/(219206:219206): Esperando peticion
+[INFO] 05:28:27:578 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:27:676 DISCO/(219206:219206): Esperando peticion
+[INFO] 05:28:27:745 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:27:832 DISCO/(219206:219206): Esperando peticion
+[INFO] 05:28:27:931 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:28:024 DISCO/(219206:219206): Esperando peticion
+[INFO] 05:28:28:086 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:28:141 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:28:219 DISCO/(219206:219206): Esperando peticion
+[INFO] 05:28:28:340 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:28:402 DISCO/(219206:219206): Esperando peticion
+[INFO] 05:28:28:535 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:28:573 DISCO/(219206:219206): Esperando peticion
+[INFO] 05:28:28:715 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:28:739 DISCO/(219206:219206): Esperando peticion
+[INFO] 05:28:28:890 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:29:057 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:29:242 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:29:320 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:29:434 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:29:520 DISCO/(219218:219218): ## PID: (1)  - Fin de IO
+[INFO] 05:28:29:521 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:28:29:624 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:29:798 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:29:960 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:30:117 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:30:285 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:30:482 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:30:503 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:30:660 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:30:827 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:30:987 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:31:146 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:31:337 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:31:445 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:28:31:535 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:31:711 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:31:731 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:31:910 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:32:080 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:32:272 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:32:441 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:32:631 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:32:819 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:32:925 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:32:996 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:33:176 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:33:382 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:33:482 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:28:33:579 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:33:748 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:33:937 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:34:137 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:34:216 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:34:353 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:34:539 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:34:708 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:34:872 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:35:030 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:35:192 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:35:403 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:35:403 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:35:474 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:28:35:592 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:35:757 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:35:917 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:36:075 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:36:231 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:36:392 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:36:545 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:36:574 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:36:738 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:36:895 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:37:051 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:37:239 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:37:369 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:28:37:460 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:37:639 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:37:787 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:37:872 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:38:073 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:38:272 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:38:438 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:38:642 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:38:832 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:39:024 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:39:091 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:39:214 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:39:423 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:39:515 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:28:39:637 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:39:809 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:39:972 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:40:141 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:40:347 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:40:370 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:40:529 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:40:694 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:40:853 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:41:012 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:41:184 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:41:371 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:41:475 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:28:41:562 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:41:578 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:41:759 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:41:933 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:42:094 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:42:256 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:42:416 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:42:582 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:42:723 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:42:761 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:42:923 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:43:085 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:43:277 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:43:398 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:28:43:464 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:43:633 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:43:806 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:43:937 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:44:006 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:44:176 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:44:346 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:44:506 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:44:679 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:44:846 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:45:028 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:45:113 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:45:250 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:45:398 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:28:45:461 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:45:649 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:45:827 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:45:990 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:46:153 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:46:345 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:46:385 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:46:522 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:46:689 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:46:847 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:47:003 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:47:180 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:47:356 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:28:47:388 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:47:578 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:47:587 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:47:758 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:47:930 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:48:096 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:48:258 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:48:422 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:48:586 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:48:740 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:48:762 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:48:938 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:49:129 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:49:315 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:28:49:324 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:49:495 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:49:659 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:49:831 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:49:990 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:50:033 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:50:204 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:50:369 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:50:528 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:50:684 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:50:839 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:51:019 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:51:128 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:51:227 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:51:227 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:28:51:404 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:51:585 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:51:753 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:51:911 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:52:065 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:52:250 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:52:302 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:52:466 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:52:649 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:52:812 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:52:989 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:53:182 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:53:188 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:28:53:357 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:53:543 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:53:548 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:53:732 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:53:902 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:54:065 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:54:224 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:54:382 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:54:545 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:54:703 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:54:729 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:54:908 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:55:096 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:55:136 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:28:55:276 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:55:443 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:55:606 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:55:773 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:55:918 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:55:964 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:56:130 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:56:295 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:56:474 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:56:659 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:56:840 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:57:046 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:57:097 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:28:57:127 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:57:246 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:57:417 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:57:580 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:57:737 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:57:894 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:58:052 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:58:230 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:58:269 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:58:401 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:58:569 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:58:735 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:58:916 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:58:988 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:28:59:095 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:59:262 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:59:445 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:59:467 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:28:59:626 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:59:795 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:28:59:954 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:00:119 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:00:285 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:00:443 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:00:617 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:00:626 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:00:825 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:00:924 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:01:011 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:01:203 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:01:396 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:01:564 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:01:735 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:01:890 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:01:932 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:02:108 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:02:269 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:02:425 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:02:581 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:02:756 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:02:905 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:02:954 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:03:089 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:03:150 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:03:321 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:03:483 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:03:643 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:03:801 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:03:957 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:04:125 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:04:229 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:04:299 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:04:462 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:04:646 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:04:829 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:04:836 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:05:013 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:05:202 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:05:387 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:05:506 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:05:594 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:05:768 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:05:931 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:06:091 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:06:264 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:06:465 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:06:678 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:06:930 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:06:940 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:06:953 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:07:151 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:07:325 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:07:487 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:07:648 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:07:805 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:07:959 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:08:138 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:08:149 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:08:307 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:08:465 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:08:633 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:08:812 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:08:869 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:08:987 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:09:154 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:09:350 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:09:376 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:09:528 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:09:690 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:09:848 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:10:006 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:10:161 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:10:316 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:10:494 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:10:515 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:10:699 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:10:804 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:10:887 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:11:053 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:11:217 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:11:377 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:11:539 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:11:738 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:11:752 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:11:915 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:12:089 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:12:257 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:12:418 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:12:598 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:12:759 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:12:795 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:12:978 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:12:992 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:13:155 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:13:319 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:13:477 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:13:637 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:13:796 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:13:959 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:14:148 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:14:169 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:14:327 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:14:508 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:14:690 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:14:725 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:14:866 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:15:043 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:15:210 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:15:411 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:15:456 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:15:593 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:15:757 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:15:917 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:16:090 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:16:259 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:16:428 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:16:641 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:16:661 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:16:713 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:16:848 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:17:022 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:17:188 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:17:356 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:17:528 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:17:688 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:17:876 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:17:886 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:18:049 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:18:210 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:18:371 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:18:550 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:18:662 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:18:739 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:18:906 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:19:090 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:19:120 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:19:286 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:19:452 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:19:625 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:19:792 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:19:954 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:20:110 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:20:289 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:20:324 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:20:495 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:20:649 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:20:681 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:20:854 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:21:017 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:21:180 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:21:339 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:21:532 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:21:558 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:21:705 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:21:868 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:22:025 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:22:184 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:22:356 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:22:547 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:22:563 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:22:736 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:22:745 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:22:912 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:23:075 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:23:234 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:23:392 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:23:548 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:23:703 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:23:883 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:23:886 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:24:049 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:24:219 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:24:405 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:24:484 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:24:590 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:24:757 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:24:918 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:25:110 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:25:112 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:25:283 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:25:447 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:25:606 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:25:762 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:25:919 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:26:075 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:26:249 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:26:288 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:26:388 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:26:473 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:26:639 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:26:804 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:26:965 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:27:127 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:27:297 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:27:453 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:27:487 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:27:658 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:27:818 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:27:976 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:28:153 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:28:306 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:28:350 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:28:530 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:28:691 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:28:724 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:28:898 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:29:063 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:29:226 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:29:386 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:29:546 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:29:709 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:29:860 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:29:888 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:30:075 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:30:266 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:30:273 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:30:455 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:30:619 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:30:783 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:30:962 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:31:135 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:31:168 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:31:363 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:31:530 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:31:705 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:31:877 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:32:045 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:32:242 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:32:294 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:32:413 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:32:453 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:32:627 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:32:792 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:32:956 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:33:117 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:33:275 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:33:445 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:33:603 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:33:625 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:33:790 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:33:952 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:34:137 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:34:246 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:34:335 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:34:506 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:34:671 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:34:847 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:34:874 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:35:101 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:35:321 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:35:499 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:35:672 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:35:849 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:36:023 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:36:139 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:36:228 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:36:372 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:36:419 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:36:590 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:36:758 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:36:921 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:37:108 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:37:311 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:37:405 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:37:517 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:37:699 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:37:871 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:38:047 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:38:278 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:38:476 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:38:503 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:38:730 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:38:827 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:38:968 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:39:154 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:39:334 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:39:500 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:39:660 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:39:837 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:40:045 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:40:094 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:40:225 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:40:444 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:40:684 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:40:718 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:40:876 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:41:049 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:41:217 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:41:427 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:41:437 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:41:637 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:41:809 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:41:991 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:42:188 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:42:394 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:42:615 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:42:728 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:42:823 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:42:844 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:43:046 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:43:223 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:43:394 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:43:564 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:43:730 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:43:926 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:43:959 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:44:102 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:44:265 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:44:422 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:44:614 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:44:808 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:44:820 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:44:997 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:45:199 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:45:209 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:45:388 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:45:563 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:45:730 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:45:889 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:46:046 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:46:203 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:46:374 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:46:397 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:46:592 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:46:791 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:46:810 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:46:985 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:47:159 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:47:333 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:47:517 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:47:658 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:47:724 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:47:899 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:48:065 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:48:238 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:48:408 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:48:584 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:48:796 DISCO/(219214:219214): Esperando peticion
+[INFO] 05:29:48:806 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:29:48:868 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:49:979 DISCO/(219216:219216): Esperando peticion
+[INFO] 05:29:50:664 DISCO/(219218:219218): Esperando peticion
+[INFO] 05:30:05:172 DISCO/(219398:219398): Handshake realizado con éxito
+[INFO] 05:30:05:173 DISCO/(219398:219398): Esperando peticion
+[INFO] 05:30:08:370 DISCO/(219401:219401): Handshake realizado con éxito
+[INFO] 05:30:08:370 DISCO/(219401:219401): Esperando peticion
+[INFO] 05:30:10:459 DISCO/(219403:219403): Handshake realizado con éxito
+[INFO] 05:30:10:459 DISCO/(219403:219403): Esperando peticion
+[INFO] 05:30:12:099 DISCO/(219405:219405): Handshake realizado con éxito
+[INFO] 05:30:12:099 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:17:009 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:17:432 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:17:812 DISCO/(219398:219398): Esperando peticion
+[INFO] 05:30:17:871 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:18:295 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:18:520 DISCO/(219401:219401): Esperando peticion
+[INFO] 05:30:18:756 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:18:921 DISCO/(219403:219403): Esperando peticion
+[INFO] 05:30:19:121 DISCO/(219398:219398): Esperando peticion
+[INFO] 05:30:19:242 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:19:669 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:20:083 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:20:364 DISCO/(219398:219398): Esperando peticion
+[INFO] 05:30:20:544 DISCO/(219401:219401): Esperando peticion
+[INFO] 05:30:20:568 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:21:000 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:21:305 DISCO/(219403:219403): Esperando peticion
+[INFO] 05:30:21:470 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:21:717 DISCO/(219398:219398): Esperando peticion
+[INFO] 05:30:21:944 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:22:398 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:22:678 DISCO/(219401:219401): Esperando peticion
+[INFO] 05:30:22:899 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:23:100 DISCO/(219398:219398): Esperando peticion
+[INFO] 05:30:23:391 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:23:846 DISCO/(219403:219403): Esperando peticion
+[INFO] 05:30:23:878 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:24:346 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:24:800 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:24:824 DISCO/(219401:219401): Esperando peticion
+[INFO] 05:30:25:229 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:25:617 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:26:052 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:26:492 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:26:897 DISCO/(219405:219405): Esperando peticion
+[INFO] 05:30:40:437 DISCO/(219422:219422): Handshake realizado con éxito
+[INFO] 05:30:40:437 DISCO/(219422:219422): Esperando peticion
+[INFO] 05:30:42:262 DISCO/(219426:219426): Handshake realizado con éxito
+[INFO] 05:30:42:262 DISCO/(219426:219426): Esperando peticion
+[INFO] 05:30:43:835 DISCO/(219428:219428): Handshake realizado con éxito
+[INFO] 05:30:43:835 DISCO/(219428:219428): Esperando peticion
+[INFO] 05:30:45:787 DISCO/(219432:219432): Handshake realizado con éxito
+[INFO] 05:30:45:787 DISCO/(219432:219432): Esperando peticion
+[INFO] 05:31:01:622 DISCO/(219422:219422): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:31:02:125 DISCO/(219426:219426): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:31:02:625 DISCO/(219428:219428): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:31:03:718 DISCO/(219432:219432): ## PID: (6)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:31:04:622 DISCO/(219422:219422): ## PID: (1)  - Fin de IO
+[INFO] 05:31:04:622 DISCO/(219422:219422): Esperando peticion
+[INFO] 05:31:04:622 DISCO/(219422:219422): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:31:05:131 DISCO/(219426:219426): ## PID: (2)  - Fin de IO
+[INFO] 05:31:05:131 DISCO/(219426:219426): Esperando peticion
+[INFO] 05:31:05:131 DISCO/(219426:219426): ## PID: (7)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:31:05:635 DISCO/(219428:219428): ## PID: (3)  - Fin de IO
+[INFO] 05:31:05:636 DISCO/(219428:219428): Esperando peticion
+[INFO] 05:31:05:636 DISCO/(219428:219428): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:31:07:645 DISCO/(219422:219422): ## PID: (5)  - Fin de IO
+[INFO] 05:31:07:646 DISCO/(219422:219422): Esperando peticion
+[INFO] 05:31:07:646 DISCO/(219422:219422): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:31:07:747 DISCO/(219422:219422): ## PID: (0)  - Fin de IO
+[INFO] 05:31:07:747 DISCO/(219422:219422): Esperando peticion
+[INFO] 05:31:07:794 DISCO/(219422:219422): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:31:08:646 DISCO/(219428:219428): ## PID: (4)  - Fin de IO
+[INFO] 05:31:08:646 DISCO/(219428:219428): Esperando peticion
+[INFO] 05:31:08:647 DISCO/(219428:219428): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:31:10:794 DISCO/(219422:219422): ## PID: (1)  - Fin de IO
+[INFO] 05:31:10:794 DISCO/(219422:219422): Esperando peticion
+[INFO] 05:31:10:795 DISCO/(219422:219422): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:31:11:650 DISCO/(219428:219428): ## PID: (2)  - Fin de IO
+[INFO] 05:31:11:650 DISCO/(219428:219428): Esperando peticion
+[INFO] 05:31:11:650 DISCO/(219428:219428): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:31:13:721 DISCO/(219432:219432): ## PID: (6)  - Fin de IO
+[INFO] 05:31:13:721 DISCO/(219432:219432): Esperando peticion
+[INFO] 05:31:13:721 DISCO/(219432:219432): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:31:13:796 DISCO/(219422:219422): ## PID: (3)  - Fin de IO
+[INFO] 05:31:13:796 DISCO/(219422:219422): Esperando peticion
+[INFO] 05:31:13:809 DISCO/(219422:219422): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:31:14:650 DISCO/(219428:219428): ## PID: (5)  - Fin de IO
+[INFO] 05:31:14:650 DISCO/(219428:219428): Esperando peticion
+[INFO] 05:31:14:671 DISCO/(219428:219428): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:31:15:132 DISCO/(219426:219426): ## PID: (7)  - Fin de IO
+[INFO] 05:31:15:132 DISCO/(219426:219426): Esperando peticion
+[INFO] 05:31:16:727 DISCO/(219432:219432): ## PID: (4)  - Fin de IO
+[INFO] 05:31:16:727 DISCO/(219432:219432): Esperando peticion
+[INFO] 05:31:16:809 DISCO/(219422:219422): ## PID: (1)  - Fin de IO
+[INFO] 05:31:16:809 DISCO/(219422:219422): Esperando peticion
+[INFO] 05:31:17:235 DISCO/(219426:219426): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:31:17:678 DISCO/(219428:219428): ## PID: (2)  - Fin de IO
+[INFO] 05:31:17:678 DISCO/(219428:219428): Esperando peticion
+[INFO] 05:31:17:840 DISCO/(219432:219432): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:31:18:268 DISCO/(219422:219422): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:31:18:369 DISCO/(219422:219422): ## PID: (0)  - Fin de IO
+[INFO] 05:31:18:369 DISCO/(219422:219422): Esperando peticion
+[INFO] 05:31:20:238 DISCO/(219426:219426): ## PID: (5)  - Fin de IO
+[INFO] 05:31:20:238 DISCO/(219426:219426): Esperando peticion
+[INFO] 05:31:20:747 DISCO/(219428:219428): ## PID: (8)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:31:20:842 DISCO/(219432:219432): ## PID: (3)  - Fin de IO
+[INFO] 05:31:20:842 DISCO/(219432:219432): Esperando peticion
+[INFO] 05:31:21:206 DISCO/(219426:219426): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:31:21:383 DISCO/(219432:219432): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:31:21:749 DISCO/(219422:219422): ## PID: (9)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:31:24:210 DISCO/(219426:219426): ## PID: (4)  - Fin de IO
+[INFO] 05:31:24:210 DISCO/(219426:219426): Esperando peticion
+[INFO] 05:31:24:211 DISCO/(219426:219426): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:31:24:384 DISCO/(219432:219432): ## PID: (1)  - Fin de IO
+[INFO] 05:31:24:384 DISCO/(219432:219432): Esperando peticion
+[INFO] 05:31:24:384 DISCO/(219432:219432): ## PID: (11)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:31:27:212 DISCO/(219426:219426): ## PID: (2)  - Fin de IO
+[INFO] 05:31:27:212 DISCO/(219426:219426): Esperando peticion
+[INFO] 05:31:27:212 DISCO/(219426:219426): ## PID: (12)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:31:30:748 DISCO/(219428:219428): ## PID: (8)  - Fin de IO
+[INFO] 05:31:30:748 DISCO/(219428:219428): Esperando peticion
+[INFO] 05:31:30:748 DISCO/(219428:219428): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:32:37:752 DISCO/(220275:220275): Handshake realizado con éxito
+[INFO] 05:32:37:752 DISCO/(220275:220275): Esperando peticion
+[INFO] 05:32:42:243 DISCO/(220569:220569): Handshake realizado con éxito
+[INFO] 05:32:42:243 DISCO/(220569:220569): Esperando peticion
+[INFO] 05:32:46:796 DISCO/(220876:220876): Handshake realizado con éxito
+[INFO] 05:32:46:796 DISCO/(220876:220876): Esperando peticion
+[INFO] 05:32:50:974 DISCO/(221198:221198): Handshake realizado con éxito
+[INFO] 05:32:50:974 DISCO/(221198:221198): Esperando peticion
+[INFO] 05:33:38:807 DISCO/(220275:220275): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:33:39:309 DISCO/(220569:220569): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:33:39:811 DISCO/(220876:220876): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:33:41:317 DISCO/(221198:221198): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:33:41:807 DISCO/(220275:220275): ## PID: (1)  - Fin de IO
+[INFO] 05:33:41:807 DISCO/(220275:220275): Esperando peticion
+[INFO] 05:33:41:807 DISCO/(220275:220275): ## PID: (6)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:33:42:310 DISCO/(220569:220569): ## PID: (2)  - Fin de IO
+[INFO] 05:33:42:310 DISCO/(220569:220569): Esperando peticion
+[INFO] 05:33:42:310 DISCO/(220569:220569): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:33:42:812 DISCO/(220876:220876): ## PID: (3)  - Fin de IO
+[INFO] 05:33:42:812 DISCO/(220876:220876): Esperando peticion
+[INFO] 05:33:42:823 DISCO/(220876:220876): ## PID: (7)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:33:44:322 DISCO/(221198:221198): ## PID: (5)  - Fin de IO
+[INFO] 05:33:44:322 DISCO/(221198:221198): Esperando peticion
+[INFO] 05:33:44:322 DISCO/(221198:221198): ## PID: (8)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:33:45:311 DISCO/(220569:220569): ## PID: (4)  - Fin de IO
+[INFO] 05:33:45:311 DISCO/(220569:220569): Esperando peticion
+[INFO] 05:33:45:311 DISCO/(220569:220569): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:33:45:411 DISCO/(220569:220569): ## PID: (0)  - Fin de IO
+[INFO] 05:33:45:411 DISCO/(220569:220569): Esperando peticion
+[INFO] 05:33:45:412 DISCO/(220569:220569): ## PID: (9)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:33:51:813 DISCO/(220275:220275): ## PID: (6)  - Fin de IO
+[INFO] 05:33:51:813 DISCO/(220275:220275): Esperando peticion
+[INFO] 05:33:51:813 DISCO/(220275:220275): ## PID: (12)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:33:52:823 DISCO/(220876:220876): ## PID: (7)  - Fin de IO
+[INFO] 05:33:52:823 DISCO/(220876:220876): Esperando peticion
+[INFO] 05:33:52:823 DISCO/(220876:220876): ## PID: (11)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:33:54:323 DISCO/(221198:221198): ## PID: (8)  - Fin de IO
+[INFO] 05:33:54:323 DISCO/(221198:221198): Esperando peticion
+[INFO] 05:33:54:323 DISCO/(221198:221198): ## PID: (13)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:33:55:412 DISCO/(220569:220569): ## PID: (9)  - Fin de IO
+[INFO] 05:33:55:412 DISCO/(220569:220569): Esperando peticion
+[INFO] 05:33:55:412 DISCO/(220569:220569): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:33:58:412 DISCO/(220569:220569): ## PID: (1)  - Fin de IO
+[INFO] 05:33:58:412 DISCO/(220569:220569): Esperando peticion
+[INFO] 05:33:58:412 DISCO/(220569:220569): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:34:01:414 DISCO/(220569:220569): ## PID: (2)  - Fin de IO
+[INFO] 05:34:01:414 DISCO/(220569:220569): Esperando peticion
+[INFO] 05:34:01:414 DISCO/(220569:220569): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:34:01:813 DISCO/(220275:220275): ## PID: (12)  - Fin de IO
+[INFO] 05:34:01:814 DISCO/(220275:220275): Esperando peticion
+[INFO] 05:34:01:814 DISCO/(220275:220275): ## PID: (16)  - Inicio de IO - Tiempo: 20000
+[INFO] 05:34:02:824 DISCO/(220876:220876): ## PID: (11)  - Fin de IO
+[INFO] 05:34:02:824 DISCO/(220876:220876): Esperando peticion
+[INFO] 05:34:02:824 DISCO/(220876:220876): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:34:04:324 DISCO/(221198:221198): ## PID: (13)  - Fin de IO
+[INFO] 05:34:04:324 DISCO/(221198:221198): Esperando peticion
+[INFO] 05:34:04:324 DISCO/(221198:221198): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:34:04:414 DISCO/(220569:220569): ## PID: (3)  - Fin de IO
+[INFO] 05:34:04:414 DISCO/(220569:220569): Esperando peticion
+[INFO] 05:34:05:827 DISCO/(220876:220876): ## PID: (5)  - Fin de IO
+[INFO] 05:34:05:827 DISCO/(220876:220876): Esperando peticion
+[INFO] 05:34:07:325 DISCO/(221198:221198): ## PID: (4)  - Fin de IO
+[INFO] 05:34:07:325 DISCO/(221198:221198): Esperando peticion
+[INFO] 05:34:13:203 DISCO/(220569:220569): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:34:13:303 DISCO/(220569:220569): ## PID: (0)  - Fin de IO
+[INFO] 05:34:13:303 DISCO/(220569:220569): Esperando peticion
+[INFO] 05:34:15:055 DISCO/(220876:220876): ## PID: (14)  - Inicio de IO - Tiempo: 999999
+[INFO] 05:34:17:572 DISCO/(221198:221198): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:34:18:074 DISCO/(220569:220569): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:34:20:573 DISCO/(221198:221198): ## PID: (1)  - Fin de IO
+[INFO] 05:34:20:573 DISCO/(221198:221198): Esperando peticion
+[INFO] 05:34:20:573 DISCO/(221198:221198): ## PID: (15)  - Inicio de IO - Tiempo: 999999
+[INFO] 05:34:21:076 DISCO/(220569:220569): ## PID: (2)  - Fin de IO
+[INFO] 05:34:21:076 DISCO/(220569:220569): Esperando peticion
+[INFO] 05:34:21:814 DISCO/(220275:220275): ## PID: (16)  - Fin de IO
+[INFO] 05:34:21:814 DISCO/(220275:220275): Esperando peticion
+[INFO] 05:34:23:307 DISCO/(220275:220275): ## PID: (17)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:34:23:632 DISCO/(220569:220569): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:34:26:308 DISCO/(220275:220275): ## PID: (17)  - Fin de IO
+[INFO] 05:34:26:308 DISCO/(220275:220275): Esperando peticion
+[INFO] 05:34:26:308 DISCO/(220275:220275): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:34:26:633 DISCO/(220569:220569): ## PID: (5)  - Fin de IO
+[INFO] 05:34:26:633 DISCO/(220569:220569): Esperando peticion
+[INFO] 05:34:26:633 DISCO/(220569:220569): ## PID: (18)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:39:26:021 DISCO/(227008:227008): Handshake realizado con éxito
+[INFO] 05:39:26:021 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:40:45:939 DISCO/(227062:227062): Handshake realizado con éxito
+[INFO] 05:40:45:939 DISCO/(227062:227062): Esperando peticion
+[INFO] 05:40:56:054 DISCO/(227074:227074): Handshake realizado con éxito
+[INFO] 05:40:56:054 DISCO/(227074:227074): Esperando peticion
+[INFO] 05:41:02:762 DISCO/(227083:227083): Handshake realizado con éxito
+[INFO] 05:41:02:762 DISCO/(227083:227083): Esperando peticion
+[INFO] 05:41:10:340 DISCO/(227008:227008): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:41:10:845 DISCO/(227062:227062): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:41:11:347 DISCO/(227074:227074): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:41:12:356 DISCO/(227083:227083): ## PID: (6)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:41:13:340 DISCO/(227008:227008): ## PID: (1)  - Fin de IO
+[INFO] 05:41:13:340 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:41:13:340 DISCO/(227008:227008): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:41:13:852 DISCO/(227062:227062): ## PID: (2)  - Fin de IO
+[INFO] 05:41:13:852 DISCO/(227062:227062): Esperando peticion
+[INFO] 05:41:13:853 DISCO/(227062:227062): ## PID: (7)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:41:14:349 DISCO/(227074:227074): ## PID: (3)  - Fin de IO
+[INFO] 05:41:14:349 DISCO/(227074:227074): Esperando peticion
+[INFO] 05:41:14:349 DISCO/(227074:227074): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:41:16:347 DISCO/(227008:227008): ## PID: (5)  - Fin de IO
+[INFO] 05:41:16:347 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:41:16:347 DISCO/(227008:227008): ## PID: (9)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:41:17:358 DISCO/(227074:227074): ## PID: (4)  - Fin de IO
+[INFO] 05:41:17:358 DISCO/(227074:227074): Esperando peticion
+[INFO] 05:41:17:358 DISCO/(227074:227074): ## PID: (8)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:41:22:375 DISCO/(227083:227083): ## PID: (6)  - Fin de IO
+[INFO] 05:41:22:376 DISCO/(227083:227083): Esperando peticion
+[INFO] 05:41:22:376 DISCO/(227083:227083): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:41:22:477 DISCO/(227083:227083): ## PID: (0)  - Fin de IO
+[INFO] 05:41:22:477 DISCO/(227083:227083): Esperando peticion
+[INFO] 05:41:22:477 DISCO/(227083:227083): ## PID: (11)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:41:23:856 DISCO/(227062:227062): ## PID: (7)  - Fin de IO
+[INFO] 05:41:23:857 DISCO/(227062:227062): Esperando peticion
+[INFO] 05:41:23:857 DISCO/(227062:227062): ## PID: (12)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:41:26:350 DISCO/(227008:227008): ## PID: (9)  - Fin de IO
+[INFO] 05:41:26:350 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:41:26:350 DISCO/(227008:227008): ## PID: (13)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:41:27:370 DISCO/(227074:227074): ## PID: (8)  - Fin de IO
+[INFO] 05:41:27:370 DISCO/(227074:227074): Esperando peticion
+[INFO] 05:41:27:371 DISCO/(227074:227074): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:41:30:372 DISCO/(227074:227074): ## PID: (1)  - Fin de IO
+[INFO] 05:41:30:372 DISCO/(227074:227074): Esperando peticion
+[INFO] 05:41:30:372 DISCO/(227074:227074): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:41:32:499 DISCO/(227083:227083): ## PID: (11)  - Fin de IO
+[INFO] 05:41:32:500 DISCO/(227083:227083): Esperando peticion
+[INFO] 05:41:32:500 DISCO/(227083:227083): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:41:33:373 DISCO/(227074:227074): ## PID: (2)  - Fin de IO
+[INFO] 05:41:33:373 DISCO/(227074:227074): Esperando peticion
+[INFO] 05:41:33:373 DISCO/(227074:227074): ## PID: (16)  - Inicio de IO - Tiempo: 20000
+[INFO] 05:41:33:858 DISCO/(227062:227062): ## PID: (12)  - Fin de IO
+[INFO] 05:41:33:858 DISCO/(227062:227062): Esperando peticion
+[INFO] 05:41:33:858 DISCO/(227062:227062): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:41:35:503 DISCO/(227083:227083): ## PID: (3)  - Fin de IO
+[INFO] 05:41:35:503 DISCO/(227083:227083): Esperando peticion
+[INFO] 05:41:36:351 DISCO/(227008:227008): ## PID: (13)  - Fin de IO
+[INFO] 05:41:36:352 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:41:36:859 DISCO/(227062:227062): ## PID: (5)  - Fin de IO
+[INFO] 05:41:36:859 DISCO/(227062:227062): Esperando peticion
+[INFO] 05:41:37:107 DISCO/(227008:227008): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:41:40:110 DISCO/(227008:227008): ## PID: (4)  - Fin de IO
+[INFO] 05:41:40:110 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:41:46:172 DISCO/(227083:227083): ## PID: (14)  - Inicio de IO - Tiempo: 999999
+[INFO] 05:41:47:179 DISCO/(227062:227062): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:41:47:288 DISCO/(227062:227062): ## PID: (0)  - Fin de IO
+[INFO] 05:41:47:288 DISCO/(227062:227062): Esperando peticion
+[INFO] 05:41:49:845 DISCO/(227008:227008): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:41:51:435 DISCO/(227062:227062): ## PID: (15)  - Inicio de IO - Tiempo: 999999
+[INFO] 05:41:52:846 DISCO/(227008:227008): ## PID: (1)  - Fin de IO
+[INFO] 05:41:52:846 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:41:52:846 DISCO/(227008:227008): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:41:53:381 DISCO/(227074:227074): ## PID: (16)  - Fin de IO
+[INFO] 05:41:53:381 DISCO/(227074:227074): Esperando peticion
+[INFO] 05:41:54:284 DISCO/(227074:227074): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:41:55:846 DISCO/(227008:227008): ## PID: (2)  - Fin de IO
+[INFO] 05:41:55:847 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:41:55:847 DISCO/(227008:227008): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:41:57:287 DISCO/(227074:227074): ## PID: (5)  - Fin de IO
+[INFO] 05:41:57:287 DISCO/(227074:227074): Esperando peticion
+[INFO] 05:41:57:288 DISCO/(227074:227074): ## PID: (17)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:41:58:850 DISCO/(227008:227008): ## PID: (3)  - Fin de IO
+[INFO] 05:41:58:850 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:41:58:851 DISCO/(227008:227008): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:42:00:288 DISCO/(227074:227074): ## PID: (17)  - Fin de IO
+[INFO] 05:42:00:289 DISCO/(227074:227074): Esperando peticion
+[INFO] 05:42:00:289 DISCO/(227074:227074): ## PID: (18)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:42:01:864 DISCO/(227008:227008): ## PID: (4)  - Fin de IO
+[INFO] 05:42:01:865 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:42:01:865 DISCO/(227008:227008): ## PID: (19)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:42:03:294 DISCO/(227074:227074): ## PID: (18)  - Fin de IO
+[INFO] 05:42:03:294 DISCO/(227074:227074): Esperando peticion
+[INFO] 05:42:03:294 DISCO/(227074:227074): ## PID: (21)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:42:04:865 DISCO/(227008:227008): ## PID: (19)  - Fin de IO
+[INFO] 05:42:04:865 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:42:04:865 DISCO/(227008:227008): ## PID: (22)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:42:06:294 DISCO/(227074:227074): ## PID: (21)  - Fin de IO
+[INFO] 05:42:06:294 DISCO/(227074:227074): Esperando peticion
+[INFO] 05:42:06:295 DISCO/(227074:227074): ## PID: (24)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:42:14:872 DISCO/(227008:227008): ## PID: (22)  - Fin de IO
+[INFO] 05:42:14:872 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:42:14:872 DISCO/(227008:227008): ## PID: (23)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:42:16:307 DISCO/(227074:227074): ## PID: (24)  - Fin de IO
+[INFO] 05:42:16:307 DISCO/(227074:227074): Esperando peticion
+[INFO] 05:42:16:308 DISCO/(227074:227074): ## PID: (20)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:42:19:317 DISCO/(227074:227074): ## PID: (20)  - Fin de IO
+[INFO] 05:42:19:318 DISCO/(227074:227074): Esperando peticion
+[INFO] 05:42:19:318 DISCO/(227074:227074): ## PID: (25)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:42:24:875 DISCO/(227008:227008): ## PID: (23)  - Fin de IO
+[INFO] 05:42:24:875 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:42:24:875 DISCO/(227008:227008): ## PID: (27)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:42:29:323 DISCO/(227074:227074): ## PID: (25)  - Fin de IO
+[INFO] 05:42:29:323 DISCO/(227074:227074): Esperando peticion
+[INFO] 05:42:29:324 DISCO/(227074:227074): ## PID: (28)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:42:34:876 DISCO/(227008:227008): ## PID: (27)  - Fin de IO
+[INFO] 05:42:34:876 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:42:34:876 DISCO/(227008:227008): ## PID: (29)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:42:39:331 DISCO/(227074:227074): ## PID: (28)  - Fin de IO
+[INFO] 05:42:39:331 DISCO/(227074:227074): Esperando peticion
+[INFO] 05:42:39:331 DISCO/(227074:227074): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:42:39:433 DISCO/(227074:227074): ## PID: (0)  - Fin de IO
+[INFO] 05:42:39:433 DISCO/(227074:227074): Esperando peticion
+[INFO] 05:42:39:433 DISCO/(227074:227074): ## PID: (31)  - Inicio de IO - Tiempo: 999999
+[INFO] 05:42:44:876 DISCO/(227008:227008): ## PID: (29)  - Fin de IO
+[INFO] 05:42:44:876 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:42:44:877 DISCO/(227008:227008): ## PID: (32)  - Inicio de IO - Tiempo: 20000
+[INFO] 05:43:04:877 DISCO/(227008:227008): ## PID: (32)  - Fin de IO
+[INFO] 05:43:04:877 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:43:04:877 DISCO/(227008:227008): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:43:07:878 DISCO/(227008:227008): ## PID: (2)  - Fin de IO
+[INFO] 05:43:07:878 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:43:07:878 DISCO/(227008:227008): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:43:10:880 DISCO/(227008:227008): ## PID: (5)  - Fin de IO
+[INFO] 05:43:10:880 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:43:10:880 DISCO/(227008:227008): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:43:13:881 DISCO/(227008:227008): ## PID: (1)  - Fin de IO
+[INFO] 05:43:13:881 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:43:13:881 DISCO/(227008:227008): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:43:16:907 DISCO/(227008:227008): ## PID: (3)  - Fin de IO
+[INFO] 05:43:16:907 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:43:16:908 DISCO/(227008:227008): ## PID: (17)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:43:19:916 DISCO/(227008:227008): ## PID: (17)  - Fin de IO
+[INFO] 05:43:19:916 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:43:19:916 DISCO/(227008:227008): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:43:22:924 DISCO/(227008:227008): ## PID: (4)  - Fin de IO
+[INFO] 05:43:22:924 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:43:22:924 DISCO/(227008:227008): ## PID: (18)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:43:25:925 DISCO/(227008:227008): ## PID: (18)  - Fin de IO
+[INFO] 05:43:25:925 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:43:25:925 DISCO/(227008:227008): ## PID: (19)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:43:28:938 DISCO/(227008:227008): ## PID: (19)  - Fin de IO
+[INFO] 05:43:28:938 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:43:28:938 DISCO/(227008:227008): ## PID: (34)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:43:31:942 DISCO/(227008:227008): ## PID: (34)  - Fin de IO
+[INFO] 05:43:31:942 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:43:31:942 DISCO/(227008:227008): ## PID: (33)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:43:34:943 DISCO/(227008:227008): ## PID: (33)  - Fin de IO
+[INFO] 05:43:34:943 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:43:34:943 DISCO/(227008:227008): ## PID: (21)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:43:37:952 DISCO/(227008:227008): ## PID: (21)  - Fin de IO
+[INFO] 05:43:37:952 DISCO/(227008:227008): Esperando peticion
+[INFO] 05:43:37:952 DISCO/(227008:227008): ## PID: (30)  - Inicio de IO - Tiempo: 999999
+[INFO] 05:46:41:794 DISCO/(228182:228182): Handshake realizado con éxito
+[INFO] 05:46:41:794 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:46:44:985 DISCO/(228185:228185): Handshake realizado con éxito
+[INFO] 05:46:44:985 DISCO/(228185:228185): Esperando peticion
+[INFO] 05:46:46:762 DISCO/(228187:228187): Handshake realizado con éxito
+[INFO] 05:46:46:762 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:46:48:490 DISCO/(228189:228189): Handshake realizado con éxito
+[INFO] 05:46:48:490 DISCO/(228189:228189): Esperando peticion
+[INFO] 05:47:03:050 DISCO/(228182:228182): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:47:03:553 DISCO/(228185:228185): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:47:04:056 DISCO/(228187:228187): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:47:05:079 DISCO/(228189:228189): ## PID: (6)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:47:06:059 DISCO/(228182:228182): ## PID: (1)  - Fin de IO
+[INFO] 05:47:06:059 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:47:06:059 DISCO/(228182:228182): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:47:06:555 DISCO/(228185:228185): ## PID: (2)  - Fin de IO
+[INFO] 05:47:06:555 DISCO/(228185:228185): Esperando peticion
+[INFO] 05:47:06:555 DISCO/(228185:228185): ## PID: (7)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:47:07:058 DISCO/(228187:228187): ## PID: (3)  - Fin de IO
+[INFO] 05:47:07:058 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:47:07:059 DISCO/(228187:228187): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:47:09:061 DISCO/(228182:228182): ## PID: (5)  - Fin de IO
+[INFO] 05:47:09:061 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:47:09:061 DISCO/(228182:228182): ## PID: (9)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:47:10:060 DISCO/(228187:228187): ## PID: (4)  - Fin de IO
+[INFO] 05:47:10:060 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:47:10:060 DISCO/(228187:228187): ## PID: (8)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:47:15:080 DISCO/(228189:228189): ## PID: (6)  - Fin de IO
+[INFO] 05:47:15:080 DISCO/(228189:228189): Esperando peticion
+[INFO] 05:47:15:080 DISCO/(228189:228189): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:47:15:180 DISCO/(228189:228189): ## PID: (0)  - Fin de IO
+[INFO] 05:47:15:181 DISCO/(228189:228189): Esperando peticion
+[INFO] 05:47:15:181 DISCO/(228189:228189): ## PID: (11)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:47:16:564 DISCO/(228185:228185): ## PID: (7)  - Fin de IO
+[INFO] 05:47:16:564 DISCO/(228185:228185): Esperando peticion
+[INFO] 05:47:16:564 DISCO/(228185:228185): ## PID: (12)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:47:19:061 DISCO/(228182:228182): ## PID: (9)  - Fin de IO
+[INFO] 05:47:19:061 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:47:19:062 DISCO/(228182:228182): ## PID: (13)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:47:20:077 DISCO/(228187:228187): ## PID: (8)  - Fin de IO
+[INFO] 05:47:20:077 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:47:20:077 DISCO/(228187:228187): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:47:23:078 DISCO/(228187:228187): ## PID: (1)  - Fin de IO
+[INFO] 05:47:23:078 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:47:23:078 DISCO/(228187:228187): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:47:25:186 DISCO/(228189:228189): ## PID: (11)  - Fin de IO
+[INFO] 05:47:25:186 DISCO/(228189:228189): Esperando peticion
+[INFO] 05:47:25:186 DISCO/(228189:228189): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:47:26:079 DISCO/(228187:228187): ## PID: (2)  - Fin de IO
+[INFO] 05:47:26:079 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:47:26:079 DISCO/(228187:228187): ## PID: (16)  - Inicio de IO - Tiempo: 20000
+[INFO] 05:47:26:565 DISCO/(228185:228185): ## PID: (12)  - Fin de IO
+[INFO] 05:47:26:565 DISCO/(228185:228185): Esperando peticion
+[INFO] 05:47:26:565 DISCO/(228185:228185): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:47:28:186 DISCO/(228189:228189): ## PID: (3)  - Fin de IO
+[INFO] 05:47:28:186 DISCO/(228189:228189): Esperando peticion
+[INFO] 05:47:29:062 DISCO/(228182:228182): ## PID: (13)  - Fin de IO
+[INFO] 05:47:29:062 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:47:29:565 DISCO/(228185:228185): ## PID: (5)  - Fin de IO
+[INFO] 05:47:29:565 DISCO/(228185:228185): Esperando peticion
+[INFO] 05:47:29:858 DISCO/(228182:228182): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:47:32:859 DISCO/(228182:228182): ## PID: (4)  - Fin de IO
+[INFO] 05:47:32:859 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:47:39:118 DISCO/(228189:228189): ## PID: (14)  - Inicio de IO - Tiempo: 999999
+[INFO] 05:47:39:922 DISCO/(228185:228185): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:47:40:025 DISCO/(228185:228185): ## PID: (0)  - Fin de IO
+[INFO] 05:47:40:025 DISCO/(228185:228185): Esperando peticion
+[INFO] 05:47:42:135 DISCO/(228182:228182): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:47:43:971 DISCO/(228185:228185): ## PID: (15)  - Inicio de IO - Tiempo: 999999
+[INFO] 05:47:45:142 DISCO/(228182:228182): ## PID: (1)  - Fin de IO
+[INFO] 05:47:45:142 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:47:45:153 DISCO/(228182:228182): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:47:46:080 DISCO/(228187:228187): ## PID: (16)  - Fin de IO
+[INFO] 05:47:46:080 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:47:47:166 DISCO/(228187:228187): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:47:48:155 DISCO/(228182:228182): ## PID: (2)  - Fin de IO
+[INFO] 05:47:48:155 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:47:48:155 DISCO/(228182:228182): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:47:50:167 DISCO/(228187:228187): ## PID: (5)  - Fin de IO
+[INFO] 05:47:50:167 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:47:50:167 DISCO/(228187:228187): ## PID: (17)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:47:51:160 DISCO/(228182:228182): ## PID: (3)  - Fin de IO
+[INFO] 05:47:51:160 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:47:51:160 DISCO/(228182:228182): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:47:53:172 DISCO/(228187:228187): ## PID: (17)  - Fin de IO
+[INFO] 05:47:53:172 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:47:53:172 DISCO/(228187:228187): ## PID: (18)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:47:54:169 DISCO/(228182:228182): ## PID: (4)  - Fin de IO
+[INFO] 05:47:54:169 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:47:54:169 DISCO/(228182:228182): ## PID: (19)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:47:56:173 DISCO/(228187:228187): ## PID: (18)  - Fin de IO
+[INFO] 05:47:56:173 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:47:56:173 DISCO/(228187:228187): ## PID: (21)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:47:57:170 DISCO/(228182:228182): ## PID: (19)  - Fin de IO
+[INFO] 05:47:57:170 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:47:57:170 DISCO/(228182:228182): ## PID: (22)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:47:59:173 DISCO/(228187:228187): ## PID: (21)  - Fin de IO
+[INFO] 05:47:59:173 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:47:59:173 DISCO/(228187:228187): ## PID: (20)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:48:02:174 DISCO/(228187:228187): ## PID: (20)  - Fin de IO
+[INFO] 05:48:02:174 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:48:02:174 DISCO/(228187:228187): ## PID: (23)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:48:07:171 DISCO/(228182:228182): ## PID: (22)  - Fin de IO
+[INFO] 05:48:07:171 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:48:07:171 DISCO/(228182:228182): ## PID: (24)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:48:12:175 DISCO/(228187:228187): ## PID: (23)  - Fin de IO
+[INFO] 05:48:12:175 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:48:12:175 DISCO/(228187:228187): ## PID: (25)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:48:17:171 DISCO/(228182:228182): ## PID: (24)  - Fin de IO
+[INFO] 05:48:17:171 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:48:17:171 DISCO/(228182:228182): ## PID: (28)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:48:22:176 DISCO/(228187:228187): ## PID: (25)  - Fin de IO
+[INFO] 05:48:22:176 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:48:22:177 DISCO/(228187:228187): ## PID: (27)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:48:27:178 DISCO/(228182:228182): ## PID: (28)  - Fin de IO
+[INFO] 05:48:27:178 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:48:27:178 DISCO/(228182:228182): ## PID: (29)  - Inicio de IO - Tiempo: 10000
+[INFO] 05:48:32:177 DISCO/(228187:228187): ## PID: (27)  - Fin de IO
+[INFO] 05:48:32:177 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:48:32:178 DISCO/(228187:228187): ## PID: (0)  - Inicio de IO - Tiempo: 100
+[INFO] 05:48:32:278 DISCO/(228187:228187): ## PID: (0)  - Fin de IO
+[INFO] 05:48:32:278 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:48:32:278 DISCO/(228187:228187): ## PID: (32)  - Inicio de IO - Tiempo: 20000
+[INFO] 05:48:37:178 DISCO/(228182:228182): ## PID: (29)  - Fin de IO
+[INFO] 05:48:37:178 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:48:37:178 DISCO/(228182:228182): ## PID: (1)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:48:40:180 DISCO/(228182:228182): ## PID: (1)  - Fin de IO
+[INFO] 05:48:40:180 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:48:40:180 DISCO/(228182:228182): ## PID: (2)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:48:43:181 DISCO/(228182:228182): ## PID: (2)  - Fin de IO
+[INFO] 05:48:43:181 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:48:43:181 DISCO/(228182:228182): ## PID: (5)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:48:46:182 DISCO/(228182:228182): ## PID: (5)  - Fin de IO
+[INFO] 05:48:46:182 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:48:46:182 DISCO/(228182:228182): ## PID: (3)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:48:49:183 DISCO/(228182:228182): ## PID: (3)  - Fin de IO
+[INFO] 05:48:49:184 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:48:49:184 DISCO/(228182:228182): ## PID: (17)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:48:52:185 DISCO/(228182:228182): ## PID: (17)  - Fin de IO
+[INFO] 05:48:52:185 DISCO/(228182:228182): Esperando peticion
+[INFO] 05:48:52:185 DISCO/(228182:228182): ## PID: (30)  - Inicio de IO - Tiempo: 999999
+[INFO] 05:48:52:279 DISCO/(228187:228187): ## PID: (32)  - Fin de IO
+[INFO] 05:48:52:280 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:48:52:280 DISCO/(228187:228187): ## PID: (4)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:48:55:280 DISCO/(228187:228187): ## PID: (4)  - Fin de IO
+[INFO] 05:48:55:280 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:48:55:280 DISCO/(228187:228187): ## PID: (18)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:48:58:281 DISCO/(228187:228187): ## PID: (18)  - Fin de IO
+[INFO] 05:48:58:281 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:48:58:281 DISCO/(228187:228187): ## PID: (19)  - Inicio de IO - Tiempo: 3000
+[INFO] 05:49:01:282 DISCO/(228187:228187): ## PID: (19)  - Fin de IO
+[INFO] 05:49:01:282 DISCO/(228187:228187): Esperando peticion
+[INFO] 05:49:01:282 DISCO/(228187:228187): ## PID: (31)  - Inicio de IO - Tiempo: 999999

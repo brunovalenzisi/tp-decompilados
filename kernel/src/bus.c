@@ -15,12 +15,11 @@ static int bus_iniciar_cliente() {
                         "No pude conectar con Memoria en %s:%s, reintentando...",
                         k_config->ip_memoria,
                         k_config->puerto_memoria);
-            sleep(1);  // espera 1 segundo antes de reintentar
+            usleep(500000);  // espera 0.5 segundos antes de reintentar
         }
     } while (fd_local < 0);
-
+    usleep(1000);
     log_info(logger, "Conexión a Memoria establecida en fd %d", fd_local);
-    sleep(1);
     return fd_local;
 }
 
@@ -28,8 +27,8 @@ status bus_hsk_kernel_memoria(int socket)
 {  
  
      response res;
-        char tipo_cliente[10] = "KERNEL";  
-       send(socket, tipo_cliente, sizeof(tipo_cliente), 0);
+        tipo_cliente cliente= CLIENTE_KERNEL;  
+       send(socket, &cliente, sizeof(tipo_cliente), 0);
    
      recibir_estructura(&res,deserialize_response,socket);
      if(res.status==OK){
