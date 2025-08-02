@@ -1,0 +1,31 @@
+[INFO] 14:32:07:990 Kernel/(265903:265906): Servidor IO escuchando
+[INFO] 14:32:07:990 Kernel/(265903:265905): Servidor Interrupt/Kernel escuchando
+[INFO] 14:32:07:990 Kernel/(265903:265904): Servidor Dispatch/Kernel escuchando
+[INFO] 14:32:07:990 Kernel/(265903:265907): Planificador corto fifo plazo iniciado con exito
+[INFO] 14:32:07:991 Kernel/(265903:265909): PLANIFICADOR_LARGO_PLAZO PARADO, ESPERA ENTER POR TECLADO
+[INFO] 14:33:23:982 Kernel/(265903:266439): Manejando nuevo io: DISCO
+[INFO] 14:33:23:982 Kernel/(265903:266440): Manejando nueva instancia de DISCO, socket: 7
+[INFO] 14:33:23:982 Kernel/(265903:265906): Nuevo dispositivo io conectado: DISCO
+[INFO] 14:34:04:993 Kernel/(265903:265905): Se conecto un cliente!
+[INFO] 14:34:04:993 Kernel/(265903:265904): Se conecto un cliente!
+[INFO] 14:34:04:993 Kernel/(265903:265904): NUEVO CPU DISPATCH
+[INFO] 14:34:04:993 Kernel/(265903:265904): Cpu disponible id: 1
+[INFO] 14:34:04:993 Kernel/(265903:265905): NUEVO CPU INTERRUPT
+[INFO] 14:34:17:285 Kernel/(265903:265909): YA INGRESARON ENTER!
+[INFO] 14:34:17:285 Kernel/(265903:265909): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 14:34:17:285 Kernel/(265903:265909): ## (0) - Se crea el proceso - Estado: NEW
+[INFO] 14:34:17:287 Kernel/(265903:265908): Conexión a Memoria establecida en fd 13
+[INFO] 14:34:17:789 Kernel/(265903:265908): ## (0) - Proceso inicializado con exito en memoria
+[INFO] 14:34:17:789 Kernel/(265903:265908): ## (0) - Pasa del estado NEW al estado READY
+[INFO] 14:34:17:789 Kernel/(265903:265907): ## (0) - Pasa del estado READY al estado EXECUTE
+[INFO] 14:34:47:476 Kernel/(265903:266723): ## (0) - Solicitó syscall: IO
+[INFO] 14:34:47:476 Kernel/(265903:266723): ## (0) - Pasa del estado EXECUTE al estado BLOCKED
+[INFO] 14:34:47:476 Kernel/(265903:266723): ## (0) - Bloqueado por IO: DISCO
+[INFO] 14:34:47:476 Kernel/(265903:266723): ## (0) - Nueva rafaga estimada: 29687
+[INFO] 14:34:47:476 Kernel/(265903:266723): ## (0) - Libero cpu id: 1
+[INFO] 14:34:50:482 Kernel/(265903:266784): ## (0) - Pasa del estado BLOCKED al estado SUSP_BLOCKED
+[INFO] 14:34:50:484 Kernel/(265903:266784): Conexión a Memoria establecida en fd 13
+[INFO] 14:34:56:013 Kernel/(265903:266784): ## (0) - Proceso suspendido con exito en memoria
+[INFO] 14:38:15:132 Kernel/(265903:266723): CPU desconectada
+[INFO] 14:38:17:128 Kernel/(265903:266440): ## (0) - Solicitó syscall: EXIT
+[INFO] 14:38:17:133 Kernel/(265903:266440): Conexión a Memoria establecida en fd 7

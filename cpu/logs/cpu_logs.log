@@ -1,0 +1,236 @@
+[INFO] 14:34:04:993 CPU/(266721:266721): CPU iniciada con exito.id: 1
+[INFO] 14:34:17:789 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 0
+[INFO] 14:34:17:792 CPU/(266721:266721): Conexión a Memoria establecida en fd 6
+[INFO] 14:34:17:792 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:18:322 CPU/(266721:266721): PID: (0) - Ejecutando: NOOP
+[INFO] 14:34:18:322 CPU/(266721:266721): Ejecutando NOOP
+[INFO] 14:34:18:322 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 1
+[INFO] 14:34:18:324 CPU/(266721:266721): Conexión a Memoria establecida en fd 7
+[INFO] 14:34:18:325 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:18:841 CPU/(266721:266721): PID: (0) - Ejecutando: WRITE 0 PRUEVA_DE_MEMORIA
+[INFO] 14:34:18:841 CPU/(266721:266721): ## PID: (0) - TLB MISS - Pagina: 0
+[INFO] 14:34:18:848 CPU/(266721:266721): Conexión a Memoria establecida en fd 8
+[INFO] 14:34:18:849 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:19:350 CPU/(266721:266721): ## PID: (0) - OBTENER MARCO - Pagina: 0 - Marco: 0
+[INFO] 14:34:19:351 CPU/(266721:266721): Conexión a Memoria establecida en fd 8
+[INFO] 14:34:19:351 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:19:852 CPU/(266721:266721): PID: 0, Accion: ESCRIBIR, Direccion fisica: 0, Valor: PRUEVA_DE_MEMORIA
+[INFO] 14:34:19:852 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 2
+[INFO] 14:34:19:853 CPU/(266721:266721): Conexión a Memoria establecida en fd 8
+[INFO] 14:34:19:854 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:20:354 CPU/(266721:266721): PID: (0) - Ejecutando: WRITE 32 TODOS
+[INFO] 14:34:20:354 CPU/(266721:266721): ## PID: (0) - TLB MISS - Pagina: 1
+[INFO] 14:34:20:357 CPU/(266721:266721): Conexión a Memoria establecida en fd 9
+[INFO] 14:34:20:357 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:20:858 CPU/(266721:266721): ## PID: (0) - OBTENER MARCO - Pagina: 1 - Marco: 1
+[INFO] 14:34:20:859 CPU/(266721:266721): Conexión a Memoria establecida en fd 9
+[INFO] 14:34:20:860 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:21:360 CPU/(266721:266721): PID: 0, Accion: ESCRIBIR, Direccion fisica: 32, Valor: TODOS
+[INFO] 14:34:21:360 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 3
+[INFO] 14:34:21:361 CPU/(266721:266721): Conexión a Memoria establecida en fd 9
+[INFO] 14:34:21:361 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:21:863 CPU/(266721:266721): PID: (0) - Ejecutando: WRITE 64 QUEREMOS
+[INFO] 14:34:21:863 CPU/(266721:266721): ## PID: (0) - TLB MISS - Pagina: 2
+[INFO] 14:34:21:864 CPU/(266721:266721): Conexión a Memoria establecida en fd 10
+[INFO] 14:34:21:865 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:22:368 CPU/(266721:266721): ## PID: (0) - OBTENER MARCO - Pagina: 2 - Marco: 2
+[INFO] 14:34:22:370 CPU/(266721:266721): Conexión a Memoria establecida en fd 10
+[INFO] 14:34:22:370 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:23:050 CPU/(266721:266721): PID: 0, Accion: ESCRIBIR, Direccion fisica: 64, Valor: QUEREMOS
+[INFO] 14:34:23:050 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 4
+[INFO] 14:34:23:052 CPU/(266721:266721): Conexión a Memoria establecida en fd 10
+[INFO] 14:34:23:052 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:23:553 CPU/(266721:266721): PID: (0) - Ejecutando: WRITE 96 LA_SWITCH_2
+[INFO] 14:34:23:553 CPU/(266721:266721): ## PID: (0) - TLB MISS - Pagina: 3
+[INFO] 14:34:23:557 CPU/(266721:266721): Conexión a Memoria establecida en fd 11
+[INFO] 14:34:23:557 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:24:066 CPU/(266721:266721): ## PID: (0) - OBTENER MARCO - Pagina: 3 - Marco: 3
+[INFO] 14:34:24:067 CPU/(266721:266721): Conexión a Memoria establecida en fd 11
+[INFO] 14:34:24:067 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:24:580 CPU/(266721:266721): PID: 0, Accion: ESCRIBIR, Direccion fisica: 96, Valor: LA_SWITCH_2
+[INFO] 14:34:24:580 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 5
+[INFO] 14:34:24:581 CPU/(266721:266721): Conexión a Memoria establecida en fd 11
+[INFO] 14:34:24:581 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:25:120 CPU/(266721:266721): PID: (0) - Ejecutando: WRITE 128 CON_EL_JUEGO
+[INFO] 14:34:25:120 CPU/(266721:266721): ## PID: (0) - TLB MISS - Pagina: 4
+[INFO] 14:34:25:122 CPU/(266721:266721): Conexión a Memoria establecida en fd 12
+[INFO] 14:34:25:122 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:25:641 CPU/(266721:266721): ## PID: (0) - OBTENER MARCO - Pagina: 4 - Marco: 4
+[INFO] 14:34:25:641 CPU/(266721:266721): TLB REEMPLAZO 0 por 4
+[INFO] 14:34:25:643 CPU/(266721:266721): Conexión a Memoria establecida en fd 12
+[INFO] 14:34:25:643 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:26:148 CPU/(266721:266721): PID: 0, Accion: ESCRIBIR, Direccion fisica: 128, Valor: CON_EL_JUEGO
+[INFO] 14:34:26:148 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 6
+[INFO] 14:34:26:149 CPU/(266721:266721): Conexión a Memoria establecida en fd 12
+[INFO] 14:34:26:149 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:26:663 CPU/(266721:266721): PID: (0) - Ejecutando: WRITE 160 MARIO_KART
+[INFO] 14:34:26:663 CPU/(266721:266721): ## PID: (0) - TLB MISS - Pagina: 5
+[INFO] 14:34:26:665 CPU/(266721:266721): Conexión a Memoria establecida en fd 13
+[INFO] 14:34:26:666 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:27:172 CPU/(266721:266721): ## PID: (0) - OBTENER MARCO - Pagina: 5 - Marco: 5
+[INFO] 14:34:27:172 CPU/(266721:266721): TLB REEMPLAZO 1 por 5
+[INFO] 14:34:27:173 CPU/(266721:266721): Conexión a Memoria establecida en fd 13
+[INFO] 14:34:27:173 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:27:683 CPU/(266721:266721): PID: 0, Accion: ESCRIBIR, Direccion fisica: 160, Valor: MARIO_KART
+[INFO] 14:34:27:683 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 7
+[INFO] 14:34:27:684 CPU/(266721:266721): Conexión a Memoria establecida en fd 13
+[INFO] 14:34:27:684 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:28:186 CPU/(266721:266721): PID: (0) - Ejecutando: WRITE 192 Y_EL_JUEGO
+[INFO] 14:34:28:186 CPU/(266721:266721): ## PID: (0) - TLB MISS - Pagina: 6
+[INFO] 14:34:28:188 CPU/(266721:266721): Conexión a Memoria establecida en fd 14
+[INFO] 14:34:28:189 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:28:694 CPU/(266721:266721): ## PID: (0) - OBTENER MARCO - Pagina: 6 - Marco: 6
+[INFO] 14:34:28:694 CPU/(266721:266721): TLB REEMPLAZO 2 por 6
+[INFO] 14:34:28:696 CPU/(266721:266721): Conexión a Memoria establecida en fd 14
+[INFO] 14:34:28:696 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:29:202 CPU/(266721:266721): PID: 0, Accion: ESCRIBIR, Direccion fisica: 192, Valor: Y_EL_JUEGO
+[INFO] 14:34:29:202 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 8
+[INFO] 14:34:29:204 CPU/(266721:266721): Conexión a Memoria establecida en fd 14
+[INFO] 14:34:29:204 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:29:704 CPU/(266721:266721): PID: (0) - Ejecutando: WRITE 224 POKEMON_LEGENDS
+[INFO] 14:34:29:704 CPU/(266721:266721): ## PID: (0) - TLB MISS - Pagina: 7
+[INFO] 14:34:29:705 CPU/(266721:266721): Conexión a Memoria establecida en fd 15
+[INFO] 14:34:29:705 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:30:207 CPU/(266721:266721): ## PID: (0) - OBTENER MARCO - Pagina: 7 - Marco: 7
+[INFO] 14:34:30:207 CPU/(266721:266721): TLB REEMPLAZO 3 por 7
+[INFO] 14:34:30:209 CPU/(266721:266721): Conexión a Memoria establecida en fd 15
+[INFO] 14:34:30:209 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:30:710 CPU/(266721:266721): PID: 0, Accion: ESCRIBIR, Direccion fisica: 224, Valor: POKEMON_LEGENDS
+[INFO] 14:34:30:710 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 9
+[INFO] 14:34:30:711 CPU/(266721:266721): Conexión a Memoria establecida en fd 15
+[INFO] 14:34:30:712 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:31:214 CPU/(266721:266721): PID: (0) - Ejecutando: NOOP
+[INFO] 14:34:31:214 CPU/(266721:266721): Ejecutando NOOP
+[INFO] 14:34:31:214 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 10
+[INFO] 14:34:31:215 CPU/(266721:266721): Conexión a Memoria establecida en fd 16
+[INFO] 14:34:31:215 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:31:721 CPU/(266721:266721): PID: (0) - Ejecutando: NOOP
+[INFO] 14:34:31:721 CPU/(266721:266721): Ejecutando NOOP
+[INFO] 14:34:31:721 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 11
+[INFO] 14:34:31:724 CPU/(266721:266721): Conexión a Memoria establecida en fd 17
+[INFO] 14:34:31:724 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:32:225 CPU/(266721:266721): PID: (0) - Ejecutando: READ 128 12
+[INFO] 14:34:32:225 CPU/(266721:266721): ## PID: (0) - TLB HIT - Pagina: 4
+[INFO] 14:34:32:227 CPU/(266721:266721): Conexión a Memoria establecida en fd 18
+[INFO] 14:34:32:227 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:32:732 CPU/(266721:266721): PID: 0, Accion: LEER, Direccion fisica: 128, Valor: CON_EL_JUEGO
+[INFO] 14:34:32:732 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 12
+[INFO] 14:34:32:733 CPU/(266721:266721): Conexión a Memoria establecida en fd 19
+[INFO] 14:34:32:733 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:33:257 CPU/(266721:266721): PID: (0) - Ejecutando: WRITE 4 B
+[INFO] 14:34:33:257 CPU/(266721:266721): ## PID: (0) - TLB MISS - Pagina: 0
+[INFO] 14:34:33:258 CPU/(266721:266721): Conexión a Memoria establecida en fd 20
+[INFO] 14:34:33:259 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:33:766 CPU/(266721:266721): ## PID: (0) - OBTENER MARCO - Pagina: 0 - Marco: 0
+[INFO] 14:34:33:766 CPU/(266721:266721): TLB REEMPLAZO 4 por 0
+[INFO] 14:34:33:769 CPU/(266721:266721): Conexión a Memoria establecida en fd 20
+[INFO] 14:34:33:769 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:34:270 CPU/(266721:266721): PID: 0, Accion: ESCRIBIR, Direccion fisica: 4, Valor: B
+[INFO] 14:34:34:270 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 13
+[INFO] 14:34:34:272 CPU/(266721:266721): Conexión a Memoria establecida en fd 20
+[INFO] 14:34:34:272 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:34:799 CPU/(266721:266721): PID: (0) - Ejecutando: NOOP
+[INFO] 14:34:34:799 CPU/(266721:266721): Ejecutando NOOP
+[INFO] 14:34:34:799 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 14
+[INFO] 14:34:34:801 CPU/(266721:266721): Conexión a Memoria establecida en fd 21
+[INFO] 14:34:34:801 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:35:301 CPU/(266721:266721): PID: (0) - Ejecutando: READ 128 4
+[INFO] 14:34:35:301 CPU/(266721:266721): ## PID: (0) - TLB MISS - Pagina: 4
+[INFO] 14:34:35:303 CPU/(266721:266721): Conexión a Memoria establecida en fd 22
+[INFO] 14:34:35:303 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:35:825 CPU/(266721:266721): ## PID: (0) - OBTENER MARCO - Pagina: 4 - Marco: 4
+[INFO] 14:34:35:825 CPU/(266721:266721): TLB REEMPLAZO 5 por 4
+[INFO] 14:34:35:828 CPU/(266721:266721): Conexión a Memoria establecida en fd 22
+[INFO] 14:34:35:829 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:36:329 CPU/(266721:266721): PID: 0, Accion: LEER, Direccion fisica: 128, Valor: CON_
+[INFO] 14:34:36:329 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 15
+[INFO] 14:34:36:332 CPU/(266721:266721): Conexión a Memoria establecida en fd 23
+[INFO] 14:34:36:332 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:36:835 CPU/(266721:266721): PID: (0) - Ejecutando: WRITE 35 A
+[INFO] 14:34:36:835 CPU/(266721:266721): ## PID: (0) - TLB MISS - Pagina: 1
+[INFO] 14:34:36:836 CPU/(266721:266721): Conexión a Memoria establecida en fd 24
+[INFO] 14:34:36:836 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:37:338 CPU/(266721:266721): ## PID: (0) - OBTENER MARCO - Pagina: 1 - Marco: 1
+[INFO] 14:34:37:338 CPU/(266721:266721): TLB REEMPLAZO 6 por 1
+[INFO] 14:34:37:340 CPU/(266721:266721): Conexión a Memoria establecida en fd 24
+[INFO] 14:34:37:340 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:37:843 CPU/(266721:266721): PID: 0, Accion: ESCRIBIR, Direccion fisica: 35, Valor: A
+[INFO] 14:34:37:843 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 16
+[INFO] 14:34:37:844 CPU/(266721:266721): Conexión a Memoria establecida en fd 24
+[INFO] 14:34:37:844 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:38:345 CPU/(266721:266721): PID: (0) - Ejecutando: WRITE 32 TOD@S
+[INFO] 14:34:38:345 CPU/(266721:266721): ## PID: (0) - TLB HIT - Pagina: 1
+[INFO] 14:34:38:349 CPU/(266721:266721): Conexión a Memoria establecida en fd 25
+[INFO] 14:34:38:349 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:38:874 CPU/(266721:266721): PID: 0, Accion: ESCRIBIR, Direccion fisica: 32, Valor: TOD@S
+[INFO] 14:34:38:874 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 17
+[INFO] 14:34:38:877 CPU/(266721:266721): Conexión a Memoria establecida en fd 25
+[INFO] 14:34:38:877 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:39:379 CPU/(266721:266721): PID: (0) - Ejecutando: READ 224 7
+[INFO] 14:34:39:379 CPU/(266721:266721): ## PID: (0) - TLB HIT - Pagina: 7
+[INFO] 14:34:39:380 CPU/(266721:266721): Conexión a Memoria establecida en fd 26
+[INFO] 14:34:39:381 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:39:881 CPU/(266721:266721): PID: 0, Accion: LEER, Direccion fisica: 224, Valor: POKEMON
+[INFO] 14:34:39:881 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 18
+[INFO] 14:34:39:885 CPU/(266721:266721): Conexión a Memoria establecida en fd 27
+[INFO] 14:34:39:885 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:40:386 CPU/(266721:266721): PID: (0) - Ejecutando: READ 106 1
+[INFO] 14:34:40:386 CPU/(266721:266721): ## PID: (0) - TLB MISS - Pagina: 3
+[INFO] 14:34:40:387 CPU/(266721:266721): Conexión a Memoria establecida en fd 28
+[INFO] 14:34:40:387 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:40:899 CPU/(266721:266721): ## PID: (0) - OBTENER MARCO - Pagina: 3 - Marco: 3
+[INFO] 14:34:40:899 CPU/(266721:266721): TLB REEMPLAZO 7 por 3
+[INFO] 14:34:40:901 CPU/(266721:266721): Conexión a Memoria establecida en fd 28
+[INFO] 14:34:40:901 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:41:401 CPU/(266721:266721): PID: 0, Accion: LEER, Direccion fisica: 106, Valor: 2
+[INFO] 14:34:41:401 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 19
+[INFO] 14:34:41:405 CPU/(266721:266721): Conexión a Memoria establecida en fd 29
+[INFO] 14:34:41:405 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:41:906 CPU/(266721:266721): PID: (0) - Ejecutando: NOOP
+[INFO] 14:34:41:906 CPU/(266721:266721): Ejecutando NOOP
+[INFO] 14:34:41:906 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 20
+[INFO] 14:34:41:908 CPU/(266721:266721): Conexión a Memoria establecida en fd 30
+[INFO] 14:34:41:909 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:42:410 CPU/(266721:266721): PID: (0) - Ejecutando: NOOP
+[INFO] 14:34:42:410 CPU/(266721:266721): Ejecutando NOOP
+[INFO] 14:34:42:410 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 21
+[INFO] 14:34:42:412 CPU/(266721:266721): Conexión a Memoria establecida en fd 31
+[INFO] 14:34:42:412 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:42:934 CPU/(266721:266721): PID: (0) - Ejecutando: READ 96 11
+[INFO] 14:34:42:934 CPU/(266721:266721): ## PID: (0) - TLB HIT - Pagina: 3
+[INFO] 14:34:42:935 CPU/(266721:266721): Conexión a Memoria establecida en fd 32
+[INFO] 14:34:42:936 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:43:439 CPU/(266721:266721): PID: 0, Accion: LEER, Direccion fisica: 96, Valor: LA_SWITCH_2
+[INFO] 14:34:43:439 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 22
+[INFO] 14:34:43:441 CPU/(266721:266721): Conexión a Memoria establecida en fd 33
+[INFO] 14:34:43:441 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:43:942 CPU/(266721:266721): PID: (0) - Ejecutando: READ 224 15
+[INFO] 14:34:43:942 CPU/(266721:266721): ## PID: (0) - TLB MISS - Pagina: 7
+[INFO] 14:34:43:944 CPU/(266721:266721): Conexión a Memoria establecida en fd 34
+[INFO] 14:34:43:945 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:44:446 CPU/(266721:266721): ## PID: (0) - OBTENER MARCO - Pagina: 7 - Marco: 7
+[INFO] 14:34:44:446 CPU/(266721:266721): TLB REEMPLAZO 0 por 7
+[INFO] 14:34:44:447 CPU/(266721:266721): Conexión a Memoria establecida en fd 34
+[INFO] 14:34:44:447 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:44:948 CPU/(266721:266721): PID: 0, Accion: LEER, Direccion fisica: 224, Valor: POKEMON_LEGENDS
+[INFO] 14:34:44:948 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 23
+[INFO] 14:34:44:949 CPU/(266721:266721): Conexión a Memoria establecida en fd 35
+[INFO] 14:34:44:949 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:45:451 CPU/(266721:266721): PID: (0) - Ejecutando: READ 0 17
+[INFO] 14:34:45:451 CPU/(266721:266721): ## PID: (0) - TLB MISS - Pagina: 0
+[INFO] 14:34:45:454 CPU/(266721:266721): Conexión a Memoria establecida en fd 36
+[INFO] 14:34:45:454 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:45:959 CPU/(266721:266721): ## PID: (0) - OBTENER MARCO - Pagina: 0 - Marco: 0
+[INFO] 14:34:45:959 CPU/(266721:266721): TLB REEMPLAZO 4 por 0
+[INFO] 14:34:45:961 CPU/(266721:266721): Conexión a Memoria establecida en fd 36
+[INFO] 14:34:45:961 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:46:461 CPU/(266721:266721): PID: 0, Accion: LEER, Direccion fisica: 0, Valor: PRUEBA_DE_MEMORIA
+[INFO] 14:34:46:461 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 24
+[INFO] 14:34:46:464 CPU/(266721:266721): Conexión a Memoria establecida en fd 37
+[INFO] 14:34:46:464 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:46:971 CPU/(266721:266721): PID: (0) - Ejecutando: NOOP
+[INFO] 14:34:46:971 CPU/(266721:266721): Ejecutando NOOP
+[INFO] 14:34:46:971 CPU/(266721:266721): ## PID: (0) - FETCH - program Counter: 25
+[INFO] 14:34:46:973 CPU/(266721:266721): Conexión a Memoria establecida en fd 38
+[INFO] 14:34:46:973 CPU/(266721:266721): me envian status 0
+[INFO] 14:34:47:476 CPU/(266721:266721): PID: (0) - Ejecutando: IO DISCO 999999
