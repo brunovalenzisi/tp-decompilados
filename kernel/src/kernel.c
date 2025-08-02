@@ -412,6 +412,10 @@ cpu* cpu_obtener_libre() {
     pthread_mutex_lock(&lista_cpus->mx_lista);
     bool estado_buscado = true;
     cpu* cpu_libre = (cpu*)lista_buscar(lista_cpus->lista, &estado_buscado, cpu_esta_disponible);
+    if(cpu_libre!=NULL){
+        list_remove_element(lista_cpus->lista,cpu_libre);
+        list_add(lista_cpus->lista,cpu_libre);
+    }
     pthread_mutex_unlock(&lista_cpus->mx_lista);
     return cpu_libre;
 }
